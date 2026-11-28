@@ -1,18 +1,20 @@
 <?php
 
-use App\Http\Middleware\CaptureUtmParameters;
-use App\Http\Middleware\EnsureWelcomeAccepted;
-use App\Http\Middleware\EvaluateNetworkReputation;
-use App\Http\Middleware\ForceHttps;
-use App\Http\Middleware\RejectLocationOverrides;
-use App\Services\Network\AbuseTracker;
-use App\Services\Network\NetworkAction;
-use App\Services\Network\NetworkAssessment;
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Exceptions\ThrottleRequestsException;
-use Illuminate\Http\Request;
+use App\\Http\\Middleware\\CaptureUtmParameters;
+use App\\Http\\Middleware\\EnsureWelcomeAccepted;
+use App\\Http\\Middleware\\EvaluateNetworkReputation;
+use App\\Http\\Middleware\\ForceHttps;
+use App\\Http\\Middleware\\RejectLocationOverrides;
+use App\\Services\\Network\\AbuseTracker;
+use App\\Services\\Network\\NetworkAction;
+use App\\Services\\Network\\NetworkAssessment;
+use Illuminate\\Foundation\\Application;
+use Illuminate\\Foundation\\Configuration\\Exceptions;
+use Illuminate\\Foundation\\Configuration\\Middleware;
+use Illuminate\\Http\\Exceptions\\ThrottleRequestsException;
+use Illuminate\\Http\\Request;
+use Symfony\\Component\\HttpKernel\\Exception\\HttpExceptionInterface;
+use Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -72,6 +74,41 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return null;
+        });
+
+        // Renderiza as páginas amigáveis explicitamente. Isso evita depender
+        // da resolução interna de views namespaced do Handler do Laravel.
+        $exceptions->render(function (HttpExceptionInterface $exception, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
+
+            // O Symfony define 405 para MethodNotAllowedHttpException.
+            // Mantemos esse status mesmo se algum wrapper fornecer status inválido.
+            $status = $exception instanceof MethodNotAllowedHttpException
+                ? 405
+                : $exception->getStatusCode();
+
+            if ($status < 400 || $status > 599) {
+                return null;
+            }
+
+            $view = 'errors.'.$status;
+
+            if (! view()->exists($view)) {
+                $view = 'errors.'.intdiv($status, 100).'xx';
+            }
+
+            if (! view()->exists($view)) {
+                return null;
+            }
+
+            return response()->view(
+                $view,
+                ['exception' => $exception],
+                $status,
+                $exception->getHeaders(),
+            );
         });
 
         $exceptions->shouldRenderJsonWhen(
