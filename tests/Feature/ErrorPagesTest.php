@@ -15,7 +15,7 @@ class ErrorPagesTest extends TestCase
 
         Route::get('/__tests/errors/{status}', function (string $status) {
             abort((int) $status);
-        });
+        })->whereNumber('status');
 
         Route::post('/__tests/errors/method', fn () => response('ok'));
     }
