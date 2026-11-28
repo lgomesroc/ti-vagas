@@ -76,6 +76,22 @@ return Application::configure(basePath: dirname(__DIR__))
             return null;
         });
 
+        // MethodNotAllowedHttpException precisa ser tratado antes do callback
+        // genérico: em rotas web, sempre entrega a página 405 com status explícito.
+        // Rotas da API continuam sob a negociação JSON normal do Laravel.
+        $exceptions->render(function (MethodNotAllowedHttpException $exception, Request $request) {
+            if ($request->is('api/*')) {
+                return null;
+            }
+
+            return response()->view(
+                'errors.405',
+                ['exception' => $exception],
+                405,
+                $exception->getHeaders(),
+            );
+        });
+
         // Renderiza as páginas amigáveis explicitamente. Isso evita depender
         // da resolução interna de views namespaced do Handler do Laravel.
         $exceptions->render(function (Throwable $exception, Request $request) {
