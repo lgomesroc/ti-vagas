@@ -1,20 +1,20 @@
 <?php
 
-use App\\Http\\Middleware\\CaptureUtmParameters;
-use App\\Http\\Middleware\\EnsureWelcomeAccepted;
-use App\\Http\\Middleware\\EvaluateNetworkReputation;
-use App\\Http\\Middleware\\ForceHttps;
-use App\\Http\\Middleware\\RejectLocationOverrides;
-use App\\Services\\Network\\AbuseTracker;
-use App\\Services\\Network\\NetworkAction;
-use App\\Services\\Network\\NetworkAssessment;
-use Illuminate\\Foundation\\Application;
-use Illuminate\\Foundation\\Configuration\\Exceptions;
-use Illuminate\\Foundation\\Configuration\\Middleware;
-use Illuminate\\Http\\Exceptions\\ThrottleRequestsException;
-use Illuminate\\Http\\Request;
-use Symfony\\Component\\HttpKernel\\Exception\\HttpExceptionInterface;
-use Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException;
+use App\Http\Middleware\CaptureUtmParameters;
+use App\Http\Middleware\EnsureWelcomeAccepted;
+use App\Http\Middleware\EvaluateNetworkReputation;
+use App\Http\Middleware\ForceHttps;
+use App\Http\Middleware\RejectLocationOverrides;
+use App\Services\Network\AbuseTracker;
+use App\Services\Network\NetworkAction;
+use App\Services\Network\NetworkAssessment;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
