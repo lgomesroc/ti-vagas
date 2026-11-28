@@ -103,7 +103,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // seja reconhecida pelo tipo HTTP esperado pelo renderizador.
             // A mensagem é produzida pelo próprio AbstractRouteCollection.
             $methodNotAllowed = $exception instanceof MethodNotAllowedHttpException
-                || preg_match('/\\bmethod is not supported for route\\b/i', $exception->getMessage()) === 1;
+                || preg_match('/\bmethod is not supported for route\b/i', $exception->getMessage()) === 1;
 
             if (! $exception instanceof HttpExceptionInterface && ! $methodNotAllowed) {
                 return null;
@@ -129,7 +129,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 $view,
                 ['exception' => $exception],
                 $status,
-                $exception->getHeaders(),
+                $exception instanceof HttpExceptionInterface
+                    ? $exception->getHeaders()
+                    : [],
             );
         });
 
