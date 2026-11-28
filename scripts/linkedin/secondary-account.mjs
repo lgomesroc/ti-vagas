@@ -680,6 +680,100 @@ async function launchBrowser() {
   };
 }
 
+function safeLinkedInUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!isLinkedInUrl(url.href)) return 'URL externa omitida';
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return 'URL indisponível';
+  }
+}
+
+function inspectSetCookieHeader(value, now = Date.now()) {
+  const parts = String(value ?? '').split(';').map(part => part.trim());
+  const first = parts.shift() ?? '';
+  const separator = first.indexOf('=');
+  const name = separator >= 0 ? first.slice(0, separator).trim() : first.trim();
+  const cookieValue = separator >= 0 ? first.slice(separator + 1) : '';
+  const maxAge = parts.find(part => /^max-age=/i.test(part));
+  const expires = parts.find(part => /^expires=/i.test(part));
+  const expiredByMaxAge = maxAge ? Number(maxAge.split('=')[1]) <= 0 : false;
+  const expiredByDate = expires
+    ? Number.isFinite(Date.parse(expires.slice(expires.indexOf('=') + 1))) &&
+      Date.parse(expires.slice(expires.indexOf('=') + 1)) <= now
+    : false;
+
+  return {
+    name,
+    liAtCleared: name === 'li_at' && (!cookieValue || expiredByMaxAge || expiredByDate),
+  };
+}
+
+function instrumentInitialNavigation(page) {
+  let active = true;
+  let responseCount = 0;
+
+  const write = (label, data) => {
+    if (!active) return;
+    process.stderr.write(`[LinkedIn initial navigation] ${label} ${JSON.stringify(data)}\\n`);
+  };
+
+  const onRequest = request => {
+    if (!active || !isLinkedInUrl(request.url())) return;
+    const previous = request.redirectedFrom();
+    write('request', {
+      url: safeLinkedInUrl(request.url()),
+      redirectedFrom: previous ? safeLinkedInUrl(previous.url()) : null,
+      resourceType: request.resourceType(),
+    });
+  };
+
+  const onResponse = async response => {
+    if (!active || !isLinkedInUrl(response.url()) || responseCount >= 40) return;
+    responseCount += 1;
+
+    let headers = [];
+    try {
+      headers = await response.headersArray();
+    } catch {
+      // A ausência de headers não deve interromper a navegação.
+    }
+
+    const location = headers.find(header => header.name.toLowerCase() === 'location')?.value;
+    const setCookies = headers
+      .filter(header => header.name.toLowerCase() === 'set-cookie')
+      .map(header => inspectSetCookieHeader(header.value));
+
+    write('response', {
+      status: response.status(),
+      url: safeLinkedInUrl(response.url()),
+      location: location ? safeLinkedInUrl(new URL(location, response.url()).href) : null,
+      setCookieNames: setCookies.map(cookie => cookie.name).filter(Boolean),
+      liAtCleared: setCookies.some(cookie => cookie.liAtCleared),
+    });
+  };
+
+  const onRequestFailed = request => {
+    if (!active || !isLinkedInUrl(request.url())) return;
+    write('request-failed', {
+      url: safeLinkedInUrl(request.url()),
+      error: request.failure()?.errorText ?? 'falha não identificada',
+    });
+  };
+
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfailed', onRequestFailed);
+
+  return () => {
+    active = false;
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('requestfailed', onRequestFailed);
+  };
+}
+
 async function logAuthenticationDiagnostics(context, page) {
   const cookies = await context.cookies(linkedinBaseUrl).catch(() => []);
   const authCookie = cookies.find(cookie => cookie.name === 'li_at');
@@ -752,12 +846,18 @@ async function main() {
     }
 
     if (!isLinkedInUrl(page.url())) {
-      await page.goto(`${linkedinBaseUrl}/feed/`, {
-        waitUntil: 'domcontentloaded',
-      });
+      const stopNavigationDiagnostics = instrumentInitialNavigation(page);
+      try {
+        await page.goto(`${linkedinBaseUrl}/feed/`, {
+          waitUntil: 'domcontentloaded',
+        });
+        await page.waitForTimeout(1800);
+      } finally {
+        stopNavigationDiagnostics();
+      }
+    } else {
+      await page.waitForTimeout(1800);
     }
-
-    await page.waitForTimeout(1800);
 
     if (/\/(login|checkpoint|challenge)/i.test(new URL(page.url()).pathname)) {
       await logAuthenticationDiagnostics(context, page);
