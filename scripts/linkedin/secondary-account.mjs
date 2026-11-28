@@ -105,41 +105,38 @@ const timeBudget = createTimeBudget(
 );
 
 const defaultKeywords = [
+  // Desenvolvimento
+  'desenvolvedor júnior',
+  'programador júnior',
+  'desenvolvedor PHP',
+  'programador PHP',
+  'PHP Laravel',
+  'desenvolvedor Laravel',
+  'desenvolvedor C#',
+  'programador C#',
+  'desenvolvedor .NET',
+  'programador .NET',
+  'desenvolvedor Java',
+  'programador Java',
+  'desenvolvedor Python',
+  'programador Python',
+  'desenvolvedor JavaScript',
+  'desenvolvedor Node.js',
+  'desenvolvedor full stack',
+  'desenvolvedor backend',
+
   // Suporte e infraestrutura
-  'vaga suporte técnico',
-  'vaga suporte TI',
-  'analista de suporte júnior',
   'suporte técnico júnior',
+  'analista de suporte júnior',
   'técnico de suporte',
-  'help desk vaga',
-  'service desk vaga',
-  'suporte N1 vaga',
-  'suporte ao usuário vaga',
-  'field service suporte',
-  'infraestrutura suporte júnior',
-  'technical support junior',
-
-  // Desenvolvimento backend, frontend e full stack
-  'vaga desenvolvedor júnior',
-  'desenvolvedor backend júnior',
-  'desenvolvedor fullstack júnior',
-  'desenvolvedor full stack júnior',
-  'programador júnior vaga',
-  'junior software engineer',
-  'junior web developer',
-  'backend developer junior',
-  'fullstack developer junior',
-  'full stack developer junior',
-
-  // Linguagens e ecossistemas
-  'vaga desenvolvedor PHP Laravel',
-  'vaga desenvolvedor C# .NET',
-  'vaga desenvolvedor Java júnior',
-  'vaga desenvolvedor Python júnior',
-  'vaga desenvolvedor JavaScript TypeScript',
-  'vaga desenvolvedor Node.js júnior',
-  'vaga desenvolvedor fullstack PHP .NET',
-  'estágio desenvolvimento software',
+  'suporte de TI',
+  'help desk',
+  'service desk',
+  'suporte N1',
+  'suporte de infraestrutura',
+  'analista de infraestrutura júnior',
+  'técnico de informática',
+  'field service',
 ];
 
 const configuredKeywords = process.env.LINKEDIN_SECONDARY_ACCOUNT_KEYWORDS;
