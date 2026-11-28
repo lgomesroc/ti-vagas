@@ -78,16 +78,22 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Renderiza as páginas amigáveis explicitamente. Isso evita depender
         // da resolução interna de views namespaced do Handler do Laravel.
-        $exceptions->render(function (HttpExceptionInterface $exception, Request $request) {
+        $exceptions->render(function (Throwable $exception, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return null;
             }
 
-            // O Symfony define 405 para MethodNotAllowedHttpException.
-            // Mantemos esse status mesmo se algum wrapper fornecer status inválido.
-            $status = $exception instanceof MethodNotAllowedHttpException
-                ? 405
-                : $exception->getStatusCode();
+            // O roteador pode propagar a falha de método permitido sem que ela
+            // seja reconhecida pelo tipo HTTP esperado pelo renderizador.
+            // A mensagem é produzida pelo próprio AbstractRouteCollection.
+            $methodNotAllowed = $exception instanceof MethodNotAllowedHttpException
+                || preg_match('/\\bmethod is not supported for route\\b/i', $exception->getMessage()) === 1;
+
+            if (! $exception instanceof HttpExceptionInterface && ! $methodNotAllowed) {
+                return null;
+            }
+
+            $status = $methodNotAllowed ? 405 : $exception->getStatusCode();
 
             if ($status < 400 || $status > 599) {
                 return null;
