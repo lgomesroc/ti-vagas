@@ -80,7 +80,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // genérico: em rotas web, sempre entrega a página 405 com status explícito.
         // Rotas da API continuam sob a negociação JSON normal do Laravel.
         $exceptions->render(function (MethodNotAllowedHttpException $exception, Request $request) {
-            if ($request->is('api/*')) {
+            if ($request->is('api/*') || $request->expectsJson()) {
                 return null;
             }
 
