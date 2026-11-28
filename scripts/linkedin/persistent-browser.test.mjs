@@ -45,11 +45,18 @@ test('impede duas execuções simultâneas no mesmo perfil', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ti-vagas-profile-lock-'));
   const profileDir = path.join(root, 'profile');
   let releaseClose;
+  let closeCalls = 0;
 
   const chromium = {
     async launchPersistentContext() {
       return {
         close() {
+          closeCalls += 1;
+
+          if (closeCalls > 1) {
+            return Promise.resolve();
+          }
+
           return new Promise(resolve => { releaseClose = resolve; });
         },
       };
