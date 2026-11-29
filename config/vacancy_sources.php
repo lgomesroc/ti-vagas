@@ -93,6 +93,22 @@ return [
                 'name' => 'Avanade',
             ],
 
+            'kyndryl' => [
+                'host' => 'kyndryl.wd5.myworkdayjobs.com',
+                'tenant' => 'kyndryl',
+                'site' => 'KyndrylProfessionalCareers',
+                'locale' => 'en-US',
+                'name' => 'Kyndryl',
+            ],
+
+            'capital-group' => [
+                'host' => 'capgroup.wd1.myworkdayjobs.com',
+                'tenant' => 'capgroup',
+                'site' => 'capitalgroupcareers',
+                'locale' => 'en-US',
+                'name' => 'Capital Group',
+            ],
+
 
         ],
     ],
@@ -883,6 +899,11 @@ return [
                 'url' => 'https://tivitalmavivagroup.pandape.infojobs.com.br/',
             ],
 
+            'dxc-technology' => [
+                'name' => 'DXC Technology',
+                'url' => 'https://dxctechnology.pandape.infojobs.com.br/',
+            ],
+
 
 
         ],
@@ -1353,6 +1374,13 @@ return [
             'ntt-data' => [
                 'name' => 'NTT DATA',
                 'url' => 'https://careers.nttdata.com/br/pt/search-results',
+            ],
+
+            // Portal global DXC: limitar a busca ao país Brasil; a validação
+            // editorial de TI e senioridade permanece nos filtros do coletor.
+            'dxc-technology' => [
+                'name' => 'DXC Technology',
+                'url' => 'https://careers.dxc.com/job-search-results/?country=Brazil',
             ],
         ],
     ],
