@@ -904,6 +904,11 @@ return [
                 'url' => 'https://dxctechnology.pandape.infojobs.com.br/',
             ],
 
+            '3corp-technology' => [
+                'name' => '3CORP Technology',
+                'url' => 'https://3corptechnology.pandape.infojobs.com.br/',
+            ],
+
 
 
         ],
@@ -1339,6 +1344,11 @@ return [
             'talklink' => [
                 'name' => 'Talklink',
                 'url' => 'https://www.talklink.com.br/vagas',
+            ],
+
+            '3corp-technology' => [
+                'name' => '3CORP Technology',
+                'url' => 'https://www.3corp.com.br/vagas',
             ],
 
             'eduqo' => [
