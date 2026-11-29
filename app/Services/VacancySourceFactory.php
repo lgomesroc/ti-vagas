@@ -18,6 +18,7 @@ use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
 use App\Sources\JobConvoSource;
+use App\Sources\JournySource;
 use App\Sources\JobylonSource;
 use App\Sources\LeverSource;
 use App\Sources\LevtySource;
@@ -506,6 +507,20 @@ class VacancySourceFactory
             );
             $sources[$source->name()] = $source;
         }
+
+        $journy = config('vacancy_sources.journy', []);
+
+        $journySource = new JournySource(
+            companies: $journy['companies'] ?? [],
+            caBundle: $journy['ca_bundle'] ?? null,
+            maxPages: (int) ($journy['max_pages'] ?? 10),
+            maxJobs: (int) ($journy['max_jobs'] ?? 300),
+            initialLookbackDays: (int) ($journy['initial_lookback_days'] ?? 60),
+            requestDelayMs: (int) ($journy['request_delay_ms'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$journySource->name()] = $journySource;
 
         $ownCareerPages = config('vacancy_sources.own_career_pages', []);
 
