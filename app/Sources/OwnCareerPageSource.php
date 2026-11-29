@@ -75,7 +75,7 @@ class OwnCareerPageSource implements VacancySource
         // /candidatar-a-vaga/{id}, sem JSON-LD JobPosting.
         if ($this->companyKey === '3corp-technology') {
             foreach ($pages as $pageUrl => $pageHtml) {
-                if (!preg_match('~/candidatar-a-vaga/\\d+/?$~', parse_url($pageUrl, PHP_URL_PATH) ?? '')) {
+                if (!preg_match('~/vaga-de-emprego/[^/]+/\\d+/?$~', parse_url($pageUrl, PHP_URL_PATH) ?? '')) {
                     continue;
                 }
 
