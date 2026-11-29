@@ -27,6 +27,33 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame([], collect($source->fetch())->all());
     }
 
+    public function test_it_collects_3corp_career_detail_pages_without_json_ld(): void
+    {
+        Http::fake([
+            'https://www.3corp.com.br/vagas' => Http::response(
+                '<html><body><a href="/candidatar-a-vaga/999">Técnico de Suporte</a></body></html>',
+                200
+            ),
+            'https://www.3corp.com.br/candidatar-a-vaga/999' => Http::response(
+                '<html><body><main><h1>Técnico de Suporte</h1><p>Atendimento e suporte técnico aos usuários em São Paulo.</p><p>Desde: 01/09/2026</p></main></body></html>',
+                200
+            ),
+        ]);
+
+        $source = new OwnCareerPageSource(
+            companyKey: '3corp-technology',
+            companyName: '3CORP Technology',
+            url: 'https://www.3corp.com.br/vagas',
+        );
+
+        $vacancies = collect($source->fetch());
+
+        $this->assertCount(1, $vacancies);
+        $this->assertSame('Técnico de Suporte', $vacancies->first()['title']);
+        $this->assertSame('https://www.3corp.com.br/candidatar-a-vaga/999', $vacancies->first()['application_url']);
+        $this->assertSame('2026-09-01T00:00:00+00:00', $vacancies->first()['original_published_at']);
+    }
+
     public function test_bizneo_successfactors_and_talentbrand_wrappers_keep_their_source_names(): void
     {
         $this->assertSame(
