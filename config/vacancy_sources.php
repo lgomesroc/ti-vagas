@@ -408,6 +408,11 @@ return [
                 'technology_only' => true,
             ],
 
+            'supergasbras' => [
+                'name' => 'Supergasbras',
+                'url' => 'https://supergasbras.gupy.io/',
+            ],
+
             'skill-consultoria' => [
                 'name' => 'Skill Consultoria',
                 'url' => 'https://skillconsultoria.gupy.io/',
@@ -697,6 +702,7 @@ return [
             'overlap_minutes' => 60,
             'request_delay_ms' => 250,
             'terms' => [
+                'Supergasbras',
                 'desenvolvedor',
                 'desenvolvedora',
                 'developer',
