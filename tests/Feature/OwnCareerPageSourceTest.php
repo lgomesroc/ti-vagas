@@ -31,11 +31,11 @@ class OwnCareerPageSourceTest extends TestCase
     {
         Http::fake([
             'https://www.3corp.com.br/vagas' => Http::response(
-                '<html><body><a href="/candidatar-a-vaga/999">Técnico de Suporte</a></body></html>',
+                '<html><body><a href="/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105">Técnico de Suporte (Presencial em São Paulo- Liberdade)</a></body></html>',
                 200
             ),
-            'https://www.3corp.com.br/candidatar-a-vaga/999' => Http::response(
-                '<html><body><main><h1>Técnico de Suporte</h1><p>Atendimento e suporte técnico aos usuários em São Paulo.</p><p>Desde: 01/09/2026</p></main></body></html>',
+            'https://www.3corp.com.br/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105' => Http::response(
+                '<html><body><main><h1>Técnico de Suporte (Presencial em São Paulo- Liberdade)</h1><p>Nível hierárquico: Técnico</p><p>Atividades: manutenção preventiva de equipamentos de hardware, monitoramento, configuração e suporte ao usuário. Requisitos: experiência em telefonia IP e VOIP. Desde: 01/09/2026</p></main></body></html>',
                 200
             ),
         ]);
@@ -49,8 +49,8 @@ class OwnCareerPageSourceTest extends TestCase
         $vacancies = collect($source->fetch());
 
         $this->assertCount(1, $vacancies);
-        $this->assertSame('Técnico de Suporte', $vacancies->first()['title']);
-        $this->assertSame('https://www.3corp.com.br/candidatar-a-vaga/999', $vacancies->first()['application_url']);
+        $this->assertSame('Técnico de Suporte (Presencial em São Paulo- Liberdade)', $vacancies->first()['title']);
+        $this->assertSame('https://www.3corp.com.br/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105', $vacancies->first()['application_url']);
         $this->assertSame('2026-09-01T00:00:00+00:00', $vacancies->first()['original_published_at']);
     }
 
