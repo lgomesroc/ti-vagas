@@ -152,6 +152,16 @@ class VacancyImporter
                 continue;
             }
 
+            if ($publishedAt->isFuture()) {
+                $this->skip($result, $sourceName, $data, 'future_original_published_at');
+                continue;
+            }
+
+            if ($publishedAt->lt(now()->subDays(60))) {
+                $this->skip($result, $sourceName, $data, 'publication_older_than_60_days');
+                continue;
+            }
+
             // LinkedIn Jobs também passa pelos filtros editoriais e geográficos
             // centrais. A coleta pública altera apenas a descoberta dos cartões;
             // não amplia os critérios de elegibilidade do TI Vagas.
