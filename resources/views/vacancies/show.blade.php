@@ -45,6 +45,12 @@
             <div class="vacancy-date">
                 Publicada em:
                 {{ $vacancy->original_published_at->format('d/m/Y') }}
+                ·
+                @if ($vacancy->display_age_days === 0)
+                    publicada hoje
+                @else
+                    há {{ $vacancy->display_age_days }} {{ $vacancy->display_age_days === 1 ? 'dia' : 'dias' }}
+                @endif
             </div>
 
             <aside
