@@ -129,7 +129,7 @@ class VacancyImporterTest extends TestCase
     public function test_it_updates_an_existing_vacancy_without_changing_original_publication_date(): void
     {
         $initialVacancy = $this->validVacancy([
-            'original_published_at' => '2026-10-01 09:30:00',
+            'original_published_at' => now()->subDays(5),
         ]);
 
         $source = $this->makeSource([$initialVacancy]);
@@ -226,6 +226,61 @@ class VacancyImporterTest extends TestCase
             'external_id' => 'gupy-job-987',
             'title' => 'Desenvolvedor PHP Júnior - Atualizado',
         ]);
+    }
+
+    public function test_it_skips_vacancies_published_more_than_60_days_ago(): void
+    {
+        $vacancy = $this->validVacancy([
+            'original_published_at' => now()->subDays(61),
+        ]);
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$vacancy])
+        );
+
+        $this->assertSame([
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 1,
+        ], $result);
+
+        $this->assertDatabaseCount('vacancies', 0);
+    }
+
+    public function test_it_accepts_vacancies_published_within_the_last_60_days(): void
+    {
+        $vacancy = $this->validVacancy([
+            'original_published_at' => now()->subDays(60),
+        ]);
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$vacancy])
+        );
+
+        $this->assertSame([
+            'created' => 1,
+            'updated' => 0,
+            'skipped' => 0,
+        ], $result);
+    }
+
+    public function test_it_skips_vacancies_with_a_future_publication_date(): void
+    {
+        $vacancy = $this->validVacancy([
+            'original_published_at' => now()->addDay(),
+        ]);
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$vacancy])
+        );
+
+        $this->assertSame([
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 1,
+        ], $result);
+
+        $this->assertDatabaseCount('vacancies', 0);
     }
 
     public function test_it_skips_vacancies_without_original_publication_date(): void
