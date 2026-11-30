@@ -440,6 +440,10 @@ class VacancyController extends Controller
             );
 
             $vacancy->display_work_model = $workModel ?? 'Não informado';
+            $vacancy->display_age_days = $vacancy->original_published_at
+                ->copy()
+                ->startOfDay()
+                ->diffInDays(now()->startOfDay());
 
             if (!$this->locationFilter->isEligibleForVisitor(
                 $vacancy->location,
