@@ -356,12 +356,11 @@ class RadancySource implements VacancySource
     private function extractDateFromHtml(string $html): ?string
     {
         $xpath = $this->xpath($html);
+        // Only dates explicitly associated with the vacancy are accepted.
         foreach ([
-            '//meta[@property="article:published_time"]/@content',
-            '//meta[@name="datePublished"]/@content',
-            '//meta[@name="date"]/@content',
             '//meta[@itemprop="datePosted"]/@content',
-            '//time[@datetime]/@datetime',
+            '//meta[@name="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
         ] as $query) {
             $nodes = $xpath->query($query);
             if ($nodes !== false) {
