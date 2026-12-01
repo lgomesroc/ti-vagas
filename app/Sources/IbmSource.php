@@ -48,7 +48,7 @@ class IbmSource implements VacancySource
         return $out;
     }
     private function date(array $j): ?string {
-        foreach (['datePosted','postedDate','posted_date','field_date_1','date'] as $k) {
+        foreach (['datePosted','postedDate','posted_date','field_date_1'] as $k) {
             $v=$j[$k] ?? null;
             if (is_numeric($v)) { $t=(int)$v; if($t>9999999999)$t=(int)($t/1000); if($t>0)return date(DATE_ATOM,$t); }
             if(is_string($v)&&trim($v)!==''){ $t=strtotime($v); if($t!==false)return date(DATE_ATOM,$t); }
