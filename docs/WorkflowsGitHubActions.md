@@ -11,6 +11,7 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `gupy.yml` | 00h, 06h, 12h, 18h; manual | `main` | Coleta global Gupy |
 | `inhire.yml` | 02h, 08h, 14h, 20h; manual | `main` | Coleta global InHire isolada |
 | `linkedin-jobs.yml` | 00h30, 06h30, 12h30, 18h30; manual | `main` | LinkedIn Jobs geral |
+| `linkedin-jobs-basis.yml` | 05h30, 11h30, 17h30, 23h30; manual | `main` | LinkedIn Jobs BASIS |
 | `linkedin-jobs-brq.yml` | 03h30, 09h30, 15h30, 21h30; manual | `main` | LinkedIn Jobs BRQ |
 | `linkedin-jobs-cast.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs CAST Group |
 | `linkedin-jobs-gft.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs GFT Technologies |
@@ -20,7 +21,7 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `linkedin-session-monitor.yml` | 09h15 UTC diariamente; manual | `main` | Verificação da sessão secundária |
 | `vacancies.yml` | 00h, 06h, 12h, 18h; segunda 03h; manual | `main` | Scheduler, coleta geral e fila de vagas |
 
-Os workflows com timezone explícito utilizam `America/Sao_Paulo`. O cron de `linkedin-session-monitor.yml` não declara timezone e corresponde a 06h15 em Brasília (UTC−3). O cron de failover também não declara timezone, mas roda a cada cinco minutos independentemente da diferença de fuso.
+Os workflows com timezone explícito utilizam `America/Sao_Paulo`. O cron de `linkedin-session-monitor.yml` não declara timezone e corresponde a 06h15 em Brasília (UTC−3). 
 
 O GitHub Actions não garante início exato no minuto do cron. Execuções agendadas podem atrasar em períodos de maior demanda.
 
@@ -89,13 +90,13 @@ Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, ap
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
 - `linkedin-jobs-gft.yml`: filtro de empresa GFT.
 
-Os quatro workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. CAST e GFT têm cron no mesmo minuto; o grupo serializa as operações de banco.
+Os cinco workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. BASIS, CAST e GFT têm horários próprios; o grupo serializa as operações de banco.
 
 ## 6. Publicações de recrutamento
 
 ### `linkedin-posts.yml`
 
-Coleta regular, com agenda às 00h e 12h de Brasília e disparo manual. Usa `LINKEDIN_POSTS_ENABLED=true`, janela de 168 horas e restaura o estado de sessão fornecido por `LINKEDIN_STORAGE_STATE_B64`. A variável `LINKEDIN_SECONDARY_ACCOUNT_ENABLED=false` mantém desabilitada a busca adicional pela conta secundária nesse fluxo.
+Coleta regular, com agenda às 00h e 12h de Brasília e disparo manual. Usa `LINKEDIN_POSTS_ENABLED=true`, janela de 24 horas e restaura o estado de sessão fornecido por `LINKEDIN_STORAGE_STATE_B64`. A busca pela conta secundária está habilitada nesse fluxo.
 
 O workflow faz checkout da referência do evento (`github.ref`), usa `NEON_DATABASE_URL` e executa `php artisan linkedin:collect-posts`.
 
