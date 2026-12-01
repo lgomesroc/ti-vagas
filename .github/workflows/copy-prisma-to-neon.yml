@@ -1,0 +1,185 @@
+name: TI Vagas - Copiar dados do Prisma para o Neon
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "compare = somente comparar; copy = substituir os dados do Neon pelos dados do Prisma"
+        required: true
+        type: choice
+        options:
+          - compare
+          - copy
+        default: compare
+      confirm_replace_neon_data:
+        description: "Marque somente para autorizar a substituição dos dados atuais do Neon pelos dados do Prisma"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ti-vagas-database-operations
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    name: Comparar ou copiar Prisma para Neon
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PRISMA_URL: ${{ secrets.PRISMA_DATABASE_URL }}
+      NEON_URL: ${{ secrets.NEON_DATABASE_URL }}
+      OPERATION: ${{ inputs.operation }}
+      CONFIRM_REPLACE: ${{ inputs.confirm_replace_neon_data }}
+    steps:
+      - name: Validar operação e secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$PRISMA_URL" || { echo "::error::Secret PRISMA_DATABASE_URL ausente."; exit 1; }
+          test -n "$NEON_URL" || { echo "::error::Secret NEON_DATABASE_URL ausente."; exit 1; }
+          if [ "$OPERATION" = "copy" ] && [ "$CONFIRM_REPLACE" != "true" ]; then
+            echo "::error::Cópia bloqueada. Marque confirm_replace_neon_data para autorizar a substituição dos dados do Neon."
+            exit 1
+          fi
+          if [ "$OPERATION" != "compare" ] && [ "$OPERATION" != "copy" ]; then
+            echo "::error::Operação inválida."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          for name in ("PRISMA_URL", "NEON_URL"):
+              parsed = urlparse(os.environ[name])
+              if parsed.scheme not in ("postgres", "postgresql") or not parsed.hostname:
+                  raise SystemExit(f"Conexão {name} não é uma URL PostgreSQL válida.")
+          if not urlparse(os.environ["NEON_URL"]).hostname.endswith(".neon.tech"):
+              raise SystemExit("Destino recusado: NEON_URL não aponta para *.neon.tech.")
+          print("Secrets presentes; formato PostgreSQL válido; destino Neon confirmado.")
+          PY
+
+      - name: Instalar cliente PostgreSQL 18
+        run: |
+          set -euo pipefail
+          docker pull postgres:18-alpine
+
+      - name: Comparar tabelas e colunas antes de qualquer alteração
+        id: schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          schema_query="SELECT table_name, ordinal_position, column_name, data_type, is_nullable, COALESCE(column_default, '') FROM information_schema.columns WHERE table_schema = 'public' AND table_name <> 'migrations' ORDER BY table_name, ordinal_position;"
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -c "$1"' sh "$schema_query" > /tmp/prisma-schema.txt
+          docker run --rm -e DATABASE_URL="$NEON_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -c "$1"' sh "$schema_query" > /tmp/neon-schema.txt
+          if ! diff -u /tmp/prisma-schema.txt /tmp/neon-schema.txt; then
+            echo "::error::Estrutura de colunas divergente. Cópia interrompida sem alterar o Neon."
+            exit 1
+          fi
+          echo "Estrutura de colunas compatível (tabela migrations excluída da comparação)."
+
+      - name: Mostrar contagens atuais
+        shell: bash
+        run: |
+          set -euo pipefail
+          count_query="SELECT format('SELECT %L, count(*) FROM %I.%I;', tablename, schemaname, tablename) FROM pg_tables WHERE schemaname='public' ORDER BY tablename \\gexec"
+          for item in "PRISMA:$PRISMA_URL" "NEON:$NEON_URL"; do
+            label="${item%%:*}"
+            url="${item#*:}"
+            echo "===== $label ====="
+            docker run --rm -e DATABASE_URL="$url" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -P pager=off -c "$1"' sh "$count_query"
+          done
+
+      - name: Encerrar após comparação
+        if: inputs.operation == 'compare'
+        run: echo "Comparação concluída. Nenhum dado foi alterado."
+
+      - name: Gerar dump de dados do Prisma
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" -v "$PWD:/work" postgres:18-alpine sh -ec '
+            pg_dump "$DATABASE_URL" --format=custom --data-only --schema=public --exclude-table-data=public.migrations --no-owner --no-privileges --file=/work/prisma-data.dump
+          '
+          test -s prisma-data.dump
+          echo "Dump de dados da origem criado."
+
+      - name: Criar SQL transacional de substituição
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/work" postgres:18-alpine sh -ec '
+            pg_restore --data-only --inserts --no-owner --no-privileges --file=/work/prisma-data.sql /work/prisma-data.dump
+          '
+          test -s prisma-data.sql
+          docker run --rm -e DATABASE_URL="$NEON_URL" -v "$PWD:/work" postgres:18-alpine sh -ec '
+            psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -c "
+              SELECT format(
+                '''TRUNCATE TABLE %I.%I CASCADE;''',
+                schemaname, tablename
+              )
+              FROM pg_tables
+              WHERE schemaname = '''public'''
+                AND tablename <> '''migrations'''
+              ORDER BY tablename
+            " > /work/truncate.sql
+          '
+          {
+            echo "BEGIN;"
+            echo "SET LOCAL lock_timeout = '30s';"
+            echo "SET LOCAL statement_timeout = '30min';"
+            cat truncate.sql
+            cat prisma-data.sql
+            echo "COMMIT;"
+          } > transfer.sql
+          test -s transfer.sql
+          echo "SQL de transferência preparado para execução em uma única transação."
+
+      - name: Aplicar cópia Prisma para Neon
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -e DATABASE_URL="$NEON_URL" -v "$PWD:/work" postgres:18-alpine sh -ec '
+            psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f /work/transfer.sql
+          '
+          echo "Transação de cópia concluída."
+
+      - name: Conferir contagens após a cópia
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          count_query="SELECT format('SELECT %L, count(*) FROM %I.%I;', tablename, schemaname, tablename) FROM pg_tables WHERE schemaname='public' AND tablename <> 'migrations' ORDER BY tablename \\gexec"
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -At -F "|" -c "$1"' sh "$count_query" > /tmp/prisma-counts.txt
+          docker run --rm -e DATABASE_URL="$NEON_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -At -F "|" -c "$1"' sh "$count_query" > /tmp/neon-counts.txt
+          if ! diff -u /tmp/prisma-counts.txt /tmp/neon-counts.txt; then
+            echo "::error::As contagens finais diferem. Verifique o relatório; não considere a cópia validada."
+            exit 1
+          fi
+          echo "Contagens de todas as tabelas públicas conferem entre Prisma e Neon."
+
+      - name: Limpar arquivos temporários
+        if: always()
+        run: rm -f prisma-data.dump prisma-data.sql truncate.sql transfer.sql
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "## Cópia Prisma → Neon"
+            echo "- Operação selecionada: $OPERATION"
+            echo "- Destino validado como Neon."
+            echo "- Tabela migrations preservada no Neon."
+            echo "- Nenhuma configuração do Render, secret ou outro workflow foi alterada."
+            if [ "$OPERATION" = "compare" ]; then
+              echo "- Modo somente leitura: nenhum registro foi alterado."
+            else
+              echo "- Os dados das tabelas públicas (exceto migrations) foram substituídos dentro de uma transação."
+              echo "- A validação final compara as contagens de registros."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
