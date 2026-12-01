@@ -263,7 +263,8 @@ jobs:
               echo "- Modo somente leitura; nenhum registro foi alterado."
             else
               echo "- Backup completo do Neon e dump da origem foram mantidos apenas no runner durante a execução e removidos ao final."
-              echo "- A compatibilidade estrutural é validada antes da cópia; colunas extras nullable/default no Neon são preservadas."\n              echo "- Os dados são substituídos dentro de uma transação PostgreSQL; a sequência de linkedin_job_scans é sincronizada."
+              echo "- A compatibilidade estrutural é validada antes da cópia; colunas extras nullable/default no Neon são preservadas."
+              echo "- Os dados são substituídos dentro de uma transação PostgreSQL; a sequência de linkedin_job_scans é sincronizada."
               echo "- A validação final compara as contagens das tabelas públicas."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
