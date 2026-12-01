@@ -27,6 +27,45 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame([], collect($source->fetch())->all());
     }
 
+    public function test_it_ignores_generic_page_publication_dates_without_jobposting_date_posted(): void
+    {
+        Http::fake([
+            'https://careers.example.com' => Http::response(
+                '<html><body><a href="/jobs/123">Desenvolvedor PHP Júnior</a></body></html>',
+                200
+            ),
+            'https://careers.example.com/jobs/123' => Http::response(<<<'HTML'
+                <html>
+                    <head>
+                        <meta property="article:published_time" content="2026-11-29T10:00:00Z">
+                        <script type="application/ld+json">
+                            {
+                                "@context": "https://schema.org",
+                                "@type": "JobPosting",
+                                "title": "Desenvolvedor PHP Júnior",
+                                "description": "Desenvolvimento de aplicações PHP e Laravel.",
+                                "datePublished": "2026-11-29T10:00:00Z"
+                            }
+                        </script>
+                    </head>
+                    <body>
+                        <h1>Desenvolvedor PHP Júnior</h1>
+                        <p>Publicada em 29/11/2026</p>
+                    </body>
+                </html>
+                HTML, 200
+            ),
+        ]);
+
+        $source = new OwnCareerPageSource(
+            companyKey: 'example',
+            companyName: 'Empresa Exemplo',
+            url: 'https://careers.example.com',
+        );
+
+        $this->assertSame([], collect($source->fetch())->all());
+    }
+
     public function test_it_collects_3corp_career_detail_pages_without_json_ld(): void
     {
         Http::fake([
