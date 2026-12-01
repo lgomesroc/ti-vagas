@@ -199,11 +199,18 @@ jobs:
           \gexec
           SQL
           done
-          if ! diff -u database-backups/PRISMA-counts.txt database-backups/NEON-counts.txt; then
+          # 'sessions' guarda sessões de login ativas: muda a cada acesso nos dois
+          # sistemas e, depois da cópia, os bancos divergem naturalmente. Ela fica
+          # fora da comparação estrita e é apenas informada.
+          if ! diff -u <(grep -v '^sessions|' database-backups/PRISMA-counts.txt) \
+                       <(grep -v '^sessions|' database-backups/NEON-counts.txt); then
             echo "::error::As contagens finais diferem. Cópia não validada."
             exit 1
           fi
-          echo "Contagens de todas as tabelas públicas conferem."
+          prisma_sessions="$(grep '^sessions|' database-backups/PRISMA-counts.txt | cut -d'|' -f2 || true)"
+          neon_sessions="$(grep '^sessions|' database-backups/NEON-counts.txt | cut -d'|' -f2 || true)"
+          echo "Informativo: sessions (dado volátil, fora da comparação) PRISMA=${prisma_sessions:-n/a} NEON=${neon_sessions:-n/a}."
+          echo "Contagens de todas as tabelas públicas, exceto sessions, conferem."
 
       - name: Remover backups temporários do runner
         if: always()
