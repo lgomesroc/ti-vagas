@@ -422,6 +422,18 @@ class JournySource implements VacancySource
             return $url;
         }
 
+        if (str_starts_with($url, '//')) {
+            return (parse_url($base, PHP_URL_SCHEME) ?: 'https') . ':' . $url;
+        }
+
+        if (str_starts_with($url, '/')) {
+            $origin = (parse_url($base, PHP_URL_SCHEME) ?: 'https')
+                . '://'
+                . (parse_url($base, PHP_URL_HOST) ?: '');
+
+            return $origin . $url;
+        }
+
         return rtrim($base, '/') . '/' . ltrim($url, '/');
     }
 
