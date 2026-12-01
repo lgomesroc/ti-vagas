@@ -125,7 +125,7 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
-            pg_restore --data-only --inserts --no-owner --no-privileges --file=/backup/prisma-data.sql /backup/prisma-data.dump
+            pg_restore --data-only --no-owner --no-privileges --file=/backup/prisma-data.sql /backup/prisma-data.dump
           '
           docker run --rm -i -e DATABASE_URL="$NEON_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine \
             sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -f - > /backup/truncate.sql' <<'SQL'
