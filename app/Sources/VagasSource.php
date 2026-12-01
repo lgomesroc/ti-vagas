@@ -163,11 +163,11 @@ class VagasSource implements VacancySource
 
     private function publicationDate(DOMXPath $xpath, string $html): ?string
     {
+        // Generic page/article dates are not reliable vacancy publication dates.
         foreach ([
-            '//meta[@property="article:published_time"]/@content',
-            '//meta[@name="datePublished"]/@content',
             '//meta[@itemprop="datePosted"]/@content',
-            '//time[@datetime]/@datetime',
+            '//meta[@name="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
         ] as $query) {
             $nodes = $xpath->query($query);
             if ($nodes === false) {
@@ -185,7 +185,7 @@ class VagasSource implements VacancySource
         }
 
         $text = $this->nodeText($xpath, '//body');
-        if (preg_match('/(?:publicad[oa]|publicada em)\s*(\d{1,2}\/\d{1,2}\/\d{4})/iu', $text, $match)) {
+        if (preg_match('/(?:vaga\s+publicad[oa]|publica[çc][ãa]o\s+da\s+vaga)\s*(?:em|:)\s*(\d{1,2}\/\d{1,2}\/\d{4})/iu', $text, $match)) {
             try {
                 return CarbonImmutable::createFromFormat('!d/m/Y', $match[1], 'UTC')?->toIso8601String();
             } catch (\Throwable) {
