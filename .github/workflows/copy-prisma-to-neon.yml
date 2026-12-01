@@ -36,6 +36,11 @@ jobs:
       CONFIRM_REPLACE: ${{ inputs.confirm_replace_neon_data }}
 
     steps:
+      - name: Checkout da main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Validar operação, secrets e destino
         shell: bash
         run: |
