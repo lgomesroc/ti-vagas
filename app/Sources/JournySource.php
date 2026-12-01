@@ -423,7 +423,24 @@ class JournySource implements VacancySource
             return $url;
         }
 
-        return rtrim($base, '/') . '/' . ltrim($url, '/');
+        $parts = parse_url($base);
+        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+            return $base;
+        }
+
+        $origin = $parts['scheme'] . '://' . $parts['host'];
+
+        if (str_starts_with($url, '//')) {
+            return $parts['scheme'] . ':' . $url;
+        }
+
+        if (str_starts_with($url, '/')) {
+            return $origin . $url;
+        }
+
+        $basePath = $parts['path'] ?? '/';
+
+        return $origin . rtrim(dirname($basePath), '/') . '/' . $url;
     }
 
     private function cleanText(string $value): string
