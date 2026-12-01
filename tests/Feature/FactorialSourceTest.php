@@ -12,6 +12,7 @@ class FactorialSourceTest extends TestCase
     {
         $base = 'https://ibrowse.factorialhr.com.br';
         $jobUrl = $base . '/job_posting/analista-infraestrutura-junior-332502';
+        $publishedAt = now('UTC')->subDays(5)->toIso8601String();
 
         Http::fake([
             $base . '/' => Http::response(<<<'HTML'
@@ -32,10 +33,10 @@ class FactorialSourceTest extends TestCase
                     </ul>
                 </body></html>
                 HTML, 200),
-            $jobUrl => Http::response(<<<'HTML'
+            $jobUrl => Http::response(<<<HTML
                 <html><head>
                     <script type="application/ld+json">
-                    {"@context":"https://schema.org","@type":"JobPosting","title":"Analista de Infraestrutura Júnior","datePosted":"'.now('UTC')->subDays(5)->toIso8601String().'"}
+                    {"@context":"https://schema.org","@type":"JobPosting","title":"Analista de Infraestrutura Júnior","datePosted":"{$publishedAt}"}
                     </script>
                 </head><body>
                     <div class="styledText">
