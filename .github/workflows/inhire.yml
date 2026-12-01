@@ -1,18 +1,20 @@
-name: TI Vagas - Coleta isolada InHire
+name: TI Vagas - Coleta global InHire
 
 on:
+  schedule:
+    - cron: "0 2,8,14,20 * * *"
+      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Evita concorrer com failover, sincronização ou outras coletas no banco ativo.
 concurrency:
   group: ti-vagas-database-operations
   cancel-in-progress: false
 
 jobs:
-  inhire:
+  inhire_global:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -20,47 +22,18 @@ jobs:
       APP_DEBUG: "false"
       APP_KEY: ${{ secrets.APP_KEY }}
       DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
       DB_SSLMODE: require
       QUEUE_CONNECTION: database
       DB_QUEUE: vacancies
       DB_QUEUE_RETRY_AFTER: "150"
       CACHE_STORE: database
-      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
-      RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
 
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Resolver banco atualmente ativo no Render
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          for name in APP_KEY RENDER_API_KEY RENDER_SERVICE_ID; do
-            if [ -z "${!name:-}" ]; then
-              echo "::error::A variável/secret $name não está configurada."
-              exit 1
-            fi
-          done
-
-          response="$(curl --fail --silent --show-error --retry 3 \
-            "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/env-vars?limit=100" \
-            -H "Authorization: Bearer ${RENDER_API_KEY}" \
-            -H "Accept: application/json")"
-
-          active_url="$(jq -r '[.[] | select(.envVar.key == "DB_URL") | .envVar.value] | first // empty' <<< "$response")"
-
-          if [ -z "$active_url" ]; then
-            echo "::error::Não foi possível obter DB_URL das variáveis de ambiente do serviço Render."
-            exit 1
-          fi
-
-          echo "::add-mask::$active_url"
-          echo "DB_URL=$active_url" >> "$GITHUB_ENV"
-          echo "Banco ativo do Render resolvido para a coleta InHire."
 
       - name: Configurar PHP
         uses: shivammathur/setup-php@v2
@@ -72,5 +45,5 @@ jobs:
       - name: Instalar dependências
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Coletar e importar InHire
+      - name: Coletar e importar InHire global
         run: php artisan vacancies:collect-inhire

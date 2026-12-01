@@ -71,6 +71,22 @@ class OwnCareerPageSource implements VacancySource
             }
         }
 
+        // O portal da 3CORP publica os detalhes em páginas próprias
+        // /candidatar-a-vaga/{id}, sem JSON-LD JobPosting.
+        if ($this->companyKey === '3corp-technology') {
+            foreach ($pages as $pageUrl => $pageHtml) {
+                if (!preg_match('~/vaga-de-emprego/[^/]+/\\d+/?$~', parse_url($pageUrl, PHP_URL_PATH) ?? '')) {
+                    continue;
+                }
+
+                $vacancy = $this->extract3CorpVacancy($pageHtml, $pageUrl);
+                if ($vacancy !== null && !isset($seen[$vacancy['external_id']])) {
+                    $seen[$vacancy['external_id']] = true;
+                    $vacancies[] = $vacancy;
+                }
+            }
+        }
+
         // Talklink publica a oportunidade diretamente na página /vagas,
         // sem necessariamente fornecer uma URL individual ou JSON-LD.
         if ($this->companyKey === 'talklink') {
@@ -256,6 +272,70 @@ class OwnCareerPageSource implements VacancySource
                 $pageUrl
             ) ?? $pageUrl,
             'external_id' => $this->name() . ':' . Str::slug($id),
+            'original_published_at' => $publishedAt,
+        ];
+    }
+
+    private function extract3CorpVacancy(string $html, string $pageUrl): ?array
+    {
+        $xpath = $this->xpath($html);
+        $heading = $xpath->query('//h1 | //h2')?->item(0);
+        $title = $heading instanceof DOMElement
+            ? $this->cleanText($heading->textContent)
+            : '';
+
+        if ($title === '' || preg_match('/^(candidatar|vagas disponíveis|trabalhe conosco)$/iu', $title)) {
+            $titleNode = $xpath->query('//title')?->item(0);
+            $title = $titleNode instanceof DOMElement
+                ? $this->cleanText(preg_replace('/\\s*[|–-]\\s*3CORP.*$/iu', '', $titleNode->textContent) ?? '')
+                : '';
+        }
+
+        $body = $xpath->query('//main')?->item(0) ?? $xpath->query('//body')?->item(0);
+        $description = $body instanceof DOMElement
+            ? $this->cleanDescription($body->ownerDocument?->saveHTML($body) ?: $body->textContent)
+            : '';
+
+        if ($title === '' || mb_strlen($description) < 80) {
+            return null;
+        }
+
+        $publishedAt = null;
+        if (preg_match('/\\bDesde\\s*:\\s*(\\d{1,2}\\/\\d{1,2}\\/\\d{4})/iu', $description, $dateMatch)) {
+            $publishedAt = $this->extractPublicationDate($pageUrl, [], '<div>Desde: ' . $dateMatch[1] . '</div>');
+        }
+
+        if ($publishedAt === null) {
+            Log::warning('3CORP: página de vaga sem data original verificável; oportunidade ignorada.', [
+                'url' => $pageUrl,
+                'title' => $title,
+            ]);
+            return null;
+        }
+
+        $location = '';
+        foreach (['Santana de Parnaíba', 'São Paulo', 'Brasília', 'Rio de Janeiro'] as $city) {
+            if (mb_stripos($description, $city) !== false) {
+                $location = $city . ', Brasil';
+                break;
+            }
+        }
+
+        $workModel = $this->locationFilter->classifyWorkModel($title, $location, $description);
+        if (!$this->locationFilter->isEligibleForCollection($location, $title, $description, $workModel)) {
+            return null;
+        }
+
+        return [
+            'title' => $title,
+            'company' => $this->companyName,
+            'description' => $description,
+            'location' => $location !== '' ? $location : null,
+            'work_model' => $workModel,
+            'employment_type' => null,
+            'salary' => null,
+            'application_url' => $pageUrl,
+            'external_id' => $this->name() . ':' . Str::slug(basename(rtrim($pageUrl, '/'))),
             'original_published_at' => $publishedAt,
         ];
     }

@@ -13,6 +13,8 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -72,6 +74,65 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return null;
+        });
+
+        // MethodNotAllowedHttpException precisa ser tratado antes do callback
+        // genérico: em rotas web, sempre entrega a página 405 com status explícito.
+        // Rotas da API continuam sob a negociação JSON normal do Laravel.
+        $exceptions->render(function (MethodNotAllowedHttpException $exception, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->view(
+                'errors.405',
+                ['exception' => $exception],
+                405,
+                $exception->getHeaders(),
+            );
+        });
+
+        // Renderiza as páginas amigáveis explicitamente. Isso evita depender
+        // da resolução interna de views namespaced do Handler do Laravel.
+        $exceptions->render(function (Throwable $exception, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
+
+            // O roteador pode propagar a falha de método permitido sem que ela
+            // seja reconhecida pelo tipo HTTP esperado pelo renderizador.
+            // A mensagem é produzida pelo próprio AbstractRouteCollection.
+            $methodNotAllowed = $exception instanceof MethodNotAllowedHttpException
+                || preg_match('/\bmethod is not supported for route\b/i', $exception->getMessage()) === 1;
+
+            if (! $exception instanceof HttpExceptionInterface && ! $methodNotAllowed) {
+                return null;
+            }
+
+            $status = $methodNotAllowed ? 405 : $exception->getStatusCode();
+
+            if ($status < 400 || $status > 599) {
+                return null;
+            }
+
+            $view = 'errors.'.$status;
+
+            if (! view()->exists($view)) {
+                $view = 'errors.'.intdiv($status, 100).'xx';
+            }
+
+            if (! view()->exists($view)) {
+                return null;
+            }
+
+            return response()->view(
+                $view,
+                ['exception' => $exception],
+                $status,
+                $exception instanceof HttpExceptionInterface
+                    ? $exception->getHeaders()
+                    : [],
+            );
         });
 
         $exceptions->shouldRenderJsonWhen(

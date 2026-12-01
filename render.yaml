@@ -51,10 +51,10 @@ services:
         value: "true"
 
       - key: LINKEDIN_POSTS_LOOKBACK_HOURS
-        value: "72"
+        value: "24"
 
       - key: LINKEDIN_SECONDARY_ACCOUNT_ENABLED
-        value: "false"
+        value: "true"
 
       - key: LINKEDIN_SECONDARY_ACCOUNT_PROFILE
         value: /var/data/linkedin-secondary-profile

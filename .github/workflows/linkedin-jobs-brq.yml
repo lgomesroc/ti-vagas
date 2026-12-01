@@ -1,0 +1,71 @@
+name: TI Vagas - LinkedIn Jobs BRQ
+
+on:
+  schedule:
+    - cron: "30 3,9,15,21 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ti-vagas-database-operations
+  cancel-in-progress: false
+
+jobs:
+  linkedin-jobs-brq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${{ secrets.APP_KEY }}
+      DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
+      DB_SSLMODE: require
+      QUEUE_CONNECTION: database
+      DB_QUEUE: linkedin
+      DB_QUEUE_RETRY_AFTER: "1860"
+      CACHE_STORE: database
+      LINKEDIN_JOBS_ENABLED: "true"
+      LINKEDIN_JOBS_LOOKBACK_HOURS: "168"
+      LINKEDIN_JOBS_COMPANY_FILTER: "BRQ"
+      LINKEDIN_JOBS_SEARCH_TERMS: "desenvolvedor júnior;desenvolvedor backend júnior;desenvolvedor frontend júnior;desenvolvedor full stack júnior;programador júnior;analista de suporte júnior;técnico de suporte júnior;help desk júnior;service desk júnior;infraestrutura júnior;analista de redes júnior;analista de QA júnior;junior software engineer;junior developer;junior IT support"
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Instalar dependências Node
+        run: npm ci
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Aplicar migrações
+        run: php artisan migrate --force
+
+      - name: Despachar coleta LinkedIn Jobs da BRQ
+        run: php artisan linkedin:collect-jobs
+
+      - name: Processar fila LinkedIn e aguardar reagendamentos por HTTP 429
+        run: php artisan queue:work database --queue=linkedin --max-time=2400 --timeout=1800 --tries=5 --sleep=10

@@ -1,6 +1,9 @@
-name: TI Vagas - Coleta isolada Abler
+name: TI Vagas - Coleta global Abler
 
 on:
+  schedule:
+    - cron: "0 1,7,13,19 * * *"
+      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:
@@ -11,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  abler:
+  abler_global:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -21,27 +24,34 @@ jobs:
       DB_CONNECTION: pgsql
       DB_URL: ${{ secrets.NEON_DATABASE_URL }}
       DB_SSLMODE: require
+
     steps:
-      - name: Checkout developer
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: developer
+          ref: main
+
       - name: Configurar PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
           extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip
           coverage: none
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+
       - name: Instalar dependências PHP
         run: composer install --no-interaction --prefer-dist --no-progress
+
       - name: Instalar dependências Node
         run: npm ci
+
       - name: Instalar Chromium
         run: npx playwright install --with-deps chromium
-      - name: Coletar somente Abler
+
+      - name: Coletar globalmente na Abler
         run: php artisan vacancies:collect-source abler-global

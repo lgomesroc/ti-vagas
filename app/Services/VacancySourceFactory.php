@@ -18,6 +18,7 @@ use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
 use App\Sources\JobConvoSource;
+use App\Sources\JournySource;
 use App\Sources\JobylonSource;
 use App\Sources\LeverSource;
 use App\Sources\LevtySource;
@@ -25,6 +26,7 @@ use App\Sources\MindsightSource;
 use App\Sources\OracleHcmSource;
 use App\Sources\OzySource;
 use App\Sources\OwnCareerPageSource;
+use App\Sources\RadancySource;
 use App\Sources\PandapeSource;
 use App\Sources\ProgramathorSource;
 use App\Sources\PlooralSource;
@@ -488,6 +490,37 @@ class VacancySourceFactory
 
             $sources[$source->name()] = $source;
         }
+
+        $radancy = config('vacancy_sources.radancy', []);
+        foreach ($radancy['companies'] ?? [] as $companyKey => $company) {
+            $source = new RadancySource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $radancy['ca_bundle'] ?? null,
+                maxPages: (int) ($radancy['max_pages'] ?? 10),
+                maxJobs: (int) ($radancy['max_jobs'] ?? 200),
+                countries: $company['countries'] ?? ['Brazil'],
+                technologyFacetName: $company['technology_facet_name'] ?? 'Professional Field',
+                technologyFacetValue: $company['technology_facet_value'] ?? 'Tech & Data',
+                locationFilter: $this->locationFilter,
+            );
+            $sources[$source->name()] = $source;
+        }
+
+        $journy = config('vacancy_sources.journy', []);
+
+        $journySource = new JournySource(
+            companies: $journy['companies'] ?? [],
+            caBundle: $journy['ca_bundle'] ?? null,
+            maxPages: (int) ($journy['max_pages'] ?? 10),
+            maxJobs: (int) ($journy['max_jobs'] ?? 300),
+            initialLookbackDays: (int) ($journy['initial_lookback_days'] ?? 60),
+            requestDelayMs: (int) ($journy['request_delay_ms'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$journySource->name()] = $journySource;
 
         $ownCareerPages = config('vacancy_sources.own_career_pages', []);
 

@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { launchPersistentBrowser } from './persistent-browser.mjs';
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import path from 'node:path';
@@ -37,6 +38,32 @@ const storageStatePath = process.env.LINKEDIN_STORAGE_STATE_PATH
   : null;
 
 const mode = process.argv[2] ?? 'search';
+const linkedinBaseUrl = new URL(
+  process.env.LINKEDIN_BASE_URL ?? 'https://www.linkedin.com'
+).origin;
+
+const isMockLinkedInOrigin = linkedinBaseUrl !== 'https://www.linkedin.com';
+
+function isLinkedInUrl(value) {
+  try {
+    const url = new URL(value);
+
+    return isMockLinkedInOrigin
+      ? url.origin === linkedinBaseUrl
+      : /(^|\.)linkedin\.com$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function isLinkedInPostUrl(value) {
+  try {
+    const url = new URL(value);
+    return isLinkedInUrl(value) && /\/(?:feed\/update|posts)\//i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
 
 function normalizePostUrl(value) {
   try {
@@ -77,46 +104,48 @@ const timeBudget = createTimeBudget(
   process.env.LINKEDIN_POSTS_TIME_BUDGET_SECONDS ?? 480
 );
 
-const keywords = [
+const defaultKeywords = [
+  // Desenvolvimento
+  'desenvolvedor júnior',
+  'programador júnior',
+  'desenvolvedor PHP',
+  'programador PHP',
+  'PHP Laravel',
+  'desenvolvedor Laravel',
+  'desenvolvedor C#',
+  'programador C#',
+  'desenvolvedor .NET',
+  'programador .NET',
+  'desenvolvedor Java',
+  'programador Java',
+  'desenvolvedor Python',
+  'programador Python',
+  'desenvolvedor JavaScript',
+  'desenvolvedor Node.js',
+  'desenvolvedor full stack',
+  'desenvolvedor backend',
+
   // Suporte e infraestrutura
-  'vaga suporte técnico',
-  'vaga suporte TI',
-  'analista de suporte júnior',
   'suporte técnico júnior',
+  'analista de suporte júnior',
   'técnico de suporte',
-  'help desk vaga',
-  'service desk vaga',
-  'suporte N1 vaga',
-  'suporte ao usuário vaga',
-  'field service suporte',
-  'infraestrutura suporte júnior',
-  'technical support junior',
-
-  // Desenvolvimento backend, frontend e full stack
-  'vaga desenvolvedor júnior',
-  'desenvolvedor backend júnior',
-  'desenvolvedor fullstack júnior',
-  'desenvolvedor full stack júnior',
-  'programador júnior vaga',
-  'junior software engineer',
-  'junior web developer',
-  'backend developer junior',
-  'fullstack developer junior',
-  'full stack developer junior',
-
-  // Linguagens e ecossistemas
-  'vaga desenvolvedor PHP Laravel',
-  'vaga desenvolvedor C# .NET',
-  'vaga desenvolvedor Java júnior',
-  'vaga desenvolvedor Python júnior',
-  'vaga desenvolvedor JavaScript TypeScript',
-  'vaga desenvolvedor Node.js júnior',
-  'vaga desenvolvedor fullstack PHP .NET',
-  'estágio desenvolvimento software',
+  'suporte de TI',
+  'help desk',
+  'service desk',
+  'suporte N1',
+  'suporte de infraestrutura',
+  'analista de infraestrutura júnior',
+  'técnico de informática',
+  'field service',
 ];
 
+const configuredKeywords = process.env.LINKEDIN_SECONDARY_ACCOUNT_KEYWORDS;
+const keywords = configuredKeywords
+  ? configuredKeywords.split(';').map(keyword => keyword.trim()).filter(Boolean)
+  : defaultKeywords;
+
 const lookbackHours = Number(
-  process.env.LINKEDIN_POSTS_LOOKBACK_HOURS ?? 72
+  process.env.LINKEDIN_POSTS_LOOKBACK_HOURS ?? 24
 );
 
 const keywordDiagnostics = new Map();
@@ -300,7 +329,7 @@ async function enrichPost(page, post) {
   const links = await postContainer.locator('a[href]').evaluateAll(nodes =>
     nodes
       .map(a => a.href)
-      .filter(url => /^https?:/i.test(url) && !/linkedin\.com/i.test(url))
+      .filter(url => /^https?:/i.test(url) && !isLinkedInUrl(url))
   ).catch(() => []);
 
   const allText = [
@@ -337,7 +366,7 @@ async function copyPostLink(page, card) {
   try {
     await page.context().grantPermissions(
       ['clipboard-read', 'clipboard-write'],
-      { origin: 'https://www.linkedin.com' }
+      { origin: linkedinBaseUrl }
     );
 
     await page.evaluate(() => navigator.clipboard.writeText(''));
@@ -359,15 +388,12 @@ async function copyPostLink(page, card) {
       ).catch(() => '');
 
       if (copied) {
-        const resolved = new URL(
-          copied,
-          'https://www.linkedin.com'
-        );
+        const resolved = new URL(copied, linkedinBaseUrl);
 
         resolved.search = '';
         resolved.hash = '';
 
-        if (/linkedin\.com\/(?:feed\/update|posts)\//i.test(resolved.href)) {
+        if (isLinkedInPostUrl(resolved.href)) {
           return resolved.href;
         }
       }
@@ -396,9 +422,7 @@ async function extractCard(page, card, keyword) {
     }))
   );
 
-  const postAnchor = anchors.find(a =>
-    /linkedin\.com\/(?:feed\/update|posts)\//i.test(a.href)
-  );
+  const postAnchor = anchors.find(a => isLinkedInPostUrl(a.href));
 
   let postUrl = null;
 
@@ -499,7 +523,8 @@ async function extractCard(page, card, keyword) {
     (await expandable.innerText().catch(() => '')).trim() || text;
 
   const authorLink = anchors.find(a =>
-    /linkedin\.com\/(?:in|company)\//i.test(a.href) &&
+    isLinkedInUrl(a.href) &&
+    /\/(?:in|company)\//i.test(new URL(a.href).pathname) &&
     (!authorName || a.text.includes(authorName) || a.aria.includes(authorName))
   );
 
@@ -507,7 +532,7 @@ async function extractCard(page, card, keyword) {
     ...new Set(
       anchors
         .map(a => a.href)
-        .filter(url => /^https?:/i.test(url) && !/linkedin\.com/i.test(url))
+        .filter(url => /^https?:/i.test(url) && !isLinkedInUrl(url))
     ),
   ];
 
@@ -574,34 +599,180 @@ async function launchBrowser() {
     args: chromiumArgs(headless),
   };
 
-  if (storageStatePath && existsSync(storageStatePath)) {
-    const browser = await chromium.launch(launchOptions);
-
-    const context = await browser.newContext({
-      storageState: storageStatePath,
-      viewport: { width: 1440, height: 1000 },
-      locale: 'pt-BR',
-    });
-
-    return { browser, context };
-  }
-
   mkdirSync(profile, { recursive: true });
 
-  const context = await chromium.launchPersistentContext(
-    profile,
-    {
-      ...launchOptions,
-      viewport: { width: 1440, height: 1000 },
-      locale: 'pt-BR',
-    }
-  );
+  // Um perfil Chromium restaurado do cache já contém cookies e armazenamento
+  // local. O storage-state só é usado como bootstrap na primeira execução.
+  const profileInitialized =
+    existsSync(path.join(profile, 'Local State')) ||
+    existsSync(path.join(profile, 'Default'));
 
-  return { browser: null, context };
+  const contextOptions = {
+    ...launchOptions,
+    viewport: { width: 1440, height: 1000 },
+    locale: 'pt-BR',
+  };
+
+  const persistent = await launchPersistentBrowser({
+    chromium,
+    profileDir: profile,
+    contextOptions,
+  });
+
+  // launchPersistentContext não oferece a opção storageState. Em um perfil
+  // novo, os cookies do bootstrap precisam ser aplicados explicitamente.
+  if (storageStatePath && existsSync(storageStatePath) && !profileInitialized) {
+    let state;
+
+    try {
+      state = JSON.parse(readFileSync(storageStatePath, 'utf8'));
+    } catch {
+      await persistent.close();
+      throw new Error('O storage-state inicial não contém JSON válido.');
+    }
+
+    const cookies = Array.isArray(state?.cookies) ? state.cookies : [];
+
+    if (cookies.length === 0) {
+      await persistent.close();
+      throw new Error('O storage-state inicial não contém cookies para importar.');
+    }
+
+    try {
+      await persistent.context.addCookies(cookies);
+    } catch (error) {
+      await persistent.close();
+      throw new Error(
+        'Não foi possível importar os cookies iniciais para o perfil persistente: ' +
+        (error?.message ?? String(error))
+      );
+    }
+
+    const importedCookies = await persistent.context.cookies(linkedinBaseUrl);
+    const liAtImported = importedCookies.some(cookie => cookie.name === 'li_at');
+
+    process.stderr.write(
+      '[LinkedIn session bootstrap] ' +
+      JSON.stringify({
+        source: 'storage-state',
+        suppliedCookieCount: cookies.length,
+        importedCookieCount: importedCookies.length,
+        liAtImported,
+      }) +
+      '\\n'
+    );
+
+    if (!liAtImported) {
+      await persistent.close();
+      throw new Error(
+        'O cookie li_at não foi aplicado ao contexto persistente. Verifique domínio e validade do storage-state.'
+      );
+    }
+  }
+
+  return {
+    browser: null,
+    context: persistent.context,
+    close: persistent.close,
+  };
+}
+
+function safeLinkedInUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!isLinkedInUrl(url.href)) return 'URL externa omitida';
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return 'URL indisponível';
+  }
+}
+
+function inspectSetCookieHeader(value, now = Date.now()) {
+  const parts = String(value ?? '').split(';').map(part => part.trim());
+  const first = parts.shift() ?? '';
+  const separator = first.indexOf('=');
+  const name = separator >= 0 ? first.slice(0, separator).trim() : first.trim();
+  const cookieValue = separator >= 0 ? first.slice(separator + 1) : '';
+  const maxAge = parts.find(part => /^max-age=/i.test(part));
+  const expires = parts.find(part => /^expires=/i.test(part));
+  const expiredByMaxAge = maxAge ? Number(maxAge.split('=')[1]) <= 0 : false;
+  const expiredByDate = expires
+    ? Number.isFinite(Date.parse(expires.slice(expires.indexOf('=') + 1))) &&
+      Date.parse(expires.slice(expires.indexOf('=') + 1)) <= now
+    : false;
+
+  return {
+    name,
+    liAtCleared: name === 'li_at' && (!cookieValue || expiredByMaxAge || expiredByDate),
+  };
+}
+
+function instrumentInitialNavigation(page) {
+  let active = true;
+  let responseCount = 0;
+
+  const write = (label, data) => {
+    if (!active) return;
+    process.stderr.write(`[LinkedIn initial navigation] ${label} ${JSON.stringify(data)}\\n`);
+  };
+
+  const onRequest = request => {
+    if (!active || !isLinkedInUrl(request.url())) return;
+    const previous = request.redirectedFrom();
+    write('request', {
+      url: safeLinkedInUrl(request.url()),
+      redirectedFrom: previous ? safeLinkedInUrl(previous.url()) : null,
+      resourceType: request.resourceType(),
+    });
+  };
+
+  const onResponse = async response => {
+    if (!active || !isLinkedInUrl(response.url()) || responseCount >= 40) return;
+    responseCount += 1;
+
+    let headers = [];
+    try {
+      headers = await response.headersArray();
+    } catch {
+      // A ausência de headers não deve interromper a navegação.
+    }
+
+    const location = headers.find(header => header.name.toLowerCase() === 'location')?.value;
+    const setCookies = headers
+      .filter(header => header.name.toLowerCase() === 'set-cookie')
+      .map(header => inspectSetCookieHeader(header.value));
+
+    write('response', {
+      status: response.status(),
+      url: safeLinkedInUrl(response.url()),
+      location: location ? safeLinkedInUrl(new URL(location, response.url()).href) : null,
+      setCookieNames: setCookies.map(cookie => cookie.name).filter(Boolean),
+      liAtCleared: setCookies.some(cookie => cookie.liAtCleared),
+    });
+  };
+
+  const onRequestFailed = request => {
+    if (!active || !isLinkedInUrl(request.url())) return;
+    write('request-failed', {
+      url: safeLinkedInUrl(request.url()),
+      error: request.failure()?.errorText ?? 'falha não identificada',
+    });
+  };
+
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfailed', onRequestFailed);
+
+  return () => {
+    active = false;
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('requestfailed', onRequestFailed);
+  };
 }
 
 async function logAuthenticationDiagnostics(context, page) {
-  const cookies = await context.cookies('https://www.linkedin.com').catch(() => []);
+  const cookies = await context.cookies(linkedinBaseUrl).catch(() => []);
   const authCookie = cookies.find(cookie => cookie.name === 'li_at');
   let currentUrl;
 
@@ -637,13 +808,13 @@ async function main() {
     );
   }
 
-  const { browser, context } = await launchBrowser();
+  const { browser, context, close } = await launchBrowser();
 
   try {
     const page = context.pages()[0] ?? await context.newPage();
 
     if (mode === 'login') {
-      await page.goto('https://www.linkedin.com/login', {
+      await page.goto(`${linkedinBaseUrl}/login`, {
         waitUntil: 'domcontentloaded',
       });
 
@@ -671,13 +842,19 @@ async function main() {
       return;
     }
 
-    if (!page.url().includes('linkedin.com')) {
-      await page.goto('https://www.linkedin.com/feed/', {
-        waitUntil: 'domcontentloaded',
-      });
+    if (!isLinkedInUrl(page.url())) {
+      const stopNavigationDiagnostics = instrumentInitialNavigation(page);
+      try {
+        await page.goto(`${linkedinBaseUrl}/feed/`, {
+          waitUntil: 'domcontentloaded',
+        });
+        await page.waitForTimeout(1800);
+      } finally {
+        stopNavigationDiagnostics();
+      }
+    } else {
+      await page.waitForTimeout(1800);
     }
-
-    await page.waitForTimeout(1800);
 
     if (/\/(login|checkpoint|challenge)/i.test(new URL(page.url()).pathname)) {
       await logAuthenticationDiagnostics(context, page);
@@ -710,9 +887,9 @@ async function main() {
 
       try {
       const searchUrl =
-        'https://www.linkedin.com/search/results/content/?keywords=' +
+        `${linkedinBaseUrl}/search/results/content/?keywords=` +
         encodeURIComponent(keyword) +
-        '&origin=GLOBAL_SEARCH_HEADER&datePosted=%22past-week%22&sortBy=%22date_posted%22';
+        '&origin=GLOBAL_SEARCH_HEADER&datePosted=%22past-24h%22&sortBy=%22date_posted%22';
 
       process.stderr.write(
         `\n[LinkedIn Posts] Pesquisa: ${keyword}\n`
@@ -816,7 +993,7 @@ async function main() {
 
     // O cartão já foi expandido e os links, e-mails e comentários públicos
     // foram extraídos durante a busca. Evita abrir até 25 URLs individualmente.
-    const enriched = [...posts.values()];
+    const enriched = [...posts.values()].sort((a, b) => Date.parse(b.datePosted ?? 0) - Date.parse(a.datePosted ?? 0));
 
     process.stderr.write(
       '[LinkedIn secondary diagnostics]\n' +
@@ -841,10 +1018,14 @@ async function main() {
       process.stdout.write(JSON.stringify(enriched));
     }
   } finally {
-    await context.close();
+    if (close) {
+      await close();
+    } else {
+      await context.close();
 
-    if (browser) {
-      await browser.close();
+      if (browser) {
+        await browser.close();
+      }
     }
   }
 }

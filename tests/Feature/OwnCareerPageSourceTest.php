@@ -27,6 +27,33 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame([], collect($source->fetch())->all());
     }
 
+    public function test_it_collects_3corp_career_detail_pages_without_json_ld(): void
+    {
+        Http::fake([
+            'https://www.3corp.com.br/vagas' => Http::response(
+                '<html><body><a href="/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105">Técnico de Suporte (Presencial em São Paulo- Liberdade)</a></body></html>',
+                200
+            ),
+            'https://www.3corp.com.br/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105' => Http::response(
+                '<html><body><main><h1>Técnico de Suporte (Presencial em São Paulo- Liberdade)</h1><p>Nível hierárquico: Técnico</p><p>Atividades: manutenção preventiva de equipamentos de hardware, monitoramento, configuração e suporte ao usuário. Requisitos: experiência em telefonia IP e VOIP. Desde: 01/09/2026</p></main></body></html>',
+                200
+            ),
+        ]);
+
+        $source = new OwnCareerPageSource(
+            companyKey: '3corp-technology',
+            companyName: '3CORP Technology',
+            url: 'https://www.3corp.com.br/vagas',
+        );
+
+        $vacancies = collect($source->fetch());
+
+        $this->assertCount(1, $vacancies);
+        $this->assertSame('Técnico de Suporte (Presencial em São Paulo- Liberdade)', $vacancies->first()['title']);
+        $this->assertSame('https://www.3corp.com.br/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105', $vacancies->first()['application_url']);
+        $this->assertSame('2026-09-01T00:00:00+00:00', $vacancies->first()['original_published_at']);
+    }
+
     public function test_bizneo_successfactors_and_talentbrand_wrappers_keep_their_source_names(): void
     {
         $this->assertSame(

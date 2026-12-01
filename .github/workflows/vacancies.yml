@@ -13,8 +13,7 @@ on:
 permissions:
   contents: read
 
-# Shared lock: do not collect/write vacancies while the database failover
-# workflow is copying or switching the active PostgreSQL database.
+# Shared lock: serialize production database collection workflows.
 concurrency:
   group: ti-vagas-database-operations
   cancel-in-progress: false
@@ -22,14 +21,21 @@ concurrency:
 jobs:
   vacancies:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     env:
       APP_ENV: production
       APP_DEBUG: "false"
       APP_KEY: ${{ secrets.APP_KEY }}
 
+      # A automação geral não deve executar coletores LinkedIn.
+      LINKEDIN_POSTS_ENABLED: "false"
+      LINKEDIN_JOBS_ENABLED: "false"
+      LINKEDIN_SECONDARY_ACCOUNT_ENABLED: "false"
+
       DB_CONNECTION: pgsql
+
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
       DB_SSLMODE: require
 
       QUEUE_CONNECTION: database
@@ -37,42 +43,12 @@ jobs:
       DB_QUEUE_RETRY_AFTER: "150"
 
       CACHE_STORE: database
-      RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
-      RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Resolver banco atualmente ativo no Render
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          for name in APP_KEY RENDER_API_KEY RENDER_SERVICE_ID; do
-            if [ -z "${!name:-}" ]; then
-              echo "::error::A variável/secret $name não está configurada."
-              exit 1
-            fi
-          done
-
-          response="$(curl --fail --silent --show-error --retry 3 \
-            "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/env-vars?limit=100" \
-            -H "Authorization: Bearer ${RENDER_API_KEY}" \
-            -H "Accept: application/json")"
-
-          active_url="$(jq -r '[.[] | select(.envVar.key == "DB_URL") | .envVar.value] | first // empty' <<< "$response")"
-
-          if [ -z "$active_url" ]; then
-            echo "::error::Não foi possível obter DB_URL das variáveis de ambiente do serviço Render."
-            exit 1
-          fi
-
-          echo "::add-mask::$active_url"
-          echo "DB_URL=$active_url" >> "$GITHUB_ENV"
-          echo "Banco ativo do Render resolvido para a automação geral."
 
       - name: Configurar PHP
         uses: shivammathur/setup-php@v2
