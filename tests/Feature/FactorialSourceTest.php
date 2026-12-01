@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class FactorialSourceTest extends TestCase
 {
-    public function test_it_collects_public_factorial_jobs_using_sitemap_lastmod_and_detail_pages(): void
+    public function test_it_collects_factorial_jobs_using_the_original_jobposting_date(): void
     {
         $base = 'https://ibrowse.factorialhr.com.br';
         $jobUrl = $base . '/job_posting/analista-infraestrutura-junior-332502';
@@ -32,12 +32,12 @@ class FactorialSourceTest extends TestCase
                     </ul>
                 </body></html>
                 HTML, 200),
-            $base . '/sitemap.xml' => Http::response(
-                '<urlset><url><loc>' . $jobUrl . '</loc><lastmod>' . now('UTC')->subDays(5)->toDateString() . '</lastmod></url></urlset>',
-                200
-            ),
             $jobUrl => Http::response(<<<'HTML'
-                <html><body>
+                <html><head>
+                    <script type="application/ld+json">
+                    {"@context":"https://schema.org","@type":"JobPosting","title":"Analista de Infraestrutura Júnior","datePosted":"'.now('UTC')->subDays(5)->toIso8601String().'"}
+                    </script>
+                </head><body>
                     <div class="styledText">
                         <p>Atuação com Linux, Docker e monitoramento de serviços.</p>
                     </div>
@@ -62,12 +62,13 @@ class FactorialSourceTest extends TestCase
         $this->assertSame('Tempo integral', $vacancies[0]['employment_type']);
         $this->assertStringContainsString('Linux, Docker', $vacancies[0]['description']);
         $this->assertNotNull($vacancies[0]['original_published_at']);
-        Http::assertSentCount(3);
+        Http::assertSentCount(2);
     }
 
-    public function test_it_discards_factorial_jobs_without_a_sitemap_publication_date(): void
+    public function test_it_discards_factorial_jobs_without_an_original_job_posting_date(): void
     {
         $base = 'https://ibrowse.factorialhr.com.br';
+        $jobUrl = $base . '/job_posting/analista-infraestrutura-junior-332502';
 
         Http::fake([
             $base . '/' => Http::response(<<<'HTML'
@@ -80,7 +81,14 @@ class FactorialSourceTest extends TestCase
                     <div class="font-bold">Analista de Infraestrutura Júnior</div>
                 </li>
                 HTML, 200),
-            $base . '/sitemap.xml' => Http::response('<urlset></urlset>', 200),
+            $jobUrl => Http::response(<<<'HTML'
+                <html><body>
+                    <div class="styledText">
+                        <p>Atuação com Linux, Docker e monitoramento de serviços.</p>
+                    </div>
+                    <a href="/apply/analista-infraestrutura-junior-332502">Candidate-se agora</a>
+                </body></html>
+                HTML, 200),
         ]);
 
         $source = new FactorialSource(
