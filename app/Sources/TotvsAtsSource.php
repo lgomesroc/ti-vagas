@@ -606,7 +606,7 @@ class TotvsAtsSource implements VacancySource
             }
         }
 
-        $timeNodes = $xpath->query('//*[@data-job-date and (@datetime or @dateTime or @data-date)]/@datetime | //*[@data-job-date and @dateTime]/@dateTime | //*[@data-job-date and @data-date]/@data-date');
+        $timeNodes = $xpath->query('//*[@data-job-date]/@datetime | //*[@data-job-date]/@dateTime | //*[@data-job-date]/@data-date');
 
         if ($timeNodes !== false) {
             foreach ($timeNodes as $node) {
