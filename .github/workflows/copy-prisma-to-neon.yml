@@ -86,14 +86,12 @@ jobs:
           for label in PRISMA NEON; do
             if [ "$label" = "PRISMA" ]; then url="$PRISMA_URL"; else url="$NEON_URL"; fi
             echo "===== $label ====="
-            docker run --rm -e DATABASE_URL="$url" postgres:18-alpine sh -ec '
-              psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -P pager=off -c "
-                SELECT format('''SELECT %L AS tabela, count(*) AS registros FROM %I.%I;''', tablename, schemaname, tablename)
-                FROM pg_tables WHERE schemaname = '''public''' ORDER BY tablename
-              " > /tmp/counts.sql
-              echo "\\gexec" >> /tmp/counts.sql
-              psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -P pager=off -f /tmp/counts.sql
-            '
+            docker run --rm -i -e DATABASE_URL="$url" postgres:18-alpine \
+              sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -P pager=off -f -' <<'SQL'
+          SELECT format('SELECT %L AS tabela, count(*) AS registros FROM %I.%I;', tablename, schemaname, tablename)
+          FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename
+          \gexec
+          SQL
           done
 
       - name: Encerrar no modo somente comparação
@@ -129,14 +127,13 @@ jobs:
           docker run --rm -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
             pg_restore --data-only --inserts --no-owner --no-privileges --file=/backup/prisma-data.sql /backup/prisma-data.dump
           '
-          docker run --rm -e DATABASE_URL="$NEON_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
-            psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -c "
-              SELECT format('''TRUNCATE TABLE %I.%I CASCADE;''', schemaname, tablename)
-              FROM pg_tables
-              WHERE schemaname = '''public''' AND tablename <> '''migrations'''
-              ORDER BY tablename
-            " > /backup/truncate.sql
-          '
+          docker run --rm -i -e DATABASE_URL="$NEON_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine \
+            sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -f - > /backup/truncate.sql' <<'SQL'
+          SELECT format('TRUNCATE TABLE %I.%I CASCADE;', schemaname, tablename)
+          FROM pg_tables
+          WHERE schemaname = 'public' AND tablename <> 'migrations'
+          ORDER BY tablename;
+          SQL
           {
             echo "BEGIN;"
             echo "SET LOCAL lock_timeout = '30s';"
@@ -178,16 +175,14 @@ jobs:
           set -euo pipefail
           for label in PRISMA NEON; do
             if [ "$label" = "PRISMA" ]; then url="$PRISMA_URL"; else url="$NEON_URL"; fi
-            docker run --rm -e DATABASE_URL="$url" postgres:18-alpine sh -ec '
-              psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -c "
-                SELECT format('''SELECT %L, count(*) FROM %I.%I;''', tablename, schemaname, tablename)
-                FROM pg_tables
-                WHERE schemaname = '''public''' AND tablename <> '''migrations'''
-                ORDER BY tablename
-              " > /tmp/counts.sql
-              echo "\\gexec" >> /tmp/counts.sql
-              psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -f /tmp/counts.sql
-            ' > "database-backups/$label-counts.txt"
+            docker run --rm -i -e DATABASE_URL="$url" postgres:18-alpine \
+              sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -f -' <<'SQL' > "database-backups/$label-counts.txt"
+          SELECT format('SELECT %L, count(*) FROM %I.%I;', tablename, schemaname, tablename)
+          FROM pg_tables
+          WHERE schemaname = 'public' AND tablename <> 'migrations'
+          ORDER BY tablename
+          \gexec
+          SQL
           done
           if ! diff -u database-backups/PRISMA-counts.txt database-backups/NEON-counts.txt; then
             echo "::error::As contagens finais diferem. Cópia não validada."
