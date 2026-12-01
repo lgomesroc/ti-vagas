@@ -429,7 +429,6 @@ class OwnCareerPageSource implements VacancySource
     ): ?string {
         $candidates = [
             $posting['datePosted'] ?? null,
-            $posting['datePublished'] ?? null,
         ];
 
         if ($html === null) {
