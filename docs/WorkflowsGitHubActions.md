@@ -8,7 +8,6 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 |---|---|---|---|
 | `abler.yml` | 01h, 07h, 13h, 19h; manual | `main` | Coleta global Abler |
 | `ci.yml` | Push e pull request em `main` | Branch do evento | CI PHP, PostgreSQL de teste, Node e build frontend |
-| `database-failover.yml` | A cada 5 minutos; manual | Não faz checkout | Sincronização Neon/Prisma e failover do Render |
 | `gupy.yml` | 00h, 06h, 12h, 18h; manual | `main` | Coleta global Gupy |
 | `inhire.yml` | 02h, 08h, 14h, 20h; manual | `main` | Coleta global InHire isolada |
 | `linkedin-jobs.yml` | 00h30, 06h30, 12h30, 18h30; manual | `main` | LinkedIn Jobs geral |
@@ -48,13 +47,13 @@ Dispara em push e pull request direcionados a `main`. Possui dois jobs:
 
 O CI não utiliza o banco de produção nem exige sessão autenticada do LinkedIn.
 
-## 2. Failover PostgreSQL — `database-failover.yml`
+## 2. Conexão fixa dos workflows de produção
 
-Está presente em `main`, com agenda a cada cinco minutos e disparo manual. Utiliza os secrets `NEON_DATABASE_URL`, `PRISMA_DATABASE_URL`, `RENDER_API_KEY` e `RENDER_SERVICE_ID`.
+Os workflows de coleta e importação usam exclusivamente `DB_URL: ${{ secrets.NEON_DATABASE_URL }}`. A conexão é definida no próprio job do GitHub Actions e não é consultada nem alterada no Render.
 
-O workflow identifica o banco ativo pela variável `DB_URL` do serviço Render, verifica a disponibilidade e sincroniza o standby. Se necessário, altera `DB_URL`, solicita deploy e verifica o endpoint `/up`.
+Não existe workflow de failover, sincronização automática com Prisma ou chamada à API do Render para trocar `DB_URL`. Nenhum workflow operacional recebe `PRISMA_DATABASE_URL`, `RENDER_API_KEY` ou `RENDER_SERVICE_ID`.
 
-A sincronização utiliza dump/restauração PostgreSQL. O conteúdo do banco de destino é substituído; portanto, a operação não deve ser descrita como cópia incremental sem impacto.
+A troca do banco principal, se algum dia necessária, deverá ser uma decisão manual e explícita, fora dos workflows de coleta. O secret `NEON_DATABASE_URL` deve corresponder ao banco principal configurado no Render.
 
 ## 3. Coleta geral — `vacancies.yml`
 
@@ -71,11 +70,11 @@ O worker é reiniciado enquanto `vacancies:queue-size` indicar jobs pendentes ou
 
 ### Gupy — `gupy.yml`
 
-Executa `php artisan vacancies:collect-gupy`, que utiliza `GupyGlobalSource` e a API global pública. Não executa uma consulta individual por empresa. O workflow resolve a `DB_URL` atualmente ativa no Render antes de gravar.
+Executa `php artisan vacancies:collect-gupy`, que utiliza `GupyGlobalSource` e a API global pública. Não executa uma consulta individual por empresa. O workflow usa a conexão fixa `NEON_DATABASE_URL`.
 
 ### InHire — `inhire.yml`
 
-Executa `php artisan vacancies:collect-inhire`, que instancia `InhireGlobalSource`, consulta tenants conhecidos/descobertos e importa os anúncios sob a identidade global. O workflow resolve a `DB_URL` ativa do Render e compartilha o grupo de concorrência das operações de banco.
+Executa `php artisan vacancies:collect-inhire`, que instancia `InhireGlobalSource`, consulta tenants conhecidos/descobertos e importa os anúncios sob a identidade global. O workflow usa a conexão fixa `NEON_DATABASE_URL` e compartilha o grupo de concorrência das operações de banco.
 
 ### Abler — `abler.yml`
 
@@ -90,7 +89,7 @@ Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, ap
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
 - `linkedin-jobs-gft.yml`: filtro de empresa GFT.
 
-Os quatro workflows fazem checkout de `main`, resolvem a `DB_URL` ativa do Render e compartilham `ti-vagas-database-operations`. CAST e GFT têm cron no mesmo minuto; o grupo serializa as operações de banco.
+Os quatro workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. CAST e GFT têm cron no mesmo minuto; o grupo serializa as operações de banco.
 
 ## 6. Publicações de recrutamento
 
@@ -98,7 +97,7 @@ Os quatro workflows fazem checkout de `main`, resolvem a `DB_URL` ativa do Rende
 
 Coleta regular, com agenda às 00h e 12h de Brasília e disparo manual. Usa `LINKEDIN_POSTS_ENABLED=true`, janela de 168 horas e restaura o estado de sessão fornecido por `LINKEDIN_STORAGE_STATE_B64`. A variável `LINKEDIN_SECONDARY_ACCOUNT_ENABLED=false` mantém desabilitada a busca adicional pela conta secundária nesse fluxo.
 
-O workflow faz checkout da referência do evento (`github.ref`), resolve a `DB_URL` do Render e executa `php artisan linkedin:collect-posts`.
+O workflow faz checkout da referência do evento (`github.ref`), usa `NEON_DATABASE_URL` e executa `php artisan linkedin:collect-posts`.
 
 ### `linkedin-secondary-search.yml`
 
@@ -117,17 +116,17 @@ Dispara em push e pull request para `main`, `developer` e `feature/linkedin-recr
 Os nomes efetivamente utilizados pelos workflows incluem, conforme cada fluxo:
 
 - `APP_KEY`;
-- `RENDER_API_KEY`;
-- `RENDER_SERVICE_ID`;
+- `NEON_DATABASE_URL` (única conexão de banco usada pelos workflows operacionais);
 - `LINKEDIN_STORAGE_STATE_B64`;
-- `NEON_DATABASE_URL`;
-- `PRISMA_DATABASE_URL`.
+- `LINKEDIN_PROFILE_ENCRYPTION_KEY`.
+
+O secret `PRISMA_DATABASE_URL` não é utilizado pelos workflows e não deve ser configurado neles.
 
 Nem todo workflow utiliza todos os secrets. Consulte o YAML específico antes de configurar ou rotacionar credenciais. Nunca registre os valores dos secrets em logs, documentação ou arquivos versionados.
 
 ## 8. Concorrência
 
-Os workflows de operação de banco — failover, coleta geral, Gupy, InHire, Abler e LinkedIn Jobs (geral e filtros por empresa) — compartilham o grupo `ti-vagas-database-operations`, com `cancel-in-progress: false`.
+Os workflows de coleta e importação — coleta geral, Gupy, InHire, Abler, importação EY e LinkedIn Jobs (geral e filtros por empresa) — compartilham o grupo `ti-vagas-database-operations`, com `cancel-in-progress: false`. Todos usam a conexão fixa com Neon; o grupo apenas serializa gravações.
 
 Outros fluxos usam grupos independentes:
 - Publicações: `ti-vagas-linkedin-posts`;
@@ -135,7 +134,7 @@ Outros fluxos usam grupos independentes:
 - Conta secundária: `linkedin-secondary-search`;
 - Monitor da sessão: `linkedin-secondary-session-monitor`.
 
-A concorrência serializa apenas workflows que compartilham o mesmo grupo. Não representa um bloqueio global de qualquer processo externo que acesse o banco.
+A concorrência serializa apenas workflows que compartilham o mesmo grupo. Não representa um bloqueio global de qualquer processo externo que acesse o banco. Nenhum workflow tem permissão lógica para alterar `DB_URL` no Render.
 
 ## 9. Diagnóstico de execução agendada
 
