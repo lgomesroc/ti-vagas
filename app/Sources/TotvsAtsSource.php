@@ -584,10 +584,12 @@ class TotvsAtsSource implements VacancySource
         DOMXPath $xpath,
         array $card
     ): ?string {
+        // Use only dates explicitly associated with a job posting.
+        // Generic article/page publication metadata can be refreshed independently.
         $metaQueries = [
-            '//meta[@property="article:published_time"]/@content',
             '//meta[@name="datePosted"]/@content',
-            '//meta[@property="datePublished"]/@content',
+            '//meta[@itemprop="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
         ];
 
         foreach ($metaQueries as $query) {
@@ -604,7 +606,7 @@ class TotvsAtsSource implements VacancySource
             }
         }
 
-        $timeNodes = $xpath->query('//time[@datetime]/@datetime');
+        $timeNodes = $xpath->query('//*[@data-job-date and (@datetime or @dateTime or @data-date)]/@datetime | //*[@data-job-date and @dateTime]/@dateTime | //*[@data-job-date and @data-date]/@data-date');
 
         if ($timeNodes !== false) {
             foreach ($timeNodes as $node) {
