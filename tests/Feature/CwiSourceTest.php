@@ -83,7 +83,7 @@ class CwiSourceTest extends TestCase
     private function detailHtml(bool $withDate = true): string
     {
         $date = $withDate
-            ? '<meta property="article:published_time" content="2026-11-10T10:00:00-03:00">'
+            ? '<meta itemprop="datePosted" content="2026-11-10T10:00:00-03:00">'
             : '';
 
         return <<<HTML
