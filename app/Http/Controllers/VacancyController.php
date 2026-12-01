@@ -422,7 +422,7 @@ class VacancyController extends Controller
             ])
             ->where('availability_status', 'active')
             ->whereNotNull('original_published_at')
-            ->where('original_published_at', '>=', now()->subDays(60))
+            ->where('original_published_at', '>=', now()->subDays(60)->startOfDay())
             ->where('original_published_at', '<=', now())
             ->orderByDesc('original_published_at')
             ->orderByDesc('collected_at')
