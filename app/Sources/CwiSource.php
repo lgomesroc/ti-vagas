@@ -263,12 +263,11 @@ class CwiSource implements VacancySource
         $candidates = [];
         $xpath = $this->xpath($html);
 
+        // Ignore generic page/article timestamps; require a vacancy-specific date.
         foreach ([
-            '//meta[@property="article:published_time"]/@content',
-            '//meta[@name="datePublished"]/@content',
-            '//meta[@name="date"]/@content',
             '//meta[@itemprop="datePosted"]/@content',
-            '//time[@datetime]/@datetime',
+            '//meta[@name="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
         ] as $query) {
             $nodes = $xpath->query($query);
             if ($nodes !== false) {
@@ -320,7 +319,7 @@ class CwiSource implements VacancySource
             || (is_array($type) && in_array('JobPosting', $type, true))
         ) {
             $dates[] = $data['datePosted'] ?? null;
-            $dates[] = $data['datePublished'] ?? null;
+            
             return;
         }
 

@@ -169,6 +169,32 @@ class VacancyControllerTest extends TestCase
         $response->assertNotFound();
     }
 
+    public function test_vacancy_with_future_publication_date_does_not_appear_in_listing(): void
+    {
+        $vacancy = $this->createVacancy([
+            'original_published_at' => now()->addDay(),
+        ]);
+
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.index'));
+
+        $response->assertOk();
+        $response->assertDontSee($vacancy->title);
+        $response->assertDontSee($vacancy->company);
+    }
+
+    public function test_vacancy_with_future_publication_date_returns_404_when_accessed_directly(): void
+    {
+        $vacancy = $this->createVacancy([
+            'original_published_at' => now()->addDay(),
+        ]);
+
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.show', $vacancy));
+
+        $response->assertNotFound();
+    }
+
     public function test_vacancies_requiring_three_or_more_years_do_not_appear_in_listing(): void
     {
         $experienceRequirements = [

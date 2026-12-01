@@ -228,8 +228,9 @@ class BneSource implements VacancySource
 
     private function publishedAt(DOMXPath $xpath, string $body): ?CarbonImmutable
     {
-        $value = $xpath->query('//time[@datetime]')?->item(0)?->getAttribute('datetime')
-            ?? $xpath->query('//meta[@property="article:published_time"]')?->item(0)?->getAttribute('content');
+        $value = $xpath->query('//meta[@itemprop="datePosted"]')?->item(0)?->getAttribute('content')
+            ?? $xpath->query('//meta[@name="datePosted"]')?->item(0)?->getAttribute('content')
+            ?? $xpath->query('//time[@itemprop="datePosted"]')?->item(0)?->getAttribute('datetime');
 
         if ($value === '' || $value === null) {
             if (preg_match('/Publicado(?: em)?\s*(\d{2}\/\d{2}\/\d{4})/iu', $body, $match)) {

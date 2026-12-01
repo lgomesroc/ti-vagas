@@ -422,7 +422,8 @@ class VacancyController extends Controller
             ])
             ->where('availability_status', 'active')
             ->whereNotNull('original_published_at')
-            ->where('original_published_at', '>=', now()->subDays(60))
+            ->where('original_published_at', '>=', now()->subDays(60)->startOfDay())
+            ->where('original_published_at', '<=', now())
             ->orderByDesc('original_published_at')
             ->orderByDesc('collected_at')
             ->orderByRaw("CASE WHEN lower(title) LIKE '%exclusivo pcd%' THEN 1 ELSE 0 END ASC")
@@ -440,6 +441,10 @@ class VacancyController extends Controller
             );
 
             $vacancy->display_work_model = $workModel ?? 'Não informado';
+            $vacancy->display_age_days = (int) $vacancy->original_published_at
+                ->copy()
+                ->startOfDay()
+                ->diffInDays(now()->startOfDay());
 
             if (!$this->locationFilter->isEligibleForVisitor(
                 $vacancy->location,

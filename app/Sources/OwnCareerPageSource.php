@@ -429,7 +429,6 @@ class OwnCareerPageSource implements VacancySource
     ): ?string {
         $candidates = [
             $posting['datePosted'] ?? null,
-            $posting['datePublished'] ?? null,
         ];
 
         if ($html === null) {
@@ -440,12 +439,12 @@ class OwnCareerPageSource implements VacancySource
         if ($html !== '') {
             $xpath = $this->xpath($html);
 
+            // Only consume metadata explicitly tied to a job posting.
+            // Generic page/article dates can make an old vacancy look new.
             foreach ([
-                '//meta[@property="article:published_time"]/@content',
-                '//meta[@name="datePublished"]/@content',
-                '//meta[@name="date"]/@content',
                 '//meta[@itemprop="datePosted"]/@content',
-                '//time[@datetime]/@datetime',
+                '//meta[@name="datePosted"]/@content',
+                '//time[@itemprop="datePosted"]/@datetime',
             ] as $query) {
                 $nodes = $xpath->query($query);
                 if ($nodes !== false) {
@@ -460,7 +459,7 @@ class OwnCareerPageSource implements VacancySource
             );
 
             if (preg_match_all(
-                '/(?:publicad[oa]|data\s+de\s+publica[çc][ãa]o|publicação)\s*(?:em|:)?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/iu',
+                '/(?:vaga\s+publicad[oa]\s*(?:em|:)|publica[çc][ãa]o\s+da\s+vaga\s*(?:em|:)|desde\s*:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/iu',
                 $visibleText,
                 $matches
             )) {

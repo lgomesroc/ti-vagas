@@ -191,8 +191,10 @@ class RioVagasSource implements VacancySource
 
     private function publishedAt(DOMXPath $xpath): ?CarbonImmutable
     {
-        $value = $xpath->query('//time[@datetime]')?->item(0)?->attributes?->getNamedItem('datetime')?->nodeValue
-            ?? $xpath->query('//meta[@property="article:published_time"]')?->item(0)?->getAttribute('content');
+        // A generic article timestamp can reflect a page update, not the vacancy opening.
+        $value = $xpath->query('//meta[@itemprop="datePosted"]')?->item(0)?->getAttribute('content')
+            ?? $xpath->query('//meta[@name="datePosted"]')?->item(0)?->getAttribute('content')
+            ?? $xpath->query('//time[@itemprop="datePosted"]')?->item(0)?->getAttribute('datetime');
 
         if (!$value) {
             return null;

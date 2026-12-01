@@ -98,6 +98,14 @@
                                 {{ $vacancy->display_work_model ?? 'Não informado' }}
                             </span>
 
+                            <span>
+                                @if ($vacancy->display_age_days === 0)
+                                    Publicada hoje
+                                @else
+                                    Publicada há {{ $vacancy->display_age_days }} {{ $vacancy->display_age_days === 1 ? 'dia' : 'dias' }}
+                                @endif
+                            </span>
+
                         </div>
 
 

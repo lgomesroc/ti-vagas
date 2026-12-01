@@ -36,18 +36,17 @@ class FactorialSource implements VacancySource
     {
         $baseUrl = rtrim($this->careerPageUrl, '/');
         $indexHtml = $this->get($baseUrl . '/');
-        $sitemap = $this->get($baseUrl . '/sitemap.xml');
-        $publishedDates = $this->parseSitemap($sitemap);
-        $indexJobs = $this->parseIndex($indexHtml, $baseUrl, $publishedDates);
+        $indexJobs = $this->parseIndex($indexHtml, $baseUrl);
 
         $vacancies = [];
 
         foreach (array_slice($indexJobs, 0, max(1, $this->maxJobs)) as $job) {
-            $publishedAt = $job['published_at'];
+            $detailHtml = $this->get($job['url']);
+            $detail = $this->parseDetail($detailHtml, $baseUrl);
+            $publishedAt = $detail['published_at'];
 
-            // The public Factorial portal does not expose the original
-            // publication timestamp in the index/detail HTML. Sitemap
-            // lastmod is the only public timestamp and is used conservatively.
+            // Sitemap lastmod is a modification timestamp, not the original opening date.
+            // Accept only datePosted explicitly associated with this JobPosting.
             if ($publishedAt === null) {
                 continue;
             }
@@ -58,12 +57,12 @@ class FactorialSource implements VacancySource
                 continue;
             }
 
-            if ($publishedDate->lt(CarbonImmutable::now('UTC')->subDays(60)->startOfDay())) {
+            if (
+                $publishedDate->isFuture()
+                || $publishedDate->lt(CarbonImmutable::now('UTC')->subDays(60)->startOfDay())
+            ) {
                 continue;
             }
-
-            $detailHtml = $this->get($job['url']);
-            $detail = $this->parseDetail($detailHtml, $baseUrl);
 
             $description = $detail['description'];
             if ($description === '') {
@@ -119,7 +118,7 @@ class FactorialSource implements VacancySource
         return $body;
     }
 
-    private function parseIndex(string $html, string $baseUrl, array $publishedDates): array
+    private function parseIndex(string $html, string $baseUrl): array
     {
         $document = $this->document($html);
         $xpath = new DOMXPath($document);
@@ -158,7 +157,6 @@ class FactorialSource implements VacancySource
 
             $locationId = trim($node->getAttribute('data-location-id'));
             $location = $locationMap[$locationId] ?? '';
-            $date = $publishedDates[$this->urlPath($url)] ?? null;
 
             $jobs[] = [
                 'id' => $idMatch[1],
@@ -167,7 +165,6 @@ class FactorialSource implements VacancySource
                 'location' => $location,
                 'remote' => strtolower(trim($node->getAttribute('data-is-remote'))) === 'true',
                 'contract_type' => trim($node->getAttribute('data-contract-type')),
-                'published_at' => $date,
             ];
         }
 
@@ -223,38 +220,80 @@ class FactorialSource implements VacancySource
             'description' => $description,
             'application_url' => $applyUrl,
             'location' => $location,
+            'published_at' => $this->extractJobPostingDate($xpath),
         ];
     }
 
-    private function parseSitemap(string $xml): array
+    private function extractJobPostingDate(DOMXPath $xpath): ?string
     {
-        $document = $this->document($xml);
-        $xpath = new DOMXPath($document);
-        $entries = $xpath->query('//*[local-name()="url"]');
-        $dates = [];
+        $scripts = $xpath->query('//script[contains(translate(@type, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "ld+json")]');
 
-        if ($entries === false) {
-            return [];
+        if ($scripts !== false) {
+            foreach ($scripts as $script) {
+                $data = json_decode($script->textContent ?? '', true);
+                $date = $this->findJobPostingDate($data);
+
+                if ($date !== null) {
+                    try {
+                        return CarbonImmutable::parse($date, 'UTC')->toIso8601String();
+                    } catch (\Throwable) {
+                        // Continue with explicit datePosted metadata.
+                    }
+                }
+            }
         }
 
-        foreach ($entries as $entry) {
-            $loc = trim($xpath->evaluate('string(./*[local-name()="loc"])', $entry));
-            $lastmod = trim($xpath->evaluate('string(./*[local-name()="lastmod"])', $entry));
-
-            if ($loc === '' || $lastmod === '' || !str_contains($loc, '/job_posting/')) {
+        foreach ([
+            '//meta[@itemprop="datePosted"]/@content',
+            '//meta[@name="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
+        ] as $query) {
+            $nodes = $xpath->query($query);
+            if ($nodes === false) {
                 continue;
             }
 
-            try {
-                $date = CarbonImmutable::parse($lastmod, 'UTC')->startOfDay()->toIso8601String();
-            } catch (\Throwable) {
-                continue;
-            }
+            foreach ($nodes as $node) {
+                $value = trim((string) $node->nodeValue);
+                if ($value === '') {
+                    continue;
+                }
 
-            $dates[$this->urlPath($loc)] = $date;
+                try {
+                    return CarbonImmutable::parse($value, 'UTC')->toIso8601String();
+                } catch (\Throwable) {
+                    continue;
+                }
+            }
         }
 
-        return $dates;
+        return null;
+    }
+
+    private function findJobPostingDate(mixed $data): ?string
+    {
+        if (!is_array($data)) {
+            return null;
+        }
+
+        $type = $data['@type'] ?? null;
+        $isJobPosting = $type === 'JobPosting'
+            || (is_array($type) && in_array('JobPosting', $type, true));
+
+        if ($isJobPosting && is_string($data['datePosted'] ?? null)) {
+            return trim($data['datePosted']);
+        }
+
+        foreach ($data as $value) {
+            if (is_array($value)) {
+                $date = $this->findJobPostingDate($value);
+                if ($date !== null) {
+                    return $date;
+                }
+            }
+        }
+
+        return null;
     }
 
     private function parseLocationOptions(DOMXPath $xpath): array
@@ -307,10 +346,6 @@ class FactorialSource implements VacancySource
         return $baseUrl . '/' . ltrim($url, '/');
     }
 
-    private function urlPath(string $url): string
-    {
-        return rtrim((string) parse_url($url, PHP_URL_PATH), '/');
-    }
 
     private function normalizeEmployment(string $type): ?string
     {
