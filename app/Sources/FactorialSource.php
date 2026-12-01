@@ -346,10 +346,6 @@ class FactorialSource implements VacancySource
         return $baseUrl . '/' . ltrim($url, '/');
     }
 
-    private function urlPath(string $url): string
-    {
-        return rtrim((string) parse_url($url, PHP_URL_PATH), '/');
-    }
 
     private function normalizeEmployment(string $type): ?string
     {
