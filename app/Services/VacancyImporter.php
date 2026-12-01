@@ -129,6 +129,24 @@ class VacancyImporter
                 }
             }
 
+            $existingVacancy = Vacancy::query()
+                ->where('source', $sourceName)
+                ->where('external_id', $externalId)
+                ->first();
+
+            $legacyVacancy = null;
+            if ($sourceName === 'gupy-global') {
+                $legacyVacancy = Vacancy::query()
+                    ->where('source', 'like', 'gupy-%')
+                    ->where('external_id', $externalId)
+                    ->orderBy('id')
+                    ->first();
+            }
+
+            $storedVacancy = $legacyVacancy ?? $existingVacancy;
+            $publicationDate = $storedVacancy?->original_published_at
+                ?? ($data['original_published_at'] ?? null);
+
             $applicationUrl = is_string($data['application_url'] ?? null) && trim($data['application_url']) !== '' ? trim($data['application_url']) : null;
             $applicationEmail = is_string($data['application_email'] ?? null) && trim($data['application_email']) !== '' ? strtolower(trim($data['application_email'])) : null;
             $sourceUrl = is_string($data['source_url'] ?? null) && trim($data['source_url']) !== '' ? trim($data['source_url']) : ($applicationUrl !== null && $this->isValidHttpUrl($applicationUrl) ? $applicationUrl : null);
@@ -137,7 +155,7 @@ class VacancyImporter
             $hasApplicationChannel = $applicationUrl !== null;
             $validSourceUrl = $sourceUrl === null || $this->isValidHttpUrl($sourceUrl);
 
-            if (!$valid || !$validApplicationUrl || !$validApplicationEmail || !$hasApplicationChannel || !$validSourceUrl || ($applicationUrl === null && $sourceUrl === null) || empty($data['original_published_at'])) {
+            if (!$valid || !$validApplicationUrl || !$validApplicationEmail || !$hasApplicationChannel || !$validSourceUrl || ($applicationUrl === null && $sourceUrl === null) || empty($publicationDate)) {
                 $reason = !$valid ? 'missing_required_field' : (!$validApplicationUrl ? 'invalid_application_url' : (!$validApplicationEmail ? 'invalid_application_email' : (!$hasApplicationChannel ? 'missing_application_channel' : (!$validSourceUrl ? 'invalid_source_url' : 'missing_original_published_at'))));
                 $this->skip($result, $sourceName, $data, $reason);
                 continue;
@@ -145,7 +163,7 @@ class VacancyImporter
 
             try {
                 $publishedAt = Carbon::parse(
-                    $data['original_published_at']
+                    $publicationDate
                 );
             } catch (Throwable) {
                 $this->skip($result, $sourceName, $data, 'invalid_original_published_at');
@@ -170,19 +188,9 @@ class VacancyImporter
                 continue;
             }
 
-            $legacyVacancy = null;
-
-            // Reaproveita os registros criados pelos antigos coletores por empresa.
-            // Assim a busca global não troca a identidade nem duplica vagas existentes.
-            if ($sourceName === 'gupy-global') {
-                $legacyVacancy = Vacancy::query()
-                    ->where('source', 'like', 'gupy-%')
-                    ->where('external_id', $externalId)
-                    ->orderBy('id')
-                    ->first();
-            }
-
-            $vacancy = $legacyVacancy ?? Vacancy::firstOrNew([
+            // Reaproveita registros existentes, inclusive os criados pelos antigos
+            // coletores Gupy por empresa, sem substituir a data original de publicação.
+            $vacancy = $storedVacancy ?? Vacancy::firstOrNew([
                 'source' => $sourceName,
                 'external_id' => $externalId,
             ]);
