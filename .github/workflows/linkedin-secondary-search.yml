@@ -13,7 +13,7 @@ concurrency:
 jobs:
   secondary-search:
     name: Validar sessão e pesquisar publicações
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       CI: "true"
