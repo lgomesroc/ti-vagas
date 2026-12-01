@@ -179,15 +179,9 @@ jobs:
           fi
           echo "Contagens de todas as tabelas públicas conferem."
 
-      - name: Disponibilizar backups e relatórios para recuperação
+      - name: Remover backups temporários do runner
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: prisma-neon-transfer-${{ github.run_id }}
-          path: database-backups/
-          if-no-files-found: warn
-          retention-days: 7
-
+        run: rm -rf database-backups
       - name: Resumo da execução
         if: always()
         shell: bash
@@ -200,7 +194,7 @@ jobs:
             if [ "$OPERATION" = "compare" ]; then
               echo "- Modo somente leitura; nenhum registro foi alterado."
             else
-              echo "- Backup completo do Neon e dump da origem anexados como artefatos por 7 dias."
+              echo "- Backup completo do Neon e dump da origem foram mantidos apenas no runner durante a execução e removidos ao final."
               echo "- Os dados são substituídos dentro de uma transação PostgreSQL."
               echo "- A validação final compara as contagens das tabelas públicas."
             fi
