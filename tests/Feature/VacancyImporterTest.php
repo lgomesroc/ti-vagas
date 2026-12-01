@@ -128,8 +128,10 @@ class VacancyImporterTest extends TestCase
 
     public function test_it_updates_an_existing_vacancy_without_changing_original_publication_date(): void
     {
+        $originalPublishedAt = now()->subDays(5);
+
         $initialVacancy = $this->validVacancy([
-            'original_published_at' => now()->subDays(5),
+            'original_published_at' => $originalPublishedAt,
         ]);
 
         $source = $this->makeSource([$initialVacancy]);
@@ -162,7 +164,7 @@ class VacancyImporterTest extends TestCase
         );
 
         $this->assertSame(
-            '2026-10-01 09:30:00',
+            $originalPublishedAt->format('Y-m-d H:i:s'),
             $vacancy->original_published_at->format('Y-m-d H:i:s')
         );
     }
@@ -410,7 +412,7 @@ class VacancyImporterTest extends TestCase
             'salary' => 'R$ 3.000 a R$ 4.000',
             'application_url' => 'https://example.com/candidatura',
             'external_id' => 'vacancy-001',
-            'original_published_at' => '2026-10-01 09:30:00',
+            'original_published_at' => now()->subDays(5),
         ], $overrides);
     }
 }
