@@ -35,7 +35,7 @@ jobs:
         run: npm ci
 
       - name: Instalar Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Restaurar e validar estrutura da sessão
         env:
@@ -77,4 +77,3 @@ jobs:
             echo "- Nenhum cookie, token ou conteúdo da sessão é exibido."
             echo "- A pesquisa não altera nem publica conteúdo na conta."
           } >> "$GITHUB_STEP_SUMMARY"
-
