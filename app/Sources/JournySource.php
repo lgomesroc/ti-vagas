@@ -331,12 +331,11 @@ class JournySource implements VacancySource
     private function publicationDate(DOMXPath $xpath, string $bodyText, string $html): ?string
     {
         $candidates = [];
+        // Generic page/article timestamps may change without the vacancy being reposted.
         foreach ([
-            '//meta[@property="article:published_time"]/@content',
-            '//meta[@name="datePublished"]/@content',
-            '//meta[@name="date"]/@content',
             '//meta[@itemprop="datePosted"]/@content',
-            '//time[@datetime]/@datetime',
+            '//meta[@name="datePosted"]/@content',
+            '//time[@itemprop="datePosted"]/@datetime',
             '//*[@itemprop="datePosted"]/@content',
         ] as $query) {
             $nodes = $xpath->query($query);
@@ -357,7 +356,7 @@ class JournySource implements VacancySource
             }
         }
 
-        if (preg_match_all('/(?:publicad[oa]|publicada em|publicação)\s*(?:há\s*)?(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2})/iu', $bodyText, $matches)) {
+        if (preg_match_all('/(?:vaga\s+publicad[oa]|publica[çc][ãa]o\s+da\s+vaga)\s*(?:em|:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2})/iu', $bodyText, $matches)) {
             foreach ($matches[1] as $date) {
                 $candidates[] = $date;
             }
@@ -391,7 +390,7 @@ class JournySource implements VacancySource
     private function findDates(array $data, array &$dates): void
     {
         foreach ($data as $key => $value) {
-            if (in_array($key, ['datePosted', 'datePublished', 'dateCreated'], true) && is_string($value)) {
+            if (in_array($key, ['datePosted'], true) && is_string($value)) {
                 $dates[] = $value;
             } elseif (is_array($value)) {
                 $this->findDates($value, $dates);
