@@ -157,7 +157,7 @@ class VacancyImporter
                 continue;
             }
 
-            if ($publishedAt->lt(now()->subDays(60))) {
+            if ($publishedAt->lt(now()->subDays(60)->startOfDay())) {
                 $this->skip($result, $sourceName, $data, 'publication_older_than_60_days');
                 continue;
             }
