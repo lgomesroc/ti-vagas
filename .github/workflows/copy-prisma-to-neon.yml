@@ -143,13 +143,28 @@ jobs:
             cat <<'SQL'
           -- A origem Prisma possui nextval() para este ID; garanta que o Neon
           -- também gere IDs automaticamente depois da importação dos dados.
-          CREATE SEQUENCE IF NOT EXISTS public.linkedin_job_scans_id_seq;
-          ALTER SEQUENCE public.linkedin_job_scans_id_seq
-            OWNED BY public.linkedin_job_scans.id;
-          ALTER TABLE public.linkedin_job_scans
-            ALTER COLUMN id SET DEFAULT nextval('public.linkedin_job_scans_id_seq'::regclass);
+          -- Se a coluna já for identity ou já tiver DEFAULT, a sequência existente é
+          -- reaproveitada (OWNED BY falharia em uma sequência de identity).
+          DO $$
+          BEGIN
+            IF EXISTS (
+              SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'linkedin_job_scans'
+                AND column_name = 'id' AND is_identity = 'NO' AND column_default IS NULL
+            ) THEN
+              CREATE SEQUENCE IF NOT EXISTS public.linkedin_job_scans_id_seq;
+              ALTER SEQUENCE public.linkedin_job_scans_id_seq
+                OWNED BY public.linkedin_job_scans.id;
+              ALTER TABLE public.linkedin_job_scans
+                ALTER COLUMN id SET DEFAULT nextval('public.linkedin_job_scans_id_seq'::regclass);
+            END IF;
+          END
+          $$;
           SELECT setval(
-            'public.linkedin_job_scans_id_seq'::regclass,
+            COALESCE(
+              pg_get_serial_sequence('public.linkedin_job_scans', 'id'),
+              'public.linkedin_job_scans_id_seq'
+            )::regclass,
             GREATEST(COALESCE((SELECT MAX(id) FROM public.linkedin_job_scans), 0), 1),
             EXISTS (SELECT 1 FROM public.linkedin_job_scans)
           );
