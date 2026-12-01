@@ -34,6 +34,7 @@ class JournySourceTest extends TestCase
                     <p>A Onebrain atua há mais de 20 anos conectando profissionais de tecnologia às empresas.</p>
                     <p>Sobre a vaga</p>
                     <p>Atuação com PHP, APIs REST, Laravel e PostgreSQL em ambiente de desenvolvimento de software.</p>
+                    <p>Trabalho remoto no Brasil.</p>
                     <p>Local Remoto</p>
                 </main></body></html>
                 HTML, 200),
