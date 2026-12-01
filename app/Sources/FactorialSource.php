@@ -53,7 +53,7 @@ class FactorialSource implements VacancySource
 
             try {
                 $publishedDate = CarbonImmutable::parse($publishedAt, 'UTC');
-            } catch (\\Throwable) {
+            } catch (\Throwable) {
                 continue;
             }
 
@@ -236,7 +236,7 @@ class FactorialSource implements VacancySource
                 if ($date !== null) {
                     try {
                         return CarbonImmutable::parse($date, 'UTC')->toIso8601String();
-                    } catch (\\Throwable) {
+                    } catch (\Throwable) {
                         // Continue with explicit datePosted metadata.
                     }
                 }
@@ -261,7 +261,7 @@ class FactorialSource implements VacancySource
 
                 try {
                     return CarbonImmutable::parse($value, 'UTC')->toIso8601String();
-                } catch (\\Throwable) {
+                } catch (\Throwable) {
                     continue;
                 }
             }
