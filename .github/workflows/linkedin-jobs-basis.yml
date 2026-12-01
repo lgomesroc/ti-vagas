@@ -59,7 +59,7 @@ jobs:
         run: npm ci
 
       - name: Instalar Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Aplicar migrações
         run: php artisan migrate --force
