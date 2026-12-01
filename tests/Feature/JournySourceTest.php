@@ -26,7 +26,7 @@ class JournySourceTest extends TestCase
         Http::fake([
             $base => Http::response('<html><body><a href="/carreiras/' . $id . '">Backend Júnior</a></body></html>', 200),
             $detail => Http::response(<<<'HTML'
-                <html><head><meta property="article:published_time" content="2026-11-20T10:00:00Z"></head>
+                <html><head><meta itemprop="datePosted" content="2026-11-20T10:00:00Z"></head>
                 <body><main>
                     <img alt="ONEBRAIN SOLUCOES EM TECNOLOGIA LTDA">
                     <h1>Desenvolvedor Backend Júnior</h1>
