@@ -459,7 +459,7 @@ class OwnCareerPageSource implements VacancySource
             );
 
             if (preg_match_all(
-                '/(?:vaga\s+)?publicad[oa]\s*(?:em|:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/iu',
+                '/(?:vaga\s+publicad[oa]\s*(?:em|:)|publica[çc][ãa]o\s+da\s+vaga\s*(?:em|:)|desde\s*:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/iu',
                 $visibleText,
                 $matches
             )) {
