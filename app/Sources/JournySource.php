@@ -73,6 +73,7 @@ class JournySource implements VacancySource
         }
 
         $detailUrls = [];
+
         foreach ($listingPages as $html) {
             foreach ($this->detailUrls($html) as $url) {
                 $detailUrls[$url] = true;
@@ -81,6 +82,7 @@ class JournySource implements VacancySource
 
         $vacancies = [];
         $seen = [];
+
         $cutoff = CarbonImmutable::now('UTC')
             ->subDays(max(1, $this->initialLookbackDays))
             ->startOfDay();
@@ -102,6 +104,7 @@ class JournySource implements VacancySource
                 }
 
                 $publishedAt = CarbonImmutable::parse($vacancy['published_at'], 'UTC');
+
                 if ($publishedAt->lt($cutoff)) {
                     continue;
                 }
@@ -122,16 +125,20 @@ class JournySource implements VacancySource
                 }
 
                 $externalId = 'journy:' . $companyKey . ':' . $vacancy['id'];
+
                 if (isset($seen[$externalId])) {
                     continue;
                 }
+
                 $seen[$externalId] = true;
 
                 $vacancies[] = [
                     'title' => $vacancy['title'],
                     'company' => $company['name'],
                     'description' => $vacancy['description'],
-                    'location' => $vacancy['location'] !== '' ? $vacancy['location'] : null,
+                    'location' => $vacancy['location'] !== ''
+                        ? $vacancy['location']
+                        : null,
                     'work_model' => $workModel,
                     'employment_type' => $vacancy['employment_type'],
                     'salary' => $vacancy['salary'],
@@ -163,6 +170,7 @@ class JournySource implements VacancySource
             ->get($url);
 
         $response->throw();
+
         $body = $response->body();
 
         if (trim($body) === '') {
@@ -192,13 +200,20 @@ class JournySource implements VacancySource
 
             if (
                 $href === ''
-                || !preg_match('/(?:page|pagina|pág(?:ina)?)\s*[=\/]?\s*\d+|[?&]page=\d+/iu', $href . ' ' . $label)
+                || !preg_match(
+                    '/(?:page|pagina|pág(?:ina)?)\s*[=\/]?\s*\d+|[?&]page=\d+/iu',
+                    $href . ' ' . $label
+                )
             ) {
                 continue;
             }
 
             $url = $this->absoluteUrl($href, self::BASE_URL);
-            if ($url !== self::BASE_URL && str_starts_with($url, self::BASE_URL)) {
+
+            if (
+                $url !== self::BASE_URL
+                && str_starts_with($url, self::BASE_URL)
+            ) {
                 $urls[] = $url;
             }
         }
@@ -222,11 +237,16 @@ class JournySource implements VacancySource
             }
 
             $href = trim($node->getAttribute('href'));
-            if (!preg_match('~/carreiras/([0-9a-f]{8}-[0-9a-f-]{27,})/?(?:[?#].*)?$~i', $href)) {
+
+            if (!preg_match(
+                '~/carreiras/([0-9a-f]{8}-[0-9a-f-]{27,})/?(?:[?#].*)?$~i',
+                $href
+            )) {
                 continue;
             }
 
             $url = $this->absoluteUrl($href, self::BASE_URL);
+
             if (parse_url($url, PHP_URL_HOST) === 'www.journy.com.br') {
                 $urls[] = rtrim($url, '/');
             }
@@ -238,6 +258,7 @@ class JournySource implements VacancySource
     private function parseDetail(string $html, string $url): ?array
     {
         $xpath = $this->xpath($html);
+
         $titleNode = $xpath->query('//h1')?->item(0);
         $title = $this->cleanText($titleNode?->textContent ?? '');
 
@@ -249,6 +270,7 @@ class JournySource implements VacancySource
             ?? $xpath->query('//body')?->item(0);
 
         $bodyText = $this->cleanText($bodyNode?->textContent ?? '');
+
         $description = $this->cleanDescription(
             $bodyNode instanceof DOMElement
                 ? ($bodyNode->ownerDocument?->saveHTML($bodyNode) ?: $bodyText)
@@ -260,26 +282,42 @@ class JournySource implements VacancySource
         }
 
         $companyKey = $this->identifyCompany($bodyText, $html);
+
         if ($companyKey === null) {
             return null;
         }
 
         $publishedAt = $this->publicationDate($xpath, $bodyText, $html);
+
         if ($publishedAt === null) {
-            Log::warning('Journy: vaga sem data original de publicação verificável; oportunidade ignorada.', [
-                'url' => $url,
-                'title' => $title,
-            ]);
+            Log::warning(
+                'Journy: vaga sem data original de publicação verificável; oportunidade ignorada.',
+                [
+                    'url' => $url,
+                    'title' => $title,
+                ]
+            );
+
             return null;
         }
 
         $location = '';
-        if (preg_match('/\b(?:Local|Localização)\s*[:\-]?\s*(Remoto|Híbrido|Presencial|[^\n]{3,100})/iu', $bodyText, $match)) {
+
+        if (preg_match(
+            '/\b(?:Local|Localização)\s*[:\-]?\s*(Remoto|Híbrido|Presencial|[^\n]{3,100})/iu',
+            $bodyText,
+            $match
+        )) {
             $location = trim($match[1]);
         }
 
         $employmentType = null;
-        if (preg_match('/\b(CLT|PJ|Temporário|Estágio|Cooperado)\b/iu', $bodyText, $match)) {
+
+        if (preg_match(
+            '/\b(CLT|PJ|Temporário|Estágio|Cooperado)\b/iu',
+            $bodyText,
+            $match
+        )) {
             $employmentType = match (Str::upper($match[1])) {
                 'CLT' => 'Tempo integral',
                 'PJ' => 'Pessoa jurídica',
@@ -288,11 +326,19 @@ class JournySource implements VacancySource
         }
 
         $salary = null;
-        if (preg_match('/R\$\s*[\d.]+(?:,\d{2})?(?:\s*(?:a|-)\s*R\$?\s*[\d.]+(?:,\d{2})?)?/iu', $bodyText, $match)) {
+
+        if (preg_match(
+            '/R\$\s*[\d.]+(?:,\d{2})?(?:\s*(?:a|-)\s*R\$?\s*[\d.]+(?:,\d{2})?)?/iu',
+            $bodyText,
+            $match
+        )) {
             $salary = trim($match[0]);
         }
 
-        $id = basename(rtrim((string) parse_url($url, PHP_URL_PATH), '/'));
+        $id = basename(rtrim(
+            (string) parse_url($url, PHP_URL_PATH),
+            '/'
+        ));
 
         return [
             'id' => $id,
@@ -309,15 +355,25 @@ class JournySource implements VacancySource
     private function identifyCompany(string $text, string $html): ?string
     {
         $normalized = Str::ascii(mb_strtolower($text));
-        if (preg_match('/sobre a contratante\s+(?:a\s+)?onebrain|\bonebrain atua\b|\bonebrain e especializada\b/i', $normalized)) {
+
+        if (preg_match(
+            '/sobre a contratante\s+(?:a\s+)?onebrain|\bonebrain atua\b|\bonebrain e especializada\b/i',
+            $normalized
+        )) {
             return 'onebrain';
         }
 
-        if (preg_match('/sobre a contratante\s+(?:a\s+)?outforce|\boutforce e especializada\b|\boutforce conecta\b/i', $normalized)) {
+        if (preg_match(
+            '/sobre a contratante\s+(?:a\s+)?outforce|\boutforce e especializada\b|\boutforce conecta\b/i',
+            $normalized
+        )) {
             return 'outforce';
         }
 
-        if (preg_match('/alt=["\'][^"\']*(?:onebrain solucoes|onebrain)[^"\']*["\']/i', $html)) {
+        if (preg_match(
+            '/alt=["\'][^"\']*(?:onebrain solucoes|onebrain)[^"\']*["\']/i',
+            $html
+        )) {
             return 'onebrain';
         }
 
@@ -328,9 +384,13 @@ class JournySource implements VacancySource
         return null;
     }
 
-    private function publicationDate(DOMXPath $xpath, string $bodyText, string $html): ?string
-    {
+    private function publicationDate(
+        DOMXPath $xpath,
+        string $bodyText,
+        string $html
+    ): ?string {
         $candidates = [];
+
         // Generic page/article timestamps may change without the vacancy being reposted.
         foreach ([
             '//meta[@itemprop="datePosted"]/@content',
@@ -339,6 +399,7 @@ class JournySource implements VacancySource
             '//*[@itemprop="datePosted"]/@content',
         ] as $query) {
             $nodes = $xpath->query($query);
+
             if ($nodes !== false) {
                 foreach ($nodes as $node) {
                     $candidates[] = trim((string) $node->nodeValue);
@@ -346,17 +407,25 @@ class JournySource implements VacancySource
             }
         }
 
-        $scripts = $xpath->query('//script[contains(translate(@type, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "ld+json")]');
+        $scripts = $xpath->query(
+            '//script[contains(translate(@type, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "ld+json")]'
+        );
+
         if ($scripts !== false) {
             foreach ($scripts as $script) {
                 $data = json_decode($script->textContent ?? '', true);
+
                 if (is_array($data)) {
                     $this->findDates($data, $candidates);
                 }
             }
         }
 
-        if (preg_match_all('/(?:vaga\s+publicad[oa]|publica[çc][ãa]o\s+da\s+vaga)\s*(?:em|:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2})/iu', $bodyText, $matches)) {
+        if (preg_match_all(
+            '/(?:vaga\s+publicad[oa]|publica[çc][ãa]o\s+da\s+vaga)\s*(?:em|:)\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2})/iu',
+            $bodyText,
+            $matches
+        )) {
             foreach ($matches[1] as $date) {
                 $candidates[] = $date;
             }
@@ -368,17 +437,33 @@ class JournySource implements VacancySource
             }
 
             try {
-                if (preg_match('/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$/', $candidate)) {
+                if (preg_match(
+                    '/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$/',
+                    $candidate
+                )) {
                     $candidate = str_replace(['.', '-'], '/', $candidate);
-                    $parsed = CarbonImmutable::createFromFormat('!d/m/Y', $candidate, 'UTC')
-                        ?: CarbonImmutable::createFromFormat('!d/m/y', $candidate, 'UTC');
+
+                    $parsed = CarbonImmutable::createFromFormat(
+                        '!d/m/Y',
+                        $candidate,
+                        'UTC'
+                    ) ?: CarbonImmutable::createFromFormat(
+                        '!d/m/y',
+                        $candidate,
+                        'UTC'
+                    );
+
                     if ($parsed !== false) {
                         return $parsed->toIso8601String();
                     }
+
                     continue;
                 }
 
-                return CarbonImmutable::parse($candidate, 'UTC')->toIso8601String();
+                return CarbonImmutable::parse(
+                    $candidate,
+                    'UTC'
+                )->toIso8601String();
             } catch (Throwable) {
                 continue;
             }
@@ -390,7 +475,7 @@ class JournySource implements VacancySource
     private function findDates(array $data, array &$dates): void
     {
         foreach ($data as $key => $value) {
-            if (in_array($key, ['datePosted'], true) && is_string($value)) {
+            if ($key === 'datePosted' && is_string($value)) {
                 $dates[] = $value;
             } elseif (is_array($value)) {
                 $this->findDates($value, $dates);
@@ -401,16 +486,21 @@ class JournySource implements VacancySource
     private function xpath(string $html): DOMXPath
     {
         $document = new DOMDocument('1.0', 'UTF-8');
+
         $previous = libxml_use_internal_errors(true);
+
         $loaded = $document->loadHTML(
             '<?xml encoding="UTF-8">' . $html,
             LIBXML_NONET | LIBXML_NOWARNING | LIBXML_NOERROR
         );
+
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
         if (!$loaded) {
-            throw new RuntimeException('Não foi possível interpretar o HTML do Journy.');
+            throw new RuntimeException(
+                'Não foi possível interpretar o HTML do Journy.'
+            );
         }
 
         return new DOMXPath($document);
@@ -422,30 +512,63 @@ class JournySource implements VacancySource
             return $url;
         }
 
+        $parts = parse_url($base);
+
+        if (
+            !is_array($parts)
+            || empty($parts['scheme'])
+            || empty($parts['host'])
+        ) {
+            return $base;
+        }
+
+        $origin = $parts['scheme'] . '://' . $parts['host'];
+
         if (str_starts_with($url, '//')) {
-            return (parse_url($base, PHP_URL_SCHEME) ?: 'https') . ':' . $url;
+            return $parts['scheme'] . ':' . $url;
         }
 
         if (str_starts_with($url, '/')) {
-            $origin = (parse_url($base, PHP_URL_SCHEME) ?: 'https')
-                . '://'
-                . (parse_url($base, PHP_URL_HOST) ?: '');
-
             return $origin . $url;
         }
 
-        return rtrim($base, '/') . '/' . ltrim($url, '/');
+        $basePath = $parts['path'] ?? '/';
+
+        return $origin . rtrim(dirname($basePath), '/') . '/' . $url;
     }
 
     private function cleanText(string $value): string
     {
-        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+        return trim(
+            preg_replace(
+                '/\s+/u',
+                ' ',
+                html_entity_decode(
+                    $value,
+                    ENT_QUOTES | ENT_HTML5,
+                    'UTF-8'
+                )
+            ) ?? ''
+        );
     }
 
     private function cleanDescription(string $html): string
     {
-        $html = preg_replace('/<(script|style|noscript)\b[^>]*>.*?<\/\1>/isu', ' ', $html) ?? $html;
-        return $this->cleanText(strip_tags(str_replace(['</p>', '</li>', '<br', '</div>'], "\n", $html)));
+        $html = preg_replace(
+            '/<(script|style|noscript)\b[^>]*>.*?<\/\1>/isu',
+            ' ',
+            $html
+        ) ?? $html;
+
+        return $this->cleanText(
+            strip_tags(
+                str_replace(
+                    ['</p>', '</li>', '<br', '</div>'],
+                    "\n",
+                    $html
+                )
+            )
+        );
     }
 
     private function delay(): void

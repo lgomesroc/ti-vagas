@@ -18,7 +18,6 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   └── workflows/
 │       ├── abler.yml
 │       ├── ci.yml
-│       ├── database-failover.yml
 │       ├── gupy.yml
 │       ├── inhire.yml
 │       ├── linkedin-jobs-basis.yml

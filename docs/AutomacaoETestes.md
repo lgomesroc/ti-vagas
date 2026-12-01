@@ -42,9 +42,8 @@ O workflow `vacancies.yml` processa a fila `vacancies` em ciclos e consulta `vac
 | `linkedin-jobs-gft.yml` | 04h30, 10h30, 16h30 e 22h30 | Busca LinkedIn Jobs dedicada à GFT Technologies |
 | `linkedin-posts.yml` | 00h e 12h | Publicações públicas de recrutamento no LinkedIn |
 | `linkedin-session-monitor.yml` | 06h15 | Verifica a validade da sessão secundária; cron configurado em UTC |
-| `database-failover.yml` | A cada 5 minutos | Verifica a saúde e sincronização dos bancos Neon/Prisma |
 
-Os horários com fuso explícito utilizam `America/Sao_Paulo`. O monitor de sessão e o failover usam cron sem campo `timezone`, portanto o GitHub interpreta esses horários em UTC. Workflows agendados podem iniciar com atraso; o cron não garante execução exatamente no minuto programado.
+Os horários com fuso explícito utilizam `America/Sao_Paulo`. O monitor de sessão usa cron sem campo `timezone`, portanto o GitHub interpreta esse horário em UTC. Workflows agendados podem iniciar com atraso; o cron não garante execução exatamente no minuto programado.
 
 Os horários de CAST e GFT coincidem. Os workflows compartilham o grupo de concorrência de operações do banco, portanto suas execuções são serializadas quando disputam esse grupo.
 
@@ -92,11 +91,11 @@ Os comandos de coleta podem gravar no banco configurado. Para executar localment
 
 O coletor aplica intervalo mínimo entre requisições, jitter, backoff exponencial e respeito ao cabeçalho `Retry-After`. Persistindo a limitação, interrompe a execução sem importar resultados parciais. O Laravel reagenda o job com atraso crescente. Não há rotação de IP, proxy ou troca de identidade para contornar limites.
 
-## Failover PostgreSQL
+## Conexão dos workflows operacionais
 
-O workflow `database-failover.yml` está em `main`. Ele sincroniza Neon e Prisma e pode alterar `DB_URL` no serviço Render. A operação substitui os dados do banco de destino durante a sincronização; não é uma cópia incremental sem impacto.
+Os workflows de coleta e importação usam exclusivamente `NEON_DATABASE_URL`, definida como `DB_URL` no ambiente do job. Eles não consultam a API do Render, não recebem credenciais do Prisma e não alteram a conexão configurada no serviço Render. A conexão principal só pode ser alterada manualmente, fora das automações.
 
-Os workflows operacionais de coleta que compartilham o grupo `ti-vagas-database-operations` são serializados com o failover. Os fluxos de LinkedIn Posts, conta secundária, monitor de sessão e CI possuem grupos independentes. Não interprete o grupo de concorrência como bloqueio global de toda e qualquer conexão ao banco.
+O grupo `ti-vagas-database-operations` apenas serializa as rotinas de coleta e gravação; não altera nem seleciona o banco.
 
 ## Organização dos testes
 
