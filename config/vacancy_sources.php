@@ -1006,6 +1006,12 @@ return [
                 'url' => 'https://nethouserj.vagas.solides.com.br',
             ],
 
+            'animativa' => [
+                'name' => 'ANIMATIVA',
+                'slug' => 'animativa',
+                'url' => 'https://vagas.solides.com.br',
+            ],
+
             'magis5' => [
                 'name' => 'Magis5',
                 'slug' => 'recrutamentomagis5',
