@@ -25,6 +25,12 @@ return [
             'agibank' => 'Agibank',
             'knowbe4' => 'KnowBe4',
             'incognia' => 'Incognia',
+            'alpaca' => 'Alpaca',
+            'arionkoder' => 'Arionkoder',
+            'caylent' => 'Caylent',
+            'coderoad' => 'CodeRoad',
+            'customerio' => 'Customer.io',
+            'nortal' => 'Nortal',
         ],
     ],
 
@@ -150,6 +156,14 @@ return [
                 'name' => 'Bluelight Consulting',
                 'region' => 'global',
             ],
+            'coderio' => [
+                'name' => 'Coderio',
+                'region' => 'global',
+            ],
+            'massive-rocket' => [
+                'name' => 'Massive Rocket',
+                'region' => 'global',
+            ],
         ],
     ],
 
@@ -184,6 +198,15 @@ return [
             ],
             'workana-premium' => [
                 'name' => 'Workana',
+            ],
+            'azumo' => [
+                'name' => 'Azumo',
+            ],
+            'creativechaos' => [
+                'name' => 'Creative Chaos',
+            ],
+            'devpro' => [
+                'name' => 'Dev.Pro',
             ],
         ],
     ],
