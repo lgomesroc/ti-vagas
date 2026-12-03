@@ -695,6 +695,14 @@ return [
         ],
 
 
+        'targeted_companies' => [
+            'daycoval-tech' => [
+                'name' => 'Daycoval Tech',
+                'url' => 'https://daycoval-tech.gupy.io/',
+                'technology_only' => true,
+            ],
+        ],
+
         'global' => [
             'page_size' => 50,
             'max_pages' => 5,
