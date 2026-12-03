@@ -16,14 +16,15 @@ IMPORTANTE:
 
 1. Kraken — plataforma/slug oficial ainda não confirmado nesta pesquisa.
 2. SearchApi — página oficial de carreiras localizada, mas o quadro de vagas é carregado dinamicamente e não foi possível identificar o ATS.
-3. Coinbase — portal oficial de vagas localizado; domínio/ATS de candidatura ainda não confirmado.
 4. Curotec — página oficial de candidatura/ATS ainda não confirmada.
 5. DevSavant — site corporativo localizado, mas não foi identificada uma página pública de carreiras para contratação direta.
 6. DuckDuckGo — página oficial de carreiras localizada; o quadro carrega dinamicamente e o ATS não foi identificado.
-7. Anyone AI — portal de oportunidades localizado, mas ainda falta confirmar se é o sistema oficial de candidatura da empresa ou um marketplace de projetos.
+7. Anyone AI — classificada como plataforma de projetos/marketplace de talentos; o quadro mistura trabalhos por projeto e vagas internas. Não cadastrar como fonte convencional sem confirmar a política de elegibilidade do TI Vagas.
 8. Able — nome ambíguo; o board Greenhouse `able` não foi comprovado por uma página oficial de candidatura.
 
 ## Casos sem ATS convencional ou com candidatura direta
+
+- Anyone AI — o portal público mistura oportunidades por projeto/contrato para clientes e vagas da equipe interna. Não é possível tratar todo o catálogo como vagas diretas da empresa; manter fora do cadastro geral até definir escopo e validar os links de candidatura.
 
 - GigaBrands — o endereço Workable consultado responde com `not_found=true`; não cadastrar o slug `gigabrands` até confirmar o board correto.
 
@@ -38,6 +39,8 @@ IMPORTANTE:
 - LeanLayer — hipótese Ashby não confirmada; não cadastrada.
 
 ## Empresas cujo ATS foi identificado nesta continuação
+
+- Coinbase — Greenhouse, board `coinbase`; confirmado pelo botão oficial Apply de uma vaga publicada, que direciona para `job-boards.greenhouse.io/embed/job_app?for=coinbase`. Cadastrado em `config/vacancy_sources.php`.
 
 - Encora — Greenhouse, board `encora10`; já cadastrado em `config/vacancy_sources.php`.
 - Atria Health and Research Institute — Workable, board `atria-health`; já cadastrado em `config/vacancy_sources.php`.
