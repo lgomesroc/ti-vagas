@@ -817,18 +817,6 @@ return [
             'hostinger' => [
                 'name' => 'Hostinger',
             ],
-            'supabase' => [
-                'name' => 'Supabase',
-            ],
-            'kraken.com' => [
-                'name' => 'Kraken',
-            ],
-            'leanlayer' => [
-                'name' => 'LeanLayer',
-            ],
-            'agility.io' => [
-                'name' => 'Agility IO',
-            ],
             'toku' => [
                 'name' => 'Toku',
             ],
