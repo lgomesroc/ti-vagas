@@ -43,6 +43,12 @@ IMPORTANTE:
 - Housecall Pro — Greenhouse, board slug `housecall`. Cadastrada em `config/vacancy_sources.php`.
 - LawnStarter — Workable, board slug `lawnstarter`. Cadastrada em `config/vacancy_sources.php`.
 
+## Empresas identificadas nesta continuação
+
+- SecurityScorecard — Greenhouse, board slug `securityscorecard`; cadastrado em `config/vacancy_sources.php`.
+- Pyyne — Ashby, board slug `Pyyne`; cadastrado em `config/vacancy_sources.php`.
+- TRM Labs — Ashby, board slug `trm-labs`; cadastrado em `config/vacancy_sources.php`.
+
 ## Próxima validação
 
 Para cada empresa:
