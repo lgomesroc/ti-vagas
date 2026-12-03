@@ -31,6 +31,7 @@ return [
             'coderoad' => 'CodeRoad',
             'customerio' => 'Customer.io',
             'nortal' => 'Nortal',
+            'fingerprint' => 'Fingerprint',
         ],
     ],
 
@@ -816,6 +817,18 @@ return [
             ],
             'hostinger' => [
                 'name' => 'Hostinger',
+            ],
+            'supabase' => [
+                'name' => 'Supabase',
+            ],
+            'kraken.com' => [
+                'name' => 'Kraken',
+            ],
+            'leanlayer' => [
+                'name' => 'LeanLayer',
+            ],
+            'agility.io' => [
+                'name' => 'Agility IO',
             ],
             'toku' => [
                 'name' => 'Toku',
