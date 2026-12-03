@@ -160,10 +160,6 @@ return [
                 'name' => 'Coderio',
                 'region' => 'global',
             ],
-            'massive-rocket' => [
-                'name' => 'Massive Rocket',
-                'region' => 'global',
-            ],
         ],
     ],
 
