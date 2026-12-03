@@ -21,9 +21,11 @@ IMPORTANTE:
 5. DevSavant — site corporativo localizado, mas não foi identificada uma página pública de carreiras para contratação direta.
 6. DuckDuckGo — página oficial de carreiras localizada; o quadro carrega dinamicamente e o ATS não foi identificado.
 7. Anyone AI — portal de oportunidades localizado, mas ainda falta confirmar se é o sistema oficial de candidatura da empresa ou um marketplace de projetos.
-8. Able — removida desta fila: página oficial aponta para Greenhouse, board `able`.
+8. Able — nome ambíguo; o board Greenhouse `able` não foi comprovado por uma página oficial de candidatura.
 
 ## Casos sem ATS convencional ou com candidatura direta
+
+- GigaBrands — o endereço Workable consultado responde com `not_found=true`; não cadastrar o slug `gigabrands` até confirmar o board correto.
 
 - AgilityIO — página oficial informa candidatura por e-mail (`careers@agilityio.com`); não há ATS/board para cadastrar.
 - DevSavant — até esta verificação, não foi localizada página pública de carreiras; o site apresenta serviço de alocação de profissionais para clientes, não um portal de vagas da própria empresa.
@@ -40,8 +42,6 @@ IMPORTANTE:
 - Encora — Greenhouse, board `encora10`; já cadastrado em `config/vacancy_sources.php`.
 - Atria Health and Research Institute — Workable, board `atria-health`; já cadastrado em `config/vacancy_sources.php`.
 - Maxana — Workable, board `maxana`; já cadastrado em `config/vacancy_sources.php`.
-- Able — Greenhouse, board `able`; cadastrado em `config/vacancy_sources.php`.
-- GigaBrands — Workable, board `gigabrands`; cadastrado em `config/vacancy_sources.php`.
 - Massive Rocket — Lever, board `massive-rocket`; cadastrado em `config/vacancy_sources.php`.
 
 - Solvd — Ashby, board slug `solvd`. Cadastrada em `config/vacancy_sources.php`.
