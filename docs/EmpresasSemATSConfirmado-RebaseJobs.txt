@@ -1,0 +1,53 @@
+# Empresas do levantamento Rebase Jobs sem ATS confirmado
+
+Data: 02/12/2026
+Branch: research/rebase-jobs-inhire
+
+Este arquivo registra empresas que apareceram no levantamento e para as quais ainda não foi possível confirmar, com evidência suficiente, o ATS/identificador oficial de candidatura.
+
+IMPORTANTE:
+- "Não confirmado" não significa que a empresa não tenha ATS.
+- Não cadastrar slug presumido.
+- Antes de implementar, localizar a página oficial de carreiras, seguir o link de candidatura de uma vaga atual e confirmar o domínio/board do ATS.
+- A lista é uma fila de investigação, não uma afirmação de que todas continuam no catálogo Rebase Jobs.
+- Não usar o catálogo Rebase como fonte de ingestão de vagas; pesquisar diretamente as páginas oficiais das empresas.
+
+## Pendentes de identificação/validação do ATS
+
+1. Kraken — plataforma/slug oficial ainda não confirmado nesta pesquisa.
+2. Encora — plataforma/slug oficial ainda não confirmado.
+3. SearchApi — plataforma/slug oficial ainda não confirmado.
+4. Solvd — plataforma/slug oficial ainda não confirmado.
+5. Maxana — plataforma/slug oficial ainda não confirmado.
+6. Agility IO — plataforma/slug oficial ainda não confirmado.
+7. ClickHouse — plataforma/slug oficial ainda não confirmado.
+8. LawnStarter — plataforma/slug oficial ainda não confirmado.
+9. Atria Health and Research Institute — plataforma/slug oficial ainda não confirmado.
+10. Coinbase — plataforma/slug oficial ainda não confirmado.
+11. Curotec — plataforma/slug oficial ainda não confirmado.
+12. DevSavant — plataforma/slug oficial ainda não confirmado.
+13. DuckDuckGo — plataforma/slug oficial ainda não confirmado.
+14. GigaBrands — plataforma/slug oficial ainda não confirmado.
+15. Housecall Pro — plataforma/slug oficial ainda não confirmado.
+16. Anyone AI — plataforma/slug oficial ainda não confirmado.
+17. Able — nome ambíguo; confirmar razão social/site antes de procurar ATS.
+18. Massive Rocket — ATS/slug não confirmado; inclusão anterior foi revertida.
+
+## Casos removidos ou não cadastrados por falta de confirmação
+
+- Fingerprint — resultado Greenhouse não ficou suficientemente comprovado; não cadastrado.
+- InterOp — tratada separadamente: tenant InHire confirmado como `interop` por link de carreira oficial.
+- Supabase — hipótese Ashby não confirmada; não cadastrada.
+- LeanLayer — hipótese Ashby não confirmada; não cadastrada.
+
+## Próxima validação
+
+Para cada empresa:
+1. Identificar domínio corporativo oficial.
+2. Acessar "Careers/Jobs" no domínio oficial.
+3. Abrir candidatura de vaga publicada.
+4. Registrar ATS e identificador exato, se existir.
+5. Verificar se o ATS já tem adaptador no TI Vagas.
+6. Se já houver adaptador, adicionar empresa/tenant à configuração apropriada.
+7. Se não houver, avaliar se o endpoint é público e permitido; só então propor novo adaptador.
+8. Executar teste isolado de coleta e confirmar vagas retornadas antes de declarar cobertura operacional.
