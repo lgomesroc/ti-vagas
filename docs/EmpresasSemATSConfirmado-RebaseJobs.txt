@@ -15,19 +15,18 @@ IMPORTANTE:
 ## Pendentes de identificação/validação do ATS
 
 1. Kraken — plataforma/slug oficial ainda não confirmado nesta pesquisa.
-2. Encora — plataforma/slug oficial ainda não confirmado.
-3. SearchApi — plataforma/slug oficial ainda não confirmado.
-4. Agility IO — plataforma/slug oficial ainda não confirmado.
-5. Maxana — plataforma/slug oficial ainda não confirmado.
-3. Atria Health and Research Institute — plataforma/slug oficial ainda não confirmado.
-4. Coinbase — plataforma/slug oficial ainda não confirmado.
-8.Curotec — plataforma/slug oficial ainda não confirmado.
-9.DevSavant — plataforma/slug oficial ainda não confirmado.
-10.DuckDuckGo — plataforma/slug oficial ainda não confirmado.
-11.GigaBrands — plataforma/slug oficial ainda não confirmado.
-12.Anyone AI — plataforma/slug oficial ainda não confirmado.
-13.Able — nome ambíguo; confirmar razão social/site antes de procurar ATS.
-14.Massive Rocket — ATS/slug não confirmado; inclusão anterior foi revertida.
+2. SearchApi — página oficial de carreiras localizada, mas o quadro de vagas é carregado dinamicamente e não foi possível identificar o ATS.
+3. Coinbase — portal oficial de vagas localizado; domínio/ATS de candidatura ainda não confirmado.
+4. Curotec — página oficial de candidatura/ATS ainda não confirmada.
+5. DevSavant — site corporativo localizado, mas não foi identificada uma página pública de carreiras para contratação direta.
+6. DuckDuckGo — página oficial de carreiras localizada; o quadro carrega dinamicamente e o ATS não foi identificado.
+7. Anyone AI — portal de oportunidades localizado, mas ainda falta confirmar se é o sistema oficial de candidatura da empresa ou um marketplace de projetos.
+8. Able — removida desta fila: página oficial aponta para Greenhouse, board `able`.
+
+## Casos sem ATS convencional ou com candidatura direta
+
+- AgilityIO — página oficial informa candidatura por e-mail (`careers@agilityio.com`); não há ATS/board para cadastrar.
+- DevSavant — até esta verificação, não foi localizada página pública de carreiras; o site apresenta serviço de alocação de profissionais para clientes, não um portal de vagas da própria empresa.
 
 ## Casos removidos ou não cadastrados por falta de confirmação
 
@@ -37,6 +36,13 @@ IMPORTANTE:
 - LeanLayer — hipótese Ashby não confirmada; não cadastrada.
 
 ## Empresas cujo ATS foi identificado nesta continuação
+
+- Encora — Greenhouse, board `encora10`; já cadastrado em `config/vacancy_sources.php`.
+- Atria Health and Research Institute — Workable, board `atria-health`; já cadastrado em `config/vacancy_sources.php`.
+- Maxana — Workable, board `maxana`; já cadastrado em `config/vacancy_sources.php`.
+- Able — Greenhouse, board `able`; cadastrado em `config/vacancy_sources.php`.
+- GigaBrands — Workable, board `gigabrands`; cadastrado em `config/vacancy_sources.php`.
+- Massive Rocket — Lever, board `massive-rocket`; cadastrado em `config/vacancy_sources.php`.
 
 - Solvd — Ashby, board slug `solvd`. Cadastrada em `config/vacancy_sources.php`.
 - ClickHouse — Ashby, board slug `clickhouse`. Cadastrada em `config/vacancy_sources.php`.
