@@ -824,7 +824,7 @@ return [
             'resend' => [
                 'name' => 'Resend',
             ],
-            'Solvd' => [
+            'solvd' => [
                 'name' => 'Solvd',
             ],
             'sierra-studio' => [
