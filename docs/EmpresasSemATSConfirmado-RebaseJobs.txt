@@ -15,23 +15,16 @@ IMPORTANTE:
 ## Pendentes de identificação/validação do ATS
 
 1. Kraken — plataforma/slug oficial ainda não confirmado nesta pesquisa.
-2. Encora — plataforma/slug oficial ainda não confirmado.
-3. SearchApi — plataforma/slug oficial ainda não confirmado.
-4. Solvd — plataforma/slug oficial ainda não confirmado.
-5. Maxana — plataforma/slug oficial ainda não confirmado.
-6. Agility IO — plataforma/slug oficial ainda não confirmado.
-7. ClickHouse — plataforma/slug oficial ainda não confirmado.
-8. LawnStarter — plataforma/slug oficial ainda não confirmado.
-9. Atria Health and Research Institute — plataforma/slug oficial ainda não confirmado.
-10. Coinbase — plataforma/slug oficial ainda não confirmado.
-11. Curotec — plataforma/slug oficial ainda não confirmado.
-12. DevSavant — plataforma/slug oficial ainda não confirmado.
-13. DuckDuckGo — plataforma/slug oficial ainda não confirmado.
-14. GigaBrands — plataforma/slug oficial ainda não confirmado.
-15. Housecall Pro — plataforma/slug oficial ainda não confirmado.
-16. Anyone AI — plataforma/slug oficial ainda não confirmado.
-17. Able — nome ambíguo; confirmar razão social/site antes de procurar ATS.
-18. Massive Rocket — ATS/slug não confirmado; inclusão anterior foi revertida.
+2. Maxana — plataforma/slug oficial ainda não confirmado.
+3. Atria Health and Research Institute — plataforma/slug oficial ainda não confirmado.
+4. Coinbase — plataforma/slug oficial ainda não confirmado.
+5. Curotec — plataforma/slug oficial ainda não confirmado.
+6. DevSavant — plataforma/slug oficial ainda não confirmado.
+7. DuckDuckGo — plataforma/slug oficial ainda não confirmado.
+8. GigaBrands — plataforma/slug oficial ainda não confirmado.
+9. Anyone AI — plataforma/slug oficial ainda não confirmado.
+10. Able — nome ambíguo; confirmar razão social/site antes de procurar ATS.
+11. Massive Rocket — ATS/slug não confirmado; inclusão anterior foi revertida.
 
 ## Casos removidos ou não cadastrados por falta de confirmação
 
