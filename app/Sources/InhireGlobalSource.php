@@ -29,6 +29,8 @@ class InhireGlobalSource implements VacancySource
         // Empresas adicionais com portais públicos InHire identificados.
         'livelo', 'webmotors', 'nibo', 'icatu', 'brasoftware', 'radix', 'olist',
         'skopiadigital', 'deloitte', 'venturus', 'deal',
+        // Grupo Daycoval: portal público InHire (grupodaycoval.inhire.app).
+        'grupodaycoval',
     ];
 
     private const EXCLUDED_TENANTS = [
