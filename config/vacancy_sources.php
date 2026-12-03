@@ -31,6 +31,7 @@ return [
             'coderoad' => 'CodeRoad',
             'customerio' => 'Customer.io',
             'nortal' => 'Nortal',
+            'securityscorecard' => 'SecurityScorecard',
             'housecall' => 'Housecall Pro',
         ],
     ],
@@ -829,6 +830,12 @@ return [
             ],
             'sierra-studio' => [
                 'name' => 'Sierra Studio',
+            ],
+            'pyyne' => [
+                'name' => 'Pyyne',
+            ],
+            'trm-labs' => [
+                'name' => 'TRM Labs',
             ],
             'clickhouse' => [
                 'name' => 'ClickHouse',
