@@ -34,6 +34,7 @@ return [
             'securityscorecard' => 'SecurityScorecard',
             'housecall' => 'Housecall Pro',
             'encora10' => 'Encora',
+            'able' => 'Able',
         ],
     ],
 
@@ -163,6 +164,10 @@ return [
                 'name' => 'Coderio',
                 'region' => 'global',
             ],
+            'massive-rocket' => [
+                'name' => 'Massive Rocket',
+                'region' => 'global',
+            ],
         ],
     ],
 
@@ -215,6 +220,9 @@ return [
             ],
             'maxana' => [
                 'name' => 'Maxana',
+            ],
+            'gigabrands' => [
+                'name' => 'GigaBrands',
             ],
         ],
     ],
