@@ -31,7 +31,6 @@ return [
             'coderoad' => 'CodeRoad',
             'customerio' => 'Customer.io',
             'nortal' => 'Nortal',
-            'fingerprint' => 'Fingerprint',
         ],
     ],
 
