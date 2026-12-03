@@ -31,6 +31,7 @@ return [
             'coderoad' => 'CodeRoad',
             'customerio' => 'Customer.io',
             'nortal' => 'Nortal',
+            'housecall' => 'Housecall Pro',
         ],
     ],
 
@@ -203,6 +204,9 @@ return [
             ],
             'devpro' => [
                 'name' => 'Dev.Pro',
+            ],
+            'lawnstarter' => [
+                'name' => 'LawnStarter',
             ],
         ],
     ],
@@ -819,6 +823,9 @@ return [
             ],
             'resend' => [
                 'name' => 'Resend',
+            ],
+            'Solvd' => [
+                'name' => 'Solvd',
             ],
             'sierra-studio' => [
                 'name' => 'Sierra Studio',
