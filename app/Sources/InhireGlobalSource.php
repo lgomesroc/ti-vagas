@@ -33,6 +33,8 @@ class InhireGlobalSource implements VacancySource
         'grupodaycoval',
         // CTC Tech: portal oficial de carreiras (ctctech.inhire.app).
         'ctctech',
+        // Betha Sistemas: portal oficial de vagas (betha.inhire.app).
+        'betha',
     ];
 
     private const EXCLUDED_TENANTS = [
