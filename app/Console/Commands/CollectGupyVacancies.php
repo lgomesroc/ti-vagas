@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Sources\GupyGlobalSource;
+use App\Sources\GupySource;
 use App\Services\VacancyImporter;
 use App\Services\VacancySourceFactory;
 use Illuminate\Console\Command;
@@ -31,6 +32,38 @@ class CollectGupyVacancies extends Command
                 $vacancies = iterator_to_array($vacancies, false);
             }
 
+            // Alguns portais Gupy dedicados precisam de consulta pelo próprio board.
+            // Os resultados entram na mesma identidade global para evitar duplicidade
+            // quando a busca global também retornar o mesmo anúncio.
+            $vacanciesById = [];
+            foreach ($vacancies as $vacancy) {
+                if (is_array($vacancy) && isset($vacancy['external_id'])) {
+                    $vacanciesById[(string) $vacancy['external_id']] = $vacancy;
+                }
+            }
+
+            $targetedReceived = 0;
+            foreach (config('vacancy_sources.gupy.targeted_companies', []) as $subdomain => $company) {
+                $boardSource = new GupySource(
+                    subdomain: $subdomain,
+                    companyName: $company['name'] ?? $subdomain,
+                    caBundle: config('vacancy_sources.gupy.ca_bundle'),
+                    maxJobs: (int) config('vacancy_sources.gupy.max_jobs', 200),
+                    baseUrl: $company['url'] ?? null,
+                    technologyOnly: (bool) ($company['technology_only'] ?? false),
+                );
+
+                foreach ($boardSource->fetch() as $vacancy) {
+                    if (!is_array($vacancy) || !isset($vacancy['external_id'])) {
+                        continue;
+                    }
+
+                    $vacanciesById[(string) $vacancy['external_id']] = $vacancy;
+                    $targetedReceived++;
+                }
+            }
+
+            $vacancies = array_values($vacanciesById);
             $received = count($vacancies);
             $result = $importer->importFetched($source->name(), $vacancies);
 
@@ -42,6 +75,7 @@ class CollectGupyVacancies extends Command
             );
 
             $diagnostics = $source->diagnostics();
+            $this->line("Vagas recebidas dos boards Gupy monitorados: {$targetedReceived}");
             $this->table(
                 ['Recebidas', 'Novas', 'Atualizadas', 'Ignoradas', 'Tempo (s)'],
                 [[
@@ -61,6 +95,7 @@ class CollectGupyVacancies extends Command
             Log::info('Gupy global: importação concluída.', [
                 'result' => $result,
                 'diagnostics' => $diagnostics,
+                'targeted_boards_received' => $targetedReceived,
                 'duration_seconds' => round(microtime(true) - $startedAt, 2),
             ]);
             return self::SUCCESS;
