@@ -696,6 +696,11 @@ return [
 
 
         'targeted_companies' => [
+            'wiz-co' => [
+                'name' => 'Wiz Co (Wiz Soluções)',
+                'url' => 'https://wiz.gupy.io/',
+                'technology_only' => true,
+            ],
             'daycoval-tech' => [
                 'name' => 'Daycoval Tech',
                 'url' => 'https://daycoval-tech.gupy.io/',
