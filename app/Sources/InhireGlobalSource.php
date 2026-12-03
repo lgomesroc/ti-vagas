@@ -31,6 +31,8 @@ class InhireGlobalSource implements VacancySource
         'skopiadigital', 'deloitte', 'venturus', 'deal',
         // Grupo Daycoval: portal público InHire (grupodaycoval.inhire.app).
         'grupodaycoval',
+        // CTC Tech: portal oficial de carreiras (ctctech.inhire.app).
+        'ctctech',
     ];
 
     private const EXCLUDED_TENANTS = [
