@@ -31,6 +31,7 @@ return [
             'coderoad' => 'CodeRoad',
             'customerio' => 'Customer.io',
             'nortal' => 'Nortal',
+            'fingerprint' => 'Fingerprint',
         ],
     ],
 
@@ -816,6 +817,9 @@ return [
             ],
             'hostinger' => [
                 'name' => 'Hostinger',
+            ],
+            'sierra-studio' => [
+                'name' => 'Sierra Studio',
             ],
             'toku' => [
                 'name' => 'Toku',
