@@ -696,6 +696,16 @@ return [
 
 
         'targeted_companies' => [
+            'renner' => [
+                'name' => 'Lojas Renner S.A. (Corporativo)',
+                'url' => 'https://renner.gupy.io/',
+                'technology_only' => true,
+            ],
+            'encantech' => [
+                'name' => 'Encantech (Lojas Renner S.A. - Tecnologia, Dados e Canais Digitais)',
+                'url' => 'https://encantech.gupy.io/',
+                'technology_only' => true,
+            ],
             'wiz-co' => [
                 'name' => 'Wiz Co (Wiz Soluções)',
                 'url' => 'https://wiz.gupy.io/',
