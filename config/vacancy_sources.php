@@ -34,6 +34,7 @@ return [
             'securityscorecard' => 'SecurityScorecard',
             'housecall' => 'Housecall Pro',
             'encora10' => 'Encora',
+            'coinbase' => 'Coinbase',
         ],
     ],
 
