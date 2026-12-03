@@ -34,7 +34,6 @@ return [
             'securityscorecard' => 'SecurityScorecard',
             'housecall' => 'Housecall Pro',
             'encora10' => 'Encora',
-            'able' => 'Able',
         ],
     ],
 
@@ -220,9 +219,6 @@ return [
             ],
             'maxana' => [
                 'name' => 'Maxana',
-            ],
-            'gigabrands' => [
-                'name' => 'GigaBrands',
             ],
         ],
     ],
