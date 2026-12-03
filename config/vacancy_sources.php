@@ -33,6 +33,7 @@ return [
             'nortal' => 'Nortal',
             'securityscorecard' => 'SecurityScorecard',
             'housecall' => 'Housecall Pro',
+            'encora10' => 'Encora',
         ],
     ],
 
@@ -208,6 +209,12 @@ return [
             ],
             'lawnstarter' => [
                 'name' => 'LawnStarter',
+            ],
+            'atria-health' => [
+                'name' => 'Atria Health and Research Institute',
+            ],
+            'maxana' => [
+                'name' => 'Maxana',
             ],
         ],
     ],
@@ -839,6 +846,12 @@ return [
             ],
             'clickhouse' => [
                 'name' => 'ClickHouse',
+            ],
+            'kraken.com' => [
+                'name' => 'Kraken',
+            ],
+            'SearchApi' => [
+                'name' => 'SearchApi',
             ],
             'toku' => [
                 'name' => 'Toku',
