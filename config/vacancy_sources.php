@@ -830,6 +830,9 @@ return [
             'sierra-studio' => [
                 'name' => 'Sierra Studio',
             ],
+            'clickhouse' => [
+                'name' => 'ClickHouse',
+            ],
             'toku' => [
                 'name' => 'Toku',
             ],
