@@ -831,7 +831,7 @@ return [
             'sierra-studio' => [
                 'name' => 'Sierra Studio',
             ],
-            'pyyne' => [
+            'Pyyne' => [
                 'name' => 'Pyyne',
             ],
             'trm-labs' => [
