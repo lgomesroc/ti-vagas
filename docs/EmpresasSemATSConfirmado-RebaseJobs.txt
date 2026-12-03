@@ -40,6 +40,13 @@ IMPORTANTE:
 - Supabase — hipótese Ashby não confirmada; não cadastrada.
 - LeanLayer — hipótese Ashby não confirmada; não cadastrada.
 
+## Empresas cujo ATS foi identificado nesta continuação
+
+- Solvd — Ashby, board slug `solvd`. Cadastrada em `config/vacancy_sources.php`.
+- ClickHouse — Ashby, board slug `clickhouse`. Cadastrada em `config/vacancy_sources.php`.
+- Housecall Pro — Greenhouse, board slug `housecall`. Cadastrada em `config/vacancy_sources.php`.
+- LawnStarter — Workable, board slug `lawnstarter`. Cadastrada em `config/vacancy_sources.php`.
+
 ## Próxima validação
 
 Para cada empresa:
