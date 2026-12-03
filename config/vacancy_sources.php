@@ -706,6 +706,11 @@ return [
                 'url' => 'https://daycoval-tech.gupy.io/',
                 'technology_only' => true,
             ],
+            'teltec-solutions' => [
+                'name' => 'Teltec Solutions',
+                'url' => 'https://teltecsolutions.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
         'global' => [
