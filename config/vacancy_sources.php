@@ -817,6 +817,9 @@ return [
             'hostinger' => [
                 'name' => 'Hostinger',
             ],
+            'resend' => [
+                'name' => 'Resend',
+            ],
             'sierra-studio' => [
                 'name' => 'Sierra Studio',
             ],
