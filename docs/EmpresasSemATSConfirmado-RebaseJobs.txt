@@ -14,15 +14,18 @@ IMPORTANTE:
 
 ## Pendentes de identificação/validação do ATS
 
-1. Kraken — plataforma/slug oficial ainda não confirmado nesta pesquisa.
+1. Kraken — página oficial direciona para o portal de carreiras do grupo Payward (`payward.com/careers/open-roles?brand=kraken`). O portal agrega marcas do grupo; não foi identificado um ATS convencional nem endpoint público documentado. Não cadastrar o slug Ashby `kraken.com` com base apenas em links de terceiros.
 2. SearchApi — página oficial de carreiras localizada, mas o quadro de vagas é carregado dinamicamente e não foi possível identificar o ATS.
-4. Curotec — página oficial de candidatura/ATS ainda não confirmada.
+4. Curotec — board Recruitee confirmado em `curotec.recruitee.com`; o projeto ainda não possui adaptador Recruitee. Não cadastrar como Workable/Greenhouse nem criar coleta até avaliar e implementar suporte próprio.
 5. DevSavant — site corporativo localizado, mas não foi identificada uma página pública de carreiras para contratação direta.
 6. DuckDuckGo — página oficial de carreiras localizada; o quadro carrega dinamicamente e o ATS não foi identificado.
 7. Anyone AI — classificada como plataforma de projetos/marketplace de talentos; o quadro mistura trabalhos por projeto e vagas internas. Não cadastrar como fonte convencional sem confirmar a política de elegibilidade do TI Vagas.
 8. Able — nome ambíguo; o board Greenhouse `able` não foi comprovado por uma página oficial de candidatura.
 
 ## Casos sem ATS convencional ou com candidatura direta
+
+- Kraken — a página oficial da empresa aponta para o portal central do grupo Payward, com filtro `brand=kraken`. A página pública lista vagas, mas a evidência consultada não revelou ATS convencional nem endpoint de coleta; manter fora da configuração atual.
+- Curotec — utiliza Recruitee (`curotec.recruitee.com`), com vagas públicas. Como não há adaptador Recruitee no TI Vagas, registrar como plataforma identificada, mas ainda não integrável pela configuração atual.
 
 - Anyone AI — o portal público mistura oportunidades por projeto/contrato para clientes e vagas da equipe interna. Não é possível tratar todo o catálogo como vagas diretas da empresa; manter fora do cadastro geral até definir escopo e validar os links de candidatura.
 
