@@ -51,7 +51,7 @@ class EightfoldSource implements VacancySource
                 ->get($baseUrl . '/api/pcsx/search', [
                     'domain' => $this->domain,
                     'query' => '',
-                    'location' => 'Brazil',
+                    'location' => '',
                     'start' => $start,
                     'num' => 10,
                     'sort_by' => 'timestamp',
@@ -99,6 +99,7 @@ class EightfoldSource implements VacancySource
                         ?? $position['jobDescription']
                         ?? ''
                 ));
+                $detailData = [];
 
                 if ($description === '') {
                     $detail = Http::acceptJson()
@@ -147,8 +148,16 @@ class EightfoldSource implements VacancySource
                     continue;
                 }
 
-                $workModel = $this->filter->classifyWorkModel($title, $location, $description);
-                if (!$this->filter->isEligibleForCollection($location, $title, $description, $workModel)) {
+                $workLocationOption = (string) (
+                    $position['workLocationOption']
+                        ?? $position['work_location_option']
+                        ?? $position['locationFlexibility']
+                        ?? $position['location_flexibility']
+                        ?? ''
+                );
+                $classificationText = trim($description . ' ' . $workLocationOption);
+                $workModel = $this->filter->classifyWorkModel($title, $location, $classificationText);
+                if (!$this->filter->isEligibleForCollection($location, $title, $classificationText, $workModel)) {
                     continue;
                 }
 
