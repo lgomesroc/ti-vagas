@@ -292,7 +292,7 @@ class NortJobsSource implements VacancySource
         $xpath = new \DOMXPath($dom);
         $markers = $xpath->query('//*[@data-catalog-job]');
         if (!$markers || $markers->length === 0) {
-            return [];
+            return $this->parseVagasDevCards($xpath);
         }
 
         $cards = [];
@@ -383,6 +383,136 @@ class NortJobsSource implements VacancySource
 
             $detailUrl = $this->absoluteUrl($detailPath, $this->catalogUrl);
             if ($detailUrl === null) {
+                continue;
+            }
+
+            $cards[$externalId] = [
+                'external_id' => $externalId,
+                'company' => $company,
+                'title' => $title,
+                'published_at' => $publishedAt,
+                'location' => $location,
+                'work_model' => $workModel,
+                'detail_url' => $detailUrl,
+            ];
+        }
+
+        return array_values($cards);
+    }
+
+    /**
+     * Parser de fallback para o catálogo Vagas Dev. Os cards públicos usam
+     * links /vaga/{slug}; o agrupamento é recuperado pela árvore DOM, sem
+     * depender dos atributos internos da NortJobs.
+     */
+    private function parseVagasDevCards(\\DOMXPath $xpath): array
+    {
+        $anchors = $xpath->query('//a[@href]');
+        if (!$anchors) {
+            return [];
+        }
+
+        $cards = [];
+        foreach ($anchors as $anchor) {
+            if (!$anchor instanceof \\DOMElement) {
+                continue;
+            }
+
+            $href = $anchor->getAttribute('href');
+            if (!preg_match('~/(?:vaga|job)/[^/?#]+~i', $href)) {
+                continue;
+            }
+
+            $title = $this->cleanText($anchor->textContent);
+            if ($title === '' || mb_strlen($title) < 4) {
+                continue;
+            }
+
+            $container = $anchor;
+            $containerText = $title;
+            for ($level = 0; $level < 7 && $container->parentNode instanceof \\DOMElement; $level++) {
+                $container = $container->parentNode;
+                $candidateText = $this->cleanText($container->textContent);
+                if (
+                    preg_match('/\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu', $candidateText)
+                    && mb_strlen($candidateText) < 1800
+                ) {
+                    $containerText = $candidateText;
+                    break;
+                }
+            }
+
+            if (!preg_match('/(\\d{1,2}) de (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de (\\d{4})/iu', $containerText, $dateMatch)) {
+                continue;
+            }
+
+            $month = [
+                'jan' => 1, 'fev' => 2, 'mar' => 3, 'abr' => 4,
+                'mai' => 5, 'jun' => 6, 'jul' => 7, 'ago' => 8,
+                'set' => 9, 'out' => 10, 'nov' => 11, 'dez' => 12,
+            ][mb_strtolower($dateMatch[2])] ?? null;
+            if ($month === null) {
+                continue;
+            }
+
+            try {
+                $publishedAt = CarbonImmutable::create(
+                    (int) $dateMatch[3],
+                    $month,
+                    (int) $dateMatch[1],
+                    12,
+                    0,
+                    0
+                )->toIso8601String();
+            } catch (Throwable) {
+                continue;
+            }
+
+            $lines = array_values(array_filter(
+                array_map('trim', preg_split('/\\s{2,}|\\n/u', $containerText) ?: []),
+                static fn ($line) => $line !== ''
+            ));
+            $company = '';
+            foreach ($lines as $line) {
+                if (
+                    $line !== $title
+                    && !preg_match('/^\\d{1,2} de /iu', $line)
+                    && !preg_match('/^(remoto|h[ií]brido|presencial|ver vaga)$/iu', $line)
+                    && !preg_match('/,\\s*(?:brasil|brazil)$/iu', $line)
+                ) {
+                    $company = $line;
+                    break;
+                }
+            }
+
+            if ($company === '') {
+                // O card pode ter textos concatenados pelo DOM. Não inventa
+                // empresa: sem identificação, o registro não é importado.
+                continue;
+            }
+
+            $location = null;
+            if (preg_match('/([^|]{2,100},\\s*[^|]{2,100},\\s*(?:Brasil|Brazil))/iu', $containerText, $locationMatch)) {
+                $location = trim($locationMatch[1]);
+            }
+
+            $workModel = null;
+            if (preg_match('/\\b(remoto|h[ií]brido|presencial)\\b/iu', $containerText, $modelMatch)) {
+                $workModel = match (mb_strtolower($modelMatch[1])) {
+                    'remoto' => 'Remoto',
+                    'híbrido', 'hibrido' => 'Híbrido',
+                    'presencial' => 'Presencial',
+                };
+            }
+
+            $detailUrl = $this->absoluteUrl($href, $this->catalogUrl);
+            if ($detailUrl === null) {
+                continue;
+            }
+
+            $path = (string) parse_url($detailUrl, PHP_URL_PATH);
+            $externalId = basename($path);
+            if ($externalId === '' || isset($cards[$externalId])) {
                 continue;
             }
 
