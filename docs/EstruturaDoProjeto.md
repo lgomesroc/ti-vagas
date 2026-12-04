@@ -273,6 +273,9 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   ├── manifest.webmanifest
 │   ├── offline.html
 │   ├── robots.txt
+│   ├── screenshots/
+│   │   ├── celular.png
+│   │   └── computador.png
 │   └── sw.js
 ├── resources/
 │   ├── css/

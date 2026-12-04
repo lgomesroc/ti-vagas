@@ -46,6 +46,22 @@
             "purpose": "any"
         }
     ],
+    "screenshots": [
+        {
+            "src": "/screenshots/celular.png",
+            "sizes": "780x1688",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "TI Vagas no celular"
+        },
+        {
+            "src": "/screenshots/computador.png",
+            "sizes": "1280x800",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "TI Vagas no computador"
+        }
+    ],
     "shortcuts": [
         {
             "name": "Encontrar oportunidades",

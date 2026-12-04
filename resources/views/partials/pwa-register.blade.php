@@ -5,9 +5,8 @@
     - `updateViaCache: 'none'` faz o navegador buscar o sw.js sempre na rede,
       ignorando o cache HTTP, para detectar novas versões sem atraso.
     - O botão fica oculto e só aparece quando o navegador dispara
-      `beforeinstallprompt` (Chrome, Edge, Android). Em navegadores sem esse
-      evento (Safari/iOS), a instalação é feita pelo menu "Adicionar à Tela de
-      Início" e o botão nunca aparece.
+      `beforeinstallprompt` (Chrome, Edge, Android) ou em iPhone/iPad ainda sem
+      o app instalado, onde mostra como usar "Adicionar à Tela de Início".
     Detalhes em docs/AplicativoPWA.md.
 --}}
 <script>
@@ -36,6 +35,17 @@
             return;
         }
 
+        // iPhone/iPad não disparam beforeinstallprompt: o botão mostra o passo
+        // a passo. iPadOS se identifica como Mac, mas tem tela de toque.
+        var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
+            || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        var isInstalled = navigator.standalone === true
+            || window.matchMedia('(display-mode: standalone)').matches;
+
+        if (isIos && !isInstalled) {
+            button.hidden = false;
+        }
+
         window.addEventListener('beforeinstallprompt', function (event) {
             event.preventDefault();
             deferredPrompt = event;
@@ -44,6 +54,10 @@
 
         button.addEventListener('click', function () {
             if (!deferredPrompt) {
+                if (isIos) {
+                    window.alert('Para instalar no iPhone ou iPad: toque em Compartilhar e depois em "Adicionar à Tela de Início".');
+                }
+
                 return;
             }
 

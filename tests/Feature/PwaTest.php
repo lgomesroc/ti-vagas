@@ -66,6 +66,33 @@ class PwaTest extends TestCase
         }
     }
 
+    public function test_manifest_screenshots_exist_with_the_declared_dimensions(): void
+    {
+        $screenshots = $this->manifest()['screenshots'];
+
+        $this->assertEqualsCanonicalizing(['narrow', 'wide'], array_column($screenshots, 'form_factor'));
+
+        foreach ($screenshots as $screenshot) {
+            $info = getimagesize(public_path(ltrim($screenshot['src'], '/')));
+
+            $this->assertNotFalse($info, $screenshot['src']);
+            $this->assertSame($screenshot['sizes'], $info[0] . 'x' . $info[1]);
+        }
+    }
+
+    public function test_favicon_ico_is_not_empty(): void
+    {
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
+    }
+
+    public function test_docker_apache_does_not_hide_the_icons_folder(): void
+    {
+        $this->assertStringContainsString(
+            "sed -i '/^Alias \\/icons\\//d' /etc/apache2/mods-available/alias.conf",
+            (string) file_get_contents(base_path('Dockerfile'))
+        );
+    }
+
     public function test_png_icons_have_the_declared_dimensions(): void
     {
         foreach (self::ICONS as $file => $size) {
