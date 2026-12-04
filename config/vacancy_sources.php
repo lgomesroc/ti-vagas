@@ -725,6 +725,10 @@ return [
                 'url' => 'https://teltecsolutions.gupy.io/',
                 'technology_only' => true,
             ],
+            'qualitydigital' => [
+                'name' => 'Quality Digital',
+                'url' => 'https://qualitydigital.gupy.io/',
+            ],
         ],
 
         'global' => [
