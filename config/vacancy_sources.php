@@ -109,6 +109,14 @@ return [
                 'name' => 'Capital Group',
             ],
 
+            'mars' => [
+                'host' => 'mars.wd3.myworkdayjobs.com',
+                'tenant' => 'mars',
+                'site' => 'External',
+                'locale' => 'pt-BR',
+                'name' => 'Mars',
+            ],
+
 
         ],
     ],
