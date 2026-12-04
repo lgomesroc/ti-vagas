@@ -8,6 +8,7 @@ use App\Sources\CompleoSource;
 use App\Sources\CwiSource;
 use App\Sources\BradescoCsodSource;
 use App\Sources\DerevoSource;
+use App\Sources\DigitroSource;
 use App\Sources\GeekHunterSource;
 use App\Sources\GreenhouseSource;
 use App\Sources\GoogleCareersSource;
@@ -64,6 +65,15 @@ class VacancySourceFactory
     public function all(): array
     {
         $sources = [];
+
+        $digitro = config('vacancy_sources.digitro', []);
+        $digitroSource = new DigitroSource(
+            listingUrl: $digitro['listing_url'] ?? 'https://digitro.com/trabalhe-conosco/',
+            caBundle: $digitro['ca_bundle'] ?? null,
+            maxJobs: (int) ($digitro['max_jobs'] ?? 100),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$digitroSource->name()] = $digitroSource;
 
         $googleCareers = config('vacancy_sources.google_careers', []);
         $googleSource = new GoogleCareersSource(
