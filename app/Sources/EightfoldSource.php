@@ -270,11 +270,11 @@ class EightfoldSource implements VacancySource
         // Portuguese-language evidence instead of accepting English/global copy.
         $text = mb_strtolower(strip_tags($description), 'UTF-8');
         $markers = [
-            ' de ', ' da ', ' do ', ' das ', ' dos ', ' para ', ' com ',
-            ' que ', ' uma ', ' um ', ' você ', ' suas ', ' seus ',
-            ' experiência ', ' conhecimento ', ' responsável ', ' trabalhar ',
-            ' desenvolvimento ', ' requisitos ', ' desejável ', ' habilidades ',
-            ' buscamos ', ' oferecemos ', ' atividades ', ' será ',
+            ' você ', ' experiência ', ' conhecimento ', ' responsável ',
+            ' desenvolvimento ', ' desenvolvedor ', ' desenvolvedora ',
+            ' requisitos ', ' desejável ', ' habilidades ', ' buscamos ',
+            ' oferecemos ', ' atividades ', ' será ', ' benefícios ',
+            ' oportunidade ', ' trabalhar ', ' atuará ', ' profissional ',
         ];
 
         $matches = 0;
