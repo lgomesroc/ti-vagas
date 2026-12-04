@@ -62,7 +62,10 @@ RUN printf '%s\n' \
     '</VirtualHost>' \
     > /etc/apache2/sites-available/000-default.conf \
     && sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
-    && a2enmod rewrite headers
+    && a2enmod rewrite headers \
+    # O Apache do Debian reserva /icons/ para os ícones dele (alias.conf), o que
+    # escondia public/icons e respondia 404 aos ícones do PWA.
+    && sed -i '/^Alias \/icons\//d' /etc/apache2/mods-available/alias.conf
 
 COPY . .
 

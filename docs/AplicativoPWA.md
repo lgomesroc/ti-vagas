@@ -148,7 +148,7 @@ Como o `.button` do layout define `display: inline-block`, a regra `.pwa-install
 |---|---|
 | Android (Chrome) | Botão "Instalar app" no cabeçalho, ou menu ⋮ → "Instalar app" / "Adicionar à tela inicial". |
 | Computador (Chrome/Edge) | Botão "Instalar app" no cabeçalho, ou ícone de instalação na barra de endereços. |
-| iPhone/iPad (Safari) | Botão Compartilhar → "Adicionar à Tela de Início". O Safari não dispara `beforeinstallprompt`, por isso o botão do cabeçalho não aparece. |
+| iPhone/iPad (Safari) | Botão Compartilhar → "Adicionar à Tela de Início". O botão "Instalar app" do cabeçalho mostra essa instrução. |
 
 Para desinstalar, remova o aplicativo como qualquer outro do sistema. Os dados da sessão seguem as mesmas regras dos cookies do navegador.
 
@@ -191,9 +191,15 @@ Os arquivos do PWA ficam em `public/` e são entregues diretamente pelo Apache (
 - `manifest.webmanifest` com cache de 1 hora;
 - `offline.html` com `Cache-Control: no-cache`.
 
-As diretivas estão dentro de `<IfModule mod_mime.c>` e `<IfModule mod_headers.c>`. O `Dockerfile` já habilita `mod_headers` (`a2enmod rewrite headers`) e usa `AllowOverride All`, portanto nenhuma alteração no `Dockerfile` foi necessária.
+As diretivas estão dentro de `<IfModule mod_mime.c>` e `<IfModule mod_headers.c>`. O `Dockerfile` já habilita `mod_headers` (`a2enmod rewrite headers`) e usa `AllowOverride All`, portanto as diretivas funcionam sem configuração adicional.
 
 O PWA exige HTTPS em produção, o que já é garantido pelo middleware `ForceHttps` e pela hospedagem.
+
+### Pasta `/icons/` no Apache
+
+A configuração padrão do Apache no Debian (`alias.conf`) aponta `/icons/` para os ícones do próprio servidor, o que fazia `public/icons/*` responder 404. Sem os ícones, o pré-cache falha, o service worker não é instalado e o app não pode ser instalado corretamente. O `Dockerfile` remove esse alias.
+
+As imagens de `public/screenshots/` aparecem no diálogo de instalação (campo `screenshots` do manifesto). Atualize-as quando o visual mudar.
 
 ## 8. Privacidade e consentimento
 
@@ -252,7 +258,7 @@ A versão inicial do `sw.js` falha em 8 dessas verificações (respostas 206 gra
 
 - Não há notificações *push* nem sincronização em segundo plano.
 - As vagas não ficam disponíveis offline (decisão intencional, ver seção 5).
-- A disponibilidade do botão de instalação depende do navegador; no Safari, a instalação é feita pelo menu Compartilhar.
+- A disponibilidade do botão de instalação depende do navegador; no iPhone/iPad ele apenas orienta o uso do menu Compartilhar.
 - Navegadores sem suporte a service worker continuam usando o portal normalmente, sem os recursos do PWA.
 
 ## Documentação relacionada
