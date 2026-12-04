@@ -1452,7 +1452,7 @@ return [
 
             'dxc-technology' => [
                 'name' => 'DXC Technology',
-                'url' => 'https://careers.dxc.com/job-search-results/',
+                'url' => 'https://careers.dxc.com/',
             ],
 
             // Agregador de vagas: consulta limitada à categoria Informática / TI.
