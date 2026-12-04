@@ -132,6 +132,17 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('Remoto', $vacancies[0]['work_model']);
     }
 
+    public function test_mars_is_registered_with_its_workday_external_site(): void
+    {
+        $mars = config('vacancy_sources.workday.companies.mars');
+
+        $this->assertSame('mars.wd3.myworkdayjobs.com', $mars['host']);
+        $this->assertSame('mars', $mars['tenant']);
+        $this->assertSame('External', $mars['site']);
+        $this->assertSame('pt-BR', $mars['locale']);
+        $this->assertSame('Mars', $mars['name']);
+    }
+
     public function test_avanade_is_registered_with_its_verified_workday_site(): void
     {
         $avanade = config('vacancy_sources.workday.companies.avanade');
