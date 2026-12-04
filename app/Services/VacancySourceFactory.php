@@ -10,6 +10,7 @@ use App\Sources\BradescoCsodSource;
 use App\Sources\DerevoSource;
 use App\Sources\GeekHunterSource;
 use App\Sources\GreenhouseSource;
+use App\Sources\GoogleCareersSource;
 use App\Sources\GupyGlobalSource;
 use App\Sources\InhireGlobalSource;
 use App\Sources\IbmSource;
@@ -63,6 +64,16 @@ class VacancySourceFactory
     public function all(): array
     {
         $sources = [];
+
+        $googleCareers = config('vacancy_sources.google_careers', []);
+        $googleSource = new GoogleCareersSource(
+            baseUrl: $googleCareers['base_url'] ?? 'https://www.google.com/about/careers/applications/jobs/results',
+            caBundle: $googleCareers['ca_bundle'] ?? null,
+            maxPages: (int) ($googleCareers['max_pages'] ?? 5),
+            maxJobs: (int) ($googleCareers['max_jobs'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$googleSource->name()] = $googleSource;
 
         $bradescoCsod = config('vacancy_sources.bradesco_csod', []);
 
