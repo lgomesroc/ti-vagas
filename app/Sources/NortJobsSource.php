@@ -406,7 +406,7 @@ class NortJobsSource implements VacancySource
      * links /vaga/{slug}; o agrupamento é recuperado pela árvore DOM, sem
      * depender dos atributos internos da NortJobs.
      */
-    private function parseVagasDevCards(\\DOMXPath $xpath): array
+    private function parseVagasDevCards(\DOMXPath $xpath): array
     {
         $anchors = $xpath->query('//a[@href]');
         if (!$anchors) {
@@ -415,7 +415,7 @@ class NortJobsSource implements VacancySource
 
         $cards = [];
         foreach ($anchors as $anchor) {
-            if (!$anchor instanceof \\DOMElement) {
+            if (!$anchor instanceof \DOMElement) {
                 continue;
             }
 
@@ -431,7 +431,7 @@ class NortJobsSource implements VacancySource
 
             $container = $anchor;
             $containerText = $title;
-            for ($level = 0; $level < 7 && $container->parentNode instanceof \\DOMElement; $level++) {
+            for ($level = 0; $level < 7 && $container->parentNode instanceof \DOMElement; $level++) {
                 $container = $container->parentNode;
                 $candidateText = $this->cleanText($container->textContent);
                 if (
@@ -701,7 +701,7 @@ class NortJobsSource implements VacancySource
         }
 
         $basePath = (string) parse_url($baseUrl, PHP_URL_PATH);
-        $directory = rtrim(str_replace('\\\\', '/', dirname($basePath)), '/');
+        $directory = rtrim(dirname($basePath), '/');
         $path = ($directory === '' || $directory === '.') ? '/' . $href : $directory . '/' . $href;
 
         return $scheme . '://' . $host . '/' . ltrim($path, '/');
