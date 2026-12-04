@@ -1435,6 +1435,12 @@ return [
         ],
     ],
 
+    'digitro' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 100,
+        'listing_url' => 'https://digitro.com/trabalhe-conosco/',
+    ],
+
     'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
