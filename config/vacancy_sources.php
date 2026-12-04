@@ -705,6 +705,21 @@ return [
 
 
         'targeted_companies' => [
+            'gruporezende' => [
+                'name' => 'Grupo Rezende',
+                'url' => 'https://gruporezende.gupy.io/',
+                'technology_only' => true,
+            ],
+            'softexpert' => [
+                'name' => 'SoftExpert',
+                'url' => 'https://softexpert.gupy.io/',
+                'technology_only' => true,
+            ],
+            'viasoft' => [
+                'name' => 'VIASOFT',
+                'url' => 'https://viasoft.gupy.io/',
+                'technology_only' => true,
+            ],
             'fcamara' => [
                 'name' => 'FCamara',
                 'url' => 'https://fcamara.gupy.io/',
