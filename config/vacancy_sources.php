@@ -1445,6 +1445,11 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'extreme-digital-solutions' => [
+                'name' => 'Extreme Digital Solutions (EDS)',
+                'url' => 'https://www2.extremedigital.com.br/carreiras/',
+            ],
+
             // Agregador de vagas: consulta limitada à categoria Informática / TI.
             'jobbol' => [
                 'name' => 'Jobbol (agregador de vagas de TI)',
