@@ -117,9 +117,10 @@ class NortJobsSource implements VacancySource
                     continue;
                 }
 
-                // O catálogo pode misturar países. A coleta do TI Vagas é Brasil-only.
+                // Preserva o comportamento da NortJobs: quando a localização é
+                // informada, exige Brasil; local remoto sem cidade pode continuar.
                 $location = trim((string) ($card['location'] ?? ''));
-                if ($location === '' || !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
+                if ($location !== '' && !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
                     $this->stats['Descartadas fora do Brasil']++;
                     $this->delay();
                     continue;
