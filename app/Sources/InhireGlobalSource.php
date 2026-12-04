@@ -35,6 +35,8 @@ class InhireGlobalSource implements VacancySource
         'ctctech',
         // Betha Sistemas: portal oficial de vagas (betha.inhire.app).
         'betha',
+        // Conta Azul: portal oficial de carreiras na InHire (contaazul.inhire.app).
+        'contaazul',
     ];
 
     private const EXCLUDED_TENANTS = [
