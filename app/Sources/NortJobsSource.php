@@ -48,16 +48,23 @@ class NortJobsSource implements VacancySource
 
         // Reaproveita a primeira resposta: antes o catálogo era solicitado
         // duas vezes seguidas (uma na paginação e outra no processamento).
-        $catalogHtml = $this->get($this->catalogUrl);
-        $pages = $this->catalogPages($catalogHtml);
+        $pages = [$this->catalogUrl];
+        $visitedPages = [];
         $jobs = [];
         $seen = [];
 
-        foreach ($pages as $pageUrl) {
+        // Descobre a próxima página a partir de cada página visitada. O Vagas Dev
+        // expõe uma sequência de paginação; não necessariamente todos os links
+        // (1, 2, 3...) na primeira resposta.
+        for ($pageIndex = 0; $pageIndex < count($pages) && $pageIndex < max(1, $this->maxPages); $pageIndex++) {
+            $pageUrl = $pages[$pageIndex];
+            if (isset($visitedPages[$pageUrl])) {
+                continue;
+            }
+            $visitedPages[$pageUrl] = true;
+
             try {
-                $html = $pageUrl === $this->catalogUrl
-                    ? $catalogHtml
-                    : $this->get($pageUrl);
+                $html = $this->get($pageUrl);
             } catch (Throwable $exception) {
                 $this->stats['Falhas']++;
                 Log::warning('NortJobs: falha ao consultar catálogo.', [
@@ -69,6 +76,12 @@ class NortJobsSource implements VacancySource
             }
 
             $this->stats['Páginas consultadas']++;
+
+            foreach ($this->catalogPages($html, $pageUrl) as $nextPage) {
+                if (!isset($visitedPages[$nextPage]) && !in_array($nextPage, $pages, true)) {
+                    $pages[] = $nextPage;
+                }
+            }
 
             foreach ($this->parseCards($html) as $card) {
                 $this->stats['Cartões encontrados']++;
@@ -104,8 +117,8 @@ class NortJobsSource implements VacancySource
                     continue;
                 }
 
-                // O catálogo geral também pode listar oportunidades de outros países.
-                // Para o TI Vagas, só aceitamos localizações explicitamente brasileiras.
+                // Preserva o comportamento da NortJobs: quando a localização é
+                // informada, exige Brasil; local remoto sem cidade pode continuar.
                 $location = trim((string) ($card['location'] ?? ''));
                 if ($location !== '' && !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
                     $this->stats['Descartadas fora do Brasil']++;
@@ -121,9 +134,6 @@ class NortJobsSource implements VacancySource
                     'work_model' => $card['work_model'],
                     'employment_type' => $detail['employment_type'],
                     'salary' => $detail['salary'],
-                    // A página de detalhe da Nort conduz ao destino original
-                    // pelo botão de candidatura quando o destino não é exposto
-                    // como href no HTML inicial.
                     'application_url' => $detail['application_url'] ?? $card['detail_url'],
                     'external_id' => $card['external_id'],
                     'original_published_at' => $card['published_at'],
@@ -139,30 +149,39 @@ class NortJobsSource implements VacancySource
         return array_values($jobs);
     }
 
-    private function catalogPages(string $html): array
+    private function catalogPages(string $html, ?string $currentUrl = null): array
     {
-        $urls = [$this->catalogUrl];
+        $currentUrl ??= $this->catalogUrl;
+        $urls = [];
 
-        // Segue somente links de paginação publicados pelo próprio catálogo.
-        if (preg_match_all('~<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>~is', $html, $matches, PREG_SET_ORDER)) {
+        // Segue apenas links de paginação do próprio domínio do catálogo.
+        if (preg_match_all("~<a\\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>~is", $html, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 $label = trim(strip_tags($match[2]));
-                if (!preg_match('/^(próxima|next|›|»|\d+)$/iu', $label)) {
+                $href = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                if (!preg_match('/^(próxima|next|›|»|\\d+)$/iu', $label)) {
                     continue;
                 }
 
-                $url = $this->absoluteUrl(html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'), $this->catalogUrl);
-                if ($url !== null && !in_array($url, $urls, true)) {
-                    $urls[] = $url;
+                $url = $this->absoluteUrl($href, $currentUrl);
+                if ($url === null) {
+                    continue;
                 }
 
-                if (count($urls) >= max(1, $this->maxPages)) {
-                    break;
+                $baseHost = strtolower((string) parse_url($this->catalogUrl, PHP_URL_HOST));
+                $linkHost = strtolower((string) parse_url($url, PHP_URL_HOST));
+                if ($baseHost === '' || $linkHost !== $baseHost || $url === $currentUrl) {
+                    continue;
+                }
+
+                if (!in_array($url, $urls, true)) {
+                    $urls[] = $url;
                 }
             }
         }
 
-        return array_slice($urls, 0, max(1, $this->maxPages));
+        return $urls;
     }
 
     private function parseCards(string $html): array
@@ -274,7 +293,7 @@ class NortJobsSource implements VacancySource
         $xpath = new \DOMXPath($dom);
         $markers = $xpath->query('//*[@data-catalog-job]');
         if (!$markers || $markers->length === 0) {
-            return [];
+            return $this->parseVagasDevCards($xpath);
         }
 
         $cards = [];
@@ -313,7 +332,11 @@ class NortJobsSource implements VacancySource
                 if ($anchors) {
                     foreach ($anchors as $anchor) {
                         $href = $anchor->getAttribute('href');
-                        if (str_contains($href, '/pt-BR/vagas/')) {
+                        // NortJobs usa /pt-BR/vagas/; Vagas Dev usa /vaga/.
+                        if (
+                            str_contains($href, '/pt-BR/vagas/')
+                            || preg_match('~/(?:vaga|job)/[^/?#]+~i', $href)
+                        ) {
                             $detailPath = $href;
                             if ($title === '') {
                                 $title = $this->cleanText($anchor->textContent);
@@ -361,6 +384,146 @@ class NortJobsSource implements VacancySource
 
             $detailUrl = $this->absoluteUrl($detailPath, $this->catalogUrl);
             if ($detailUrl === null) {
+                continue;
+            }
+
+            $cards[$externalId] = [
+                'external_id' => $externalId,
+                'company' => $company,
+                'title' => $title,
+                'published_at' => $publishedAt,
+                'location' => $location,
+                'work_model' => $workModel,
+                'detail_url' => $detailUrl,
+            ];
+        }
+
+        return array_values($cards);
+    }
+
+    /**
+     * Parser de fallback para o catálogo Vagas Dev. Os cards públicos usam
+     * links /vaga/{slug}; o agrupamento é recuperado pela árvore DOM, sem
+     * depender dos atributos internos da NortJobs.
+     */
+    private function parseVagasDevCards(\DOMXPath $xpath): array
+    {
+        $anchors = $xpath->query('//a[@href]');
+        if (!$anchors) {
+            return [];
+        }
+
+        $cards = [];
+        foreach ($anchors as $anchor) {
+            if (!$anchor instanceof \DOMElement) {
+                continue;
+            }
+
+            $href = $anchor->getAttribute('href');
+            if (!preg_match('~/(?:vaga|job)/[^/?#]+~i', $href)) {
+                continue;
+            }
+
+            $title = $this->cleanText($anchor->textContent);
+            if ($title === '' || mb_strlen($title) < 4) {
+                continue;
+            }
+
+            $container = $anchor;
+            $containerText = $title;
+            for ($level = 0; $level < 7 && $container->parentNode instanceof \DOMElement; $level++) {
+                $container = $container->parentNode;
+                $candidateText = $this->cleanText($container->textContent);
+                if (
+                    preg_match('/\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu', $candidateText)
+                    && mb_strlen($candidateText) < 1800
+                ) {
+                    $containerText = $candidateText;
+                    break;
+                }
+            }
+
+            if (!preg_match('/(\\d{1,2}) de (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de (\\d{4})/iu', $containerText, $dateMatch)) {
+                continue;
+            }
+
+            $month = [
+                'jan' => 1, 'fev' => 2, 'mar' => 3, 'abr' => 4,
+                'mai' => 5, 'jun' => 6, 'jul' => 7, 'ago' => 8,
+                'set' => 9, 'out' => 10, 'nov' => 11, 'dez' => 12,
+            ][mb_strtolower($dateMatch[2])] ?? null;
+            if ($month === null) {
+                continue;
+            }
+
+            try {
+                $publishedAt = CarbonImmutable::create(
+                    (int) $dateMatch[3],
+                    $month,
+                    (int) $dateMatch[1],
+                    12,
+                    0,
+                    0
+                )->toIso8601String();
+            } catch (Throwable) {
+                continue;
+            }
+
+            // Nos cards do Vagas Dev a empresa aparece antes da data.
+            // cleanText normaliza espaços, por isso não se deve tentar dividir
+            // o texto por quebras de linha depois da normalização.
+            $company = '';
+            if (preg_match(
+                '/^(.+?)\\s+\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu',
+                $containerText,
+                $companyMatch
+            )) {
+                $company = $this->cleanText($companyMatch[1]);
+            }
+
+            // Fallback se o HTML apresentar a data antes do nome da empresa.
+            if ($company === '') {
+                $withoutTitle = trim(str_replace($title, '', $containerText));
+                $withoutDate = preg_replace(
+                    '/\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu',
+                    '',
+                    $withoutTitle
+                ) ?? '';
+                $company = trim(preg_replace(
+                    '/\\b(remoto|h[ií]brido|presencial|ver vaga)\\b|[^,]+,\\s*[^,]+,\\s*(?:Brasil|Brazil)/iu',
+                    '',
+                    $withoutDate
+                ) ?? '');
+            }
+
+            if ($company === '') {
+                // O card pode ter textos concatenados pelo DOM. Não inventa
+                // empresa: sem identificação, o registro não é importado.
+                continue;
+            }
+
+            $location = null;
+            if (preg_match('/([^|]{2,100},\\s*[^|]{2,100},\\s*(?:Brasil|Brazil))/iu', $containerText, $locationMatch)) {
+                $location = trim($locationMatch[1]);
+            }
+
+            $workModel = null;
+            if (preg_match('/\\b(remoto|h[ií]brido|presencial)\\b/iu', $containerText, $modelMatch)) {
+                $workModel = match (mb_strtolower($modelMatch[1])) {
+                    'remoto' => 'Remoto',
+                    'híbrido', 'hibrido' => 'Híbrido',
+                    'presencial' => 'Presencial',
+                };
+            }
+
+            $detailUrl = $this->absoluteUrl($href, $this->catalogUrl);
+            if ($detailUrl === null) {
+                continue;
+            }
+
+            $path = (string) parse_url($detailUrl, PHP_URL_PATH);
+            $externalId = basename($path);
+            if ($externalId === '' || isset($cards[$externalId])) {
                 continue;
             }
 
@@ -431,10 +594,27 @@ class NortJobsSource implements VacancySource
         $structured = str_replace('\\"', '"', $html);
         $isTech = preg_match('~"isTech":true~', $structured) === 1;
         $seniority = null;
-        if (preg_match('~"attributes":\{.{0,1200}?"seniority":"([^"]+)"~s', $structured, $seniorityMatch)) {
+        if (preg_match('~"attributes":\\{.{0,1200}?"seniority":"([^"]+)"~s', $structured, $seniorityMatch)) {
             $seniority = strtolower($seniorityMatch[1]);
         } elseif (preg_match('~"seniority":"(entry|junior|intern|mid|senior|lead|executive)"~', $structured, $seniorityMatch)) {
             $seniority = strtolower($seniorityMatch[1]);
+        }
+
+        // O Vagas Dev pode expor os campos em metadados JSON-LD ou em
+        // conteúdo serializado do Next.js. Se os campos estruturados faltarem,
+        // classifica pelo título/descrição e exige termos inequívocos.
+        $classificationText = mb_strtolower($card['title'] . ' ' . $description);
+        if (!$isTech) {
+            $isTech = preg_match(
+                '/\\b(software|desenvolvimento|desenvolvedor|desenvolvedora|developer|programador|programadora|programming|backend|back-end|frontend|front-end|full.?stack|php|laravel|\\.net|c#|java|javascript|typescript|python|golang|devops|cloud|infraestrutura|suporte tecnico|seguranca da informacao|qa engineer|quality assurance)\\b/u',
+                $classificationText
+            ) === 1;
+        }
+        if ($seniority === null && preg_match(
+            '/\\b(junior|j[uú]nior|jr\\.?|entry[- ]level|entry level|early career)\\b/u',
+            mb_strtolower($card['title'])
+        )) {
+            $seniority = 'junior';
         }
 
         return [
@@ -513,21 +693,35 @@ class NortJobsSource implements VacancySource
 
     private function absoluteUrl(string $href, string $baseUrl): ?string
     {
-        $href = trim($href);
+        $href = trim(html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         if ($href === '' || str_starts_with($href, 'javascript:') || str_starts_with($href, '#')) {
             return null;
         }
+
         if (str_starts_with($href, '//')) {
             return 'https:' . $href;
         }
-        if (str_starts_with($href, '/')) {
-            return 'https://nortjobs.com' . $href;
-        }
+
         if (filter_var($href, FILTER_VALIDATE_URL)) {
-            return $href;
+            $scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
+            return in_array($scheme, ['http', 'https'], true) ? $href : null;
         }
 
-        return null;
+        $scheme = parse_url($baseUrl, PHP_URL_SCHEME) ?: 'https';
+        $host = parse_url($baseUrl, PHP_URL_HOST);
+        if (!is_string($host) || $host === '') {
+            return null;
+        }
+
+        if (str_starts_with($href, '/')) {
+            return $scheme . '://' . $host . $href;
+        }
+
+        $basePath = (string) parse_url($baseUrl, PHP_URL_PATH);
+        $directory = rtrim(dirname($basePath), '/');
+        $path = ($directory === '' || $directory === '.') ? '/' . $href : $directory . '/' . $href;
+
+        return $scheme . '://' . $host . '/' . ltrim($path, '/');
     }
 
     private function decodeString(string $value): string
