@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class OutboundLinkTest extends TestCase
 {
-    private const TAG = 'utm=ti-vagas.lucianorocha.dev.br';
+    private const TAG = 'utm_source=ti-vagas.lucianorocha.dev.br';
 
     protected function setUp(): void
     {
@@ -36,8 +36,8 @@ class OutboundLinkTest extends TestCase
     public function test_previous_utm_is_replaced(): void
     {
         $this->assertSame(
-            'https://example.com/?utm_source=x&' . self::TAG,
-            OutboundLink::tag('https://example.com/?utm=other&utm_source=x'),
+            'https://example.com/?utm_medium=x&' . self::TAG,
+            OutboundLink::tag('https://example.com/?utm_source=other&utm_medium=x'),
         );
     }
 

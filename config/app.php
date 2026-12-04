@@ -56,7 +56,7 @@ return [
 
     'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
 
-    // Valor do parâmetro `utm` acrescentado aos links externos. Vazio desativa.
+    // Valor do parâmetro `utm_source` acrescentado aos links externos. Vazio desativa.
     'outbound_utm' => env('OUTBOUND_UTM', 'ti-vagas.lucianorocha.dev.br'),
 
     /*

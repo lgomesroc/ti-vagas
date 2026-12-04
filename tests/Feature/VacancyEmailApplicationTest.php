@@ -85,7 +85,7 @@ class VacancyEmailApplicationTest extends TestCase
         $this->assertStringNotContainsString('mailto:', $html);
         $this->assertStringContainsString('Vaga Backend Júnior', $html);
         $this->assertStringContainsString('Ver publicação original', $html);
-        $this->assertStringContainsString('href="https://www.linkedin.com/feed/update/urn:li:activity:7530395139467337728/?utm=ti-vagas.lucianorocha.dev.br"', $html);
+        $this->assertStringContainsString('href="https://www.linkedin.com/feed/update/urn:li:activity:7530395139467337728/?utm_source=ti-vagas.lucianorocha.dev.br"', $html);
         $this->assertStringContainsString('junior@b4x.com.br', $html);
         $this->assertStringNotContainsString('Enviar currículo por e-mail', $html);
         $this->assertStringNotContainsString('Candidatar-se na empresa', $html);
