@@ -2,7 +2,7 @@
 
 return [
     'ca_bundle' => env('VACANCY_CA_BUNDLE'),
-    'max_pages' => 3,
+    'max_pages' => 5,
     'max_jobs' => 120,
     'request_delay_ms' => 150,
 
