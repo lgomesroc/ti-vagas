@@ -11,7 +11,7 @@ return [
             'url' => 'https://nortjobs.com/pt-BR/vagas?seniority=entry',
         ],
         'vagas-dev-nort' => [
-            'url' => 'https://vagasdev.com/vagas-junior?country=BR',
+            'url' => 'https://vagasdev.com/vagas-junior',
         ],
     ],
 ];
