@@ -254,6 +254,14 @@ test('1. cache de arquivos estáticos', async (t) => {
 
     await t.test('arquivo de /build/assets/ é gravado no cache de build e reaproveitado', async () => {
         const first = await pageFetch(page, '/build/assets/app-abc123.js');
+
+        // A gravação ocorre em event.waitUntil e pode terminar depois do fetch
+        // da página. Aguarda o cache antes de simular a queda da conexão.
+        await waitForCaches(
+            page,
+            (current) => current['ti-vagas-build-v1'].includes('/build/assets/app-abc123.js')
+        );
+
         state.down = true;
         const second = await pageFetch(page, '/build/assets/app-abc123.js');
         state.down = false;
