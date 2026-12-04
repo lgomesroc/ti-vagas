@@ -16,6 +16,17 @@ O middleware `CaptureUtmParameters` captura a primeira origem de campanha identi
 
 A primeira origem identificada é preservada durante a sessão; parâmetros posteriores não a substituem. O envio dos dados de atribuição ao Google Analytics depende do consentimento para cookies não essenciais.
 
+## UTM nos links de saída
+
+Links que levam para outros sites recebem `utm=ti-vagas.lucianorocha.dev.br`, para que o destino identifique que a visita veio do portal. Exemplo: `https://exemplo.com/vaga?id=10&utm=ti-vagas.lucianorocha.dev.br`.
+
+- Parâmetros e âncoras já existentes no endereço são preservados; um `utm` anterior é substituído.
+- Links internos, `mailto:`, `tel:` e âncoras não são alterados.
+- O endereço salvo no banco não muda: a marcação ocorre apenas na exibição.
+- O valor é definido por `OUTBOUND_UTM`; deixá-lo vazio desativa a marcação.
+- Ao criar um novo link externo em uma view, usar `\App\Support\OutboundLink::tag($url)`.
+- `utm` não é um parâmetro padrão do Google Analytics (que usa `utm_source`); o destino precisa lê-lo nos próprios logs ou ferramentas.
+
 ## Cuidados de implementação
 
 - Não carregar Analytics ou AdSense antes da escolha positiva de cookies não essenciais.
@@ -26,6 +37,7 @@ A primeira origem identificada é preservada durante a sessão; parâmetros post
 ## Código relacionado
 
 - Middleware: `app/Http/Middleware/CaptureUtmParameters.php`.
+- Links de saída: `app/Support/OutboundLink.php` e `config/app.php`.
 - Configuração de serviços: `config/services.php`.
 - Rotas, views e scripts de consentimento: consultar os arquivos correspondentes na árvore atual do projeto.
 

@@ -67,7 +67,7 @@
         <p class="hint">
             Esta verificação não usa a sua localização. Se você acredita que o bloqueio é um engano,
             avise o responsável pelo projeto em
-            <a href="https://github.com/lgomesroc/ti-vagas" rel="noopener noreferrer">github.com/lgomesroc/ti-vagas</a>.
+            <a href="{{ \App\Support\OutboundLink::tag('https://github.com/lgomesroc/ti-vagas') }}" rel="noopener noreferrer">github.com/lgomesroc/ti-vagas</a>.
         </p>
     </main>
 </body>
