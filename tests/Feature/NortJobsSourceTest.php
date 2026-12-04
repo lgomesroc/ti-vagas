@@ -1,10 +1,10 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use App\\Sources\\NortJobsSource;
+use App\Sources\NortJobsSource;
 use ReflectionMethod;
-use Tests\\TestCase;
+use Tests\TestCase;
 
 class NortJobsSourceTest extends TestCase
 {
