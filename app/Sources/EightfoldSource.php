@@ -135,6 +135,21 @@ class EightfoldSource implements VacancySource
                     }
                 }
 
+                if (!$this->isBrazilPosition($position, $location)) {
+                    continue;
+                }
+
+                $language = (string) (
+                    $position['language']
+                        ?? $position['locale']
+                        ?? $detailData['language']
+                        ?? $detailData['locale']
+                        ?? ''
+                );
+                if (!$this->isPortugueseContent($description, $language)) {
+                    continue;
+                }
+
                 if (!$this->isTechnologyRole($title . ' ' . $description)) {
                     continue;
                 }
@@ -202,10 +217,80 @@ class EightfoldSource implements VacancySource
         return $results;
     }
 
+    private function isBrazilPosition(array $position, string $location): bool
+    {
+        $countryCode = strtoupper(trim((string) (
+            $position['countryCode']
+                ?? $position['country_code']
+                ?? $position['country']
+                ?? ''
+        )));
+
+        if ($countryCode !== '') {
+            return in_array($countryCode, ['BR', 'BRA', 'BRAZIL', 'BRASIL'], true);
+        }
+
+        $locationData = $position['standardizedLocations']
+            ?? $position['locations']
+            ?? $position['primaryLocation']
+            ?? $position['primary_location']
+            ?? [];
+
+        if (is_array($locationData)) {
+            foreach ($locationData as $item) {
+                if (is_array($item)) {
+                    $code = strtoupper(trim((string) (
+                        $item['countryCode']
+                            ?? $item['country_code']
+                            ?? $item['country_code_iso']
+                            ?? ''
+                    )));
+                    if ($code !== '') {
+                        if (in_array($code, ['BR', 'BRA', 'BRAZIL', 'BRASIL'], true)) {
+                            return true;
+                        }
+                        continue;
+                    }
+                }
+            }
+        }
+
+        return preg_match('/\\b(brazil|brasil)\\b/i', $location) === 1;
+    }
+
+    private function isPortugueseContent(string $description, string $language): bool
+    {
+        $language = strtolower(str_replace('_', '-', trim($language)));
+
+        if ($language !== '') {
+            return str_starts_with($language, 'pt');
+        }
+
+        // Fail closed when the ATS does not declare a language: require clear
+        // Portuguese-language evidence instead of accepting English/global copy.
+        $text = mb_strtolower(strip_tags($description), 'UTF-8');
+        $markers = [
+            ' de ', ' da ', ' do ', ' das ', ' dos ', ' para ', ' com ',
+            ' que ', ' uma ', ' um ', ' você ', ' suas ', ' seus ',
+            ' experiência ', ' conhecimento ', ' responsável ', ' trabalhar ',
+            ' desenvolvimento ', ' requisitos ', ' desejável ', ' habilidades ',
+            ' buscamos ', ' oferecemos ', ' atividades ', ' será ',
+        ];
+
+        $matches = 0;
+        foreach ($markers as $marker) {
+            if (str_contains(' ' . $text . ' ', $marker)) {
+                $matches++;
+            }
+        }
+
+        return $matches >= 3;
+    }
+
     private function isTechnologyRole(string $text): bool
     {
         return preg_match(
-            '/software|developer|desenvolvedor|desenvolvedora|programmer|programador|engenharia de software|software engineer|backend|back-end|frontend|front-end|full.?stack|php|laravel|\.net|dotnet|java|python|javascript|typescript|cloud|devops|sre|infraestrutura|infrastructure|network|redes|cyber|security|seguranca da informacao|qa engineer|quality assurance|test engineer|technical support|suporte tecnico|analista de sistemas|systems analyst|technology|tecnologia/i',
+            '/software engineer|engenharia de software|desenvolvedor|desenvolvedora|programador|programadora|backend|back-end|frontend|front-end|full.?stack|php|laravel|\.net|dotnet|java|python|javascript|typescript|devops|sre|infraestrutura|infrastructure|network engineer|engenheiro de redes|redes|cybersecurity|cyber security|seguranca da informacao|qa engineer|quality assurance|test engineer|technical support|suporte tecnico|analista de sistemas|systems analyst|database administrator|administrador de banco de dados|cloud engineer|engenheiro cloud/i',
             $text
         ) === 1;
     }
