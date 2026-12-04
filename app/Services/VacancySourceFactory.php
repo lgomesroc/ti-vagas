@@ -14,6 +14,7 @@ use App\Sources\GupyGlobalSource;
 use App\Sources\InhireGlobalSource;
 use App\Sources\IbmSource;
 use App\Sources\MicrosoftSource;
+use App\Sources\EightfoldSource;
 use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
@@ -649,6 +650,23 @@ class VacancySourceFactory
             locationFilter: $this->locationFilter,
         );
         $sources[$ablerSource->name()] = $ablerSource;
+
+        $eightfold = config('vacancy_sources.eightfold', []);
+        foreach ($eightfold['companies'] ?? [] as $companyKey => $company) {
+            $source = new EightfoldSource(
+                companyKey: $companyKey,
+                tenant: $company['tenant'] ?? $companyKey,
+                domain: $company['domain'],
+                companyName: $company['name'] ?? $companyKey,
+                careerUrl: $company['career_url'] ?? null,
+                caBundle: $eightfold['ca_bundle'] ?? null,
+                maxJobs: (int) ($eightfold['max_jobs'] ?? 300),
+                initialLookbackDays: (int) ($eightfold['initial_lookback_days'] ?? 60),
+                requestDelayMs: (int) ($eightfold['request_delay_ms'] ?? 150),
+                locationFilter: $this->locationFilter,
+            );
+            $sources[$source->name()] = $source;
+        }
 
         $microsoft = config('vacancy_sources.microsoft', []);
         $microsoftSource = new MicrosoftSource(caBundle: $microsoft['ca_bundle'] ?? null, maxJobs: (int) ($microsoft['max_jobs'] ?? 300), locationFilter: $this->locationFilter);
