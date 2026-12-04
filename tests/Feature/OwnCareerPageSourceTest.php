@@ -116,7 +116,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Extreme Digital Solutions (EDS)', $eds['name']);
         $this->assertSame('https://www2.extremedigital.com.br/carreiras/', $eds['url']);
         $this->assertSame('DXC Technology', $dxc['name']);
-        $this->assertSame('https://careers.dxc.com/', $dxc['url']);
+        $this->assertSame('https://careers.dxc.com/job-search-results/?country=Brazil', $dxc['url']);
     }
 
 }
