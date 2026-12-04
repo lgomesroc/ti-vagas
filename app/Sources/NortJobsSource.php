@@ -48,16 +48,23 @@ class NortJobsSource implements VacancySource
 
         // Reaproveita a primeira resposta: antes o catálogo era solicitado
         // duas vezes seguidas (uma na paginação e outra no processamento).
-        $catalogHtml = $this->get($this->catalogUrl);
-        $pages = $this->catalogPages($catalogHtml);
+        $pages = [$this->catalogUrl];
+        $visitedPages = [];
         $jobs = [];
         $seen = [];
 
-        foreach ($pages as $pageUrl) {
+        // Descobre a próxima página a partir de cada página visitada. O Vagas Dev
+        // expõe uma sequência de paginação; não necessariamente todos os links
+        // (1, 2, 3...) na primeira resposta.
+        for ($pageIndex = 0; $pageIndex < count($pages) && $pageIndex < max(1, $this->maxPages); $pageIndex++) {
+            $pageUrl = $pages[$pageIndex];
+            if (isset($visitedPages[$pageUrl])) {
+                continue;
+            }
+            $visitedPages[$pageUrl] = true;
+
             try {
-                $html = $pageUrl === $this->catalogUrl
-                    ? $catalogHtml
-                    : $this->get($pageUrl);
+                $html = $this->get($pageUrl);
             } catch (Throwable $exception) {
                 $this->stats['Falhas']++;
                 Log::warning('NortJobs: falha ao consultar catálogo.', [
@@ -69,6 +76,12 @@ class NortJobsSource implements VacancySource
             }
 
             $this->stats['Páginas consultadas']++;
+
+            foreach ($this->catalogPages($html, $pageUrl) as $nextPage) {
+                if (!isset($visitedPages[$nextPage]) && !in_array($nextPage, $pages, true)) {
+                    $pages[] = $nextPage;
+                }
+            }
 
             foreach ($this->parseCards($html) as $card) {
                 $this->stats['Cartões encontrados']++;
@@ -104,8 +117,7 @@ class NortJobsSource implements VacancySource
                     continue;
                 }
 
-                // O catálogo pode misturar países. A coleta do TI Vagas é Brasil-only:
-                // localização vazia também é descartada por falta de comprovação geográfica.
+                // O catálogo pode misturar países. A coleta do TI Vagas é Brasil-only.
                 $location = trim((string) ($card['location'] ?? ''));
                 if ($location === '' || !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
                     $this->stats['Descartadas fora do Brasil']++;
@@ -121,9 +133,6 @@ class NortJobsSource implements VacancySource
                     'work_model' => $card['work_model'],
                     'employment_type' => $detail['employment_type'],
                     'salary' => $detail['salary'],
-                    // A página de detalhe da Nort conduz ao destino original
-                    // pelo botão de candidatura quando o destino não é exposto
-                    // como href no HTML inicial.
                     'application_url' => $detail['application_url'] ?? $card['detail_url'],
                     'external_id' => $card['external_id'],
                     'original_published_at' => $card['published_at'],
@@ -139,30 +148,39 @@ class NortJobsSource implements VacancySource
         return array_values($jobs);
     }
 
-    private function catalogPages(string $html): array
+    private function catalogPages(string $html, ?string $currentUrl = null): array
     {
-        $urls = [$this->catalogUrl];
+        $currentUrl ??= $this->catalogUrl;
+        $urls = [];
 
-        // Segue somente links de paginação publicados pelo próprio catálogo.
-        if (preg_match_all('~<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>~is', $html, $matches, PREG_SET_ORDER)) {
+        // Segue apenas links de paginação do próprio domínio do catálogo.
+        if (preg_match_all('~<a\\b[^>]*href=["\\']([^"\\']+)["\\'][^>]*>(.*?)</a>~is', $html, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 $label = trim(strip_tags($match[2]));
-                if (!preg_match('/^(próxima|next|›|»|\d+)$/iu', $label)) {
+                $href = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                if (!preg_match('/^(próxima|next|›|»|\\d+)$/iu', $label)) {
                     continue;
                 }
 
-                $url = $this->absoluteUrl(html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'), $this->catalogUrl);
-                if ($url !== null && !in_array($url, $urls, true)) {
-                    $urls[] = $url;
+                $url = $this->absoluteUrl($href, $currentUrl);
+                if ($url === null) {
+                    continue;
                 }
 
-                if (count($urls) >= max(1, $this->maxPages)) {
-                    break;
+                $baseHost = strtolower((string) parse_url($this->catalogUrl, PHP_URL_HOST));
+                $linkHost = strtolower((string) parse_url($url, PHP_URL_HOST));
+                if ($baseHost === '' || $linkHost !== $baseHost || $url === $currentUrl) {
+                    continue;
+                }
+
+                if (!in_array($url, $urls, true)) {
+                    $urls[] = $url;
                 }
             }
         }
 
-        return array_slice($urls, 0, max(1, $this->maxPages));
+        return $urls;
     }
 
     private function parseCards(string $html): array
