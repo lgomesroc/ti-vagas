@@ -155,7 +155,7 @@ class NortJobsSource implements VacancySource
         $urls = [];
 
         // Segue apenas links de paginação do próprio domínio do catálogo.
-        if (preg_match_all('~<a\\b[^>]*href=["\\']([^"\\']+)["\\'][^>]*>(.*?)</a>~is', $html, $matches, PREG_SET_ORDER)) {
+        if (preg_match_all("~<a\\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>~is", $html, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 $label = trim(strip_tags($match[2]));
                 $href = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
