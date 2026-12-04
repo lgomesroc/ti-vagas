@@ -104,10 +104,10 @@ class NortJobsSource implements VacancySource
                     continue;
                 }
 
-                // O catálogo geral também pode listar oportunidades de outros países.
-                // Para o TI Vagas, só aceitamos localizações explicitamente brasileiras.
+                // O catálogo pode misturar países. A coleta do TI Vagas é Brasil-only:
+                // localização vazia também é descartada por falta de comprovação geográfica.
                 $location = trim((string) ($card['location'] ?? ''));
-                if ($location !== '' && !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
+                if ($location === '' || !preg_match('/\\b(brasil|brazil)\\b/iu', $location)) {
                     $this->stats['Descartadas fora do Brasil']++;
                     $this->delay();
                     continue;
@@ -313,7 +313,11 @@ class NortJobsSource implements VacancySource
                 if ($anchors) {
                     foreach ($anchors as $anchor) {
                         $href = $anchor->getAttribute('href');
-                        if (str_contains($href, '/pt-BR/vagas/')) {
+                        // NortJobs usa /pt-BR/vagas/; Vagas Dev usa /vaga/.
+                        if (
+                            str_contains($href, '/pt-BR/vagas/')
+                            || preg_match('~/(?:vaga|job)/[^/?#]+~i', $href)
+                        ) {
                             $detailPath = $href;
                             if ($title === '') {
                                 $title = $this->cleanText($anchor->textContent);
@@ -513,21 +517,35 @@ class NortJobsSource implements VacancySource
 
     private function absoluteUrl(string $href, string $baseUrl): ?string
     {
-        $href = trim($href);
+        $href = trim(html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         if ($href === '' || str_starts_with($href, 'javascript:') || str_starts_with($href, '#')) {
             return null;
         }
+
         if (str_starts_with($href, '//')) {
             return 'https:' . $href;
         }
-        if (str_starts_with($href, '/')) {
-            return 'https://nortjobs.com' . $href;
-        }
+
         if (filter_var($href, FILTER_VALIDATE_URL)) {
-            return $href;
+            $scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
+            return in_array($scheme, ['http', 'https'], true) ? $href : null;
         }
 
-        return null;
+        $scheme = parse_url($baseUrl, PHP_URL_SCHEME) ?: 'https';
+        $host = parse_url($baseUrl, PHP_URL_HOST);
+        if (!is_string($host) || $host === '') {
+            return null;
+        }
+
+        if (str_starts_with($href, '/')) {
+            return $scheme . '://' . $host . $href;
+        }
+
+        $basePath = (string) parse_url($baseUrl, PHP_URL_PATH);
+        $directory = rtrim(str_replace('\\\\', '/', dirname($basePath)), '/');
+        $path = ($directory === '' || $directory === '.') ? '/' . $href : $directory . '/' . $href;
+
+        return $scheme . '://' . $host . '/' . ltrim($path, '/');
     }
 
     private function decodeString(string $value): string
