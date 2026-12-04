@@ -171,6 +171,10 @@ return [
                 'name' => 'Amanco Wavin',
                 'feed_url' => 'https://careers.wavin.com/jobs.rss',
             ],
+            'keyrus' => [
+                'name' => 'Keyrus Brazil',
+                'feed_url' => 'https://jobs.keyrus.com.br/jobs.rss',
+            ],
         ],
     ],
 
@@ -696,6 +700,11 @@ return [
 
 
         'targeted_companies' => [
+            'fcamara' => [
+                'name' => 'FCamara',
+                'url' => 'https://fcamara.gupy.io/',
+                'technology_only' => true,
+            ],
             'encantech' => [
                 'name' => 'Encantech (Lojas Renner S.A. - Tecnologia, Dados e Canais Digitais)',
                 'url' => 'https://encantech.gupy.io/',
