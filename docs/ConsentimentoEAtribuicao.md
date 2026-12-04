@@ -18,14 +18,14 @@ A primeira origem identificada é preservada durante a sessão; parâmetros post
 
 ## UTM nos links de saída
 
-Links que levam para outros sites recebem `utm=ti-vagas.lucianorocha.dev.br`, para que o destino identifique que a visita veio do portal. Exemplo: `https://exemplo.com/vaga?id=10&utm=ti-vagas.lucianorocha.dev.br`.
+Links que levam para outros sites recebem `utm_source=ti-vagas.lucianorocha.dev.br`, para que o destino identifique que a visita veio do portal. Exemplo: `https://exemplo.com/vaga?id=10&utm_source=ti-vagas.lucianorocha.dev.br`.
 
-- Parâmetros e âncoras já existentes no endereço são preservados; um `utm` anterior é substituído.
+- Parâmetros e âncoras já existentes no endereço são preservados; um `utm_source` anterior é substituído.
 - Links internos, `mailto:`, `tel:` e âncoras não são alterados.
 - O endereço salvo no banco não muda: a marcação ocorre apenas na exibição.
 - O valor é definido por `OUTBOUND_UTM`; deixá-lo vazio desativa a marcação.
 - Ao criar um novo link externo em uma view, usar `\App\Support\OutboundLink::tag($url)`.
-- `utm` não é um parâmetro padrão do Google Analytics (que usa `utm_source`); o destino precisa lê-lo nos próprios logs ou ferramentas.
+- `utm_source` é o parâmetro padrão de origem, reconhecido por ferramentas como o Google Analytics do site de destino.
 
 ## Cuidados de implementação
 

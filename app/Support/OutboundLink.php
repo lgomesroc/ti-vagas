@@ -3,12 +3,12 @@
 namespace App\Support;
 
 /**
- * Marca links que saem do portal com `utm=<domínio do TI Vagas>`, para que o
+ * Marca links que saem do portal com `utm_source=<domínio do TI Vagas>`, para que o
  * site de destino identifique de onde veio a visita.
  */
 class OutboundLink
 {
-    private const PARAMETER = 'utm';
+    private const PARAMETER = 'utm_source';
 
     public static function tag(string $url): string
     {
