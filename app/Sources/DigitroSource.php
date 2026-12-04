@@ -244,7 +244,7 @@ class DigitroSource implements VacancySource
         }
 
         $host = parse_url($href, PHP_URL_HOST);
-        return $host === 'digitro.com' && str_starts_with($href, 'https://')
+        return in_array($host, ['digitro.com', 'www.digitro.com'], true) && str_starts_with($href, 'https://')
             ? $href
             : null;
     }
