@@ -469,21 +469,31 @@ class NortJobsSource implements VacancySource
                 continue;
             }
 
-            $lines = array_values(array_filter(
-                array_map('trim', preg_split('/\\s{2,}|\\n/u', $containerText) ?: []),
-                static fn ($line) => $line !== ''
-            ));
+            // Nos cards do Vagas Dev a empresa aparece antes da data.
+            // cleanText normaliza espaços, por isso não se deve tentar dividir
+            // o texto por quebras de linha depois da normalização.
             $company = '';
-            foreach ($lines as $line) {
-                if (
-                    $line !== $title
-                    && !preg_match('/^\\d{1,2} de /iu', $line)
-                    && !preg_match('/^(remoto|h[ií]brido|presencial|ver vaga)$/iu', $line)
-                    && !preg_match('/,\\s*(?:brasil|brazil)$/iu', $line)
-                ) {
-                    $company = $line;
-                    break;
-                }
+            if (preg_match(
+                '/^(.+?)\\s+\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu',
+                $containerText,
+                $companyMatch
+            )) {
+                $company = $this->cleanText($companyMatch[1]);
+            }
+
+            // Fallback se o HTML apresentar a data antes do nome da empresa.
+            if ($company === '') {
+                $withoutTitle = trim(str_replace($title, '', $containerText));
+                $withoutDate = preg_replace(
+                    '/\\d{1,2} de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\\.? de \\d{4}/iu',
+                    '',
+                    $withoutTitle
+                ) ?? '';
+                $company = trim(preg_replace(
+                    '/\\b(remoto|h[ií]brido|presencial|ver vaga)\\b|[^,]+,\\s*[^,]+,\\s*(?:Brasil|Brazil)/iu',
+                    '',
+                    $withoutDate
+                ) ?? '');
             }
 
             if ($company === '') {
