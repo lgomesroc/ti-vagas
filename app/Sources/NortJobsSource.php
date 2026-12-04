@@ -594,10 +594,27 @@ class NortJobsSource implements VacancySource
         $structured = str_replace('\\"', '"', $html);
         $isTech = preg_match('~"isTech":true~', $structured) === 1;
         $seniority = null;
-        if (preg_match('~"attributes":\{.{0,1200}?"seniority":"([^"]+)"~s', $structured, $seniorityMatch)) {
+        if (preg_match('~"attributes":\\{.{0,1200}?"seniority":"([^"]+)"~s', $structured, $seniorityMatch)) {
             $seniority = strtolower($seniorityMatch[1]);
         } elseif (preg_match('~"seniority":"(entry|junior|intern|mid|senior|lead|executive)"~', $structured, $seniorityMatch)) {
             $seniority = strtolower($seniorityMatch[1]);
+        }
+
+        // O Vagas Dev pode expor os campos em metadados JSON-LD ou em
+        // conteúdo serializado do Next.js. Se os campos estruturados faltarem,
+        // classifica pelo título/descrição e exige termos inequívocos.
+        $classificationText = mb_strtolower($card['title'] . ' ' . $description);
+        if (!$isTech) {
+            $isTech = preg_match(
+                '/\\b(software|desenvolvimento|desenvolvedor|desenvolvedora|developer|programador|programadora|programming|backend|back-end|frontend|front-end|full.?stack|php|laravel|\\.net|c#|java|javascript|typescript|python|golang|devops|cloud|infraestrutura|suporte tecnico|seguranca da informacao|qa engineer|quality assurance)\\b/u',
+                $classificationText
+            ) === 1;
+        }
+        if ($seniority === null && preg_match(
+            '/\\b(junior|j[uú]nior|jr\\.?|entry[- ]level|entry level|early career)\\b/u',
+            mb_strtolower($card['title'])
+        )) {
+            $seniority = 'junior';
         }
 
         return [
