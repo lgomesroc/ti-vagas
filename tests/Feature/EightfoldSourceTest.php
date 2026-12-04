@@ -115,6 +115,56 @@ class EightfoldSourceTest extends TestCase
         ))->fetch());
     }
 
+    public function test_it_rejects_non_brazil_locations_even_when_the_role_is_in_portuguese(): void
+    {
+        Http::fake([
+            'mercadolibre.eightfold.ai/api/pcsx/search*' => Http::response([
+                'data' => [
+                    'count' => 1,
+                    'positions' => [[
+                        'id' => 'foreign',
+                        'name' => 'Desenvolvedor de Software',
+                        'postedTs' => now()->subDays(2)->timestamp,
+                        'standardizedLocations' => ['Montevideo, Uruguay'],
+                        'jobDescription' => 'Buscamos profissional com experiência em desenvolvimento de software. Você atuará na criação de APIs.',
+                    ]],
+                ],
+            ]),
+        ]);
+
+        $this->assertCount(0, (new EightfoldSource(
+            companyKey: 'mercadolibre',
+            tenant: 'mercadolibre',
+            domain: 'mercadolibre.com',
+            companyName: 'Mercado Livre',
+        ))->fetch());
+    }
+
+    public function test_it_rejects_english_descriptions_for_brazilian_roles_without_portuguese_language_metadata(): void
+    {
+        Http::fake([
+            'mercadolibre.eightfold.ai/api/pcsx/search*' => Http::response([
+                'data' => [
+                    'count' => 1,
+                    'positions' => [[
+                        'id' => 'english-brazil',
+                        'name' => 'Software Engineer',
+                        'postedTs' => now()->subDays(2)->timestamp,
+                        'standardizedLocations' => ['São Paulo, Brazil'],
+                        'jobDescription' => 'We are looking for an experienced software engineer to build scalable applications.',
+                    ]],
+                ],
+            ]),
+        ]);
+
+        $this->assertCount(0, (new EightfoldSource(
+            companyKey: 'mercadolibre',
+            tenant: 'mercadolibre',
+            domain: 'mercadolibre.com',
+            companyName: 'Mercado Livre',
+        ))->fetch());
+    }
+
     public function test_factory_registers_mercado_livre_eightfold_source(): void
     {
         config([
