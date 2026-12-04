@@ -2,7 +2,7 @@ name: TI Vagas - LinkedIn Recruiter Posts
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "0 2 * * 0,1,2,6"
       timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
