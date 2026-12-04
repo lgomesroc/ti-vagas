@@ -21,7 +21,7 @@ class EightfoldSourceTest extends TestCase
                         'positionUrl' => '/careers/job/45800001',
                         'postedTs' => now()->subDays(2)->timestamp,
                         'standardizedLocations' => ['São Paulo, Brazil'],
-                        'jobDescription' => '<p>Develop software services and APIs using Java.</p>',
+                        'jobDescription' => '<p>Buscamos profissional com experiência em desenvolvimento de software. Você atuará na criação de serviços e APIs usando Java.</p>',
                     ]],
                 ],
             ]),
@@ -43,7 +43,7 @@ class EightfoldSourceTest extends TestCase
             'https://mercadolibre.eightfold.ai/careers/job/45800001',
             $vacancies[0]['application_url']
         );
-        $this->assertSame('Develop software services and APIs using Java.', $vacancies[0]['description']);
+        $this->assertSame('Buscamos profissional com experiência em desenvolvimento de software. Você atuará na criação de serviços e APIs usando Java.', $vacancies[0]['description']);
         $this->assertNotNull($vacancies[0]['original_published_at']);
     }
 
@@ -64,7 +64,7 @@ class EightfoldSourceTest extends TestCase
             ]),
             'mercadolibre.eightfold.ai/api/pcsx/position_details*' => Http::response([
                 'data' => [
-                    'jobDescription' => '<p>Suporte técnico a sistemas, redes e infraestrutura.</p>',
+                    'jobDescription' => '<p>Buscamos profissional com experiência em suporte técnico a sistemas, redes e infraestrutura. Você será responsável pelo atendimento.</p>',
                 ],
             ]),
         ]);
