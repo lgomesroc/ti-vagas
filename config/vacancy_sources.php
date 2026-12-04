@@ -582,6 +582,11 @@ return [
                 'name' => 'Quality Digital',
                 'url' => 'https://qualitydigital.gupy.io/',
             ],
+            'evoluservices' => [
+                'name' => 'Evoluservices',
+                'url' => 'https://evoluservices.gupy.io/',
+                'technology_only' => true,
+            ],
 
             'eletromidia' => [
                 'name' => 'Eletromidia',
