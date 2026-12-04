@@ -108,4 +108,15 @@ class OwnCareerPageSourceTest extends TestCase
             (new TalentbrandSource('example', 'Empresa Exemplo', 'https://careers.example.com'))->name()
         );
     }
+    public function test_eds_and_dxc_official_career_pages_are_registered(): void
+    {
+        $eds = config('vacancy_sources.own_career_pages.companies.extreme-digital-solutions');
+        $dxc = config('vacancy_sources.own_career_pages.companies.dxc-technology');
+
+        $this->assertSame('Extreme Digital Solutions (EDS)', $eds['name']);
+        $this->assertSame('https://www2.extremedigital.com.br/carreiras/', $eds['url']);
+        $this->assertSame('DXC Technology', $dxc['name']);
+        $this->assertSame('https://careers.dxc.com/', $dxc['url']);
+    }
+
 }
