@@ -118,6 +118,15 @@ class GupySourceTest extends TestCase
         $this->assertSame([], collect($source->fetch())->all());
     }
 
+    public function test_montreal_is_registered_as_a_targeted_gupy_board(): void
+    {
+        $montreal = config('vacancy_sources.gupy.targeted_companies.montreal');
+
+        $this->assertSame('Montreal', $montreal['name']);
+        $this->assertSame('https://montreal.gupy.io/', $montreal['url']);
+        $this->assertArrayNotHasKey('technology_only', $montreal);
+    }
+
     public function test_skill_consultoria_is_registered_without_technology_only_restriction(): void
     {
         $skill = config('vacancy_sources.gupy.companies.skill-consultoria');

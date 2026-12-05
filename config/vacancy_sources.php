@@ -597,6 +597,10 @@ return [
                 'name' => 'Quality Digital',
                 'url' => 'https://qualitydigital.gupy.io/',
             ],
+            'montreal' => [
+                'name' => 'Montreal',
+                'url' => 'https://montreal.gupy.io/',
+            ],
             'evoluservices' => [
                 'name' => 'Evoluservices',
                 'url' => 'https://evoluservices.gupy.io/',
