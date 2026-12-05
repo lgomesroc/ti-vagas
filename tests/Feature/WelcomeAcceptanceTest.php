@@ -430,6 +430,8 @@ class WelcomeAcceptanceTest extends TestCase
     {
         config(['app.google_analytics_id' => 'G-TEST123456']);
 
+        config(['app.google_analytics_id' => 'G-TEST123456']);
+
         $response = $this->withSession([
             'terms_accepted_version' => EnsureWelcomeAccepted::TERMS_VERSION,
             'location_mode' => 'limited',
@@ -456,7 +458,9 @@ class WelcomeAcceptanceTest extends TestCase
         ])->get(route('vacancies.index'))
             ->assertOk()
             ->assertDontSee('Preferências de cookies')
-            ->assertDontSee('googletagmanager.com')
+            ->assertSee('googletagmanager.com')
+            ->assertSee("analytics_storage: 'denied'", false)
+            ->assertSee("ad_storage: 'denied'", false)
             ->assertDontSee('pagead2.googlesyndication.com');
     }
 
