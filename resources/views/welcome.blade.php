@@ -263,6 +263,18 @@
             </p>
 
             <p>
+                As notificações de novas vagas são opcionais e só são ativadas
+                pelo botão "Ativar notificações". Para entregá-las, o TI Vagas
+                grava o endereço de entrega fornecido pelo navegador, suas
+                chaves de criptografia e, se a localização tiver sido
+                autorizada, apenas o município, além das datas de controle e
+                das vagas já avisadas. Não são gravados nome, e-mail, endereço
+                IP ou coordenadas. A entrega passa pelo serviço de notificações
+                do navegador (Google, Mozilla, Apple ou Microsoft). Desativar
+                as notificações no mesmo botão apaga a inscrição.
+            </p>
+
+            <p>
                 A publicidade exibida no TI Vagas é fornecida pelo Google AdSense.
                 O código do serviço somente será carregado quando o visitante
                 aceitar os cookies não essenciais. Se a opção for rejeitada,

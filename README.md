@@ -146,3 +146,7 @@ O TI Vagas é um projeto independente. Não é empregador, agência de recrutame
 ---
 
 **TI Vagas — Menos tempo procurando. Mais tempo se preparando para a próxima oportunidade.**
+
+## Notificações e Analytics
+
+Configuração, privacidade e testes em [docs/NotificacoesEAnalytics.md](docs/NotificacoesEAnalytics.md).

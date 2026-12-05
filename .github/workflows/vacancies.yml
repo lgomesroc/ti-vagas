@@ -44,6 +44,10 @@ jobs:
 
       CACHE_STORE: database
 
+      VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -80,3 +84,6 @@ jobs:
             --tries=3 \
             --timeout=0 \
             --sleep=3
+
+      - name: Enviar notificações de vagas novas
+        run: php artisan push:send

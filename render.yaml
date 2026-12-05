@@ -22,6 +22,18 @@ services:
       - key: APP_URL
         value: https://ti-vagas.lucianorocha.dev.br
 
+      - key: GOOGLE_ANALYTICS_ID
+        sync: false
+
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+
+      - key: VAPID_SUBJECT
+        sync: false
+
       - key: DB_CONNECTION
         value: pgsql
 

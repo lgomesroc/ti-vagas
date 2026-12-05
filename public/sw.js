@@ -72,6 +72,46 @@ self.addEventListener('activate', (event) => {
     );
 });
 
+self.addEventListener('push', (event) => {
+    let data = {};
+
+    try {
+        data = event.data ? event.data.json() : {};
+    } catch (error) {
+        data = {};
+    }
+
+    // O navegador exige uma notificação visível para cada push recebido.
+    event.waitUntil(self.registration.showNotification(data.title || 'TI Vagas', {
+        body: data.body || 'Há novas vagas disponíveis.',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        tag: data.tag || 'novas-vagas',
+        renotify: true,
+        data: { url: data.url || '/' },
+    }));
+});
+
+function sameOriginUrl(value) {
+    const url = new URL(value || '/', self.location.origin);
+
+    return url.origin === self.location.origin ? url.href : `${self.location.origin}/`;
+}
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+
+    const target = sameOriginUrl(event.notification.data && event.notification.data.url);
+
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+            const open = windows.find((client) => client.url === target);
+
+            return open ? open.focus() : self.clients.openWindow(target);
+        })
+    );
+});
+
 self.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();

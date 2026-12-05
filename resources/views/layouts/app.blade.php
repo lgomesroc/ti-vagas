@@ -18,7 +18,20 @@
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+
+            // Termos digitados na busca não são enviados ao Analytics.
+            function tiCleanUrl(value) {
+                if (!value) { return value; }
+                var url = new URL(value);
+                if (url.origin === window.location.origin) {
+                    url.searchParams.delete('q');
+                    url.searchParams.delete('company');
+                }
+                return url.toString();
+            }
             gtag('config', @json(config('app.google_analytics_id')), {
+                page_location: tiCleanUrl(window.location.href),
+                page_referrer: tiCleanUrl(document.referrer),
                 campaign_source: @json(session('utm_attribution.source')),
                 campaign_medium: @json(session('utm_attribution.medium')),
                 campaign_name: @json(session('utm_attribution.campaign')),
@@ -104,6 +117,7 @@
         }
 
         .logo {
+            white-space: nowrap;
             font-size: 25px;
             font-weight: bold;
         }
@@ -521,6 +535,9 @@
 
         .cookie-modal {
             width: min(560px, 100%);
+            /* Em telas baixas o texto rola e os botões continuam alcançáveis. */
+            max-height: 100%;
+            overflow-y: auto;
             padding: 30px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -767,6 +784,24 @@
                 >
                     Instalar app
                 </button>
+
+                @if (
+                    !request()->routeIs('welcome')
+                    && app(\App\Services\Push\Vapid::class)->isConfigured()
+                    && \App\Http\Middleware\EnsureWelcomeAccepted::isAccepted(request())
+                )
+                    <button
+                        type="button"
+                        id="push-toggle"
+                        class="button pwa-install-button"
+                        data-public-key="{{ config('webpush.public_key') }}"
+                        data-url="{{ route('push.subscribe', absolute: false) }}"
+                        data-csrf="{{ csrf_token() }}"
+                        hidden
+                    >
+                        Ativar notificações
+                    </button>
+                @endif
             </div>
 
         </div>
@@ -900,6 +935,9 @@
     @endif
 
     @include('partials.pwa-register')
+
+    <script src="/js/analytics.js?v={{ filemtime(public_path('js/analytics.js')) }}" defer></script>
+    <script src="/js/push.js?v={{ filemtime(public_path('js/push.js')) }}" defer></script>
 
 </body>
 </html>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LocationRefreshController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\VacancyController;
 use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,14 @@ Route::middleware('welcome.accepted')->group(function (): void {
     Route::get('/vagas/{vacancy}', [VacancyController::class, 'show'])
         ->middleware('location.overrides')
         ->name('vacancies.show');
+
+    Route::post('/notificacoes/inscricao', [PushSubscriptionController::class, 'store'])
+        ->middleware(['throttle:push', 'location.overrides'])
+        ->name('push.subscribe');
+
+    Route::delete('/notificacoes/inscricao', [PushSubscriptionController::class, 'destroy'])
+        ->middleware('throttle:push')
+        ->name('push.unsubscribe');
 
     Route::post('/localizacao/atualizar', [LocationRefreshController::class, 'refresh'])
         ->middleware(['throttle:6,1', 'location.overrides:coordinates'])

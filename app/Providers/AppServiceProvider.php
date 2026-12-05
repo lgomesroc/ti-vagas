@@ -85,5 +85,9 @@ class AppServiceProvider extends ServiceProvider
         // Aceite dos termos e confirmação de cookies: uso humano, poucas vezes.
         RateLimiter::for('welcome', fn (Request $request): Limit => Limit::perMinute(20)
             ->by('welcome:' . $request->ip()));
+
+        // O aparelho sincroniza a inscrição a cada página aberta.
+        RateLimiter::for('push', fn (Request $request): Limit => Limit::perMinute(30)
+            ->by('push:' . $request->ip()));
     }
 }
