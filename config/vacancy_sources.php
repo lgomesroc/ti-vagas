@@ -593,10 +593,6 @@ return [
                 'name' => 'Quality Digital',
                 'url' => 'https://qualitydigital.gupy.io/',
             ],
-            'montreal' => [
-                'name' => 'Montreal',
-                'url' => 'https://montreal.gupy.io/',
-            ],
             'evoluservices' => [
                 'name' => 'Evoluservices',
                 'url' => 'https://evoluservices.gupy.io/',
@@ -767,7 +763,18 @@ return [
             'montreal' => [
                 'name' => 'Montreal',
                 'url' => 'https://montreal.gupy.io/',
+                // Piloto da coleta individual.
+                'enabled' => true,
             ],
+        ],
+
+        // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
+        // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
+        // A página inicial do board traz a lista de vagas inteira, sem paginação.
+        'individual' => [
+            'enabled_by_default' => false,
+            'max_jobs' => 500,
+            'request_delay_ms' => 500,
         ],
 
         'global' => [

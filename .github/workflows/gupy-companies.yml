@@ -1,0 +1,87 @@
+name: TI Vagas - Coleta Gupy por empresa
+
+on:
+  schedule:
+    - cron: "30 3,9,15,21 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "Chave da empresa (ex.: montreal) ou all"
+        required: true
+        default: "all"
+        type: string
+      dry_run:
+        description: "Somente simular, sem gravar no banco"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+# Mesmo grupo das demais coletas que gravam no banco principal.
+concurrency:
+  group: ti-vagas-database-operations
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      companies: ${{ steps.list.outputs.companies }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - id: list
+        env:
+          COMPANY: ${{ inputs.company || 'all' }}
+        run: |
+          enabled=$(php artisan vacancies:collect-gupy-company --list)
+          if [ "$COMPANY" != "all" ]; then
+            enabled=$(echo "$enabled" | jq -c --arg c "$COMPANY" 'if index($c) then [$c] else error("empresa inexistente ou desabilitada") end')
+          fi
+          echo "companies=$enabled" >> "$GITHUB_OUTPUT"
+
+  collect:
+    needs: plan
+    name: Gupy ${{ matrix.company }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # Sequencial: protege o banco Neon e os limites da Gupy.
+      max-parallel: 1
+      matrix:
+        company: ${{ fromJSON(needs.plan.outputs.companies) }}
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${{ secrets.APP_KEY }}
+      DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
+      DB_SSLMODE: require
+      CACHE_STORE: database
+      LOG_CHANNEL: stderr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Coletar ${{ matrix.company }}
+        env:
+          COMPANY: ${{ matrix.company }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: php artisan vacancies:collect-gupy-company --company="$COMPANY" $DRY_RUN
