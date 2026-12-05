@@ -323,10 +323,6 @@ return [
                 'technology_only' => true,
             ],
 
-            'montreal' => [
-                'name' => 'Montreal',
-                'url' => 'https://montreal.gupy.io/',
-            ],
 
             'claro' => [
                 'name' => 'Claro',
@@ -767,6 +763,10 @@ return [
             'qualitydigital' => [
                 'name' => 'Quality Digital',
                 'url' => 'https://qualitydigital.gupy.io/',
+            ],
+            'montreal' => [
+                'name' => 'Montreal',
+                'url' => 'https://montreal.gupy.io/',
             ],
         ],
 
