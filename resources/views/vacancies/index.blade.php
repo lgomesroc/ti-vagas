@@ -38,6 +38,10 @@
 <main class="main">
     <div class="container">
 
+        @if ($search !== '' || $companyFilter !== '')
+            <span hidden data-ti-view="search_filter" data-has-search="{{ $search !== '' ? 'sim' : 'nao' }}" data-has-company="{{ $companyFilter !== '' ? 'sim' : 'nao' }}"></span>
+        @endif
+
         @if (($locationMode ?? 'limited') !== 'available')
             <div class="welcome-information" role="status">
                 <h3>Localização não ativada</h3>

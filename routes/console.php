@@ -25,6 +25,13 @@ Schedule::command('vacancies:check-links --limit=500')
     ->timezone('America/Sao_Paulo')
     ->withoutOverlapping();
 
+// Avisos agrupados de vagas novas. O intervalo mínimo por aparelho é
+// controlado pelo próprio comando (PUSH_MIN_INTERVAL_HOURS).
+Schedule::command('push:send')
+    ->hourly()
+    ->timezone('America/Sao_Paulo')
+    ->withoutOverlapping();
+
 Schedule::command('vacancies:prune-expired')
     ->weeklyOn(1, '03:00')
     ->timezone('America/Sao_Paulo')
