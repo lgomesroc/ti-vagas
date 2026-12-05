@@ -5,18 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    @if (\App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()))
-        <!-- Google AdSense: carregado somente após o consentimento para cookies não essenciais. -->
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8810922325021053"
-             crossorigin="anonymous"></script>
-    @endif
+    {{-- Consent Mode v2: estado padrão negado antes de qualquer tag do Google. --}}
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
 
-    @if (config('app.google_analytics_id') && \App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()))
-        <!-- Google Analytics 4: carregado somente após o consentimento para cookies não essenciais. -->
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500
+        });
+        gtag('set', 'ads_data_redaction', true);
+
+        @if (\App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()))
+            gtag('consent', 'update', {
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'granted',
+                analytics_storage: 'granted'
+            });
+            gtag('set', 'ads_data_redaction', false);
+        @endif
+    </script>
+
+    @if (config('app.google_analytics_id'))
+        <!-- Google Analytics 4: Consent Mode envia sinais sem cookies quando o consentimento está negado. -->
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('app.google_analytics_id') }}"></script>
         <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
             // Termos digitados na busca não são enviados ao Analytics.
@@ -41,6 +58,12 @@
                 campaign_source_platform: @json(session('utm_attribution.source_platform'))
             });
         </script>
+    @endif
+
+    @if (\App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()))
+        <!-- Google AdSense: só é carregado após o aceite dos cookies não essenciais. -->
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8810922325021053"
+             crossorigin="anonymous"></script>
     @endif
 
     <title>@yield('title', 'TI Vagas')</title>
@@ -870,10 +893,13 @@
 
                 <p>
                     Você pode rejeitar os cookies não essenciais e continuar
-                    utilizando o portal normalmente. Nesse caso, o Analytics
-                    e o código de publicidade do Google não serão carregados.
-                    Sua escolha não afeta o acesso às vagas nem os cookies
-                    essenciais.
+                    utilizando o portal normalmente. Nesse caso, o Google
+                    Analytics poderá enviar sinais limitados de medição sem
+                    utilizar cookies de análise, conforme o Consent Mode do
+                    Google. O armazenamento para análise e publicidade
+                    permanecerá desativado, e o código do Google AdSense não
+                    será carregado. Sua escolha não afeta o acesso às vagas
+                    nem os cookies essenciais.
                 </p>
 
                 <p>
