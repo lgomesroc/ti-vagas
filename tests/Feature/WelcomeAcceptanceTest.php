@@ -214,7 +214,7 @@ class WelcomeAcceptanceTest extends TestCase
         $response->assertCookie(EnsureWelcomeAccepted::COOKIE_NOTICE_COOKIE);
     }
 
-    public function test_rejected_optional_cookies_do_not_load_google_tags(): void
+    public function test_rejected_optional_cookies_keep_google_consent_denied_and_block_ads(): void
     {
         config(['app.google_analytics_id' => 'G-TEST123456']);
 
@@ -224,7 +224,10 @@ class WelcomeAcceptanceTest extends TestCase
             'location_mode' => 'limited',
         ])->get(route('vacancies.index'))
             ->assertOk()
-            ->assertDontSee('googletagmanager.com')
+            ->assertSee('googletagmanager.com')
+            ->assertSee("gtag('consent', 'default'", false)
+            ->assertSee("analytics_storage: 'denied'", false)
+            ->assertSee("ad_storage: 'denied'", false)
             ->assertDontSee('pagead2.googlesyndication.com');
     }
 
@@ -239,6 +242,8 @@ class WelcomeAcceptanceTest extends TestCase
         ])->get(route('vacancies.index'))
             ->assertOk()
             ->assertSee('googletagmanager.com')
+            ->assertSee("analytics_storage: 'granted'", false)
+            ->assertSee("ad_storage: 'granted'", false)
             ->assertSee('pagead2.googlesyndication.com');
     }
 
@@ -398,7 +403,9 @@ class WelcomeAcceptanceTest extends TestCase
             ->get(route('vacancies.index'))
             ->assertOk()
             ->assertDontSee('Preferências de cookies')
-            ->assertDontSee('googletagmanager.com')
+            ->assertSee('googletagmanager.com')
+            ->assertSee("analytics_storage: 'denied'", false)
+            ->assertSee("ad_storage: 'denied'", false)
             ->assertDontSee('pagead2.googlesyndication.com');
     }
 
@@ -451,6 +458,28 @@ class WelcomeAcceptanceTest extends TestCase
             ->assertDontSee('Preferências de cookies')
             ->assertDontSee('googletagmanager.com')
             ->assertDontSee('pagead2.googlesyndication.com');
+    }
+
+    public function test_google_consent_defaults_to_denied_before_loading_google_tags_without_a_choice(): void
+    {
+        config(['app.google_analytics_id' => 'G-TEST123456']);
+
+        $html = $this->withSession([
+            'terms_accepted_version' => EnsureWelcomeAccepted::TERMS_VERSION,
+            'location_mode' => 'limited',
+        ])->get(route('vacancies.index'))
+            ->assertOk()
+            ->getContent();
+
+        $defaultConsentPosition = strpos($html, "gtag('consent', 'default'");
+        $analyticsTagPosition = strpos($html, 'googletagmanager.com/gtag/js');
+
+        $this->assertNotFalse($defaultConsentPosition);
+        $this->assertNotFalse($analyticsTagPosition);
+        $this->assertLessThan($analyticsTagPosition, $defaultConsentPosition);
+        $this->assertStringContainsString("analytics_storage: 'denied'", $html);
+        $this->assertStringContainsString("ad_storage: 'denied'", $html);
+        $this->assertStringNotContainsString('pagead2.googlesyndication.com', $html);
     }
 
     private function assertNoStore($response): void
