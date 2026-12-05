@@ -253,13 +253,16 @@
             </p>
 
             <p>
-                O Google Analytics 4 poderá utilizar cookies e tecnologias de
-                análise para medir audiência e entender o uso das páginas.
-                Essa ferramenta somente será carregada quando o visitante
-                aceitar os cookies não essenciais. Se essa opção for rejeitada,
-                o código do Analytics não será carregado. Os dados tratados
-                pelo Google estarão sujeitos também à política de privacidade
-                do próprio Google.
+                O TI Vagas utiliza o Google Analytics 4 com o Consent Mode v2.
+                Quando o visitante aceita os cookies não essenciais, as opções
+                de armazenamento para análise e publicidade são autorizadas.
+                Quando rejeita ou ainda não escolheu, essas opções permanecem
+                negadas; nesse estado, o Google Analytics poderá receber sinais
+                limitados de medição sem utilizar cookies de análise, conforme
+                os recursos e critérios de modelagem disponibilizados pelo
+                Google. O Google AdSense não é carregado sem o aceite. Os dados
+                tratados pelo Google também estão sujeitos à política de
+                privacidade do próprio Google.
             </p>
 
             <p>
@@ -278,11 +281,12 @@
                 A publicidade exibida no TI Vagas é fornecida pelo Google AdSense.
                 O código do serviço somente será carregado quando o visitante
                 aceitar os cookies não essenciais. Se a opção for rejeitada,
-                o código do AdSense não será carregado pelo portal. Quando
-                autorizado, o serviço poderá utilizar tecnologias para exibir,
-                medir e, conforme as configurações aplicáveis, personalizar
-                anúncios. O tratamento realizado pelo Google segue também
-                as políticas do próprio Google.
+                o código do AdSense não será carregado pelo portal e os sinais
+                de armazenamento e personalização de publicidade permanecerão
+                negados no Consent Mode v2. Quando autorizado, o serviço poderá
+                utilizar tecnologias para exibir, medir e, conforme as
+                configurações aplicáveis, personalizar anúncios. O tratamento
+                realizado pelo Google segue também as políticas do próprio Google.
             </p>
 
             <p>

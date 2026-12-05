@@ -298,7 +298,11 @@ class PushNotificationTest extends TestCase
         $this->accepted(['optional_cookies_choice' => 'rejected'])->get(route('vacancies.index', ['q' => 'php']))
             ->assertOk()
             ->assertSee('data-ti-view="search_filter"', false)
-            ->assertDontSee('googletagmanager.com');
+            // Advanced Consent Mode keeps GA4 available for cookieless signals.
+            ->assertSee('googletagmanager.com')
+            ->assertSee("analytics_storage: 'denied'", false)
+            ->assertSee("ad_storage: 'denied'", false)
+            ->assertDontSee('pagead2.googlesyndication.com');
 
         config(['app.google_analytics_id' => null]);
         $this->accepted(['optional_cookies_choice' => 'accepted'])->get(route('vacancies.index'))
