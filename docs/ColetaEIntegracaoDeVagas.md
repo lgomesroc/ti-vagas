@@ -116,3 +116,19 @@ Os detalhes são normalizados para o contrato comum quando os campos estão disp
 O workflow instala Node.js, dependências npm e Chromium e executa somente `vacancies:collect-source abler-global`. É uma execução operacional que grava no banco configurado pelos secrets; não deve ser usada como teste local sem intenção de coletar dados reais.
 
 A interface da Abler pode mudar e a busca limitada não garante cobertura de todos os anúncios. Detalhes da extração, limites, execução e diagnóstico estão em [Integração Abler](IntegracaoAbler.md).
+
+## Coleta Gupy por empresa
+
+Complementa a coleta global, que continua ativa.
+
+```bash
+php artisan vacancies:collect-gupy-company --company=montreal
+php artisan vacancies:collect-gupy-company --all
+php artisan vacancies:collect-gupy-company --company=montreal --dry-run
+```
+
+- Empresas: `vacancy_sources.gupy.companies` e `targeted_companies`. Só entram as que têm `'enabled' => true` (hoje, apenas a Montreal).
+- Limites: `vacancy_sources.gupy.individual` (`max_jobs`, `request_delay_ms`), com sobrescrita por empresa.
+- Paginação: o coletor lê a lista completa de `props.pageProps.jobs` da página inicial. Se o board indicar paginação, a execução falha. Não há parâmetros de página ou tamanho de página.
+- As vagas são gravadas como `gupy-global`, para não duplicar a busca global.
+- Workflow: `.github/workflows/gupy-companies.yml` (entradas `company` e `dry_run`), sequencial, uma tarefa por empresa.

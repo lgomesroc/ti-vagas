@@ -13,6 +13,9 @@ use Throwable;
 
 class VacancyImporter
 {
+    /** @var callable|null Recebe (motivo, dados) a cada descarte. */
+    private $onSkip = null;
+
     public function __construct(
         private readonly VacancyAvailabilityDetector $availabilityDetector,
         private readonly GeoLocationNormalizer $geoLocationNormalizer,
@@ -32,8 +35,11 @@ class VacancyImporter
 
     public function importFetched(
         string $sourceName,
-        iterable $vacancies
+        iterable $vacancies,
+        ?callable $onSkip = null
     ): array {
+        $this->onSkip = $onSkip;
+
         $sourceName = trim($sourceName);
 
         if ($sourceName === '') {
@@ -81,7 +87,12 @@ class VacancyImporter
                 is_string($status) ? $status : null
             )) {
                 $existingVacancy = Vacancy::query()
-                    ->where('source', $sourceName)
+                    ->when(
+                        $sourceName === 'gupy-global',
+                        // Inclui registros dos antigos coletores Gupy por empresa.
+                        fn ($query) => $query->where('source', 'like', 'gupy-%'),
+                        fn ($query) => $query->where('source', $sourceName)
+                    )
                     ->where('external_id', $externalId)
                     ->first();
 
@@ -227,6 +238,15 @@ class VacancyImporter
                 )
                 : null;
 
+            // Nas fontes Gupy, um campo ausente numa nova coleta não apaga o valor já salvo.
+            $previous = !$isNew && str_starts_with($sourceName, 'gupy-')
+                ? $vacancy->only([
+                    'location', 'work_model', 'employment_type', 'salary',
+                    'source_category', 'is_technology', 'application_email',
+                    'application_subject',
+                ])
+                : [];
+
             $vacancy->fill([
                 'title' => trim($data['title']),
                 'company' => trim($data['company']),
@@ -263,6 +283,12 @@ class VacancyImporter
                 'longitude' => $geo['longitude'] ?? $vacancy->longitude,
             ]);
 
+            foreach ($previous as $field => $value) {
+                if ($vacancy->getAttribute($field) === null && $value !== null) {
+                    $vacancy->setAttribute($field, $value);
+                }
+            }
+
             if ($isNew) {
                 $vacancy->original_published_at = $publishedAt;
             }
@@ -287,6 +313,9 @@ class VacancyImporter
     private function skip(array &$result, string $sourceName, array $data, string $reason): void
     {
         $result['skipped']++;
+        if ($this->onSkip !== null) {
+            ($this->onSkip)($reason, $data);
+        }
         if (str_starts_with($sourceName, 'gupy-')) {
             Log::warning('Gupy: vaga ignorada pelo importador.', [
                 'source' => $sourceName,

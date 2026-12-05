@@ -11,12 +11,12 @@ use DOMDocument;
 class GupySource implements VacancySource
 {
     public function __construct(
-        private readonly string $subdomain,
-        private readonly string $companyName,
-        private readonly ?string $caBundle = null,
-        private readonly int $maxJobs = 200,
-        private readonly ?string $baseUrl = null,
-        private readonly bool $technologyOnly = false,
+        protected readonly string $subdomain,
+        protected readonly string $companyName,
+        protected readonly ?string $caBundle = null,
+        protected readonly int $maxJobs = 200,
+        protected readonly ?string $baseUrl = null,
+        protected readonly bool $technologyOnly = false,
     ) {
     }
 
@@ -126,153 +126,7 @@ class GupySource implements VacancySource
                 return null;
             }
 
-            $html = $response->body();
-            $pageData = $this->extractNextData($html);
-
-            // Formato atual da Gupy: props.pageProps.job.
-            $data = $pageData['props']['pageProps']['job'] ?? null;
-
-            // Compatibilidade com páginas que utilizam JSON-LD.
-            if (!is_array($data)) {
-                $dom = new DOMDocument();
-
-                @$dom->loadHTML($html);
-
-                foreach ($dom->getElementsByTagName('script') as $script) {
-                    if (
-                        strtolower($script->getAttribute('type'))
-                        !== 'application/ld+json'
-                    ) {
-                        continue;
-                    }
-
-                    $decoded = json_decode($script->textContent, true);
-
-                    if (is_array($decoded)) {
-                        $data = $this->findJobPosting($decoded);
-
-                        if ($data !== null) {
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (!is_array($data)) {
-                Log::warning('Gupy: dados da vaga não encontrados.', [
-                    'company' => $this->companyName,
-                    'job_id' => $jobId,
-                ]);
-
-                return null;
-            }
-
-            $title = trim((string) (
-                $data['name'] ?? $data['title'] ?? ''
-            ));
-
-            $title = html_entity_decode(
-                $title,
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8'
-            );
-
-            if ($title === '') {
-                return null;
-            }
-
-            $descriptionParts = array_filter([
-                $data['description'] ?? null,
-                $data['prerequisites'] ?? null,
-                $data['responsibilities'] ?? null,
-                $data['relevantExperiences'] ?? null,
-            ], fn ($value) => is_string($value) && trim($value) !== '');
-
-            $description = $this->cleanDescription(
-                implode("\n\n", $descriptionParts)
-            );
-
-            if ($this->isTalentPool($title, $description)) {
-                Log::info('Gupy: anúncio de Banco de Talentos descartado.', [
-                    'company' => $this->companyName,
-                    'job_id' => $jobId,
-                    'title' => $title,
-                ]);
-
-                return null;
-            }
-
-            if (
-                $this->technologyOnly
-                && !$this->isTechnologyVacancy($title, $description)
-            ) {
-                return null;
-            }
-
-            // Localização no formato atual da Gupy.
-            $city = $data['addressCity'] ?? null;
-            $state = $data['addressState'] ?? null;
-            $stateCode = $data['addressStateShortName'] ?? null;
-            $country = $data['addressCountry'] ?? 'Brasil';
-            $countryCode = $data['addressCountryShortName'] ?? 'BR';
-
-            // Compatibilidade com o formato JSON-LD.
-            if ($city === null || $state === null) {
-                $jobLocation = $data['jobLocation'] ?? [];
-                $address = [];
-
-                if (is_array($jobLocation)) {
-                    if (array_is_list($jobLocation)) {
-                        $jobLocation = $jobLocation[0] ?? [];
-                    }
-
-                    $address = $jobLocation['address'] ?? [];
-                }
-
-                if (is_array($address)) {
-                    $city = $city ?? $address['addressLocality'] ?? null;
-                    $state = $state ?? $address['addressRegion'] ?? null;
-                    $country = $country ?? $address['addressCountry'] ?? 'Brasil';
-
-                    if (is_array($country)) {
-                        $country = $country['name'] ?? 'Brasil';
-                    }
-
-                    if (is_array($state)) {
-                        $state = $state['name'] ?? null;
-                    }
-                }
-            }
-
-            $location = implode(', ', array_filter([
-                $city,
-                $state,
-                $country,
-            ]));
-
-            return [
-                'title' => $title,
-                'company' => $this->companyName,
-                'description' => $description,
-                'location' => $location ?: 'Não informado',
-                'work_model' => $this->getWorkModel($data),
-                'employment_type' => $this->getEmploymentType(
-                    $data['jobType'] ?? $data['employmentType'] ?? null
-                ),
-                'salary' => null,
-                'application_url' => $url,
-                'external_id' => (string) ($data['id'] ?? $jobId),
-                'original_published_at' => $data['publishedAt']
-                    ?? $data['datePosted']
-                    ?? null,
-                'city' => $city,
-                'state' => $state,
-                'state_code' => $stateCode,
-                'country' => $country,
-                'country_code' => $countryCode,
-                'latitude' => null,
-                'longitude' => null,
-            ];
+            return $this->parseJobPage($response->body(), $url, $baseUrl, $jobId);
         } catch (Throwable $exception) {
             Log::warning('Gupy: não foi possível consultar uma vaga.', [
                 'company' => $this->companyName,
@@ -284,7 +138,169 @@ class GupySource implements VacancySource
         }
     }
 
-    private function extractNextData(string $html): array
+    /** Motivo do último descarte feito por parseJobPage(). */
+    protected ?string $discardReason = null;
+
+    protected function parseJobPage(string $html, string $url, string $baseUrl, string $jobId): ?array
+    {
+        $this->discardReason = null;
+        $pageData = $this->extractNextData($html);
+
+        // Formato atual da Gupy: props.pageProps.job.
+        $data = $pageData['props']['pageProps']['job'] ?? null;
+
+        // Compatibilidade com páginas que utilizam JSON-LD.
+        if (!is_array($data)) {
+            $dom = new DOMDocument();
+
+            @$dom->loadHTML($html);
+
+            foreach ($dom->getElementsByTagName('script') as $script) {
+                if (
+                    strtolower($script->getAttribute('type'))
+                    !== 'application/ld+json'
+                ) {
+                    continue;
+                }
+
+                $decoded = json_decode($script->textContent, true);
+
+                if (is_array($decoded)) {
+                    $data = $this->findJobPosting($decoded);
+
+                    if ($data !== null) {
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!is_array($data)) {
+            Log::warning('Gupy: dados da vaga não encontrados.', [
+                'company' => $this->companyName,
+                'job_id' => $jobId,
+            ]);
+
+            $this->discardReason = 'job_data_not_found';
+
+            return null;
+        }
+
+        $title = trim((string) (
+            $data['name'] ?? $data['title'] ?? ''
+        ));
+
+        $title = html_entity_decode(
+            $title,
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
+
+        if ($title === '') {
+            $this->discardReason = 'missing_title';
+
+            return null;
+        }
+
+        $descriptionParts = array_filter([
+            $data['description'] ?? null,
+            $data['prerequisites'] ?? null,
+            $data['responsibilities'] ?? null,
+            $data['relevantExperiences'] ?? null,
+        ], fn ($value) => is_string($value) && trim($value) !== '');
+
+        $description = $this->cleanDescription(
+            implode("\n\n", $descriptionParts)
+        );
+
+        if ($this->isTalentPool($title, $description)) {
+            Log::info('Gupy: anúncio de Banco de Talentos descartado.', [
+                'company' => $this->companyName,
+                'job_id' => $jobId,
+                'title' => $title,
+            ]);
+
+            $this->discardReason = 'talent_pool';
+
+            return null;
+        }
+
+        if (
+            $this->technologyOnly
+            && !$this->isTechnologyVacancy($title, $description)
+        ) {
+            $this->discardReason = 'not_technology';
+
+            return null;
+        }
+
+        // Localização no formato atual da Gupy.
+        $city = $data['addressCity'] ?? null;
+        $state = $data['addressState'] ?? null;
+        $stateCode = $data['addressStateShortName'] ?? null;
+        $country = $data['addressCountry'] ?? 'Brasil';
+        $countryCode = $data['addressCountryShortName'] ?? 'BR';
+
+        // Compatibilidade com o formato JSON-LD.
+        if ($city === null || $state === null) {
+            $jobLocation = $data['jobLocation'] ?? [];
+            $address = [];
+
+            if (is_array($jobLocation)) {
+                if (array_is_list($jobLocation)) {
+                    $jobLocation = $jobLocation[0] ?? [];
+                }
+
+                $address = $jobLocation['address'] ?? [];
+            }
+
+            if (is_array($address)) {
+                $city = $city ?? $address['addressLocality'] ?? null;
+                $state = $state ?? $address['addressRegion'] ?? null;
+                $country = $country ?? $address['addressCountry'] ?? 'Brasil';
+
+                if (is_array($country)) {
+                    $country = $country['name'] ?? 'Brasil';
+                }
+
+                if (is_array($state)) {
+                    $state = $state['name'] ?? null;
+                }
+            }
+        }
+
+        $location = implode(', ', array_filter([
+            $city,
+            $state,
+            $country,
+        ]));
+
+        return [
+            'title' => $title,
+            'company' => $this->companyName,
+            'description' => $description,
+            'location' => $location ?: 'Não informado',
+            'work_model' => $this->getWorkModel($data),
+            'employment_type' => $this->getEmploymentType(
+                $data['jobType'] ?? $data['employmentType'] ?? null
+            ),
+            'salary' => null,
+            'application_url' => $url,
+            'external_id' => (string) ($data['id'] ?? $jobId),
+            'original_published_at' => $data['publishedAt']
+                ?? $data['datePosted']
+                ?? null,
+            'city' => $city,
+            'state' => $state,
+            'state_code' => $stateCode,
+            'country' => $country,
+            'country_code' => $countryCode,
+            'latitude' => null,
+            'longitude' => null,
+        ];
+    }
+
+    protected function extractNextData(string $html): array
     {
         $dom = new DOMDocument();
 
@@ -301,7 +317,7 @@ class GupySource implements VacancySource
         return is_array($data) ? $data : [];
     }
 
-    private function isTechnologyVacancy(
+    protected function isTechnologyVacancy(
         string $title,
         string $description
     ): bool {
@@ -342,7 +358,7 @@ class GupySource implements VacancySource
         ) === 1;
     }
 
-    private function isTalentPool(
+    protected function isTalentPool(
         string $title,
         string $description
     ): bool {
@@ -352,7 +368,7 @@ class GupySource implements VacancySource
             || preg_match($pattern, $description) === 1;
     }
 
-    private function findJobPosting(array $data): ?array
+    protected function findJobPosting(array $data): ?array
     {
         $type = $data['@type'] ?? null;
 
@@ -394,7 +410,7 @@ class GupySource implements VacancySource
         return null;
     }
 
-    private function getWorkModel(array $data): ?string
+    protected function getWorkModel(array $data): ?string
     {
         $workplaceType = strtolower(
             (string) ($data['workplaceType'] ?? '')
@@ -443,7 +459,7 @@ class GupySource implements VacancySource
         return null;
     }
 
-    private function getEmploymentType(mixed $type): ?string
+    protected function getEmploymentType(mixed $type): ?string
     {
         if (is_array($type)) {
             $type = $type[0] ?? null;
@@ -467,7 +483,7 @@ class GupySource implements VacancySource
         };
     }
 
-    private function cleanDescription(string $description): string
+    protected function cleanDescription(string $description): string
     {
         $description = html_entity_decode(
             $description,
@@ -482,7 +498,7 @@ class GupySource implements VacancySource
         );
     }
 
-    private function http()
+    protected function http()
     {
         return Http::accept('text/html')
             ->withHeaders([
