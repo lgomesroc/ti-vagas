@@ -152,10 +152,10 @@ class LinkedInPostSearchClient
                     'LINKEDIN_STORAGE_STATE_PATH' => (string) config('linkedin.secondary_account.storage_state'),
                     'LINKEDIN_HEADLESS' => config('linkedin.headless') ? 'true' : 'false',
                     'LINKEDIN_POSTS_LOOKBACK_HOURS' => (string) config('linkedin.lookback_hours', 168),
-                    'LINKEDIN_POSTS_TIME_BUDGET_SECONDS' => (string) config('linkedin.secondary_account.time_budget', 480),
+                    'LINKEDIN_POSTS_TIME_BUDGET_SECONDS' => (string) config('linkedin.secondary_account.time_budget', 1200),
                     'LINKEDIN_POSTS_KNOWN_POSTS_FILE' => $knownPostsFile,
                 ])
-                ->timeout(max(300, (int) config('linkedin.secondary_account.timeout', 900)))
+                ->timeout(max(300, (int) config('linkedin.secondary_account.timeout', 1800)))
                 ->run([
                     'node',
                     'scripts/linkedin/secondary-account.mjs',

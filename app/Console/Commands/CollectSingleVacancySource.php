@@ -10,7 +10,7 @@ use Throwable;
 
 class CollectSingleVacancySource extends Command
 {
-    protected $signature = 'vacancies:collect-source {source : Identificador da fonte configurada}';
+    protected $signature = 'vacancies:collect-source {source : Identificador da fonte configurada} {--tenant= : Tenant InHire para coleta isolada}';
 
     protected $description = 'Coleta e importa vagas de uma única fonte configurada';
 
@@ -21,7 +21,7 @@ class CollectSingleVacancySource extends Command
         $sourceName = (string) $this->argument('source');
 
         try {
-            $source = $factory->make($sourceName);
+            $source = $factory->make($sourceName, $this->option('tenant') ? (string) $this->option('tenant') : null);
             $this->info('Fonte: ' . $source->name());
             $this->info('Banco configurado: ' . config('database.default'));
 

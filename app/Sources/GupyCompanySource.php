@@ -133,6 +133,16 @@ class GupyCompanySource extends GupySource
             throw new RuntimeException('Nenhuma página de vaga pôde ser interpretada; a estrutura da Gupy pode ter mudado.');
         }
 
+        // Boards distintos podem reutilizar o mesmo ID numérico. Mantemos
+        // a identidade histórica de Montreal para atualizar o piloto existente;
+        // as demais empresas recebem um ID composto para não sobrescrever vagas.
+        if ($this->key !== 'montreal') {
+            foreach ($jobs as &$job) {
+                $job['external_id'] = $this->key . ':' . (string) ($job['external_id'] ?? '');
+            }
+            unset($job);
+        }
+
         return $jobs;
     }
 

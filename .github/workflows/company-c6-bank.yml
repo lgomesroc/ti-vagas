@@ -1,0 +1,20 @@
+name: TI Vagas - C6 Bank
+
+on:
+  schedule:
+    - cron: "6 0,6,12,18 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    uses: ./.github/workflows/_collect-company.yml
+    with:
+      kind: "source"
+      source: "greenhouse-c6bank"
+      company: "greenhouse-c6bank"
+      tenant: ""
+    secrets: inherit

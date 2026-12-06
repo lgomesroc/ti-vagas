@@ -48,6 +48,7 @@ class InhireGlobalSource implements VacancySource
         private readonly int $maxJobsPerTenant = 200,
         private readonly ?VacancyLocationFilter $locationFilter = null,
         private readonly int $delayMs = 150,
+        private readonly ?string $onlyTenant = null,
     ) {
     }
 
@@ -100,6 +101,14 @@ class InhireGlobalSource implements VacancySource
 
     private function discoverTenants(): array
     {
+        if ($this->onlyTenant !== null) {
+            $tenant = strtolower(trim($this->onlyTenant));
+            if (!preg_match('/^[a-z0-9][a-z0-9-]{1,62}$/', $tenant) || in_array($tenant, self::EXCLUDED_TENANTS, true)) {
+                throw new \InvalidArgumentException('Tenant InHire inválido.');
+            }
+            return [$tenant];
+        }
+
         $tenants = self::DEFAULT_TENANTS;
 
         // Mantém descoberta retrocompatível pelos nomes das fontes antigas

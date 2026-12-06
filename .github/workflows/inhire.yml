@@ -1,9 +1,6 @@
 name: TI Vagas - Coleta global InHire
 
 on:
-  schedule:
-    - cron: "0 2,8,14,20 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,67 @@
+name: TI Vagas - Coletor individual de empresa
+
+on:
+  workflow_call:
+    inputs:
+      kind:
+        required: true
+        type: string
+      source:
+        required: false
+        type: string
+        default: ""
+      company:
+        required: false
+        type: string
+        default: ""
+      tenant:
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ti-vagas-company-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${{ secrets.APP_KEY }}
+      DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
+      DB_SSLMODE: require
+      CACHE_STORE: database
+      LOG_CHANNEL: stderr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+      - name: Instalar dependências
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Coletar empresa Gupy
+        if: inputs.kind == 'gupy'
+        env:
+          COMPANY: ${{ inputs.company }}
+        run: php artisan vacancies:collect-gupy-company --company="$COMPANY"
+      - name: Coletar tenant InHire
+        if: inputs.kind == 'inhire'
+        env:
+          TENANT: ${{ inputs.tenant }}
+        run: php artisan vacancies:collect-source inhire-global --tenant="$TENANT"
+      - name: Coletar fonte individual
+        if: inputs.kind == 'source'
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: php artisan vacancies:collect-source "$SOURCE"

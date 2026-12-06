@@ -710,6 +710,11 @@ return [
                 'technology_only' => true,
             ],
 
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+            ],
+
 
 
         ],
@@ -766,13 +771,18 @@ return [
                 // Piloto da coleta individual.
                 'enabled' => true,
             ],
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
         // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
         // A página inicial do board traz a lista de vagas inteira, sem paginação.
         'individual' => [
-            'enabled_by_default' => false,
+            'enabled_by_default' => true,
             'max_jobs' => 500,
             'request_delay_ms' => 500,
         ],
@@ -1211,6 +1221,10 @@ return [
                 'name' => 'GFT Technologies',
                 'url' => 'https://jobs.gft.com/Brazil/?locale=pt_BR',
             ],
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
         ],
     ],
 
@@ -1280,10 +1294,6 @@ return [
                 'url' => 'https://trabalheconosco.vagas.com.br/vagas',
             ],
 
-            'ey' => [
-                'name' => 'EY',
-                'url' => 'https://trabalheconosco.vagas.com.br/ey/oportunidades/',
-            ],
         ],
     ],
 
@@ -1456,6 +1466,11 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+
             'extreme-digital-solutions' => [
                 'name' => 'Extreme Digital Solutions (EDS)',
                 'url' => 'https://www2.extremedigital.com.br/carreiras/',

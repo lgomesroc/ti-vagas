@@ -1,9 +1,6 @@
 name: TI Vagas - Coleta global Abler
 
 on:
-  schedule:
-    - cron: "0 1,7,13,19 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:

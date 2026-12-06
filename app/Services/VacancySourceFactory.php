@@ -711,8 +711,19 @@ class VacancySourceFactory
         return $sources;
     }
 
-    public function make(string $sourceName)
+    public function make(string $sourceName, ?string $inhireTenant = null)
     {
+        if ($sourceName === 'inhire-global' && $inhireTenant !== null) {
+            $inhire = config('vacancy_sources.inhire', []);
+            return new InhireGlobalSource(
+                caBundle: $inhire['ca_bundle'] ?? null,
+                maxJobsPerTenant: (int) ($inhire['max_jobs_per_tenant'] ?? 200),
+                locationFilter: $this->locationFilter,
+                delayMs: (int) ($inhire['request_delay_ms'] ?? 150),
+                onlyTenant: $inhireTenant,
+            );
+        }
+
         if ($sourceName === 'gupy-global') {
             $gupy = config('vacancy_sources.gupy', []);
 

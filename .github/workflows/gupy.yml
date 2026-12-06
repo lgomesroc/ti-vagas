@@ -1,9 +1,6 @@
 name: TI Vagas - Coleta global Gupy
 
 on:
-  schedule:
-    - cron: "0 0,6,12,18 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:

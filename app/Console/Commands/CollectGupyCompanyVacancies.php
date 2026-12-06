@@ -69,7 +69,12 @@ class CollectGupyCompanyVacancies extends Command
         $lock = null;
 
         if (!$this->option('dry-run')) {
-            $lock = Cache::lock('vacancies:gupy-global:collector', 3600);
+            // Cada workflow individual trava apenas sua empresa. A execução
+            // --all continua usando o lock global para evitar sobreposição.
+            $lockKey = $key !== ''
+                ? 'vacancies:gupy-company:' . $key . ':collector'
+                : 'vacancies:gupy-global:collector';
+            $lock = Cache::lock($lockKey, 3600);
 
             if (!$lock->get()) {
                 $this->error('Outra coleta Gupy está em execução; nada foi coletado.');
