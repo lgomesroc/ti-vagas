@@ -64,13 +64,16 @@ class GupyCompanyCollectionTest extends TestCase
         return [$code, Artisan::output()];
     }
 
-    public function test_only_the_montreal_pilot_is_enabled_in_the_real_config(): void
+    public function test_gupy_boards_are_enabled_for_individual_collection(): void
     {
         $this->refreshApplication();
 
         Artisan::call('vacancies:collect-gupy-company', ['--list' => true]);
+        $enabled = json_decode(trim(Artisan::output()), true);
 
-        $this->assertSame('["montreal","senaicetiqt"]', trim(Artisan::output()));
+        $this->assertIsArray($enabled);
+        $this->assertContains('montreal', $enabled);
+        $this->assertContains('senaicetiqt', $enabled);
     }
 
     public function test_it_imports_one_company_preserving_source_data_and_updates_without_erasing(): void
@@ -141,6 +144,7 @@ class GupyCompanyCollectionTest extends TestCase
             'quebrada' => ['name' => 'Quebrada', 'url' => 'https://quebrada.gupy.io/', 'enabled' => true],
             'desligada' => ['name' => 'Desligada', 'url' => 'https://desligada.gupy.io/'],
         ]]);
+        config(['vacancy_sources.gupy.individual.enabled_by_default' => false]);
         Http::fake([
             'https://quebrada.gupy.io/' => Http::response('', 503),
             self::BASE . '/' => Http::response($this->board([1])),
