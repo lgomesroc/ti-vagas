@@ -4,7 +4,6 @@ import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import path from 'node:path';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { collectLinkedInJobs } from './jobs.mjs';
 import { chromiumArgs, createTimeBudget, resolveHeadless } from './runtime.mjs';
 
 const profile = path.resolve(
@@ -425,8 +424,12 @@ async function extractCard(page, card, keyword) {
     href.search = '';
     href.hash = '';
     postUrl = href.toString();
-  } else if (componentKey) {
-    postUrl = await copyPostLink(page, card);
+  } else {
+    const urn = await card.getAttribute('data-urn').catch(() => null) ||
+      await card.getAttribute('data-id').catch(() => null);
+    const activityId = urn?.match(/urn:li:activity:(\\d+)/)?.[1];
+    if (activityId) postUrl = `${linkedinBaseUrl}/feed/update/urn:li:activity:${activityId}/`;
+    else if (componentKey) postUrl = await copyPostLink(page, card);
   }
 
   if (!postUrl) return null;
@@ -584,6 +587,66 @@ async function extractCard(page, card, keyword) {
     searchSnippet: postText.slice(0, 1000),
     emails: [...new Set(emailMatches)],
   };
+}
+
+
+async function collectLinkedInJobs(page) {
+  const base = linkedinBaseUrl;
+  const lookback = Math.max(1, Number(process.env.LINKEDIN_JOBS_LOOKBACK_HOURS ?? 168));
+  const target = new URL('/jobs/search/', base);
+  target.searchParams.set('keywords', process.env.LINKEDIN_JOBS_SEARCH_TERMS?.split(';')[0] || 'desenvolvedor OR programador OR suporte OR técnico de informática');
+  target.searchParams.set('location', process.env.LINKEDIN_JOBS_LOCATION || 'Brasil');
+  target.searchParams.set('f_TPR', 'r' + String(Math.round(lookback * 3600)));
+  target.searchParams.set('sortBy', 'DD');
+  process.stderr.write('[LinkedIn Jobs autenticado] Abrindo a área Vagas da conta secundária.\\n');
+  await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForTimeout(2500);
+  if (/\\/(login|checkpoint|challenge)/i.test(new URL(page.url()).pathname)) {
+    throw new Error('A sessão perdeu autenticação ao abrir a área Vagas.');
+  }
+  const found = new Map();
+  const selectors = [
+    'li[data-occludable-job-id]',
+    'div[data-job-id]',
+    'li.jobs-search-results__list-item',
+    '.job-card-container'
+  ];
+  for (let pass = 0; pass < 8; pass++) {
+    for (const selector of selectors) {
+      const cards = page.locator(selector);
+      const count = Math.min(await cards.count().catch(() => 0), 100);
+      for (let i = 0; i < count; i++) {
+        const card = cards.nth(i);
+        const data = await card.evaluate(el => {
+          const text = (el.innerText || '').trim();
+          const link = el.querySelector('a[href*="/jobs/view/"]');
+          const time = el.querySelector('time');
+          const id = el.getAttribute('data-occludable-job-id') ||
+            el.getAttribute('data-job-id') ||
+            el.querySelector('[data-job-id]')?.getAttribute('data-job-id') || '';
+          const title = el.querySelector('.job-card-list__title, .job-card-container__link, [class*="job-card-list__title"]');
+          const company = el.querySelector('.job-card-container__primary-description, [class*="primary-description"]');
+          const location = el.querySelector('.job-card-container__metadata-item, [class*="metadata-item"]');
+          return { text, href: link?.href || '', id, title: title?.innerText?.trim() || '', company: company?.innerText?.trim() || '', location: location?.innerText?.trim() || '', date: time?.getAttribute('datetime') || time?.innerText || '' };
+        }).catch(() => null);
+        if (!data || !data.text) continue;
+        const id = data.id || data.href.match(/jobs\\/view\\/(\\d+)/)?.[1];
+        if (!id || found.has(String(id))) continue;
+        const href = data.href || base + '/jobs/view/' + id + '/';
+        found.set(String(id), {
+          id: String(id), title: data.title || data.text.split('\\n')[0].slice(0,255),
+          company: data.company || '', location: data.location || '',
+          description: data.text.slice(0,5000), jobUrl: href,
+          datePosted: data.date && !Number.isNaN(Date.parse(data.date)) ? new Date(data.date).toISOString() : null,
+          source: 'linkedin-secondary-authenticated-jobs'
+        });
+      }
+    }
+    await page.mouse.wheel(0, 1800);
+    await page.waitForTimeout(1300);
+  }
+  process.stderr.write('[LinkedIn Jobs autenticado] Cartões encontrados: ' + found.size + '.\\n');
+  return [...found.values()];
 }
 
 async function launchBrowser() {
@@ -910,7 +973,7 @@ async function main() {
       const maxScrolls = mode === 'feed' ? 10 : 3;
       for (let pageNo = 0; pageNo < maxScrolls; pageNo++) {
         const cards = page.locator(
-          '[componentkey^="update-card-focus"], [data-urn^="urn:li:activity"], [data-id^="urn:li:activity"], [data-urn^="urn:li:aggregate"]'
+          'div[data-urn^="urn:li:activity:"], div[data-id^="urn:li:activity:"], [componentkey^="update-card-focus"], article[data-urn], div.feed-shared-update-v2'
         );
 
         // O LinkedIn acrescenta cartões ao DOM ao rolar o feed ou a busca.
