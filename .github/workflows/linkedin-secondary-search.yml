@@ -14,12 +14,12 @@ jobs:
   secondary-search:
     name: Validar sessão e pesquisar publicações
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
       CI: "true"
-      LINKEDIN_STORAGE_STATE_PATH: .local/linkedin-secondary-profile/storage-state.json
-      LINKEDIN_POSTS_LOOKBACK_HOURS: "72"
-      LINKEDIN_POSTS_TIME_BUDGET_SECONDS: "480"
+      LINKEDIN_STORAGE_STATE_PATH: .local/linkedin-bootstrap-state.json
+      LINKEDIN_POSTS_LOOKBACK_HOURS: "24"
+      LINKEDIN_POSTS_TIME_BUDGET_SECONDS: "1200"
 
     steps:
       - name: Checkout
