@@ -1485,6 +1485,12 @@ return [
                 'url' => 'https://career.globant.com/?country=BR',
             ],
 
+            // Página oficial da Mouts TI; a listagem de vagas é exibida no site institucional.
+            'mouts-ti' => [
+                'name' => 'Mouts TI',
+                'url' => 'https://mouts.info/',
+            ],
+
             // Página oficial de carreiras direciona ao Portal de Talentos Senior.
             'senior-sistemas' => [
                 'name' => 'Senior Sistemas',
