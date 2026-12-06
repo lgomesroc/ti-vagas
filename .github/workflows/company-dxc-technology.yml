@@ -14,7 +14,7 @@ jobs:
     uses: ./.github/workflows/_collect-company.yml
     with:
       kind: "source"
-      source: "pandape:dxc-technology"
-      company: "pandape:dxc-technology"
+      source: "career-page:dxc-technology"
+      company: "career-page:dxc-technology"
       tenant: ""
     secrets: inherit
