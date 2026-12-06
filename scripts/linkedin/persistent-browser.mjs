@@ -1,11 +1,70 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+function isProcessAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === 'EPERM';
+  }
+}
+
+async function acquireProfileLock(profileDir) {
+  const lockPath = path.join(profileDir, '.ti-vagas-browser.lock');
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const handle = await fs.open(lockPath, 'wx', 0o600);
+      await handle.writeFile(JSON.stringify({
+        pid: process.pid,
+        startedAt: new Date().toISOString(),
+      }));
+      return { handle, lockPath };
+    } catch (error) {
+      if (error?.code !== 'EEXIST') throw error;
+
+      let lock;
+      let stat;
+      try {
+        [lock, stat] = await Promise.all([
+          fs.readFile(lockPath, 'utf8').then(JSON.parse),
+          fs.stat(lockPath),
+        ]);
+      } catch {
+        // Arquivo incompleto só é considerado abandonado depois de 2 minutos,
+        // evitando remover o lock enquanto outra execução ainda o escreve.
+        const ageMs = Date.now() - (stat?.mtimeMs ?? Date.now());
+        if (ageMs < 120000) {
+          const conflict = new Error('O perfil persistente já está em uso por outra execução (lock ainda não identificado).');
+          conflict.code = 'PROFILE_ALREADY_IN_USE';
+          throw conflict;
+        }
+        await fs.rm(lockPath, { force: true });
+        continue;
+      }
+
+      if (isProcessAlive(Number(lock.pid))) {
+        const conflict = new Error(`O perfil persistente já está em uso pelo processo ${lock.pid}, iniciado em ${lock.startedAt ?? 'data desconhecida'}.`);
+        conflict.code = 'PROFILE_ALREADY_IN_USE';
+        throw conflict;
+      }
+
+      // O processo dono não existe mais: lock órfão deixado por encerramento
+      // abrupto (por exemplo, Ctrl+C ou fechamento forçado do terminal).
+      await fs.rm(lockPath, { force: true });
+    }
+  }
+
+  const conflict = new Error('Não foi possível adquirir o bloqueio do perfil persistente.');
+  conflict.code = 'PROFILE_ALREADY_IN_USE';
+  throw conflict;
+}
+
 /**
  * Abre um contexto Chromium persistente, exclusivo para uma execução.
- *
- * O diretório do perfil nunca é removido por este módulo. O chamador é
- * responsável por fechar o contexto por meio de close().
+ * O lock é recuperado automaticamente quando o processo anterior já morreu.
  */
 export async function launchPersistentBrowser({
   chromium,
@@ -24,28 +83,10 @@ export async function launchPersistentBrowser({
   const resolvedProfileDir = path.resolve(profileDir);
   await fs.mkdir(resolvedProfileDir, { recursive: true });
 
-  const lockPath = path.join(resolvedProfileDir, '.ti-vagas-browser.lock');
-  let lockHandle;
-
-  try {
-    lockHandle = await fs.open(lockPath, 'wx', 0o600);
-  } catch (error) {
-    if (error?.code === 'EEXIST') {
-      const conflict = new Error('O perfil persistente já está em uso por outra execução.');
-      conflict.code = 'PROFILE_ALREADY_IN_USE';
-      throw conflict;
-    }
-    throw error;
-  }
-
+  const { handle: lockHandle, lockPath } = await acquireProfileLock(resolvedProfileDir);
   let context;
 
   try {
-    await lockHandle.writeFile(JSON.stringify({
-      pid: process.pid,
-      startedAt: new Date().toISOString(),
-    }));
-
     context = await chromium.launchPersistentContext(
       resolvedProfileDir,
       contextOptions,
