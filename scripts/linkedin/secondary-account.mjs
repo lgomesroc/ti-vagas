@@ -936,7 +936,7 @@ async function main() {
           const dataId = await card.getAttribute('data-id').catch(() => null);
           const firstPostLink = await card.locator('a[href]').evaluateAll(nodes =>
             nodes.map(node => node.href).find(href =>
-              /linkedin\\.com\\/(?:feed\\/update|posts)\\//i.test(href)
+              /linkedin\.com\/(?:feed\/update|posts)\//i.test(href)
             ) || null
           ).catch(() => null);
           const cardKey = componentKey || dataUrn || dataId || firstPostLink;
