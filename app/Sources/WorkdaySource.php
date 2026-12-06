@@ -21,6 +21,7 @@ class WorkdaySource implements VacancySource
         private readonly string $locale = 'en-US',
         private readonly ?string $caBundle = null,
         private readonly int $maxJobs = 200,
+        private readonly ?string $companyFilter = null,
         ?VacancyLocationFilter $locationFilter = null,
     ) {
         $this->locationFilter = $locationFilter
@@ -185,6 +186,14 @@ class WorkdaySource implements VacancySource
                     $description === '' ||
                     $publishedAt === '' ||
                     $detailTitle === ''
+                ) {
+                    continue;
+                }
+
+                if (
+                    $this->companyFilter !== null &&
+                    $this->companyFilter !== '' &&
+                    stripos($description, $this->companyFilter) === false
                 ) {
                     continue;
                 }
