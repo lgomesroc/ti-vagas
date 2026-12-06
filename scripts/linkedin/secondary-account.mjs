@@ -105,38 +105,32 @@ const timeBudget = createTimeBudget(
 );
 
 const defaultKeywords = [
-  // Desenvolvimento
-  'desenvolvedor júnior',
-  'programador júnior',
-  'desenvolvedor PHP',
-  'programador PHP',
-  'PHP Laravel',
-  'desenvolvedor Laravel',
-  'desenvolvedor C#',
-  'programador C#',
-  'desenvolvedor .NET',
-  'programador .NET',
-  'desenvolvedor Java',
-  'programador Java',
-  'desenvolvedor Python',
-  'programador Python',
-  'desenvolvedor JavaScript',
-  'desenvolvedor Node.js',
-  'desenvolvedor full stack',
-  'desenvolvedor backend',
-
-  // Suporte e infraestrutura
-  'suporte técnico júnior',
-  'analista de suporte júnior',
-  'técnico de suporte',
-  'suporte de TI',
-  'help desk',
-  'service desk',
-  'suporte N1',
-  'suporte de infraestrutura',
-  'analista de infraestrutura júnior',
+  'vaga desenvolvedor júnior',
+  'vaga programador júnior',
+  'desenvolvedor PHP Laravel',
+  'programador PHP Laravel',
+  'desenvolvedor C# .NET',
+  'programador C# .NET',
+  'desenvolvedor Java júnior',
+  'desenvolvedor Python júnior',
+  'desenvolvedor JavaScript júnior',
+  'desenvolvedor Node.js júnior',
+  'desenvolvedor backend júnior',
+  'desenvolvedor frontend júnior',
+  'desenvolvedor full stack júnior',
+  'analista de sistemas júnior',
+  'desenvolvedor de software júnior',
+  'vaga suporte técnico júnior',
+  'vaga analista de suporte júnior',
+  'técnico de suporte de TI',
   'técnico de informática',
-  'field service',
+  'suporte de TI júnior',
+  'help desk vaga',
+  'service desk vaga',
+  'analista de infraestrutura júnior',
+  'técnico de redes',
+  'analista de redes júnior',
+  'field service técnico',
 ];
 
 const configuredKeywords = process.env.LINKEDIN_SECONDARY_ACCOUNT_KEYWORDS;
@@ -619,9 +613,10 @@ async function launchBrowser() {
     contextOptions,
   });
 
-  // launchPersistentContext não oferece a opção storageState. Em um perfil
-  // novo, os cookies do bootstrap precisam ser aplicados explicitamente.
-  if (storageStatePath && existsSync(storageStatePath) && !profileInitialized) {
+  // launchPersistentContext não oferece a opção storageState. Reaplicamos o
+  // cookie de autenticação do storage-state em toda execução, inclusive sobre
+  // perfis persistidos: isso permite recuperar um perfil cujo li_at expirou.
+  if (storageStatePath && existsSync(storageStatePath)) {
     let state;
 
     try {
@@ -910,12 +905,12 @@ async function main() {
       diagnostic.pages++;
       keywordDiagnostics.set(keyword, diagnostic);
 
-      for (let pageNo = 0; pageNo < 2; pageNo++) {
+      for (let pageNo = 0; pageNo < 3; pageNo++) {
         const cards = page.locator(
           '[componentkey^="update-card-focus"], [data-urn^="urn:li:activity"], [data-id^="urn:li:activity"], [data-urn^="urn:li:aggregate"]'
         );
 
-        const count = Math.min(await cards.count(), 12);
+        const count = Math.min(await cards.count(), 20);
 
         const pageDiagnostic = keywordDiagnostics.get(keyword) ?? {
           cards: 0,
@@ -980,8 +975,8 @@ async function main() {
           }
         }
 
-        await page.mouse.wheel(0, 1800);
-        await page.waitForTimeout(400);
+        await page.mouse.wheel(0, 2800);
+        await page.waitForTimeout(1100);
       }
       } catch (error) {
         // Uma pesquisa com falha não derruba as demais.
