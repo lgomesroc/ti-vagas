@@ -1,24 +1,26 @@
 # Estrutura do Projeto
 
-Árvore de diretórios e arquivos versionados na branch `main`, gerada a partir do índice Git (`git ls-files`) com os ajustes do PWA aplicados sobre o commit `dc4c9526216df1092b0ad05726996b3c3d8cda96`.
+Árvore de diretórios e arquivos versionados no commit-base da branch `main`, atualizada nesta alteração para incluir também o arquivo `LICENSE` que será adicionado nesta branch.
 
 **Ordenação aplicada recursivamente em cada pasta:**
 1. Diretórios primeiro, em ordem alfabética;
 2. Em seguida, os arquivos, em ordem alfabética.
 
-A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados por ponto (como `.github/` e `.gitignore`) aparecem antes das letras.
+A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore inclui somente conteúdo versionado pelo Git; dependências instaladas, arquivos temporários, caches e segredos ignorados pelo repositório não aparecem.
 
-- Branch: `main`
-- Commit base: `dc4c9526216df1092b0ad05726996b3c3d8cda96`
-- Diretórios: 63
-- Arquivos: 382
+- Branch de referência: `main`
+- Commit-base: `7b8ed01b5e5af50865491bab1d5436b6f129daa2`
+- Diretórios: 67
+- Arquivos: 431
 
 ```text
 ├── .github/
 │   └── workflows/
 │       ├── abler.yml
 │       ├── ci.yml
+│       ├── copy-prisma-to-neon.yml
 │       ├── gupy.yml
+│       ├── import-ey-production.yml
 │       ├── inhire.yml
 │       ├── linkedin-jobs-basis.yml
 │       ├── linkedin-jobs-brq.yml
@@ -29,12 +31,15 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │       ├── linkedin-posts.yml
 │       ├── linkedin-secondary-search.yml
 │       ├── linkedin-session-monitor.yml
+│       ├── run-neon-migrations-once.yml
+│       ├── run-production-migrations.yml
 │       └── vacancies.yml
 ├── app/
 │   ├── Console/
 │   │   └── Commands/
 │   │       ├── CheckNetwork.php
 │   │       ├── CheckVacancyLinks.php
+│   │       ├── CollectGupyCompanyVacancies.php
 │   │       ├── CollectGupyVacancies.php
 │   │       ├── CollectInhireVacancies.php
 │   │       ├── CollectLinkedInJobs.php
@@ -43,10 +48,12 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │       ├── CollectSingleVacancySource.php
 │   │       ├── CollectVacancies.php
 │   │       ├── DiagnoseLinkedInSearch.php
+│   │       ├── GenerateVapidKeys.php
 │   │       ├── ImportIbgeGeography.php
 │   │       ├── PruneExpiredVacancies.php
 │   │       ├── ResolveVacancyMunicipalities.php
 │   │       ├── ReviewLinkedInPosts.php
+│   │       ├── SendPushNotifications.php
 │   │       ├── UpdateLinkedInPostCandidate.php
 │   │       ├── UpdateNetworkLists.php
 │   │       └── VacancyQueueSize.php
@@ -59,6 +66,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── Controllers/
 │   │   │   ├── Controller.php
 │   │   │   ├── LocationRefreshController.php
+│   │   │   ├── PushSubscriptionController.php
 │   │   │   ├── VacancyController.php
 │   │   │   └── WelcomeController.php
 │   │   └── Middleware/
@@ -75,6 +83,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── LinkedInJobScan.php
 │   │   ├── LinkedInPostCandidate.php
 │   │   ├── Municipality.php
+│   │   ├── PushSubscription.php
 │   │   ├── User.php
 │   │   ├── Vacancy.php
 │   │   └── VacancyAvailabilityCheck.php
@@ -110,6 +119,15 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   │   ├── NetworkPolicy.php
 │   │   │   ├── NetworkSignal.php
 │   │   │   └── SignalConfidence.php
+│   │   ├── Push/
+│   │   │   ├── Base64Url.php
+│   │   │   ├── EcKeys.php
+│   │   │   ├── NewVacancyNotifier.php
+│   │   │   ├── PayloadEncryptor.php
+│   │   │   ├── PushEndpointPolicy.php
+│   │   │   ├── PushResult.php
+│   │   │   ├── Vapid.php
+│   │   │   └── WebPushClient.php
 │   │   ├── GeoLocationNormalizer.php
 │   │   ├── LinkedInPostAutoPublisher.php
 │   │   ├── LinkedInPostCandidateProcessor.php
@@ -121,6 +139,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── VacancyEditorialFilter.php
 │   │   ├── VacancyImporter.php
 │   │   ├── VacancyLinkChecker.php
+│   │   ├── VacancyListing.php
 │   │   ├── VacancyLocationFilter.php
 │   │   └── VacancySourceFactory.php
 │   ├── Sources/
@@ -133,9 +152,13 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── CompleoSource.php
 │   │   ├── CwiSource.php
 │   │   ├── DerevoSource.php
+│   │   ├── DigitroSource.php
+│   │   ├── EightfoldSource.php
 │   │   ├── FactorialSource.php
 │   │   ├── GeekHunterSource.php
+│   │   ├── GoogleCareersSource.php
 │   │   ├── GreenhouseSource.php
+│   │   ├── GupyCompanySource.php
 │   │   ├── GupyGlobalSource.php
 │   │   ├── GupySource.php
 │   │   ├── IbmSource.php
@@ -143,6 +166,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── InhireSource.php
 │   │   ├── JobConvoSource.php
 │   │   ├── JobylonSource.php
+│   │   ├── JournySource.php
 │   │   ├── LeverSource.php
 │   │   ├── LevtySource.php
 │   │   ├── LinkedInJobsSource.php
@@ -197,7 +221,8 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   ├── queue.php
 │   ├── services.php
 │   ├── session.php
-│   └── vacancy_sources.php
+│   ├── vacancy_sources.php
+│   └── webpush.php
 ├── database/
 │   ├── data/
 │   │   └── municipios.csv
@@ -217,7 +242,8 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── 2026_11_19_000001_move_linkedin_candidates_to_automatic_publication.php
 │   │   ├── 2026_11_22_110000_create_linkedin_job_scans_table.php
 │   │   ├── 2026_11_24_160000_add_email_application_channels_to_vacancies.php
-│   │   └── 2026_11_27_120000_add_source_classification_to_vacancies_table.php
+│   │   ├── 2026_11_27_120000_add_source_classification_to_vacancies_table.php
+│   │   └── 2026_12_04_000001_create_push_notification_tables.php
 │   ├── seeders/
 │   │   ├── DatabaseSeeder.php
 │   │   └── VacancySeeder.php
@@ -239,6 +265,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   ├── InstalacaoEConfiguracao.md
 │   ├── IntegracaoAbler.md
 │   ├── LocalizacaoERegionalizacao.md
+│   ├── NotificacoesEAnalytics.md
 │   ├── PaginasDeErroPadronizadas.md
 │   ├── RegrasDeElegibilidade.md
 │   ├── ResponsabilidadeELimitacoes.md
@@ -266,6 +293,12 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── icon-maskable-192.png
 │   │   ├── icon-maskable-512.png
 │   │   └── icon-maskable.svg
+│   ├── js/
+│   │   ├── analytics.js
+│   │   └── push.js
+│   ├── screenshots/
+│   │   ├── celular.png
+│   │   └── computador.png
 │   ├── .htaccess
 │   ├── favicon.ico
 │   ├── favicon.svg
@@ -273,9 +306,6 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   ├── manifest.webmanifest
 │   ├── offline.html
 │   ├── robots.txt
-│   ├── screenshots/
-│   │   ├── celular.png
-│   │   └── computador.png
 │   └── sw.js
 ├── resources/
 │   ├── css/
@@ -314,21 +344,29 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   └── collect.mjs
 │   ├── ibge/
 │   │   └── import-dtb-2025.ps1
-│   └── linkedin/
-│       ├── export-session.mjs
-│       ├── export-session.test.mjs
-│       ├── jobs.e2e.test.mjs
-│       ├── jobs.mjs
-│       ├── rate-limit.mjs
-│       ├── rate-limit.test.mjs
-│       ├── restore-session.mjs
-│       ├── restore-session.test.mjs
-│       ├── runtime.mjs
-│       ├── runtime.test.mjs
-│       ├── secondary-account.e2e.test.mjs
-│       ├── secondary-account.mjs
-│       ├── session-check.mjs
-│       └── session-check.test.mjs
+│   ├── linkedin/
+│   │   ├── export-session.mjs
+│   │   ├── export-session.test.mjs
+│   │   ├── install-secondary-local-schedule.sh
+│   │   ├── jobs.e2e.test.mjs
+│   │   ├── jobs.mjs
+│   │   ├── persistent-browser.mjs
+│   │   ├── persistent-browser.test.mjs
+│   │   ├── profile-cache.mjs
+│   │   ├── profile-cache.test.mjs
+│   │   ├── rate-limit.mjs
+│   │   ├── rate-limit.test.mjs
+│   │   ├── restore-session.mjs
+│   │   ├── restore-session.test.mjs
+│   │   ├── runtime.mjs
+│   │   ├── runtime.test.mjs
+│   │   ├── secondary-account.e2e.test.mjs
+│   │   ├── secondary-account.mjs
+│   │   ├── secondary-local-collect.mjs
+│   │   ├── session-check.mjs
+│   │   └── session-check.test.mjs
+│   ├── simular-cidades.mjs
+│   └── validate-prisma-neon-schema.py
 ├── storage/
 │   ├── app/
 │   │   ├── private/
@@ -368,12 +406,16 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── CompleoSourceTest.php
 │   │   ├── CwiSourceTest.php
 │   │   ├── DerevoSourceTest.php
+│   │   ├── DigitroSourceTest.php
+│   │   ├── EightfoldSourceTest.php
 │   │   ├── ErrorPagesTest.php
 │   │   ├── ExampleTest.php
 │   │   ├── FactorialSourceTest.php
 │   │   ├── ForceHttpsTest.php
 │   │   ├── GeekHunterSourceTest.php
+│   │   ├── GoogleCareersSourceTest.php
 │   │   ├── GreenhouseSourceTest.php
+│   │   ├── GupyCompanyCollectionTest.php
 │   │   ├── GupyGlobalSourceTest.php
 │   │   ├── GupySourceTest.php
 │   │   ├── IbmSourceTest.php
@@ -381,6 +423,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── IpListStoreTest.php
 │   │   ├── JobConvoSourceTest.php
 │   │   ├── JobylonSourceTest.php
+│   │   ├── JournySourceTest.php
 │   │   ├── LeverSourceTest.php
 │   │   ├── LevtySourceTest.php
 │   │   ├── LinkedInJobsRateLimitTest.php
@@ -397,6 +440,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── NetVagasSourceTest.php
 │   │   ├── NetworkListsCommandTest.php
 │   │   ├── NetworkReputationMiddlewareTest.php
+│   │   ├── NortJobsSourceTest.php
 │   │   ├── OracleHcmSourceTest.php
 │   │   ├── OutboundLinkTest.php
 │   │   ├── OwnCareerPageSourceTest.php
@@ -404,6 +448,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── PandapeSourceTest.php
 │   │   ├── PlooralSourceTest.php
 │   │   ├── ProgramathorSourceTest.php
+│   │   ├── PushNotificationTest.php
 │   │   ├── PwaTest.php
 │   │   ├── QuickinSourceTest.php
 │   │   ├── RadancySourceTest.php
@@ -430,6 +475,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── WorkdaySourceTest.php
 │   │   └── ZohoRecruitSourceTest.php
 │   ├── pwa/
+│   │   ├── push-analytics.e2e.test.mjs
 │   │   └── service-worker.e2e.test.mjs
 │   ├── Unit/
 │   │   ├── ExampleTest.php
@@ -444,7 +490,8 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 │   │   ├── VacancyAvailabilityDetectorTest.php
 │   │   ├── VacancyDuplicateDetectorTest.php
 │   │   ├── VacancyEditorialFilterTest.php
-│   │   └── VacancyLocationFilterTest.php
+│   │   ├── VacancyLocationFilterTest.php
+│   │   └── WebPushCryptoTest.php
 │   └── TestCase.php
 ├── .editorconfig
 ├── .env.example
@@ -458,6 +505,7 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 ├── composer.json
 ├── composer.lock
 ├── Dockerfile
+├── LICENSE
 ├── package-lock.json
 ├── package.json
 ├── phpunit.xml
@@ -466,4 +514,4 @@ A ordem alfabética não diferencia maiúsculas de minúsculas; nomes iniciados 
 └── vite.config.js
 ```
 
-Para regenerar a árvore, liste os arquivos versionados com `git ls-files` e aplique a mesma ordenação (diretórios antes de arquivos, ambos em ordem alfabética, em todos os níveis).
+Para regenerar a árvore localmente, use `git ls-files` e ordene recursivamente os diretórios antes dos arquivos, ambos alfabeticamente. Atualize também os totais e o commit de referência quando a árvore for revisada.
