@@ -67,6 +67,10 @@ jobs:
       - name: Executar agendador do Laravel
         run: php artisan schedule:run
 
+      - name: Coletar página própria da Senior Sistemas
+        if: github.event_name == 'schedule'
+        run: php artisan vacancies:collect-source career-page:senior-sistemas
+
       - name: Executar coleta manual
         if: github.event_name == 'workflow_dispatch'
         run: php artisan vacancies:collect
