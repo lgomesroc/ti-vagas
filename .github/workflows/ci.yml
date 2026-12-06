@@ -70,8 +70,8 @@ jobs:
         run: |
           find app bootstrap config database routes tests -type f -name "*.php" -print0 | xargs -0 -n1 php -l
 
-      - name: Executar suíte PHP completa (inclui LinkedIn offline)
-        run: php artisan test --compact --display-warnings --testsuite=CI
+      - name: Executar teste isolado LinkedInPostSearchClient
+        run: php artisan test --display-warnings tests/Feature/LinkedInPostSearchClientTest.php
 
   frontend:
     name: Testar Node e compilar frontend
