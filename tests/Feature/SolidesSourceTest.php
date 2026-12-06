@@ -8,6 +8,13 @@ use Tests\TestCase;
 
 class SolidesSourceTest extends TestCase
 {
+    public function test_factory_registers_ateliware_in_the_global_solides_source(): void
+    {
+        $factory = app(\App\Services\VacancySourceFactory::class);
+
+        $this->assertArrayHasKey('solides:ateliware', $factory->all());
+    }
+
     public function test_it_collects_recent_company_jobs_using_the_original_created_at_date(): void
     {
         $publishedAt = now('UTC')->subDays(10)->startOfDay();
