@@ -102,13 +102,13 @@ class BreezyHrGlobalSourceTest extends TestCase
             self::FEED_URL => Http::response(json_encode($this->feed([
                 $this->job(['published_date' => '']),
             ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 200, ['Content-Type' => 'application/json']),
-            self::JOB_URL => Http::response($this->jobPage()),
+            self::JOB_URL => Http::response($this->jobPageWithoutDate()),
         ]);
 
         $this->assertCount(0, $this->source()->fetch());
     }
 
-    public function test_it_skips_jobs_without_a_description_or_with_an_untrusted_job_url(): void
+    public function test_it_rejects_job_urls_outside_the_tenant_domain(): void
     {
         $untrustedUrl = 'https://another-site.example/p/job-999';
 
@@ -206,6 +206,18 @@ class BreezyHrGlobalSourceTest extends TestCase
             ]],
             'salary' => 'R$ 4.000 - R$ 5.000',
         ], $overrides);
+    }
+
+    private function jobPageWithoutDate(): string
+    {
+        $structuredData = [
+            '@type' => 'JobPosting',
+            'description' => '<p>Descrição sem data.</p>',
+        ];
+
+        return '<html><head><script type="application/ld+json">'
+            . json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+            . '</script></head></html>';
     }
 
     private function jobPage(): string
