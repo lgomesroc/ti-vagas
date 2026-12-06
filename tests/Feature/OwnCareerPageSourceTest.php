@@ -119,6 +119,14 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://careers.dxc.com/job-search-results/?country=Brazil', $dxc['url']);
     }
 
+    public function test_globant_brazil_career_page_is_registered(): void
+    {
+        $globant = config('vacancy_sources.own_career_pages.companies.globant');
+
+        $this->assertSame('Globant', $globant['name']);
+        $this->assertSame('https://career.globant.com/?country=BR', $globant['url']);
+    }
+
     public function test_senior_sistemas_is_registered_as_own_career_page(): void
     {
         $senior = config('vacancy_sources.own_career_pages.companies.senior-sistemas');
