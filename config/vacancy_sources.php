@@ -1234,7 +1234,7 @@ return [
         'companies' => [
             'veloe' => [
                 'name' => 'Veloe',
-                'url' => 'https://vagas.veloe.com.br/jobs?company=alelo&locale=pt-BR&site_id=1285',
+                'url' => 'https://vagas.veloe.com.br/',
             ],
         ],
     ],
