@@ -43,6 +43,7 @@ class GreenhouseSourceTest extends TestCase
 
         $this->assertSame('KnowBe4', $companies['knowbe4']);
         $this->assertSame('Incognia', $companies['incognia']);
+        $this->assertSame('Zup Innovation', $companies['zupinnovation']);
     }
 
     public function test_it_ignores_incomplete_job_records(): void
