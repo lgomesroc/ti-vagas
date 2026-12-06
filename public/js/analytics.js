@@ -1,7 +1,8 @@
 /*
  * Eventos de uso do portal. Só envia algo quando window.gtag existe, o que
- * acontece apenas com Analytics configurado E cookies não essenciais aceitos.
- * Nenhum texto digitado, e-mail ou localização entra nos eventos.
+ * acontece em todas as visitas (a medição de audiência é cookie essencial);
+ * os sinais de publicidade, esses sim, dependem do aceite de cookies não
+ * essenciais. Nenhum texto digitado, e-mail ou localização entra nos eventos.
  */
 (function () {
     'use strict';

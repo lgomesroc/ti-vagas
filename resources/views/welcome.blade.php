@@ -240,9 +240,11 @@
 
             <p>
                 O portal utiliza cookies essenciais para manter a sessão,
-                registrar a confirmação dos termos e armazenar a escolha
-                feita para cookies não essenciais. Esses recursos são
-                necessários ao funcionamento e à segurança do serviço.
+                registrar a confirmação dos termos, armazenar a escolha
+                feita para cookies não essenciais e medir a audiência do
+                serviço por meio do Google Analytics 4. Esses recursos são
+                tratados como necessários ao funcionamento, à segurança e à
+                sustentação do serviço.
             </p>
 
             <p>
@@ -253,16 +255,29 @@
             </p>
 
             <p>
-                O TI Vagas utiliza o Google Analytics 4 com o Consent Mode v2.
-                Quando o visitante aceita os cookies não essenciais, as opções
-                de armazenamento para análise e publicidade são autorizadas.
-                Quando rejeita ou ainda não escolheu, essas opções permanecem
-                negadas; nesse estado, o Google Analytics poderá receber sinais
-                limitados de medição sem utilizar cookies de análise, conforme
-                os recursos e critérios de modelagem disponibilizados pelo
-                Google. O Google AdSense não é carregado sem o aceite. Os dados
-                tratados pelo Google também estão sujeitos à política de
-                privacidade do próprio Google.
+                O TI Vagas utiliza o Google Analytics 4 como ferramenta
+                essencial de medição de audiência. Ele é carregado em todas as
+                visitas, independentemente da escolha feita para cookies não
+                essenciais, e grava cookies próprios (como _ga e _ga_ seguido
+                do identificador da medição, que por padrão duram até 2 anos)
+                para contar visitantes, sessões, páginas visualizadas, origem
+                do acesso e tipo de dispositivo. Essa medição é usada para
+                conhecer o alcance do portal, planejar sua evolução e
+                apresentar dados agregados de audiência a parceiros. O portal
+                não envia ao Analytics nome, e-mail, localização precisa nem
+                os termos digitados na busca. Quem não desejar ser medido pode
+                usar o complemento de desativação do Google Analytics ou um
+                bloqueador de rastreadores no navegador.
+            </p>
+
+            <p>
+                O Consent Mode v2 do Google continua ativo: a autorização para
+                publicidade e personalização de anúncios (ad_storage,
+                ad_user_data e ad_personalization) permanece negada até o
+                visitante aceitar os cookies não essenciais. O Google AdSense
+                não é carregado sem o aceite. Os dados tratados pelo Google
+                também estão sujeitos à política de privacidade do próprio
+                Google.
             </p>
 
             <p>

@@ -298,9 +298,9 @@ class PushNotificationTest extends TestCase
         $this->accepted(['optional_cookies_choice' => 'rejected'])->get(route('vacancies.index', ['q' => 'php']))
             ->assertOk()
             ->assertSee('data-ti-view="search_filter"', false)
-            // Advanced Consent Mode keeps GA4 available for cookieless signals.
+            // GA4 is an essential cookie: it loads and stays granted even when optional cookies are rejected.
             ->assertSee('googletagmanager.com')
-            ->assertSee("analytics_storage: 'denied'", false)
+            ->assertSee("analytics_storage: 'granted'", false)
             ->assertSee("ad_storage: 'denied'", false)
             ->assertDontSee('pagead2.googlesyndication.com');
 

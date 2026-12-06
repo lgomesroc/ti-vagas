@@ -75,7 +75,7 @@ A rotina `vacancies:check-links` consulta em lotes os links originais de candida
 
 ## Atribuição e consentimento
 
-O middleware `CaptureUtmParameters`, registrado no grupo web em `bootstrap/app.php`, captura parâmetros UTM válidos e preserva a primeira atribuição na sessão. Google Analytics 4 e Google AdSense só são carregados quando a pessoa visitante autoriza cookies não essenciais.
+O middleware `CaptureUtmParameters`, registrado no grupo web em `bootstrap/app.php`, captura parâmetros UTM válidos e preserva a primeira atribuição na sessão. O Google Analytics 4 é carregado em todas as visitas como cookie essencial de medição de audiência; o Google AdSense e os sinais de publicidade só são liberados quando a pessoa visitante autoriza cookies não essenciais.
 
 ## Configuração
 

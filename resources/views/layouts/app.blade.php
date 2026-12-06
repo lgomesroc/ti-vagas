@@ -5,7 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {{-- Consent Mode v2: estado padrão negado antes de qualquer tag do Google. --}}
+    {{--
+        Consent Mode v2. A medição de audiência (analytics_storage) é tratada
+        como cookie essencial e fica sempre autorizada; só os sinais de
+        publicidade dependem da escolha do visitante e partem de negado antes
+        de qualquer tag do Google.
+    --}}
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -14,7 +19,7 @@
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',
-            analytics_storage: 'denied',
+            analytics_storage: 'granted',
             wait_for_update: 500
         });
         gtag('set', 'ads_data_redaction', true);
@@ -23,15 +28,14 @@
             gtag('consent', 'update', {
                 ad_storage: 'granted',
                 ad_user_data: 'granted',
-                ad_personalization: 'granted',
-                analytics_storage: 'granted'
+                ad_personalization: 'granted'
             });
             gtag('set', 'ads_data_redaction', false);
         @endif
     </script>
 
     @if (config('app.google_analytics_id'))
-        <!-- Google Analytics 4: Consent Mode envia sinais sem cookies quando o consentimento está negado. -->
+        <!-- Google Analytics 4: carregado sempre (cookie essencial de medição de audiência); publicidade segue o consentimento. -->
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('app.google_analytics_id') }}"></script>
         <script>
             gtag('js', new Date());
@@ -876,30 +880,30 @@
 
                 <p id="cookie-modal-description">
                     Para utilizar o TI Vagas, usamos cookies essenciais para
-                    manter sua sessão, proteger a navegação e registrar suas
-                    confirmações. Eles são necessários ao funcionamento do
-                    serviço e permanecem ativos.
+                    manter sua sessão, proteger a navegação, registrar suas
+                    confirmações e medir a audiência do portal por meio do
+                    Google Analytics 4. A medição de audiência é necessária
+                    para que o TI Vagas conheça o alcance do serviço e o
+                    mantenha; por isso esses cookies permanecem ativos e não
+                    podem ser rejeitados por este aviso.
                 </p>
 
                 <p>
-                    Os cookies não essenciais são opcionais. Eles incluem o
-                    Google Analytics 4, usado para medir audiência e entender
-                    como o portal é utilizado, e o Google AdSense, responsável
-                    pela tecnologia de exibição e medição de publicidade no
-                    TI Vagas. Quando autorizadas, essas ferramentas podem
-                    utilizar tecnologias próprias, inclusive para personalização
-                    de anúncios conforme as configurações do Google.
+                    Os cookies não essenciais são opcionais e se limitam à
+                    publicidade: o Google AdSense, responsável pela tecnologia
+                    de exibição e medição de anúncios no TI Vagas. Quando
+                    autorizado, ele pode utilizar tecnologias próprias,
+                    inclusive para personalização de anúncios conforme as
+                    configurações do Google.
                 </p>
 
                 <p>
                     Você pode rejeitar os cookies não essenciais e continuar
-                    utilizando o portal normalmente. Nesse caso, o Google
-                    Analytics poderá enviar sinais limitados de medição sem
-                    utilizar cookies de análise, conforme o Consent Mode do
-                    Google. O armazenamento para análise e publicidade
-                    permanecerá desativado, e o código do Google AdSense não
-                    será carregado. Sua escolha não afeta o acesso às vagas
-                    nem os cookies essenciais.
+                    utilizando o portal normalmente. Nesse caso, o
+                    armazenamento para publicidade permanecerá desativado e o
+                    código do Google AdSense não será carregado. Sua escolha
+                    não afeta o acesso às vagas, os cookies essenciais nem a
+                    medição de audiência.
                 </p>
 
                 <p>
