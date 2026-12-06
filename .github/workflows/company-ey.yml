@@ -14,7 +14,7 @@ jobs:
     uses: ./.github/workflows/_collect-company.yml
     with:
       kind: "source"
-      source: "successfactors-ey"
-      company: "successfactors-ey"
+      source: "career-page:ey"
+      company: "career-page:ey"
       tenant: ""
     secrets: inherit
