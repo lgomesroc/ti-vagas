@@ -1544,6 +1544,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Página oficial de carreiras da Labcodes; sem ATS externo identificado.
+            'labcodes' => [
+                'name' => 'Labcodes',
+                'url' => 'https://labcodes.com.br/careers',
+            ],
+
             // Portal brasileiro de carreiras da Globant; coleta pelo adaptador de páginas próprias.
             'globant' => [
                 'name' => 'Globant',
