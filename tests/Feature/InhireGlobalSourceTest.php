@@ -7,13 +7,13 @@ use PHPUnit\Framework\TestCase;
 
 class InhireGlobalSourceTest extends TestCase
 {
-    public function test_it_includes_pitang_in_the_default_tenant_list(): void
+    public function test_it_includes_gabriel_in_the_default_tenant_list(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
-        $this->assertContains('pitang', $tenants);
+        $this->assertContains('gabriel', $tenants);
     }
 
     public function test_it_includes_luby_in_the_default_tenant_list(): void

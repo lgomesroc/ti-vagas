@@ -41,6 +41,8 @@ class InhireGlobalSource implements VacancySource
         'matera',
         // Luby: portal oficial de carreiras (luby.inhire.app).
         'luby',
+        // Gabriel: portal oficial de carreiras (carreira.inhire.com.br/carreiras/gabriel).
+        'gabriel',
         // Pitang: portal oficial de carreiras na InHire (carreira.inhire.com.br/pitang).
         'pitang',
     ];
