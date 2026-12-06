@@ -1054,6 +1054,11 @@ return [
                 'url' => 'https://atracaodetalentos.totvs.app/vempratotvs/extended',
             ],
 
+            'carreiratotvslinx' => [
+                'name' => 'Linx',
+                'url' => 'https://atracaodetalentos.totvs.app/carreiratotvslinx/extended',
+            ],
+
             'elotech' => [
                 'name' => 'Elotech',
                 'url' => 'https://atracaodetalentos.totvs.app/elotech/extended',
