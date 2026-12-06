@@ -45,6 +45,7 @@ use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
 use App\Sources\TeamtailorSource;
 use App\Sources\TrakstarHireGlobalSource;
+use App\Sources\PersonioGlobalSource;
 use App\Sources\BizneoSource;
 use App\Sources\BtgPactualSource;
 use App\Sources\SolidesSource;
@@ -225,6 +226,18 @@ class VacancySourceFactory
         );
 
         $sources[$trakstarHireSource->name()] = $trakstarHireSource;
+
+        $personio = config('vacancy_sources.personio', []);
+
+        $personioSource = new PersonioGlobalSource(
+            companies: $personio['companies'] ?? [],
+            caBundle: $personio['ca_bundle'] ?? null,
+            maxJobs: (int) ($personio['max_jobs'] ?? 3000),
+            language: $personio['language'] ?? 'pt',
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$personioSource->name()] = $personioSource;
 
         $workable = config('vacancy_sources.workable', []);
 
