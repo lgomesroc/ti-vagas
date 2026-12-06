@@ -35,7 +35,7 @@ class TrakstarHireGlobalSourceTest extends TestCase
         $this->assertCount(1, $vacancies);
         $this->assertSame('Desenvolvedor PHP Júnior', $vacancies[0]['title']);
         $this->assertSame('Cheesecake Labs', $vacancies[0]['company']);
-        $this->assertSame('São Paulo, SP, Brazil', $vacancies[0]['location']);
+        $this->assertSame('Remote, Brazil', $vacancies[0]['location']);
         $this->assertSame('Remoto', $vacancies[0]['work_model']);
         $this->assertSame('Tempo integral', $vacancies[0]['employment_type']);
         $this->assertSame(
@@ -127,8 +127,8 @@ class TrakstarHireGlobalSourceTest extends TestCase
     }
 
     private function feed(
-        string $city = 'São Paulo',
-        string $state = 'SP',
+        string $city = 'Remote',
+        string $state = '',
         string $country = 'Brazil',
         string $title = 'Desenvolvedor PHP Júnior',
         string $location = 'Remote - Brazil',
