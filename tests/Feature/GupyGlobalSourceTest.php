@@ -33,6 +33,16 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_vexpenses_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.vexpenses');
+
+        $this->assertSame('VExpenses', $company['name']);
+        $this->assertSame('https://vexpenses.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     public function test_it_registers_pixeon_gupy_board_for_targeted_collection(): void
     {
         $company = config('vacancy_sources.gupy.targeted_companies.pixeon');
