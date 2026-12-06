@@ -155,6 +155,7 @@ class VacancySourceFactory
                 locale: $company['locale'] ?? 'en-US',
                 caBundle: $workday['ca_bundle'] ?? null,
                 maxJobs: (int) ($workday['max_jobs'] ?? 200),
+                companyFilter: $company['company_filter'] ?? null,
                 locationFilter: $this->locationFilter,
             );
 

@@ -132,6 +132,73 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('Remoto', $vacancies[0]['work_model']);
     }
 
+    public function test_it_filters_shared_workday_tenant_jobs_by_company_description(): void
+    {
+        $endpoint = 'https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs';
+        $pismoDetail = 'https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/job/BR---Remote---Brazil/Pismo-Engineer_REF1';
+        $visaDetail = 'https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/job/BR---Remote---Brazil/Visa-Engineer_REF2';
+
+        Http::fake(function ($request) use ($endpoint, $pismoDetail, $visaDetail) {
+            return match ($request->url()) {
+                $endpoint => Http::response([
+                    'total' => 2,
+                    'jobPostings' => [
+                        ['title' => 'Software Engineer', 'externalPath' => '/job/BR---Remote---Brazil/Pismo-Engineer_REF1', 'locationsText' => 'BR - Remote - Brazil'],
+                        ['title' => 'Software Engineer', 'externalPath' => '/job/BR---Remote---Brazil/Visa-Engineer_REF2', 'locationsText' => 'BR - Remote - Brazil'],
+                    ],
+                ]),
+                $pismoDetail => Http::response(['jobPostingInfo' => [
+                    'title' => 'Software Engineer',
+                    'jobDescription' => '<p>Build services for Pismo banking platform.</p>',
+                    'startDate' => '2026-12-01',
+                    'location' => 'BR - Remote - Brazil',
+                    'remoteType' => 'Remote',
+                    'jobReqId' => 'REF1',
+                    'externalUrl' => 'https://visa.example/pismo/REF1',
+                    'timeType' => 'full_time',
+                ]]),
+                $visaDetail => Http::response(['jobPostingInfo' => [
+                    'title' => 'Software Engineer',
+                    'jobDescription' => '<p>Build services for Visa payment platform.</p>',
+                    'startDate' => '2026-12-01',
+                    'location' => 'BR - Remote - Brazil',
+                    'remoteType' => 'Remote',
+                    'jobReqId' => 'REF2',
+                    'externalUrl' => 'https://visa.example/REF2',
+                    'timeType' => 'full_time',
+                ]]),
+                default => Http::response(['unexpected_url' => $request->url()], 500),
+            };
+        });
+
+        $source = new WorkdaySource(
+            host: 'visa.wd5.myworkdayjobs.com',
+            tenant: 'visa',
+            site: 'Visa',
+            companyName: 'Pismo',
+            locale: 'en-US',
+            companyFilter: 'Pismo',
+        );
+
+        $vacancies = collect($source->fetch())->all();
+
+        $this->assertCount(1, $vacancies);
+        $this->assertSame('Pismo', $vacancies[0]['company']);
+        $this->assertSame('REF1', $vacancies[0]['external_id']);
+    }
+
+    public function test_pismo_is_registered_with_its_verified_visa_workday_site(): void
+    {
+        $pismo = config('vacancy_sources.workday.companies.pismo');
+
+        $this->assertSame('visa.wd5.myworkdayjobs.com', $pismo['host']);
+        $this->assertSame('visa', $pismo['tenant']);
+        $this->assertSame('Visa', $pismo['site']);
+        $this->assertSame('en-US', $pismo['locale']);
+        $this->assertSame('Pismo', $pismo['name']);
+        $this->assertSame('Pismo', $pismo['company_filter']);
+    }
+
     public function test_mars_is_registered_with_its_workday_external_site(): void
     {
         $mars = config('vacancy_sources.workday.companies.mars');

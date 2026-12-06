@@ -124,6 +124,16 @@ return [
                 'name' => 'Mars',
             ],
 
+            // Pismo publica suas vagas no Workday da Visa; o filtro evita importar vagas corporativas da Visa.
+            'pismo' => [
+                'host' => 'visa.wd5.myworkdayjobs.com',
+                'tenant' => 'visa',
+                'site' => 'Visa',
+                'locale' => 'en-US',
+                'name' => 'Pismo',
+                'company_filter' => 'Pismo',
+            ],
+
 
         ],
     ],
