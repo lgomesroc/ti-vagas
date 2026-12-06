@@ -746,6 +746,9 @@ return [
             'pixeon' => [
                 'name' => 'Pixeon',
                 'url' => 'https://vemprapixeon.gupy.io/',
+            'benner' => [
+                'name' => 'Benner',
+                'url' => 'https://vemserbenner.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
