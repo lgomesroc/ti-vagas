@@ -1474,6 +1474,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Página oficial de carreiras direciona ao Portal de Talentos Senior.
+            'senior-sistemas' => [
+                'name' => 'Senior Sistemas',
+                'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
+            ],
+
             'ey' => [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
