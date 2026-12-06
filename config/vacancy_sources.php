@@ -1164,6 +1164,12 @@ return [
         'page_size' => 25,
 
         'companies' => [
+            'ateliware' => [
+                'name' => 'Ateliware',
+                'slug' => 'ateliware',
+                'url' => 'https://ateliware.vagas.solides.com.br',
+            ],
+
             'nethouserj' => [
                 'name' => 'NHT FIBER LTDA',
                 'slug' => 'nethouserj',
