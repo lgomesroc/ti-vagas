@@ -139,6 +139,10 @@ Os testes utilizam o banco PostgreSQL isolado `ti_vagas_test`, nunca o banco def
 php artisan test
 ```
 
+## Licença
+
+Este projeto é distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) na raiz do repositório para ver os termos completos.
+
 ## Aviso
 
 O TI Vagas é um projeto independente. Não é empregador, agência de recrutamento ou representante das empresas anunciantes. Uma oportunidade pode estar encerrada, desatualizada, incorreta ou não resultar em contratação. Antes de compartilhar dados pessoais, confira a legitimidade da empresa e utilize seus canais oficiais.
