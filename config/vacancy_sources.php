@@ -743,6 +743,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'benner' => [
+                'name' => 'Benner',
+                'url' => 'https://vemserbenner.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'viasoft' => [
                 'name' => 'VIASOFT',
                 'url' => 'https://viasoft.gupy.io/',
