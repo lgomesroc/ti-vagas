@@ -261,7 +261,7 @@ class OwnCareerPageSource implements VacancySource
 
         return [
             'title' => $title,
-            'company' => $this->companyName,
+            'company' => $this->resolveCompanyName($posting, $title),
             'description' => $description,
             'location' => $location !== '' ? $location : null,
             'work_model' => $workModel,
@@ -274,6 +274,32 @@ class OwnCareerPageSource implements VacancySource
             'external_id' => $this->name() . ':' . Str::slug($id),
             'original_published_at' => $publishedAt,
         ];
+    }
+
+    /**
+     * O Portal de Talentos Senior reúne vagas de diferentes empresas do grupo.
+     * Mantém uma única coleta, mas separa CIGAM quando a própria vaga identifica
+     * explicitamente a marca no título ou na organização estruturada.
+     */
+    private function resolveCompanyName(array $posting, string $title): string
+    {
+        if ($this->companyKey !== 'senior-sistemas') {
+            return $this->companyName;
+        }
+
+        $organization = $posting['hiringOrganization']['name']
+            ?? $posting['hiringOrganization']
+            ?? null;
+        $organizationName = $this->cleanText($this->scalar($organization));
+
+        if (
+            preg_match('/\\bCIGAM\\b/iu', $title) === 1
+            || preg_match('/\\bCIGAM\\b/iu', $organizationName) === 1
+        ) {
+            return 'CIGAM';
+        }
+
+        return $this->companyName;
     }
 
     private function extract3CorpVacancy(string $html, string $pageUrl): ?array
