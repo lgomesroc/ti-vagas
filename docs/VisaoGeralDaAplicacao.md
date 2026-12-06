@@ -16,7 +16,7 @@ Não são o foco estágios, trainee, programas de formação corporativa, consul
 
 1. O visitante acessa a página de boas-vindas, consulta os termos e registra o aceite.
 2. O aceite da versão vigente dos termos é mantido na sessão e em cookie persistente, evitando solicitar nova confirmação a cada visita enquanto a versão não mudar.
-3. O visitante escolhe aceitar ou rejeitar cookies não essenciais. Analytics e publicidade dependentes desse consentimento só são carregados após autorização.
+3. O visitante escolhe aceitar ou rejeitar cookies não essenciais. O Analytics é carregado sempre (cookie essencial de audiência); a publicidade depende desse consentimento e só é carregada após autorização.
 4. Na página de vagas, o navegador pode solicitar autorização para obter a localização. Até que uma posição válida seja confirmada pelo servidor, a sessão permanece limitada às vagas remotas nacionais.
 5. Com coordenadas válidas, o servidor identifica o município e determina a região aplicável às vagas presenciais e híbridas. A região não é estimada pelo endereço IP.
 6. Se a permissão for negada ou revogada, a sessão retorna ao modo limitado e exibe apenas oportunidades remotas nacionais.

@@ -205,7 +205,7 @@ As imagens de `public/screenshots/` aparecem no diálogo de instalação (campo 
 
 - O service worker não coleta, não envia e não armazena dados pessoais.
 - O cache contém apenas arquivos públicos (ícones, manifesto, favicon e página offline).
-- Scripts do Google Analytics e do AdSense não são interceptados e continuam carregando somente após o consentimento para cookies não essenciais.
+- Scripts do Google Analytics e do AdSense não são interceptados e continuam carregando normalmente: o Analytics em todas as visitas (cookie essencial) e o AdSense somente após o consentimento para cookies não essenciais.
 - Localização, sessão e aceite dos termos continuam exclusivamente no servidor e nos cookies do navegador.
 
 ## 9. Testes

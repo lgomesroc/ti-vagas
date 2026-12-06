@@ -4,7 +4,7 @@
 
 - Laravel 13 / PHP 8.3, PostgreSQL; Render (web + `schedule:work`) e GitHub Actions (coleta) no mesmo banco.
 - PWA com `public/sw.js`, que não armazena HTML.
-- Google Analytics 4 já integrado e condicionado ao aceite de cookies não essenciais.
+- Google Analytics 4 já integrado; tratado como cookie essencial de medição de audiência (sempre carregado).
 - A elegibilidade das vagas ficava no `VacancyController`; foi movida para `App\Services\VacancyListing`, usada pelo site e pelas notificações.
 
 ## Notificações
@@ -53,7 +53,7 @@ Sem as variáveis VAPID o botão não aparece e `push:send` apenas informa que e
 
 O Cloudflare Web Analytics é gratuito e não usa cookies, mas a [FAQ oficial](https://developers.cloudflare.com/web-analytics/faq/index.md) informa que não há eventos personalizados nem registro de parâmetros UTM, o que impede medir candidaturas, filtros, instalações e notificações. O GA4 (plano gratuito) já estava no projeto. Nenhuma segunda ferramenta foi instalada.
 
-O GA4 usa cookies não essenciais: continua carregando **somente** com `GOOGLE_ANALYTICS_ID` configurado e consentimento aceito. Quem rejeita não é medido, então os números ficam abaixo da audiência total.
+O GA4 é tratado como cookie **essencial** de medição de audiência: carrega em todas as visitas sempre que `GOOGLE_ANALYTICS_ID` estiver configurado, sem depender do banner de cookies, para que os números reflitam a audiência total. Só os sinais de publicidade (`ad_storage`, `ad_user_data`, `ad_personalization`) e o Google AdSense continuam condicionados ao aceite. A classificação como essencial é uma decisão do projeto, divulgada no banner e na Política de Privacidade; a ANPD não a considera estritamente necessária (ver `docs/ConsentimentoEAtribuicao.md`).
 
 ### Eventos
 

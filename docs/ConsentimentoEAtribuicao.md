@@ -4,13 +4,15 @@
 
 O acesso ao portal depende do aceite dos termos apresentados na página de boas-vindas. O aceite é mantido na sessão e em cookie persistente; uma nova versão dos termos pode exigir novo aceite. O portal não recebe candidaturas nem atua como intermediário entre candidato e empresa.
 
-## Cookies não essenciais e Google Consent Mode v2
+## Google Analytics essencial e cookies não essenciais (Consent Mode v2)
 
 O aceite dos termos e a escolha sobre cookies não essenciais são decisões separadas. Rejeitar cookies não essenciais não impede a navegação.
 
-O Google Analytics 4 utiliza o Google Consent Mode v2 em modo avançado. Antes de qualquer tag do Google ser carregada, o portal define como negados os sinais analytics_storage, ad_storage, ad_user_data e ad_personalization. Se o visitante aceitar os cookies não essenciais, o portal atualiza os quatro sinais para autorizados. Se rejeitar ou ainda não tiver escolhido, eles permanecem negados.
+**Decisão do projeto:** o Google Analytics 4 é tratado como cookie **essencial** de medição de audiência. Ele é carregado em todas as visitas (inclusive na página de boas-vindas e antes de qualquer escolha) e o sinal analytics_storage do Consent Mode v2 é definido como autorizado por padrão. Isso garante a medição da audiência total, necessária para negociar com empresas parceiras. O banner e a Política de Privacidade informam isso de forma explícita.
 
-Com os sinais negados, a tag do Google Analytics ainda pode enviar sinais limitados sem cookies para medição e eventual modelagem, conforme a disponibilidade e os critérios do Google. Isso não equivale a autorização para armazenar cookies de análise ou publicidade. O código do Google AdSense continua bloqueado até o aceite dos cookies não essenciais.
+Atenção: a ANPD, no Guia Orientativo de Cookies e Proteção de Dados Pessoais, não classifica cookies de análise de audiência como estritamente necessários; a classificação como essencial é uma escolha do controlador e carrega risco de questionamento regulatório. Por isso a transparência no banner e na política é obrigatória, e qualquer mudança de finalidade deve ser refletida nesses textos.
+
+Antes de qualquer tag do Google ser carregada, o portal define como negados os sinais ad_storage, ad_user_data e ad_personalization. Se o visitante aceitar os cookies não essenciais, o portal atualiza esses três sinais para autorizados. Se rejeitar ou ainda não tiver escolhido, eles permanecem negados. O código do Google AdSense continua bloqueado até o aceite dos cookies não essenciais.
 
 Não confunda o aceite dos termos com o consentimento para análise e publicidade: um não substitui o outro.
 
@@ -18,7 +20,7 @@ Não confunda o aceite dos termos com o consentimento para análise e publicidad
 
 O middleware CaptureUtmParameters captura a primeira origem de campanha identificada pelos parâmetros UTM suportados. Os valores são sanitizados e limitados antes de serem armazenados na sessão.
 
-A primeira origem identificada é preservada durante a sessão; parâmetros posteriores não a substituem. O envio dos dados de atribuição ao Google Analytics depende do consentimento concedido e dos sinais aplicados pelo Consent Mode.
+A primeira origem identificada é preservada durante a sessão; parâmetros posteriores não a substituem. Os dados de atribuição são enviados ao Google Analytics em todas as visitas, pois a medição de audiência é essencial; os sinais de publicidade seguem o Consent Mode.
 
 ## UTM nos links de saída
 
@@ -33,8 +35,9 @@ Links que levam para outros sites recebem utm_source=ti-vagas.lucianorocha.dev.b
 
 ## Cuidados de implementação
 
-- Definir os quatro sinais do Consent Mode v2 como negados antes de carregar qualquer tag do Google.
-- Atualizar os sinais para autorizados somente quando o visitante aceitar os cookies não essenciais.
+- Definir ad_storage, ad_user_data e ad_personalization como negados e analytics_storage como autorizado (essencial) antes de carregar qualquer tag do Google.
+- Atualizar os sinais de publicidade para autorizados somente quando o visitante aceitar os cookies não essenciais.
+- Manter o banner e a Política de Privacidade alinhados com o tratamento do Analytics como essencial.
 - Não carregar o Google AdSense antes do aceite.
 - Não condicionar o funcionamento básico do portal ao aceite de publicidade ou análise.
 - Não substituir a primeira origem UTM por parâmetros encontrados em navegações posteriores.
