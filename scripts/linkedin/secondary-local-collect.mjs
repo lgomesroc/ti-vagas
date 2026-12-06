@@ -37,7 +37,7 @@ console.log('A janela do navegador ficará visível durante a raspagem.');
 
 const child = spawn(process.execPath, [
   path.join(root, 'scripts', 'linkedin', 'secondary-account.mjs'),
-  'search',
+  'feed',
 ], { cwd: root, env, stdio: ['ignore', 'pipe', 'inherit'] });
 
 let stdout = '';
@@ -78,15 +78,17 @@ const report = {
   source: 'linkedin-secondary-account',
   collectedAt: new Date().toISOString(),
   lookbackHours: Number(env.LINKEDIN_POSTS_LOOKBACK_HOURS),
-  total: posts.length,
-  posts,
+  totalPosts: posts.posts?.length ?? 0,
+  totalJobs: posts.vacancies?.length ?? 0,
+  posts: posts.posts ?? [],
+  vacancies: posts.vacancies ?? [],
 };
 writeFileSync(jsonFile, JSON.stringify(report, null, 2) + '\n');
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
 }[char]));
-const cards = posts.map((post, index) => `
+const postCards = report.posts.map((post, index) => `
   <article class="post">
     <header><strong>${index + 1}. ${escapeHtml(post.title || 'Publicação sem título')}</strong>
     <span>${escapeHtml(post.datePosted || '')}</span></header>
@@ -98,6 +100,15 @@ const cards = posts.map((post, index) => `
     <hr>
   </article>`).join('\n');
 
+const jobCards = report.vacancies.map((job, index) => `
+  <article class="post">
+    <header><strong>${index + 1}. ${escapeHtml(job.title || job.jobTitle || 'Vaga sem título')}</strong></header>
+    <p class="author">${escapeHtml(job.companyName || job.company || '')}</p>
+    <p class="body">${escapeHtml(job.description || job.text || '').replace(/\n/g, '<br>')}</p>
+    ${job.jobUrl || job.url ? '<p><a href="' + escapeHtml(job.jobUrl || job.url) + '" target="_blank" rel="noopener">Abrir vaga no LinkedIn</a></p>' : ''}
+    <hr>
+  </article>`).join('\\n');
+
 const html = `<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Revisão da coleta LinkedIn</title>
@@ -106,9 +117,9 @@ body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:36px auto;paddi
 h1{font-size:1.6rem}.meta{color:#5f6368}.post{padding:18px 0}.post header{display:flex;justify-content:space-between;gap:16px}.post header span,.author{color:#5f6368;font-size:.9rem}.body{white-space:normal;overflow-wrap:anywhere}a{color:#145dbf}hr{border:0;border-top:1px solid #ddd}
 </style>
 <h1>Publicações coletadas — conta secundária</h1>
-<p class="meta">Coleta: ${escapeHtml(report.collectedAt)} · Janela: últimas ${report.lookbackHours} horas · Encontradas: ${report.total}</p>
+<p class="meta">Coleta: ${escapeHtml(report.collectedAt)} · Janela: últimas ${report.lookbackHours} horas · Publicações: ${report.totalPosts} · Vagas: ${report.totalJobs}</p>
 <p>Revise cada publicação e decida manualmente quais oportunidades devem seguir para validação no TI Vagas. Esta coleta não cadastra nem publica vagas automaticamente.</p>
-${cards || '<p>Nenhuma publicação nova foi encontrada nesta execução.</p>'}
+<h2>Publicações do feed</h2>\n${postCards || '<p>Nenhuma publicação nova foi encontrada nesta execução.</p>'}\n<h2>Vagas da área Vagas</h2>\n${jobCards || '<p>Nenhuma vaga foi encontrada nesta execução.</p>'}
 </html>`;
 writeFileSync(htmlFile, html);
 writeFileSync(latestHtml, html);
