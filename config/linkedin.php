@@ -46,9 +46,9 @@ return [
         'enabled' => filter_var(env('LINKEDIN_SECONDARY_ACCOUNT_ENABLED', true), FILTER_VALIDATE_BOOL),
         'profile' => env('LINKEDIN_SECONDARY_ACCOUNT_PROFILE', '.local/linkedin-secondary-profile'),
         'storage_state' => env('LINKEDIN_STORAGE_STATE_PATH', '.local/linkedin-storage-state.json'),
-        'timeout' => max(300, (int) env('LINKEDIN_SECONDARY_ACCOUNT_TIMEOUT', 900)),
+        'timeout' => max(300, (int) env('LINKEDIN_SECONDARY_ACCOUNT_TIMEOUT', 1800)),
         // Orçamento de tempo da pesquisa dentro do Node (segundos); menor que o timeout.
-        'time_budget' => max(0, (int) env('LINKEDIN_POSTS_TIME_BUDGET_SECONDS', 480)),
+        'time_budget' => max(0, (int) env('LINKEDIN_POSTS_TIME_BUDGET_SECONDS', 1200)),
         'keywords' => [
             'vaga suporte técnico',
             'vaga suporte TI',
