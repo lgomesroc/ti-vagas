@@ -1456,6 +1456,11 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+
             'extreme-digital-solutions' => [
                 'name' => 'Extreme Digital Solutions (EDS)',
                 'url' => 'https://www2.extremedigital.com.br/carreiras/',
