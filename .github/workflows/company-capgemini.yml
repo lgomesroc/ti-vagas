@@ -1,0 +1,20 @@
+name: TI Vagas - Capgemini
+
+on:
+  schedule:
+    - cron: "43 0,6,12,18 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    uses: ./.github/workflows/_collect-company.yml
+    with:
+      kind: "source"
+      source: "successfactors-capgemini-br"
+      company: "successfactors-capgemini-br"
+      tenant: ""
+    secrets: inherit

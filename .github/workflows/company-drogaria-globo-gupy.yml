@@ -1,0 +1,20 @@
+name: TI Vagas - Drogaria Globo (Gupy)
+
+on:
+  schedule:
+    - cron: "37 0,6,12,18 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    uses: ./.github/workflows/_collect-company.yml
+    with:
+      kind: "gupy"
+      source: ""
+      company: "drogaria-globo"
+      tenant: ""
+    secrets: inherit

@@ -1,0 +1,20 @@
+name: TI Vagas - jump (InHire)
+
+on:
+  schedule:
+    - cron: "47 0,6,12,18 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    uses: ./.github/workflows/_collect-company.yml
+    with:
+      kind: "inhire"
+      source: "inhire-global"
+      company: ""
+      tenant: "jump"
+    secrets: inherit
