@@ -75,6 +75,10 @@ jobs:
         if: github.event_name == 'schedule'
         run: php artisan vacancies:collect-source career-page:globant
 
+      - name: Coletar página própria da Mouts TI
+        if: github.event_name == 'schedule'
+        run: php artisan vacancies:collect-source career-page:mouts-ti
+
       - name: Executar coleta manual
         if: github.event_name == 'workflow_dispatch'
         run: php artisan vacancies:collect
