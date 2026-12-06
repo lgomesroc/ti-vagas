@@ -104,7 +104,7 @@ class InhireGlobalSource implements VacancySource
         if ($this->onlyTenant !== null) {
             $tenant = strtolower(trim($this->onlyTenant));
             if (!preg_match('/^[a-z0-9][a-z0-9-]{1,62}$/', $tenant) || in_array($tenant, self::EXCLUDED_TENANTS, true)) {
-                throw new \\InvalidArgumentException('Tenant InHire inválido.');
+                throw new \InvalidArgumentException('Tenant InHire inválido.');
             }
             return [$tenant];
         }
