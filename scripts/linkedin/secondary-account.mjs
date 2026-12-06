@@ -797,9 +797,9 @@ async function logAuthenticationDiagnostics(context, page) {
 }
 
 async function main() {
-  if (!['login', 'search', 'posts', 'jobs', 'all'].includes(mode)) {
+  if (!['login', 'search', 'posts', 'feed', 'jobs', 'all'].includes(mode)) {
     throw new Error(
-      `Modo inválido: ${mode}. Use login, search, posts, jobs ou all.`
+      `Modo inválido: ${mode}. Use login, feed, jobs ou all.`
     );
   }
 
@@ -872,7 +872,9 @@ async function main() {
 
     const posts = new Map();
 
-    for (const keyword of keywords) {
+    const collectionTargets = mode === 'feed' ? ['feed'] : keywords;
+
+    for (const keyword of collectionTargets) {
       const processedCards = new Set();
       if (timeBudget.expired()) {
         process.stderr.write(
@@ -882,18 +884,17 @@ async function main() {
       }
 
       try {
-      const searchUrl =
-        `${linkedinBaseUrl}/search/results/content/?keywords=` +
-        encodeURIComponent(keyword) +
-        '&origin=GLOBAL_SEARCH_HEADER&datePosted=%22past-24h%22&sortBy=%22date_posted%22';
+      const targetUrl = mode === 'feed'
+        ? `${linkedinBaseUrl}/feed/`
+        : `${linkedinBaseUrl}/search/results/content/?keywords=${encodeURIComponent(keyword)}&origin=GLOBAL_SEARCH_HEADER&datePosted=%22past-24h%22&sortBy=%22date_posted%22`;
 
       process.stderr.write(
-        `\n[LinkedIn Posts] Pesquisa: ${keyword}\n`
+        mode === 'feed'
+          ? '\\n[LinkedIn Feed] Percorrendo o feed da conta secundária.\\n'
+          : `\\n[LinkedIn Posts] Pesquisa: ${keyword}\\n`
       );
 
-      await page.goto(searchUrl, {
-        waitUntil: 'domcontentloaded',
-      });
+      await page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
 
       await page.waitForTimeout(900);
 
@@ -906,14 +907,14 @@ async function main() {
       diagnostic.pages++;
       keywordDiagnostics.set(keyword, diagnostic);
 
-      for (let pageNo = 0; pageNo < 3; pageNo++) {
+      const maxScrolls = mode === 'feed' ? 10 : 3;
+      for (let pageNo = 0; pageNo < maxScrolls; pageNo++) {
         const cards = page.locator(
           '[componentkey^="update-card-focus"], [data-urn^="urn:li:activity"], [data-id^="urn:li:activity"], [data-urn^="urn:li:aggregate"]'
         );
 
-        // O LinkedIn acrescenta cartões ao DOM ao rolar a busca. Processamos
-        // até 80 cartões por termo e ignoramos os que já foram vistos nos
-        // blocos anteriores, para realmente avançar além do primeiro lote.
+        // O LinkedIn acrescenta cartões ao DOM ao rolar o feed ou a busca.
+        // Ignoramos cartões já processados durante esta execução.
         const count = Math.min(await cards.count(), 80);
 
         const pageDiagnostic = keywordDiagnostics.get(keyword) ?? {
@@ -993,8 +994,8 @@ async function main() {
           }
         }
 
-        await page.mouse.wheel(0, 2800);
-        await page.waitForTimeout(1100);
+        await page.mouse.wheel(0, mode === 'feed' ? 2200 : 2800);
+        await page.waitForTimeout(mode === 'feed' ? 1600 : 1100);
       }
       } catch (error) {
         // Uma pesquisa com falha não derruba as demais.
@@ -1014,7 +1015,7 @@ async function main() {
       '\n'
     );
 
-    if (mode === 'all') {
+    if (mode === 'all' || mode === 'feed') {
       process.stderr.write(
         '\n[LinkedIn] Iniciando também a coleta de vagas.\n'
       );
