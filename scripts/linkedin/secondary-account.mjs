@@ -426,7 +426,10 @@ async function extractCard(page, card, keyword) {
     postUrl = href.toString();
   } else {
     const urn = await card.getAttribute('data-urn').catch(() => null) ||
-      await card.getAttribute('data-id').catch(() => null);
+      await card.getAttribute('data-id').catch(() => null) ||
+      await card.locator('[data-urn], [data-id]').evaluate(node =>
+        node.getAttribute('data-urn') || node.getAttribute('data-id')
+      ).catch(() => null);
     const activityId = urn?.match(/urn:li:activity:(\d+)/)?.[1];
     if (activityId) postUrl = `${linkedinBaseUrl}/feed/update/urn:li:activity:${activityId}/`;
     else if (componentKey) postUrl = await copyPostLink(page, card);
