@@ -1060,6 +1060,11 @@ return [
                 'url' => 'https://atracaodetalentos.totvs.app/vempratotvs/extended',
             ],
 
+            'carreiratotvslinx' => [
+                'name' => 'Linx',
+                'url' => 'https://atracaodetalentos.totvs.app/carreiratotvslinx/extended',
+            ],
+
             'elotech' => [
                 'name' => 'Elotech',
                 'url' => 'https://atracaodetalentos.totvs.app/elotech/extended',
@@ -1520,12 +1525,6 @@ return [
             ],
 
             // Agregador de vagas: consulta limitada à categoria Informática / TI.
-            'jobbol' => [
-                'name' => 'Jobbol (agregador de vagas de TI)',
-                'url' => 'https://www.jobbol.com.br/areas/informatica-ti?nacional=1',
-            ],
-
-            // Agregador: consultar somente a categoria de Informática / TI.
             'jobbol' => [
                 'name' => 'Jobbol (agregador de vagas de TI)',
                 'url' => 'https://www.jobbol.com.br/areas/informatica-ti?nacional=1',
