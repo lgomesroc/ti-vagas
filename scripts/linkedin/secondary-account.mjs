@@ -873,6 +873,7 @@ async function main() {
     const posts = new Map();
 
     for (const keyword of keywords) {
+      const processedCards = new Set();
       if (timeBudget.expired()) {
         process.stderr.write(
           '\n[LinkedIn Posts] Orçamento de tempo esgotado; encerrando as pesquisas restantes.\n'
@@ -910,7 +911,10 @@ async function main() {
           '[componentkey^="update-card-focus"], [data-urn^="urn:li:activity"], [data-id^="urn:li:activity"], [data-urn^="urn:li:aggregate"]'
         );
 
-        const count = Math.min(await cards.count(), 20);
+        // O LinkedIn acrescenta cartões ao DOM ao rolar a busca. Processamos
+        // até 80 cartões por termo e ignoramos os que já foram vistos nos
+        // blocos anteriores, para realmente avançar além do primeiro lote.
+        const count = Math.min(await cards.count(), 80);
 
         const pageDiagnostic = keywordDiagnostics.get(keyword) ?? {
           cards: 0,
@@ -927,6 +931,20 @@ async function main() {
 
         for (let i = 0; i < count; i++) {
           const card = cards.nth(i);
+          const componentKey = await card.getAttribute('componentkey').catch(() => null);
+          const dataUrn = await card.getAttribute('data-urn').catch(() => null);
+          const dataId = await card.getAttribute('data-id').catch(() => null);
+          const firstPostLink = await card.locator('a[href]').evaluateAll(nodes =>
+            nodes.map(node => node.href).find(href =>
+              /linkedin\\.com\\/(?:feed\\/update|posts)\\//i.test(href)
+            ) || null
+          ).catch(() => null);
+          const cardKey = componentKey || dataUrn || dataId || firstPostLink;
+
+          if (cardKey && processedCards.has(cardKey)) {
+            continue;
+          }
+          if (cardKey) processedCards.add(cardKey);
 
           const post = await extractCard(page, card, keyword);
 
