@@ -23,6 +23,16 @@ class GupyGlobalSourceTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_it_registers_pixeon_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.pixeon');
+
+        $this->assertSame('Pixeon', $company['name']);
+        $this->assertSame('https://vemprapixeon.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     public function test_it_maps_public_api_results_without_requesting_each_job_page(): void
     {
         Http::fake([
