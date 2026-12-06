@@ -287,9 +287,13 @@ class BreezyHrGlobalSource implements VacancySource
 
     private function extractLocations(array $item): array
     {
-        $rawLocations = is_array($item['locations'] ?? null) && $item['locations'] !== []
+        $rawLocations = is_array($item['locations'] ?? null)
             ? $item['locations']
-            : (is_array($item['location'] ?? null) ? [$item['location']] : []);
+            : [];
+
+        if (is_array($item['location'] ?? null)) {
+            $rawLocations[] = $item['location'];
+        }
 
         $brazilLocations = [];
         $isBrazil = false;
@@ -397,12 +401,12 @@ class BreezyHrGlobalSource implements VacancySource
 
     private function normalizeSalary(mixed $structured, mixed $feedSalary): ?string
     {
-        if (is_string($structured) && trim($structured) !== '') {
-            return trim($structured);
-        }
-
         if (is_string($feedSalary) && trim($feedSalary) !== '') {
             return trim($feedSalary);
+        }
+
+        if (is_string($structured) && trim($structured) !== '') {
+            return trim($structured);
         }
 
         return null;
