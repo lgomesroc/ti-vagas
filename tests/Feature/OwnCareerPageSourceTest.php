@@ -119,4 +119,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://careers.dxc.com/job-search-results/?country=Brazil', $dxc['url']);
     }
 
+    public function test_senior_sistemas_is_registered_as_own_career_page(): void
+    {
+        $senior = config('vacancy_sources.own_career_pages.companies.senior-sistemas');
+
+        $this->assertSame('Senior Sistemas', $senior['name']);
+        $this->assertSame(
+            'https://vemprasenior.portaldetalentos.senior.com.br/',
+            $senior['url']
+        );
+    }
+
 }
