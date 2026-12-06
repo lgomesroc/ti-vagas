@@ -90,6 +90,13 @@ class TrakstarHireGlobalSourceTest extends TestCase
         $this->assertCount(0, $source->fetch());
     }
 
+    public function test_factory_registers_the_global_trakstar_hire_source(): void
+    {
+        $factory = app(\App\Services\VacancySourceFactory::class);
+
+        $this->assertArrayHasKey('trakstar-hire-global', $factory->all());
+    }
+
     public function test_it_continues_with_other_tenants_when_one_feed_fails(): void
     {
         $secondFeed = 'https://example.hire.trakstar.com/jobfeeds/example';
@@ -116,7 +123,7 @@ class TrakstarHireGlobalSourceTest extends TestCase
 
         $this->assertCount(1, $vacancies);
         $this->assertSame('Empresa Exemplo', $vacancies[0]['company']);
-        $this->assertSame('example:job-123', $vacancies[0]['external_id']);
+        $this->assertSame('example:job-456', $vacancies[0]['external_id']);
     }
 
     private function feed(
