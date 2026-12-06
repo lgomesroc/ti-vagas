@@ -127,6 +127,14 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://career.globant.com/?country=BR', $globant['url']);
     }
 
+    public function test_mouts_ti_career_page_is_registered(): void
+    {
+        $mouts = config('vacancy_sources.own_career_pages.companies.mouts-ti');
+
+        $this->assertSame('Mouts TI', $mouts['name']);
+        $this->assertSame('https://mouts.info/', $mouts['url']);
+    }
+
     public function test_senior_sistemas_is_registered_as_own_career_page(): void
     {
         $senior = config('vacancy_sources.own_career_pages.companies.senior-sistemas');
