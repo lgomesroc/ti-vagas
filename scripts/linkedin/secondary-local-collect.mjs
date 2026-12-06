@@ -54,15 +54,25 @@ if (exitCode !== 0) {
   process.exit(exitCode ?? 1);
 }
 
-let posts;
+let collection;
 try {
-  posts = JSON.parse(stdout);
-  if (!Array.isArray(posts)) throw new Error('O resultado não é uma lista.');
+  collection = JSON.parse(stdout);
+  // Compatibilidade com versões antigas (array) e com a saída atual
+  // combinada, que contém publicações do feed e vagas autenticadas.
+  if (Array.isArray(collection)) {
+    collection = { posts: collection, vacancies: [] };
+  }
+  if (!collection || typeof collection !== 'object' ||
+      !Array.isArray(collection.posts) || !Array.isArray(collection.vacancies)) {
+    throw new Error('Formato inesperado: esperava { posts: [], vacancies: [] }.');
+  }
 } catch (error) {
   console.error('A coleta não retornou JSON válido: ' + error.message);
   process.exit(1);
 }
 
+const posts = collection.posts;
+const vacancies = collection.vacancies;
 const previous = JSON.parse(readFileSync(knownPostsFile, 'utf8'));
 const known = new Map((Array.isArray(previous) ? previous : []).map(item => [item.postId || item.postUrl, item]));
 for (const post of posts) {
@@ -78,10 +88,10 @@ const report = {
   source: 'linkedin-secondary-account',
   collectedAt: new Date().toISOString(),
   lookbackHours: Number(env.LINKEDIN_POSTS_LOOKBACK_HOURS),
-  totalPosts: posts.posts?.length ?? 0,
-  totalJobs: posts.vacancies?.length ?? 0,
-  posts: posts.posts ?? [],
-  vacancies: posts.vacancies ?? [],
+  totalPosts: posts.length,
+  totalJobs: vacancies.length,
+  posts,
+  vacancies,
 };
 writeFileSync(jsonFile, JSON.stringify(report, null, 2) + '\n');
 
