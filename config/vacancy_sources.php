@@ -732,6 +732,12 @@ return [
                 'url' => 'https://softexpert.gupy.io/',
                 'technology_only' => true,
             ],
+            'softplan' => [
+                'name' => 'Softplan',
+                'url' => 'https://softplan.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'viasoft' => [
                 'name' => 'VIASOFT',
                 'url' => 'https://viasoft.gupy.io/',
