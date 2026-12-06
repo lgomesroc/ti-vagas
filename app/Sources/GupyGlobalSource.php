@@ -23,12 +23,13 @@ class GupyGlobalSource implements VacancySource
     public function __construct(
         private readonly array $terms,
         private readonly int $pageSize = 50,
-        private readonly int $maxPages = 5,
+        private readonly int $maxPages = 60,
         private readonly int $initialLookbackDays = 60,
         private readonly int $overlapMinutes = 60,
         private readonly int $requestDelayMs = 250,
         private readonly ?string $caBundle = null,
         private readonly ?VacancyLocationFilter $locationFilter = null,
+        private readonly int $maxJobsTotal = 3000,
     ) {}
 
     public function name(): string { return 'gupy-global'; }
@@ -49,6 +50,7 @@ class GupyGlobalSource implements VacancySource
         $this->diagnostics['terms'] = count($terms);
 
         foreach ($terms as $term) {
+            if (count($jobs) >= $this->maxJobsTotal) break;
             for ($page = 0; $page < max(1, $this->maxPages); $page++) {
                 $payload = $this->request([
                     'jobName' => $term,
@@ -81,9 +83,10 @@ class GupyGlobalSource implements VacancySource
                     }
                     $job = $this->normalizeJob($item, $publishedAt);
                     if ($job !== null) $jobs[$job['external_id']] = $job;
+                    if (count($jobs) >= $this->maxJobsTotal) break;
                 }
 
-                if ($pastWindow || count($items) < max(1, $this->pageSize)) break;
+                if ($pastWindow || count($jobs) >= $this->maxJobsTotal || count($items) < max(1, $this->pageSize)) break;
                 if ($this->requestDelayMs > 0) usleep($this->requestDelayMs * 1000);
             }
         }

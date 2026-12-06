@@ -49,6 +49,7 @@ class InhireGlobalSource implements VacancySource
         private readonly ?VacancyLocationFilter $locationFilter = null,
         private readonly int $delayMs = 150,
         private readonly ?string $onlyTenant = null,
+        private readonly int $maxJobsTotal = 3000,
     ) {
     }
 
@@ -70,6 +71,7 @@ class InhireGlobalSource implements VacancySource
         ]);
 
         foreach ($tenants as $tenant) {
+            if (count($vacancies) >= $this->maxJobsTotal) break;
             try {
                 $source = new InhireSource(
                     tenant: $tenant,
@@ -81,6 +83,7 @@ class InhireGlobalSource implements VacancySource
                 );
 
                 foreach ($source->fetch() as $vacancy) {
+                    if (count($vacancies) >= $this->maxJobsTotal) break 2;
                     $vacancies[] = $vacancy;
                 }
             } catch (Throwable $exception) {

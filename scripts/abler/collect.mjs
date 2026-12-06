@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 
 const TERMS = ['desenvolvedor júnior','desenvolvedora júnior','programador júnior','developer junior','software engineer junior','PHP júnior','Laravel júnior','C# júnior','.NET júnior','Java júnior','Python júnior','JavaScript júnior','frontend júnior','backend júnior','full stack júnior','PeopleStars','analista de sistemas júnior','analista de suporte júnior','suporte técnico júnior','infraestrutura júnior','QA júnior'];
-const MAX_PAGES = 3, MAX_LINKS = 30;
+const MAX_PAGES = 100, MAX_LINKS = 150, MAX_JOBS = 3000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function search(page, term) {
@@ -61,13 +61,15 @@ async function detail(page, url) {
 const browser = await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const page = await browser.newPage({locale:'pt-BR',viewport:{width:1440,height:1000}});
 const vacancies = new Map();
-const diagnostics = {terms:TERMS.length,pages_per_term:MAX_PAGES,links_per_term:MAX_LINKS,links_found:0,details_opened:0,errors:[]};
+const diagnostics = {terms:TERMS.length,pages_per_term:MAX_PAGES,links_per_term:MAX_LINKS,max_jobs:MAX_JOBS,links_found:0,details_opened:0,errors:[]};
 try {
   for (const term of TERMS) {
+    if (vacancies.size >= MAX_JOBS) break;
     try {
       const links = await search(page,term);
       diagnostics.links_found += links.length;
       for (const link of links) {
+        if (vacancies.size >= MAX_JOBS) break;
         if (vacancies.has(link)) continue;
         try {
           vacancies.set(link,{...(await detail(page,link)),search_term:term});
