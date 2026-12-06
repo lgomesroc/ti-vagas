@@ -158,7 +158,7 @@ class GupyCompanyCollectionTest extends TestCase
         $this->assertSame(1, Vacancy::count());
         Http::assertSentCount(3);
         $this->assertSame(1, $this->run_(['--company' => 'desligada'])[0]);
-        $this->assertSame('["quebrada","montreal","senaicetiqt"]', trim($this->run_(['--list' => true])[1]));
+        $this->assertSame('["quebrada","montreal"]', trim($this->run_(['--list' => true])[1]));
     }
 
     public function test_filters_and_closed_jobs_are_reported_with_reasons(): void
