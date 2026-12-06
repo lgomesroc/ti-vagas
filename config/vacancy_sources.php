@@ -223,6 +223,11 @@ return [
                 'name' => 'Guidance',
                 'url' => 'https://oportunidades.mindsight.com.br/guidance',
             ],
+
+            'sankhya' => [
+                'name' => 'Sankhya',
+                'url' => 'https://oportunidades.mindsight.com.br/sankhya',
+            ],
         ],
     ],
 
