@@ -1,9 +1,6 @@
 name: TI Vagas - Coleta Gupy por empresa
 
 on:
-  schedule:
-    - cron: "30 3,9,15,21 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
     inputs:
       company:
