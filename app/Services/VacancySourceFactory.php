@@ -40,6 +40,7 @@ use App\Sources\QuickinSource;
 use App\Sources\RjEmpregosSource;
 use App\Sources\RioVagasSource;
 use App\Sources\BneSource;
+use App\Sources\BreezyHrGlobalSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
 use App\Sources\TeamtailorSource;
@@ -202,6 +203,17 @@ class VacancySourceFactory
 
             $sources[$source->name()] = $source;
         }
+
+        $breezyHr = config('vacancy_sources.breezy_hr', []);
+
+        $breezyHrSource = new BreezyHrGlobalSource(
+            companies: $breezyHr['companies'] ?? [],
+            caBundle: $breezyHr['ca_bundle'] ?? null,
+            maxJobs: (int) ($breezyHr['max_jobs'] ?? 100),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$breezyHrSource->name()] = $breezyHrSource;
 
         $trakstarHire = config('vacancy_sources.trakstar_hire', []);
 
