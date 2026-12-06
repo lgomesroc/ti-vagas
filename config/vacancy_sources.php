@@ -1479,6 +1479,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal brasileiro de carreiras da Globant; coleta pelo adaptador de páginas próprias.
+            'globant' => [
+                'name' => 'Globant',
+                'url' => 'https://career.globant.com/?country=BR',
+            ],
+
             // Página oficial de carreiras direciona ao Portal de Talentos Senior.
             'senior-sistemas' => [
                 'name' => 'Senior Sistemas',
