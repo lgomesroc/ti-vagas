@@ -743,6 +743,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'pixeon' => [
+                'name' => 'Pixeon',
+                'url' => 'https://vemprapixeon.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'viasoft' => [
                 'name' => 'VIASOFT',
                 'url' => 'https://viasoft.gupy.io/',
