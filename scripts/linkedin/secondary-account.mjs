@@ -58,7 +58,7 @@ function isLinkedInUrl(value) {
 function isLinkedInPostUrl(value) {
   try {
     const url = new URL(value);
-    return isLinkedInUrl(value) && /\/(?:feed\/update|posts)\//i.test(url.pathname);
+    return isLinkedInUrl(value) && (/\/(?:feed\/update|posts)\//i.test(url.pathname) || /urn:li:(?:activity|share|ugcPost):\d+/i.test(url.href));
   } catch {
     return false;
   }
@@ -425,12 +425,23 @@ async function extractCard(page, card, keyword) {
     href.hash = '';
     postUrl = href.toString();
   } else {
-    const urn = await card.getAttribute('data-urn').catch(() => null) ||
-      await card.getAttribute('data-id').catch(() => null) ||
-      await card.locator('[data-urn], [data-id]').evaluate(node =>
-        node.getAttribute('data-urn') || node.getAttribute('data-id')
-      ).catch(() => null);
-    const activityId = urn?.match(/urn:li:activity:(\d+)/)?.[1];
+    const urnValues = await card.evaluate(el => {
+      const values = [];
+      const read = node => {
+        for (const name of ['data-urn', 'data-id', 'data-entity-urn']) {
+          const value = node.getAttribute?.(name);
+          if (value) values.push(value);
+        }
+      };
+      read(el);
+      el.querySelectorAll('[data-urn], [data-id], [data-entity-urn]').forEach(read);
+      const html = el.innerHTML || '';
+      const matches = html.match(/urn:li:(?:activity|share|ugcPost):\\d+/g) || [];
+      values.push(...matches);
+      return values;
+    }).catch(() => []);
+    const urn = urnValues.find(value => /urn:li:(?:activity|share|ugcPost):\d+/i.test(value)) || '';
+    const activityId = urn.match(/urn:li:(?:activity|share|ugcPost):(\d+)/i)?.[1];
     if (activityId) postUrl = `${linkedinBaseUrl}/feed/update/urn:li:activity:${activityId}/`;
     else if (componentKey) postUrl = await copyPostLink(page, card);
   }
@@ -612,7 +623,8 @@ async function collectLinkedInJobs(page) {
     'li[data-occludable-job-id]',
     'div[data-job-id]',
     'li.jobs-search-results__list-item',
-    '.job-card-container'
+    '.job-card-container',
+    'a[href*="/jobs/view/"]'
   ];
   for (let pass = 0; pass < 8; pass++) {
     for (const selector of selectors) {
@@ -621,12 +633,17 @@ async function collectLinkedInJobs(page) {
       for (let i = 0; i < count; i++) {
         const card = cards.nth(i);
         const data = await card.evaluate(el => {
+          if (el.matches('a[href*="/jobs/view/"]')) {
+            el = el.closest('li') || el.closest('[data-job-id]') ||
+              el.closest('.job-card-container') || el.parentElement?.parentElement || el;
+          }
           const text = (el.innerText || '').trim();
           const link = el.querySelector('a[href*="/jobs/view/"]');
           const time = el.querySelector('time');
           const id = el.getAttribute('data-occludable-job-id') ||
             el.getAttribute('data-job-id') ||
-            el.querySelector('[data-job-id]')?.getAttribute('data-job-id') || '';
+            el.querySelector('[data-job-id]')?.getAttribute('data-job-id') ||
+            link?.href.match(/jobs\/view\/(\d+)/)?.[1] || '';
           const title = el.querySelector('.job-card-list__title, .job-card-container__link, [class*="job-card-list__title"]');
           const company = el.querySelector('.job-card-container__primary-description, [class*="primary-description"]');
           const location = el.querySelector('.job-card-container__metadata-item, [class*="metadata-item"]');
