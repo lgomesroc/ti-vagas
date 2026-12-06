@@ -1,6 +1,9 @@
 name: TI Vagas - Coleta global Abler
 
 on:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"
+      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,7 @@ concurrency:
 jobs:
   abler_global:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     env:
       APP_ENV: production
       APP_DEBUG: "false"

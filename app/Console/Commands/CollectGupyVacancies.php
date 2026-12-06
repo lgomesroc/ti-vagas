@@ -63,7 +63,7 @@ class CollectGupyVacancies extends Command
                 }
             }
 
-            $vacancies = array_values($vacanciesById);
+            $vacancies = array_slice(array_values($vacanciesById), 0, 3000);
             $received = count($vacancies);
             $result = $importer->importFetched($source->name(), $vacancies);
 

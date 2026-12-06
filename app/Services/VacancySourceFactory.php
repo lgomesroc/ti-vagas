@@ -215,16 +215,6 @@ class VacancySourceFactory
             $sources[$source->name()] = $source;
         }
 
-        $inhire = config('vacancy_sources.inhire', []);
-
-        $inhireSource = new InhireGlobalSource(
-            caBundle: $inhire['ca_bundle'] ?? null,
-            maxJobsPerTenant: (int) ($inhire['max_jobs_per_tenant'] ?? 200),
-            locationFilter: $this->locationFilter,
-            delayMs: (int) ($inhire['request_delay_ms'] ?? 150),
-        );
-
-        $sources[$inhireSource->name()] = $inhireSource;
 
         $mindsight = config('vacancy_sources.mindsight', []);
 
@@ -661,16 +651,6 @@ class VacancySourceFactory
         );
         $sources[$programathorSource->name()] = $programathorSource;
 
-        $abler = config('vacancy_sources.abler', []);
-        $ablerSource = new AblerSource(
-            caBundle: $abler['ca_bundle'] ?? null,
-            maxPages: (int) ($abler['max_pages'] ?? 30),
-            pageSize: (int) ($abler['page_size'] ?? 12),
-            maxJobs: (int) ($abler['max_jobs'] ?? 1500),
-            initialLookbackDays: (int) ($abler['initial_lookback_days'] ?? 60),
-            locationFilter: $this->locationFilter,
-        );
-        $sources[$ablerSource->name()] = $ablerSource;
 
         $eightfold = config('vacancy_sources.eightfold', []);
         foreach ($eightfold['companies'] ?? [] as $companyKey => $company) {
@@ -713,11 +693,12 @@ class VacancySourceFactory
 
     public function make(string $sourceName, ?string $inhireTenant = null)
     {
-        if ($sourceName === 'inhire-global' && $inhireTenant !== null) {
+        if ($sourceName === 'inhire-global') {
             $inhire = config('vacancy_sources.inhire', []);
             return new InhireGlobalSource(
                 caBundle: $inhire['ca_bundle'] ?? null,
                 maxJobsPerTenant: (int) ($inhire['max_jobs_per_tenant'] ?? 200),
+                maxJobsTotal: (int) ($inhire['max_jobs_total'] ?? 3000),
                 locationFilter: $this->locationFilter,
                 delayMs: (int) ($inhire['request_delay_ms'] ?? 150),
                 onlyTenant: $inhireTenant,
@@ -730,11 +711,24 @@ class VacancySourceFactory
             return new GupyGlobalSource(
                 terms: $gupy['global']['terms'] ?? [],
                 pageSize: (int) ($gupy['global']['page_size'] ?? 50),
-                maxPages: (int) ($gupy['global']['max_pages'] ?? 5),
+                maxPages: (int) ($gupy['global']['max_pages'] ?? 60),
                 initialLookbackDays: (int) ($gupy['global']['initial_lookback_days'] ?? 60),
                 overlapMinutes: (int) ($gupy['global']['overlap_minutes'] ?? 60),
                 requestDelayMs: (int) ($gupy['global']['request_delay_ms'] ?? 250),
                 caBundle: $gupy['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+                maxJobsTotal: (int) ($gupy['global']['max_jobs'] ?? 3000),
+            );
+        }
+
+        if ($sourceName === 'abler-global') {
+            $abler = config('vacancy_sources.abler', []);
+            return new AblerSource(
+                caBundle: $abler['ca_bundle'] ?? null,
+                maxPages: (int) ($abler['max_pages'] ?? 250),
+                pageSize: (int) ($abler['page_size'] ?? 12),
+                maxJobs: (int) ($abler['max_jobs'] ?? 3000),
+                initialLookbackDays: (int) ($abler['initial_lookback_days'] ?? 60),
                 locationFilter: $this->locationFilter,
             );
         }

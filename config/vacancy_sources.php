@@ -210,6 +210,7 @@ return [
     'inhire' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs_per_tenant' => 200,
+        'max_jobs_total' => 3000,
         'request_delay_ms' => 150,
     ],
 
@@ -789,7 +790,8 @@ return [
 
         'global' => [
             'page_size' => 50,
-            'max_pages' => 5,
+            'max_pages' => 60,
+            'max_jobs' => 3000,
             'initial_lookback_days' => 60,
             'overlap_minutes' => 60,
             'request_delay_ms' => 250,
@@ -1566,9 +1568,9 @@ return [
 
     'abler' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
-        'max_pages' => 30,
+        'max_pages' => 250,
         'page_size' => 12,
-        'max_jobs' => 1500,
+        'max_jobs' => 3000,
         'initial_lookback_days' => 60,
     ],
 ];
