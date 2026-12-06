@@ -710,6 +710,11 @@ return [
                 'technology_only' => true,
             ],
 
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+            ],
+
 
 
         ],
@@ -766,13 +771,18 @@ return [
                 // Piloto da coleta individual.
                 'enabled' => true,
             ],
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
         // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
         // A página inicial do board traz a lista de vagas inteira, sem paginação.
         'individual' => [
-            'enabled_by_default' => true,
+            'enabled_by_default' => false,
             'max_jobs' => 500,
             'request_delay_ms' => 500,
         ],
