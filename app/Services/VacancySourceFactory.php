@@ -43,6 +43,7 @@ use App\Sources\BneSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
 use App\Sources\TeamtailorSource;
+use App\Sources\TrakstarHireGlobalSource;
 use App\Sources\BizneoSource;
 use App\Sources\BtgPactualSource;
 use App\Sources\SolidesSource;
@@ -201,6 +202,17 @@ class VacancySourceFactory
 
             $sources[$source->name()] = $source;
         }
+
+        $trakstarHire = config('vacancy_sources.trakstar_hire', []);
+
+        $trakstarHireSource = new TrakstarHireGlobalSource(
+            companies: $trakstarHire['companies'] ?? [],
+            caBundle: $trakstarHire['ca_bundle'] ?? null,
+            maxJobs: (int) ($trakstarHire['max_jobs'] ?? 3000),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$trakstarHireSource->name()] = $trakstarHireSource;
 
         $workable = config('vacancy_sources.workable', []);
 
