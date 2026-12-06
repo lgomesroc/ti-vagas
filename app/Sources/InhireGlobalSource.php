@@ -39,8 +39,10 @@ class InhireGlobalSource implements VacancySource
         'contaazul',
         // Matera: portal oficial de carreiras na InHire (carreira.inhire.com.br/carreiras/matera).
         'matera',
-        // Luby: portal oficial de carreiras (luby.inhire.app). 
+        // Luby: portal oficial de carreiras (luby.inhire.app).
         'luby',
+        // Gabriel: portal oficial de carreiras (carreira.inhire.com.br/carreiras/gabriel).
+        'gabriel',
     ];
 
     private const EXCLUDED_TENANTS = [
