@@ -135,6 +135,53 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://mouts.info/', $mouts['url']);
     }
 
+
+    public function test_senior_portal_keeps_one_source_and_separates_explicit_cigam_vacancies(): void
+    {
+        Http::fake([
+            'https://vemprasenior.portaldetalentos.senior.com.br/' => Http::response(<<<'HTML'
+                <html><head>
+                    <script type="application/ld+json">
+                    {
+                        "@context": "https://schema.org",
+                        "@graph": [
+                            {
+                                "@type": "JobPosting",
+                                "title": "Desenvolvedor PHP Júnior (CIGAM)",
+                                "description": "Atuação no desenvolvimento e manutenção de sistemas com PHP, Laravel, APIs REST e banco de dados. Participação em testes, correções e evolução contínua das aplicações.",
+                                "datePosted": "2026-12-01T10:00:00Z",
+                                "identifier": {"value": "cigam-123"},
+                                "jobLocation": {"address": {"addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}
+                            },
+                            {
+                                "@type": "JobPosting",
+                                "title": "Desenvolvedor Java Júnior",
+                                "description": "Atuação no desenvolvimento de aplicações Java, APIs REST e microsserviços. Participação em testes automatizados, revisão de código e manutenção de sistemas corporativos.",
+                                "datePosted": "2026-12-02T10:00:00Z",
+                                "identifier": {"value": "senior-456"},
+                                "jobLocation": {"address": {"addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}
+                            }
+                        ]
+                    }
+                    </script>
+                </head><body></body></html>
+                HTML, 200
+            ),
+        ]);
+
+        $source = new OwnCareerPageSource(
+            companyKey: 'senior-sistemas',
+            companyName: 'Senior Sistemas',
+            url: 'https://vemprasenior.portaldetalentos.senior.com.br/',
+        );
+
+        $vacancies = collect($source->fetch())->keyBy('title');
+
+        $this->assertSame('career-page:senior-sistemas', $source->name());
+        $this->assertSame('CIGAM', $vacancies['Desenvolvedor PHP Júnior (CIGAM)']['company']);
+        $this->assertSame('Senior Sistemas', $vacancies['Desenvolvedor Java Júnior']['company']);
+    }
+
     public function test_senior_sistemas_is_registered_as_own_career_page(): void
     {
         $senior = config('vacancy_sources.own_career_pages.companies.senior-sistemas');
