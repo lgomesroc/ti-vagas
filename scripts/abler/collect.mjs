@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const TERMS = ['desenvolvedor júnior','desenvolvedora júnior','programador júnior','developer junior','software engineer junior','PHP júnior','Laravel júnior','C# júnior','.NET júnior','Java júnior','Python júnior','JavaScript júnior','frontend júnior','backend júnior','full stack júnior','PeopleStars','analista de sistemas júnior','analista de suporte júnior','suporte técnico júnior','infraestrutura júnior','QA júnior'];
+const TERMS = ['Visionnaire','desenvolvedor júnior','desenvolvedora júnior','programador júnior','developer junior','software engineer junior','PHP júnior','Laravel júnior','C# júnior','.NET júnior','Java júnior','Python júnior','JavaScript júnior','frontend júnior','backend júnior','full stack júnior','PeopleStars','analista de sistemas júnior','analista de suporte júnior','suporte técnico júnior','infraestrutura júnior','QA júnior'];
 const MAX_PAGES = 100, MAX_LINKS = 150, MAX_JOBS = 3000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
