@@ -749,6 +749,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'vexpenses' => [
+                'name' => 'VExpenses',
+                'url' => 'https://vexpenses.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'pixeon' => [
                 'name' => 'Pixeon',
                 'url' => 'https://vemprapixeon.gupy.io/',
