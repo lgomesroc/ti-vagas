@@ -1211,6 +1211,10 @@ return [
                 'name' => 'GFT Technologies',
                 'url' => 'https://jobs.gft.com/Brazil/?locale=pt_BR',
             ],
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
         ],
     ],
 
@@ -1280,10 +1284,6 @@ return [
                 'url' => 'https://trabalheconosco.vagas.com.br/vagas',
             ],
 
-            'ey' => [
-                'name' => 'EY',
-                'url' => 'https://trabalheconosco.vagas.com.br/ey/oportunidades/',
-            ],
         ],
     ],
 
