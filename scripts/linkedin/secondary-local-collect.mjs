@@ -124,7 +124,7 @@ h1{font-size:1.6rem}.meta{color:#5f6368}.post{padding:18px 0}.post header{displa
 writeFileSync(htmlFile, html);
 writeFileSync(latestHtml, html);
 
-console.log(`Coleta concluída: ${posts.length} publicação(ões).`);
+console.log(`Coleta concluída: ${report.totalPosts} publicação(ões) no feed e ${report.totalJobs} vaga(s) na área Vagas.`);
 console.log('Relatório HTML: ' + htmlFile);
 console.log('Dados JSON: ' + jsonFile);
 
