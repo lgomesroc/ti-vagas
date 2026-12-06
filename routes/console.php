@@ -8,11 +8,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('vacancies:collect')
-    ->everySixHours()
-    ->timezone('America/Sao_Paulo')
-    ->withoutOverlapping();
-
 // Listas de Tor, VPN, proxies, datacenters e abuso. Roda no GitHub Actions
 // (que executa schedule:run a cada seis horas) e grava no cache compartilhado.
 Schedule::command('network:update-lists')
