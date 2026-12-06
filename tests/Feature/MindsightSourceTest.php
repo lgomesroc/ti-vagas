@@ -58,6 +58,14 @@ class MindsightSourceTest extends TestCase
             . '</script></head><body></body></html>';
     }
 
+    public function test_sankhya_is_registered_as_a_mindsight_company(): void
+    {
+        $company = config('vacancy_sources.mindsight.companies.sankhya');
+
+        $this->assertSame('Sankhya', $company['name']);
+        $this->assertSame('https://oportunidades.mindsight.com.br/sankhya', $company['url']);
+    }
+
     public function test_source_name_uses_tenant(): void
     {
         $this->assertSame('mindsight-guidance', $this->makeSource()->name());
