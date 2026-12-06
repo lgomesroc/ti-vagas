@@ -782,7 +782,7 @@ return [
         // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
         // A página inicial do board traz a lista de vagas inteira, sem paginação.
         'individual' => [
-            'enabled_by_default' => false,
+            'enabled_by_default' => true,
             'max_jobs' => 500,
             'request_delay_ms' => 500,
         ],
