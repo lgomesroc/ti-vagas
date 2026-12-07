@@ -28,18 +28,25 @@ class CheckVacancyLinks extends Command
             ->where('application_url', '!=', '')
             ->where(function ($query) use ($expiredRecheckAfter, $expiredOnly): void {
                 if ($expiredOnly) {
-                    $query->where('availability_status', 'expired');
-                } else {
-                    $query->whereIn('availability_status', ['active', 'suspect'])
-                        ->orWhere(function ($expired) use ($expiredRecheckAfter): void {
-                            $expired->where('availability_status', 'expired');
-                        });
+                    $query->where(function ($expired) use ($expiredRecheckAfter): void {
+                        $expired->where('availability_status', 'expired')
+                            ->where(function ($stale) use ($expiredRecheckAfter): void {
+                                $stale->whereNull('availability_checked_at')
+                                    ->orWhere('availability_checked_at', '<=', $expiredRecheckAfter);
+                            });
+                    });
+
+                    return;
                 }
 
-                $query->where(function ($stale) use ($expiredRecheckAfter): void {
-                    $stale->whereNull('availability_checked_at')
-                        ->orWhere('availability_checked_at', '<=', $expiredRecheckAfter);
-                });
+                $query->whereIn('availability_status', ['active', 'suspect'])
+                    ->orWhere(function ($expired) use ($expiredRecheckAfter): void {
+                        $expired->where('availability_status', 'expired')
+                            ->where(function ($stale) use ($expiredRecheckAfter): void {
+                                $stale->whereNull('availability_checked_at')
+                                    ->orWhere('availability_checked_at', '<=', $expiredRecheckAfter);
+                            });
+                    });
             });
 
         $eligibleCount = (clone $query)->count();
