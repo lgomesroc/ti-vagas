@@ -1461,6 +1461,13 @@ return [
         'initial_lookback_days' => 60,
     ],
 
+    // Agregador público: categoria de vagas de Informática/TI.
+    'infojobs' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 5,
+        'max_jobs' => 150,
+    ],
+
     'rjempregos' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'base_url' => 'https://rjempregos.net',
