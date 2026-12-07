@@ -208,6 +208,14 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Senior Sistemas', $vacancies['Desenvolvedor Java Júnior']['company']);
     }
 
+    public function test_new_way_official_career_page_is_registered(): void
+    {
+        $newWay = config('vacancy_sources.own_career_pages.companies.new-way');
+
+        $this->assertSame('New Way', $newWay['name']);
+        $this->assertSame('https://gonewway.ai/trabalhe-conosco/', $newWay['url']);
+    }
+
     public function test_senior_sistemas_is_registered_as_own_career_page(): void
     {
         $senior = config('vacancy_sources.own_career_pages.companies.senior-sistemas');
