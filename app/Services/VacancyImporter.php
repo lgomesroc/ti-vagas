@@ -293,7 +293,38 @@ class VacancyImporter
                 $vacancy->original_published_at = $publishedAt;
             }
 
+            // Uma vaga que reaparece em uma coleta válida da fonte voltou a ser
+            // oferecida. Reativa somente depois de passar pelos filtros, data e
+            // validações de candidatura acima.
+            $reactivated = !$isNew && $vacancy->availability_status === 'expired';
+
+            if ($reactivated) {
+                $checkedAt = now();
+
+                $vacancy->forceFill([
+                    'availability_status' => 'active',
+                    'availability_checked_at' => $checkedAt,
+                    'availability_http_status' => null,
+                    'availability_consecutive_not_found' => 0,
+                    'availability_last_error' => null,
+                ]);
+            }
+
             $vacancy->save();
+
+            if ($reactivated) {
+                VacancyAvailabilityCheck::query()->create([
+                    'vacancy_id' => $vacancy->getKey(),
+                    'check_type' => 'source',
+                    'status' => 'active',
+                    'http_status' => null,
+                    'checked_url' => $vacancy->application_url,
+                    'final_url' => null,
+                    'reason' => 'A oportunidade reapareceu em uma coleta válida da fonte.',
+                    'response_time_ms' => null,
+                    'checked_at' => $checkedAt,
+                ]);
+            }
 
             if ($isNew) {
                 $result['created']++;
