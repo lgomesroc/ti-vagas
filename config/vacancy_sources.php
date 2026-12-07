@@ -1813,6 +1813,12 @@ return [
                 'url' => 'https://gonewway.ai/trabalhe-conosco/',
             ],
 
+            // Página oficial de carreiras da Citel; vagas e banco de talentos no próprio domínio.
+            'citel-software' => [
+                'name' => 'Citel Software',
+                'url' => 'https://www.citelsoftware.com.br/carreiras',
+            ],
+
             // Portal oficial de vagas da UDS Tecnologia; plataforma própria em vagas.uds.com.br.
             'uds-tecnologia' => [
                 'name' => 'UDS Tecnologia',
