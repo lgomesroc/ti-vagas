@@ -38,6 +38,7 @@ use App\Sources\PlooralSource;
 use App\Sources\RadarTecSource;
 use App\Sources\RecrutAiSource;
 use App\Sources\SensediaSource;
+use App\Sources\SeniorHcmSource;
 use App\Sources\QuickinSource;
 use App\Sources\RjEmpregosSource;
 use App\Sources\RioVagasSource;
@@ -611,6 +612,20 @@ class VacancySourceFactory
         );
 
         $sources[$journySource->name()] = $journySource;
+
+        $seniorHcm = config('vacancy_sources.senior_hcm', []);
+
+        foreach ($seniorHcm['companies'] ?? [] as $companyKey => $company) {
+            $source = new SeniorHcmSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $seniorHcm['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
 
         $ownCareerPages = config('vacancy_sources.own_career_pages', []);
 
