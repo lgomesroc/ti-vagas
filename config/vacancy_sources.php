@@ -1700,6 +1700,12 @@ return [
                 'url' => 'https://careers.nttdata.com/br/pt/search-results',
             ],
 
+            // Portal próprio de carreiras da New Way (tecnologia, WhatsApp e IA).
+            'new-way' => [
+                'name' => 'New Way',
+                'url' => 'https://gonewway.ai/trabalhe-conosco/',
+            ],
+
             // Portal global DXC: limitar a busca ao país Brasil; a validação
             // editorial de TI e senioridade permanece nos filtros do coletor.
             'dxc-technology' => [
