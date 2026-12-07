@@ -66,6 +66,32 @@ class VacancyControllerTest extends TestCase
         $response->assertDontSee($vacancy->company);
     }
 
+    public function test_suspect_vacancy_still_appears_in_listing_and_expired_one_does_not(): void
+    {
+        $suspect = $this->createVacancy([
+            'title' => 'Desenvolvedor PHP Junior Suspeita',
+        ]);
+        $suspect->forceFill(['availability_status' => 'suspect'])->save();
+        $expired = $this->createVacancy([
+            'title' => 'Desenvolvedor PHP Junior Encerrada',
+        ]);
+        $expired->forceFill(['availability_status' => 'expired'])->save();
+
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.index'));
+
+        $response->assertOk();
+        $response->assertSee($suspect->title);
+        $response->assertDontSee($expired->title);
+
+        $this->getAcceptedTerms()
+            ->get(route('vacancies.show', $suspect))
+            ->assertOk();
+        $this->getAcceptedTerms()
+            ->get(route('vacancies.show', $expired))
+            ->assertNotFound();
+    }
+
     public function test_unavailable_vacancy_returns_404_when_accessed_directly(): void
     {
         $vacancy = $this->createVacancy([

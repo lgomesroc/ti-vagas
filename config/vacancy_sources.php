@@ -1685,6 +1685,17 @@ return [
         'listing_url' => 'https://digitro.com/trabalhe-conosco/',
     ],
 
+    // ATS LG lugar de gente: Portal do Candidato.
+    'lg_portal_candidato' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'companies' => [
+            'ciss' => [
+                'name' => 'CISS S.A.',
+                'url' => 'https://prd-pc1.lg.com.br/Vagas/c/6C6ABB4D-4AA7-448F-9F0A-0CB9E95E0345/p/portaldocandidato/pt-BR/Busca/Index',
+            ],
+        ],
+    ],
+
     // ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
     'senior_hcm' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
@@ -1812,6 +1823,13 @@ return [
             'uds-tecnologia' => [
                 'name' => 'UDS Tecnologia',
                 'url' => 'https://vagas.uds.com.br/',
+            ],
+
+            // Página oficial de carreiras da Hands On Tecnologia.
+            // O portal publica vagas e orienta candidatura por e-mail; a extração automática ainda requer validação.
+            'hands-on' => [
+                'name' => 'Hands On Tecnologia',
+                'url' => 'https://handson-ti.com.br/carreira',
             ],
 
             // Portal global DXC: limitar a busca ao país Brasil; a validação

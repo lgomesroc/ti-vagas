@@ -119,6 +119,13 @@ return [
                 'url' => 'https://vagas.uds.com.br/',
             ],
 
+            // Página oficial de carreiras da Hands On Tecnologia.
+            // O portal publica vagas e orienta candidatura por e-mail; a extração automática ainda requer validação.
+            'hands-on' => [
+                'name' => 'Hands On Tecnologia',
+                'url' => 'https://handson-ti.com.br/carreira',
+            ],
+
             // Portal global DXC: limitar a busca ao país Brasil; a validação
             // editorial de TI e senioridade permanece nos filtros do coletor.
             'dxc-technology' => [

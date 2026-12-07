@@ -1,0 +1,256 @@
+name: TI Vagas - Copiar dados do Neon para o Prisma
+
+# Operação manual de virada de banco: quando a cota de transferência de um banco
+# chega a 100%, copia-se o banco ativo para o outro e troca-se a conexão no Render.
+# Este é o caminho inverso de copy-prisma-to-neon.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "compare = somente comparar; copy = substituir os dados do Prisma pelos dados do Neon"
+        required: true
+        type: choice
+        options:
+          - compare
+          - copy
+        default: compare
+      confirm_replace_prisma_data:
+        description: "Marque para autorizar a substituição dos dados atuais do Prisma"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ti-vagas-database-operations
+  queue: max
+
+jobs:
+  transfer:
+    name: Comparar ou copiar Neon para Prisma
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NEON_URL: ${{ secrets.NEON_DATABASE_URL }}
+      PRISMA_URL: ${{ secrets.PRISMA_DATABASE_URL }}
+      OPERATION: ${{ inputs.operation }}
+      CONFIRM_REPLACE: ${{ inputs.confirm_replace_prisma_data }}
+
+    steps:
+      - name: Checkout da main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validar operação, secrets e destino
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$NEON_URL" || { echo "::error::Secret NEON_DATABASE_URL ausente."; exit 1; }
+          test -n "$PRISMA_URL" || { echo "::error::Secret PRISMA_DATABASE_URL ausente."; exit 1; }
+          if [ "$OPERATION" = "copy" ] && [ "$CONFIRM_REPLACE" != "true" ]; then
+            echo "::error::Cópia bloqueada. A confirmação de substituição é obrigatória."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          for key in ("NEON_URL", "PRISMA_URL"):
+              p = urlparse(os.environ[key])
+              if p.scheme not in ("postgres", "postgresql") or not p.hostname:
+                  raise SystemExit(f"{key} não é uma URL PostgreSQL válida.")
+          # A origem precisa ser o Neon de verdade: evita copiar na direção errada
+          # se os secrets tiverem sido trocados por engano.
+          if not urlparse(os.environ["NEON_URL"]).hostname.endswith(".neon.tech"):
+              raise SystemExit("Origem recusada: NEON_URL não aponta para *.neon.tech.")
+          if urlparse(os.environ["PRISMA_URL"]).hostname.endswith(".neon.tech"):
+              raise SystemExit("Destino recusado: PRISMA_URL aponta para *.neon.tech.")
+          if os.environ["NEON_URL"] == os.environ["PRISMA_URL"]:
+              raise SystemExit("Origem e destino são idênticos. Operação recusada.")
+          print("URLs PostgreSQL válidas; origem Neon confirmada; origem e destino distintos.")
+          PY
+
+      - name: Preparar cliente PostgreSQL 18
+        run: docker pull postgres:18-alpine
+
+      - name: Validar compatibilidade estrutural Neon → Prisma
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p database-backups
+          schema_query="SELECT table_name, ordinal_position, column_name, data_type, is_nullable, COALESCE(column_default, '') FROM information_schema.columns WHERE table_schema = 'public' AND table_name <> 'migrations' ORDER BY table_name, ordinal_position;"
+          docker run --rm -e DATABASE_URL="$NEON_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -c "$1"' sh "$schema_query" > database-backups/neon-schema.txt
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" postgres:18-alpine sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -c "$1"' sh "$schema_query" > database-backups/prisma-schema.txt
+
+          python3 scripts/validate-prisma-neon-schema.py \
+            database-backups/neon-schema.txt \
+            database-backups/prisma-schema.txt \
+            Neon Prisma
+
+      - name: Comparar contagens atuais
+        shell: bash
+        run: |
+          set -euo pipefail
+          for label in NEON PRISMA; do
+            if [ "$label" = "NEON" ]; then url="$NEON_URL"; else url="$PRISMA_URL"; fi
+            echo "===== $label ====="
+            docker run --rm -i -e DATABASE_URL="$url" postgres:18-alpine \
+              sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -P pager=off -f -' <<'SQL'
+          SELECT format('SELECT %L AS tabela, count(*) AS registros FROM %I.%I;', tablename, schemaname, tablename)
+          FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename
+          \gexec
+          SQL
+          done
+
+      - name: Encerrar no modo somente comparação
+        if: inputs.operation == 'compare'
+        run: echo "Comparação concluída em modo somente leitura. Nenhum dado foi alterado."
+
+      - name: Criar backup completo do Prisma antes da cópia
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
+            pg_dump "$DATABASE_URL" --format=custom --no-owner --no-privileges --file=/backup/prisma-before-copy.dump
+          '
+          test -s database-backups/prisma-before-copy.dump
+          echo "Backup completo do Prisma criado antes de qualquer alteração."
+
+      - name: Exportar dados do Neon
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -e DATABASE_URL="$NEON_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
+            pg_dump "$DATABASE_URL" --format=custom --data-only --schema=public --exclude-table-data=public.migrations --no-owner --no-privileges --file=/backup/neon-data.dump
+          '
+          test -s database-backups/neon-data.dump
+
+      - name: Preparar substituição transacional dos dados
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
+            pg_restore --data-only --no-owner --no-privileges --file=/backup/neon-data.sql /backup/neon-data.dump
+          '
+          # Os setval vindos do dump referenciam sequências do Neon, que podem não
+          # existir no Prisma. As sequências do destino são sincronizadas abaixo.
+          sed -i '/^SELECT pg_catalog\.setval(/d' database-backups/neon-data.sql
+
+          docker run --rm -i -e DATABASE_URL="$PRISMA_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine \
+            sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -f - > /backup/truncate.sql' <<'SQL'
+          SELECT format('TRUNCATE TABLE %I.%I CASCADE;', schemaname, tablename)
+          FROM pg_tables
+          WHERE schemaname = 'public' AND tablename <> 'migrations'
+          ORDER BY tablename;
+          SQL
+          {
+            echo "BEGIN;"
+            echo "SET LOCAL lock_timeout = '30s';"
+            echo "SET LOCAL statement_timeout = '30min';"
+            cat database-backups/truncate.sql
+            cat database-backups/neon-data.sql
+            cat <<'SQL'
+          -- Depois de importar IDs explícitos, alinha toda sequência do destino ao
+          -- maior ID existente para que novos registros não colidam com os copiados.
+          DO $$
+          DECLARE
+            col record;
+            seq text;
+            max_id bigint;
+          BEGIN
+            FOR col IN
+              SELECT table_name, column_name, column_default
+              FROM information_schema.columns
+              WHERE table_schema = 'public'
+                AND table_name <> 'migrations'
+                AND (column_default LIKE 'nextval(%' OR is_identity = 'YES')
+            LOOP
+              seq := COALESCE(
+                pg_get_serial_sequence(format('public.%I', col.table_name), col.column_name),
+                substring(col.column_default FROM 'nextval\(''([^'']+)''')
+              );
+              IF seq IS NOT NULL THEN
+                EXECUTE format('SELECT COALESCE(MAX(%I), 0) FROM public.%I', col.column_name, col.table_name)
+                  INTO max_id;
+                PERFORM setval(seq::regclass, GREATEST(max_id, 1), max_id > 0);
+              END IF;
+            END LOOP;
+          END
+          $$;
+          SQL
+            echo "COMMIT;"
+          } > database-backups/transfer.sql
+          test -s database-backups/transfer.sql
+
+      - name: Aplicar cópia Neon → Prisma
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -e DATABASE_URL="$PRISMA_URL" -v "$PWD/database-backups:/backup" postgres:18-alpine sh -ec '
+            psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f /backup/transfer.sql
+          '
+          echo "Transação de transferência concluída."
+
+      - name: Conferir contagens finais
+        if: inputs.operation == 'copy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for label in NEON PRISMA; do
+            if [ "$label" = "NEON" ]; then url="$NEON_URL"; else url="$PRISMA_URL"; fi
+            docker run --rm -i -e DATABASE_URL="$url" postgres:18-alpine \
+              sh -ec 'psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -At -F "|" -f -' <<'SQL' > "database-backups/$label-counts.txt"
+          SELECT format('SELECT %L, count(*) FROM %I.%I;', tablename, schemaname, tablename)
+          FROM pg_tables
+          WHERE schemaname = 'public' AND tablename <> 'migrations'
+          ORDER BY tablename
+          \gexec
+          SQL
+          done
+          # 'sessions' guarda sessões de login ativas: muda a cada acesso nos dois
+          # sistemas e, depois da cópia, os bancos divergem naturalmente. Ela fica
+          # fora da comparação estrita e é apenas informada.
+          if ! diff -u <(grep -v '^sessions|' database-backups/NEON-counts.txt) \
+                       <(grep -v '^sessions|' database-backups/PRISMA-counts.txt); then
+            echo "::error::As contagens finais diferem. Cópia não validada."
+            exit 1
+          fi
+          neon_sessions="$(grep '^sessions|' database-backups/NEON-counts.txt | cut -d'|' -f2 || true)"
+          prisma_sessions="$(grep '^sessions|' database-backups/PRISMA-counts.txt | cut -d'|' -f2 || true)"
+          echo "Informativo: sessions (dado volátil, fora da comparação) NEON=${neon_sessions:-n/a} PRISMA=${prisma_sessions:-n/a}."
+          echo "Contagens de todas as tabelas públicas, exceto sessions, conferem."
+
+      - name: Remover backups temporários do runner
+        if: always()
+        run: rm -rf database-backups
+
+      - name: Resumo da execução
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Transferência Neon → Prisma"
+            echo "- Operação: $OPERATION"
+            echo "- A tabela migrations do Prisma não é substituída."
+            echo "- Nenhuma variável, secret ou conexão do Render é alterada por este workflow."
+            if [ "$OPERATION" = "compare" ]; then
+              echo "- Modo somente leitura; nenhum registro foi alterado."
+            else
+              echo "- Backup completo do Prisma e dump da origem foram mantidos apenas no runner durante a execução e removidos ao final."
+              echo "- A compatibilidade estrutural é validada antes da cópia; colunas extras nullable/default no Prisma são preservadas."
+              echo "- Os dados são substituídos dentro de uma transação PostgreSQL; as sequências do destino são alinhadas ao maior ID."
+              echo "- A validação final compara as contagens das tabelas públicas."
+              echo ""
+              echo "### Próximos passos manuais da virada de banco"
+              echo "1. Trocar o DB_URL no Render para a conexão do Prisma."
+              echo "2. Se os coletores do GitHub Actions devem gravar no banco ativo, apontar o secret NEON_DATABASE_URL (usado por Gupy, InHire, Abler, Automação e LinkedIn) para o mesmo banco, ou eles continuarão gravando no Neon."
+              echo "3. Registros coletados na origem depois do dump não foram copiados; pause as coletas antes de uma virada definitiva."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

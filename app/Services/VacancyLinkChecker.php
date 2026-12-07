@@ -13,6 +13,7 @@ use Throwable;
 class VacancyLinkChecker
 {
     private const MAX_REDIRECTS = 5;
+    private const MAX_RAW_BODY_LENGTH = 2000000;
     private const MAX_BODY_LENGTH = 250000;
     private const NOT_FOUND_FAILURES_TO_EXPIRE = 2;
 
@@ -51,8 +52,7 @@ class VacancyLinkChecker
                     ? 'A página respondeu HTTP 404 em verificações consecutivas.'
                     : 'A página respondeu HTTP 404; aguardando confirmação em nova verificação.';
             } elseif ($httpStatus >= 200 && $httpStatus < 300) {
-                $body = mb_substr($response['response']->body(), 0, self::MAX_BODY_LENGTH);
-                $body = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $body = $this->visibleText($response['response']->body());
 
                 if ($this->availabilityDetector->isUnavailable(null, $body)) {
                     $newStatus = 'expired';
@@ -102,6 +102,32 @@ class VacancyLinkChecker
         ]);
 
         return $newStatus;
+    }
+
+    /**
+     * Extrai apenas o texto visível da página. `strip_tags` remove as marcas,
+     * mas mantém o conteúdo de <script> e <style>; em páginas SPA (Gupy,
+     * InHire etc.) esse conteúdo traz JSON de estado e textos de interface com
+     * expressões como "vaga encerrada", o que marcava vagas abertas como
+     * encerradas.
+     */
+    private function visibleText(string $html): string
+    {
+        $html = mb_substr($html, 0, self::MAX_RAW_BODY_LENGTH);
+
+        $withoutNonVisible = preg_replace(
+            '#<(script|style|noscript|template)\b[^>]*>.*?</\1\s*>#is',
+            ' ',
+            $html
+        );
+        $html = $withoutNonVisible ?? $html;
+
+        $withoutComments = preg_replace('/<!--.*?-->/s', ' ', $html);
+        $html = $withoutComments ?? $html;
+
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return mb_substr($text, 0, self::MAX_BODY_LENGTH);
     }
 
     /**

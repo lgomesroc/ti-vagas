@@ -26,6 +26,7 @@ use App\Sources\JobConvoSource;
 use App\Sources\JournySource;
 use App\Sources\JobylonSource;
 use App\Sources\LeverSource;
+use App\Sources\LgPortalCandidatoSource;
 use App\Sources\LevtySource;
 use App\Sources\MindsightSource;
 use App\Sources\OracleHcmSource;
@@ -612,6 +613,20 @@ class VacancySourceFactory
         );
 
         $sources[$journySource->name()] = $journySource;
+
+        $lgPortalCandidato = config('vacancy_sources.lg_portal_candidato', []);
+
+        foreach ($lgPortalCandidato['companies'] ?? [] as $companyKey => $company) {
+            $source = new LgPortalCandidatoSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $lgPortalCandidato['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
 
         $seniorHcm = config('vacancy_sources.senior_hcm', []);
 
