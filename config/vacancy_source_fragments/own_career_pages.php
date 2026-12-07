@@ -103,6 +103,12 @@ return [
                 'url' => 'https://corbee.com.br/trabalhe-conosco-2/',
             ],
 
+            // Portal próprio de carreiras da Dotkon; oportunidades de tecnologia e banco de talentos.
+            'dotkon' => [
+                'name' => 'Dotkon',
+                'url' => 'https://carreiras.dotkon.co/vagas/',
+            ],
+
             'cognizant' => [
                 'name' => 'Cognizant',
                 'url' => 'https://careers.cognizant.com/latam-pt/vagas/',
