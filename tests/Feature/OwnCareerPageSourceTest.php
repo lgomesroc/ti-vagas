@@ -312,4 +312,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:corbee', $factory->all());
     }
 
+    public function test_dotkon_official_career_page_is_registered(): void
+    {
+        $dotkon = config('vacancy_sources.own_career_pages.companies.dotkon');
+
+        $this->assertSame('Dotkon', $dotkon['name']);
+        $this->assertSame('https://carreiras.dotkon.co/vagas/', $dotkon['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:dotkon', $factory->all());
+    }
+
 }
