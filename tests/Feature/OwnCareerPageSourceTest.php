@@ -235,4 +235,15 @@ class OwnCareerPageSourceTest extends TestCase
         );
     }
 
+    public function test_uds_tecnologia_official_career_portal_is_registered(): void
+    {
+        $uds = config('vacancy_sources.own_career_pages.companies.uds-tecnologia');
+
+        $this->assertSame('UDS Tecnologia', $uds['name']);
+        $this->assertSame('https://vagas.uds.com.br/', $uds['url']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:uds-tecnologia', $factory->all());
+    }
+
 }
