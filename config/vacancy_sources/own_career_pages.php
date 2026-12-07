@@ -1,0 +1,118 @@
+<?php
+
+return [
+'own_career_pages' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            // Portal próprio de carreiras da ilegra; vagas de tecnologia em diferentes localidades.
+            'ilegra' => [
+                'name' => 'ilegra',
+                'url' => 'https://vagas.ilegra.com/',
+            ],
+
+            // Página oficial de carreiras da Labcodes; sem ATS externo identificado.
+            'labcodes' => [
+                'name' => 'Labcodes',
+                'url' => 'https://labcodes.com.br/careers',
+            ],
+
+            // Portal brasileiro de carreiras da Globant; coleta pelo adaptador de páginas próprias.
+            'globant' => [
+                'name' => 'Globant',
+                'url' => 'https://career.globant.com/?country=BR',
+            ],
+
+            // Página oficial da Mouts TI; a listagem de vagas é exibida no site institucional.
+            'mouts-ti' => [
+                'name' => 'Mouts TI',
+                'url' => 'https://mouts.info/',
+            ],
+
+            // Portal oficial de carreiras da SAP no Brasil.
+            'sap' => [
+                'name' => 'SAP',
+                'url' => 'https://careers.sap.com/go/Brazil/8806901/',
+            ],
+
+            'senior-sistemas' => [
+                'name' => 'Senior Sistemas',
+                'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
+            ],
+
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+
+            'extreme-digital-solutions' => [
+                'name' => 'Extreme Digital Solutions (EDS)',
+                'url' => 'https://www2.extremedigital.com.br/carreiras/',
+            ],
+
+            // Agregador de vagas: consulta limitada à categoria Informática / TI.
+            'jobbol' => [
+                'name' => 'Jobbol (agregador de vagas de TI)',
+                'url' => 'https://www.jobbol.com.br/areas/informatica-ti?nacional=1',
+            ],
+
+            'construcode' => [
+                'name' => 'ConstruCode',
+                'url' => 'https://site.construcode.com.br/quem-somos/',
+            ],
+
+            'talklink' => [
+                'name' => 'Talklink',
+                'url' => 'https://www.talklink.com.br/vagas',
+            ],
+
+            'eduqo' => [
+                'name' => 'Eduqo',
+                'url' => 'https://eduqo.com.br/talentos',
+            ],
+
+            'colmeia-cx' => [
+                'name' => 'ColmeIA',
+                'url' => 'https://colmeia.cx/carreiras/',
+            ],
+
+            'colmeia-tec' => [
+                'name' => 'Colmeia Soluções em Tecnologia',
+                'url' => 'https://colmeia.tec.br/trabalhe-conosco/',
+            ],
+
+            'colmeia-fortaleza' => [
+                'name' => 'Colmeia',
+                'url' => 'https://www.colmeia.com.br/contato/trabalhe-conosco/',
+            ],
+
+            'cognizant' => [
+                'name' => 'Cognizant',
+                'url' => 'https://careers.cognizant.com/latam-pt/vagas/',
+            ],
+
+            'accenture' => [
+                'name' => 'Accenture',
+                'url' => 'https://www.accenture.com/br-pt/careers/jobsearch',
+            ],
+
+            'ntt-data' => [
+                'name' => 'NTT DATA',
+                'url' => 'https://careers.nttdata.com/br/pt/search-results',
+            ],
+
+            // Portal próprio de carreiras da New Way (tecnologia, WhatsApp e IA).
+            'new-way' => [
+                'name' => 'New Way',
+                'url' => 'https://gonewway.ai/trabalhe-conosco/',
+            ],
+
+            // Portal global DXC: limitar a busca ao país Brasil; a validação
+            // editorial de TI e senioridade permanece nos filtros do coletor.
+            'dxc-technology' => [
+                'name' => 'DXC Technology',
+                'url' => 'https://careers.dxc.com/job-search-results/?country=Brazil',
+            ],
+        ],
+    ],
+];

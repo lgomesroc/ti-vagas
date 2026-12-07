@@ -1,0 +1,38 @@
+<?php
+
+return [
+'netvagas' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 2,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 150,
+        'terms' => [
+            'desenvolvedor',
+            'desenvolvedora',
+            'programador',
+            'software',
+            'backend',
+            'frontend',
+            'full stack',
+            'php',
+            'laravel',
+            'dotnet',
+            'java',
+            'python',
+            'javascript',
+            'analista de sistemas',
+            'analista de suporte',
+            'suporte técnico',
+            'infraestrutura',
+            'redes',
+            'devops',
+            'qa',
+            'testes',
+            'dados',
+            'cloud',
+            'segurança da informação',
+            'noc',
+            'soc',
+        ],
+    ],
+];

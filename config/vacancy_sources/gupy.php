@@ -1,0 +1,655 @@
+<?php
+
+return [
+'gupy' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'agrotis' => [
+                'name' => 'AGROTIS',
+                'url' => 'https://agrotis.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'brasilprev' => [
+                'name' => 'Brasilprev',
+                'url' => 'https://brasilprev.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ciee' => [
+                'name' => 'CIEE',
+                'url' => 'https://ciee.gupy.io/',
+            ],
+
+            'solarcocacola' => [
+                'name' => 'Solar Coca-Cola',
+                'url' => 'https://solarcocacola.gupy.io/',
+            ],
+
+            'semparar' => [
+                'name' => 'Sem Parar Corpay',
+                'url' => 'https://semparar.gupy.io/',
+            ],
+
+            'globalweb' => [
+                'name' => 'Globalweb',
+                'url' => 'https://sejaglobalweb.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ztech' => [
+                'name' => 'Z-Tech',
+                'url' => 'https://ztech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'talentoslight' => [
+                'name' => 'Light',
+                'url' => 'https://talentoslight.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemprabip' => [
+                'name' => 'BIP Brasil',
+                'url' => 'https://vemprabip.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'riachuelo' => [
+                'name' => 'Riachuelo',
+                'url' => 'https://riachuelo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'dasa-tech' => [
+                'name' => 'Dasa Tech',
+                'url' => 'https://dasatecnologia.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ciahering' => [
+                'name' => 'Cia. Hering',
+                'url' => 'https://ciahering.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'rdsaude-corporativo' => [
+                'name' => 'RD Saúde',
+                'url' => 'https://rdsaude-corporativo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'neogridcarreiras' => [
+                'name' => 'Neogrid',
+                'url' => 'https://neogridcarreiras.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'samsungsds' => [
+                'name' => 'Samsung SDS Latin America',
+                'url' => 'https://samsungsds.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'lopes-gupy' => [
+                'name' => 'Lopes Consultoria',
+                'url' => 'https://vagaslopes.gupy.io/',
+                'technology_only' => true,
+            ],
+
+
+            'claro' => [
+                'name' => 'Claro',
+                'url' => 'https://vempraclaro.gupy.io/',
+            ],
+
+            'globalhitss' => [
+                'name' => 'Global Hitss',
+                'url' => 'https://globalhitss.gupy.io/',
+            ],
+
+            'embarquejca' => [
+                'name' => 'Grupo JCA',
+                'url' => 'https://embarquejca.gupy.io/',
+            ],
+
+            'brasilcenter' => [
+                'name' => 'Brasil Center (BCC)',
+                'url' => 'https://vemprabcc.gupy.io/',
+            ],
+
+            'azzas' => [
+                'name' => 'AZZAS 2154',
+                'url' => 'https://azzasfashion.gupy.io/',
+            ],
+
+            'cepel' => [
+                'name' => 'CEPEL',
+                'url' => 'https://cepel.gupy.io/',
+            ],
+
+            'e-deploy' => [
+                'name' => 'E-Deploy / 3S Checkout',
+                'url' => 'https://e-deploy.gupy.io/',
+            ],
+
+            'smartnx' => [
+                'name' => 'Smart NX',
+                'url' => 'https://smartnx.gupy.io/',
+            ],
+
+            'cea' => [
+                'name' => 'C&A',
+                'url' => 'https://cea.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'viceri-vagas' => [
+                'name' => 'Viceri',
+                'url' => 'https://viceri-vagas.gupy.io/',
+            ],
+
+            'daniel-ip' => [
+                'name' => 'DANIEL / Daniel Advogados',
+                'url' => 'https://daniel-ip.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'alpargatas' => [
+                'name' => 'Alpargatas',
+                'url' => 'https://alpargatas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'oceanica' => [
+                'name' => 'Oceânica Engenharia e Consultoria S.A.',
+                'url' => 'https://sejaoceanica.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'axiaenergia' => [
+                'name' => 'AXIA Energia',
+                'url' => 'https://axiaenergia.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'netsecurity' => [
+                'name' => 'NetSecurity',
+                'url' => 'https://netsecurity.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'caju' => [
+                'name' => 'Caju',
+                'url' => 'https://caju.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'globo' => [
+                'name' => 'Globo',
+                'url' => 'https://globo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'drogaria-globo' => [
+                'name' => 'Drogaria Globo',
+                'url' => 'https://drogariaglobo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'supergasbras' => [
+                'name' => 'Supergasbras',
+                'url' => 'https://supergasbras.gupy.io/',
+            ],
+
+            'skill-consultoria' => [
+                'name' => 'Skill Consultoria',
+                'url' => 'https://skillconsultoria.gupy.io/',
+            ],
+
+            'unidas' => [
+                'name' => 'Unidas',
+                'url' => 'https://unidas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'assai' => [
+                'name' => 'Assaí Atacadista',
+                'url' => 'https://assai.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'stefanini' => [
+                'name' => 'Stefanini Group',
+                'url' => 'https://stefanini.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vivodigital' => [
+                'name' => 'Vivo — Tech e Digital',
+                'url' => 'https://vivodigital.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'areastecnicasvivo' => [
+                'name' => 'Áreas Técnicas Vivo',
+                'url' => 'https://areastecnicasvivo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'novaescola' => [
+                'name' => 'Nova Escola',
+                'url' => 'https://novaescola.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ativa' => [
+                'name' => 'Ativa',
+                'url' => 'https://ativa.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemproitau' => [
+                'name' => 'Itaú',
+                'url' => 'https://vemproitau.gupy.io/',
+                'career_page_url' => 'https://carreiras.itau.com.br/',
+                'technology_only' => true,
+            ],
+
+            'grupoboticario' => [
+                'name' => 'Grupo Boticário',
+                'url' => 'https://grupoboticario.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'cogna' => [
+                'name' => 'Cogna (Kroton)',
+                'url' => 'https://cogna.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ambev' => [
+                'name' => 'Ambev (Anheuser-Busch InBev)',
+                'url' => 'https://ambev.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemprarede' => [
+                'name' => 'Rede',
+                'url' => 'https://vemprarede.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'yduqs-tech' => [
+                'name' => 'YDUQS - Vagas Tech',
+                'url' => 'https://yduqstech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'uol' => [
+                'name' => 'UOL',
+                'url' => 'https://uol.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'pagseguro' => [
+                'name' => 'PagBank (PagSeguro)',
+                'url' => 'https://pagseguro.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'compass' => [
+                'name' => 'Compass UOL',
+                'url' => 'https://compass.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'uoledtech' => [
+                'name' => 'UOL EdTech',
+                'url' => 'https://uoledtech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'edgeuol' => [
+                'name' => 'Edge.UOL',
+                'url' => 'https://edgeuol.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vagas-youse' => [
+                'name' => 'Youse Seguros',
+                'url' => 'https://vagas-youse.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'cvccorp' => [
+                'name' => 'CVC Corp',
+                'url' => 'https://cvccorp.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'hurb' => [
+                'name' => 'Hurb',
+                'url' => 'https://hurb.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'intelipost' => [
+                'name' => 'Intelipost',
+                'url' => 'https://intelipost.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'porto' => [
+                'name' => 'Porto (Porto Seguro)',
+                'url' => 'https://porto.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vivo' => [
+                'name' => 'Vivo — Telefônica Brasil',
+                'url' => 'https://vivo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'afya' => [
+                'name' => 'Afya Educacional',
+                'url' => 'https://afya.gupy.io/',
+            ],
+
+            'localiza' => [
+                'name' => 'Localiza&Co',
+                'url' => 'https://localiza.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'qualitydigital' => [
+                'name' => 'Quality Digital',
+                'url' => 'https://qualitydigital.gupy.io/',
+            ],
+            'evoluservices' => [
+                'name' => 'Evoluservices',
+                'url' => 'https://evoluservices.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'eletromidia' => [
+                'name' => 'Eletromidia',
+                'url' => 'https://eletromidia.gupy.io/',
+            ],
+
+            'tecnologiarededor' => [
+                'name' => "Rede D'Or | Tecnologia",
+                'url' => 'https://tecnologiarededor.gupy.io/',
+            ],
+
+            'darede' => [
+                'name' => 'Darede',
+                'url' => 'https://darede.gupy.io/',
+            ],
+
+            'vempranexdom' => [
+                'name' => 'NEXDOM Healthtech',
+                'url' => 'https://vempranexdom.gupy.io/',
+            ],
+            'anbima' => [
+                'name' => 'ANBIMA',
+                'url' => 'https://anbima.gupy.io/',
+            ],
+
+            'golcarreiras' => [
+                'name' => 'GOL Linhas Aéreas',
+                'url' => 'https://golcarreiras.gupy.io/',
+            ],
+
+            'voeazul' => [
+                'name' => 'Azul Linhas Aéreas',
+                'url' => 'https://voeazul.gupy.io/',
+            ],
+
+            'asaas' => [
+                'name' => 'Asaas',
+                'url' => 'https://asaas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'clicksign' => [
+                'name' => 'Clicksign',
+                'url' => 'https://clicksign.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'gruposysmap' => [
+                'name' => 'Grupo SysMap',
+                'url' => 'https://gruposysmap.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'alterdata' => [
+                'name' => 'Alterdata Software',
+                'url' => 'https://alterdata.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ipiranga' => [
+                'name' => 'Ipiranga',
+                'url' => 'https://ipiranga.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'atento-ti' => [
+                'name' => 'Atento TI',
+                'url' => 'https://atentoti.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'grupotecnospeed' => [
+                'name' => 'Grupo TecnoSpeed',
+                'url' => 'https://grupotecnospeed.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'icarotech' => [
+                'name' => 'Ícaro Tech',
+                'url' => 'https://icarotech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'raizen' => [
+                'name' => 'Raízen',
+                'url' => 'https://genteraizen.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'bancosofisa' => [
+                'name' => 'Banco Sofisa',
+                'url' => 'https://bancosofisa.gupy.io/',
+            ],
+
+            'inmetrics' => [
+                'name' => 'Inmetrics',
+                'url' => 'https://inmetrics.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'mrvco' => [
+                'name' => 'MRV&CO',
+                'url' => 'https://vagas-mrveco.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'keeggotech' => [
+                'name' => 'Keeggo Tech',
+                'url' => 'https://keeggotech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+            ],
+
+
+
+        ],
+
+
+        'targeted_companies' => [
+            'gruporezende' => [
+                'name' => 'Grupo Rezende',
+                'url' => 'https://gruporezende.gupy.io/',
+                'technology_only' => true,
+            ],
+            'softexpert' => [
+                'name' => 'SoftExpert',
+                'url' => 'https://softexpert.gupy.io/',
+                'technology_only' => true,
+            ],
+            'softplan' => [
+                'name' => 'Softplan',
+                'url' => 'https://softplan.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'omie' => [
+                'name' => 'Omie',
+                'url' => 'https://carreirasomie.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vexpenses' => [
+                'name' => 'VExpenses',
+                'url' => 'https://vexpenses.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vindi' => [
+                'name' => 'Vindi',
+                'url' => 'https://vindi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pixeon' => [
+                'name' => 'Pixeon',
+                'url' => 'https://vemprapixeon.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'nuclea' => [
+                'name' => 'Núclea',
+                'url' => 'https://nuclea.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'benner' => [
+                'name' => 'Benner',
+                'url' => 'https://vemserbenner.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'viasoft' => [
+                'name' => 'VIASOFT',
+                'url' => 'https://viasoft.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fcamara' => [
+                'name' => 'FCamara',
+                'url' => 'https://fcamara.gupy.io/',
+                'technology_only' => true,
+            ],
+            'encantech' => [
+                'name' => 'Encantech (Lojas Renner S.A. - Tecnologia, Dados e Canais Digitais)',
+                'url' => 'https://encantech.gupy.io/',
+                'technology_only' => true,
+            ],
+            'wiz-co' => [
+                'name' => 'Wiz Co (Wiz Soluções)',
+                'url' => 'https://wiz.gupy.io/',
+                'technology_only' => true,
+            ],
+            'daycoval-tech' => [
+                'name' => 'Daycoval Tech',
+                'url' => 'https://daycoval-tech.gupy.io/',
+                'technology_only' => true,
+            ],
+            'teltec-solutions' => [
+                'name' => 'Teltec Solutions',
+                'url' => 'https://teltecsolutions.gupy.io/',
+                'technology_only' => true,
+            ],
+            'qualitydigital' => [
+                'name' => 'Quality Digital',
+                'url' => 'https://qualitydigital.gupy.io/',
+            ],
+            'montreal' => [
+                'name' => 'Montreal',
+                'url' => 'https://montreal.gupy.io/',
+                // Piloto da coleta individual.
+                'enabled' => true,
+            ],
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
+
+            'athletico' => [
+                'name' => 'Club Athletico Paranaense',
+                'url' => 'https://athletico.gupy.io/',
+            ],
+
+            'atletico-mineiro' => [
+                'name' => 'Clube Atlético Mineiro',
+                'url' => 'https://galo.gupy.io/',
+            ],
+        ],
+
+        // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
+        // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
+        // A página inicial do board traz a lista de vagas inteira, sem paginação.
+        'individual' => [
+            'enabled_by_default' => true,
+            'max_jobs' => 500,
+            'request_delay_ms' => 500,
+        ],
+
+        'global' => [
+            'page_size' => 50,
+            'max_pages' => 60,
+            'max_jobs' => 3000,
+            'initial_lookback_days' => 60,
+            'overlap_minutes' => 60,
+            'request_delay_ms' => 250,
+            'terms' => [
+                'Supergasbras',
+                'desenvolvedor',
+                'desenvolvedora',
+                'developer',
+                'programador',
+                'programadora',
+                'software engineer',
+                'backend',
+                'back-end',
+                'frontend',
+                'front-end',
+                'full stack',
+                'analista de suporte',
+                'suporte técnico',
+                'help desk',
+                'service desk',
+                'infraestrutura',
+                'analista de redes',
+                'devops',
+                'cloud',
+                'QA',
+                'quality assurance',
+                'cibersegurança',
+                'segurança da informação',
+                'NOC',
+                'SOC',
+            ],
+        ],
+    ],
+];

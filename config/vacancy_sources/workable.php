@@ -1,0 +1,17 @@
+<?php
+
+return [
+'workable' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'recargapay' => [
+                'name' => 'RecargaPay',
+            ],
+            'workana-premium' => [
+                'name' => 'Workana',
+            ],
+        ],
+    ],
+];
