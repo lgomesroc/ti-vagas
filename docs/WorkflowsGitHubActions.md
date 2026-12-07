@@ -13,6 +13,7 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `linkedin-jobs.yml` | 00h30, 06h30, 12h30, 18h30; manual | `main` | LinkedIn Jobs geral |
 | `linkedin-jobs-basis.yml` | 05h30, 11h30, 17h30, 23h30; manual | `main` | LinkedIn Jobs BASIS |
 | `linkedin-jobs-brq.yml` | 03h30, 09h30, 15h30, 21h30; manual | `main` | LinkedIn Jobs BRQ |
+| `linkedin-jobs-mercado-eletronico.yml` | 02h30, 08h30, 14h30, 20h30; manual | `main` | LinkedIn Jobs Mercado Eletrônico |
 | `linkedin-jobs-cast.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs CAST Group |
 | `linkedin-jobs-gft.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs GFT Technologies |
 | `linkedin-posts-ci.yml` | Push, pull request e manual | Branch do evento | CI offline dos coletores LinkedIn |
@@ -87,10 +88,11 @@ Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, ap
 
 - `linkedin-jobs.yml`: busca geral.
 - `linkedin-jobs-brq.yml`: filtro de empresa BRQ.
+- `linkedin-jobs-mercado-eletronico.yml`: filtro de empresa Mercado Eletrônico, janela de 24 horas e termos em português.
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
 - `linkedin-jobs-gft.yml`: filtro de empresa GFT.
 
-Os cinco workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. BASIS, CAST e GFT têm horários próprios; o grupo serializa as operações de banco.
+Os seis workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. BASIS, CAST e GFT têm horários próprios; o grupo serializa as operações de banco.
 
 ## 6. Publicações de recrutamento
 
