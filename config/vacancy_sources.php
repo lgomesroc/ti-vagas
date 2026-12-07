@@ -1802,6 +1802,12 @@ return [
                 'url' => 'https://gonewway.ai/trabalhe-conosco/',
             ],
 
+            // Portal oficial de vagas da UDS Tecnologia; plataforma própria em vagas.uds.com.br.
+            'uds-tecnologia' => [
+                'name' => 'UDS Tecnologia',
+                'url' => 'https://vagas.uds.com.br/',
+            ],
+
             // Portal global DXC: limitar a busca ao país Brasil; a validação
             // editorial de TI e senioridade permanece nos filtros do coletor.
             'dxc-technology' => [
