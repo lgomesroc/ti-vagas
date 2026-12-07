@@ -276,6 +276,17 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:siscobra', $factory->all());
     }
 
+    public function test_itcode_tech_systems_official_career_page_is_registered(): void
+    {
+        $itcode = config('vacancy_sources.own_career_pages.companies.itcode-tech-systems');
+
+        $this->assertSame('ITCODE Tech Systems', $itcode['name']);
+        $this->assertSame('https://www.itcodetech.com.br/trabalhe-conosco', $itcode['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:itcode-tech-systems', $factory->all());
+    }
+
     public function test_ciss_is_registered_in_lg_portal_do_candidato_ats(): void
     {
         $ciss = config('vacancy_sources.lg_portal_candidato.companies.ciss');
