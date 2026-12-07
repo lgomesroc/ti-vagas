@@ -308,7 +308,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Corbee', $corbee['name']);
         $this->assertSame('https://corbee.com.br/trabalhe-conosco-2/', $corbee['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:corbee', $factory->all());
     }
 
