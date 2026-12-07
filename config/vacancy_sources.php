@@ -1850,6 +1850,12 @@ return [
                 'name' => 'Gredom Sistemas',
                 'url' => 'https://www.gredom.com.br/vagas',
             ],
+
+            // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
+            'itcode-tech-systems' => [
+                'name' => 'ITCODE Tech Systems',
+                'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',
+            ],
         ],
     ],
 
