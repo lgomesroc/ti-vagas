@@ -325,11 +325,14 @@ class RipplingGlobalSource implements VacancySource
 
     private function normalizeWorkModel(array $types): ?string
     {
+        if (
+            in_array('HYBRID', $types, true)
+            || (in_array('REMOTE', $types, true) && in_array('ON_SITE', $types, true))
+        ) {
+            return 'Híbrido';
+        }
         if (in_array('REMOTE', $types, true)) {
             return 'Remoto';
-        }
-        if (in_array('HYBRID', $types, true)) {
-            return 'Híbrido';
         }
         if (in_array('ON_SITE', $types, true)) {
             return 'Presencial';
