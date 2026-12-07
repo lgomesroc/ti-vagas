@@ -67,9 +67,9 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   └── workflows/
 │       ├── abler.yml
 │       ├── ci.yml
+│       ├── copy-neon-to-prisma.yml
 │       ├── copy-prisma-to-neon.yml
 │       ├── gupy.yml
-│       ├── import-ey-production.yml
 │       ├── inhire.yml
 │       ├── linkedin-jobs-basis.yml
 │       ├── linkedin-jobs-brq.yml

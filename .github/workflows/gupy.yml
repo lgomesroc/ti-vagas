@@ -2,8 +2,7 @@ name: TI Vagas - Coleta global Gupy
 
 on:
   schedule:
-    - cron: "0 0,6,12,18 * * *"
-      timezone: "America/Sao_Paulo"
+    - cron: "7 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,8 +10,8 @@ permissions:
 
 # Serializa as coletas que gravam no banco principal.
 concurrency:
-  group: ti-vagas-database-operations
-  cancel-in-progress: false
+  group: ti-vagas-ats-collection
+  queue: max
 
 jobs:
   gupy:

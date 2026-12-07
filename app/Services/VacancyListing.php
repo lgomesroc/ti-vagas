@@ -418,7 +418,11 @@ class VacancyListing
                 'city',
                 'state_code',
             ])
-            ->where('availability_status', 'active')
+            // `suspect` é uma indisponibilidade ainda não confirmada (403/429,
+            // timeout, 5xx, primeiro 404). Só vagas confirmadas como `expired`
+            // saem do site; do contrário uma falha momentânea do verificador
+            // esconderia vagas abertas.
+            ->whereIn('availability_status', ['active', 'suspect'])
             ->whereNotNull('original_published_at')
             ->where('original_published_at', '>=', now()->subDays(60)->startOfDay())
             ->where('original_published_at', '<=', now())

@@ -123,6 +123,45 @@ class VacancyLinkCheckerTest extends TestCase
         $this->assertSame('expired', $status);
     }
 
+    public function test_it_ignores_closed_vacancy_phrases_found_only_in_scripts_and_styles(): void
+    {
+        Http::fake([
+            'careers.example.com/*' => Http::response(
+                '<html><head><style>.x::after{content:"Esta vaga foi encerrada."}</style>'
+                . '<script id="__NEXT_DATA__" type="application/json">'
+                . '{"i18n":{"closed":"Esta vaga foi encerrada.","msg":"Inscrições encerradas"}}'
+                . '</script></head><body><!-- Esta vaga foi encerrada. -->'
+                . '<h1>Desenvolvedor PHP</h1><p>Candidate-se a esta oportunidade.</p></body></html>',
+                200
+            ),
+        ]);
+
+        $vacancy = $this->makeVacancy();
+
+        $status = app(VacancyLinkChecker::class)->check($vacancy);
+
+        $this->assertSame('active', $status);
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $vacancy->id,
+            'availability_status' => 'active',
+        ]);
+    }
+
+    public function test_it_still_expires_a_page_whose_visible_text_says_it_is_closed_even_with_scripts(): void
+    {
+        Http::fake([
+            'careers.example.com/*' => Http::response(
+                '<html><head><script>var a = 1;</script></head>'
+                . '<body><p>Esta vaga foi encerrada.</p></body></html>',
+                200
+            ),
+        ]);
+
+        $vacancy = $this->makeVacancy();
+
+        $this->assertSame('expired', app(VacancyLinkChecker::class)->check($vacancy));
+    }
+
     private function makeVacancy(): Vacancy
     {
         return Vacancy::query()->create([
