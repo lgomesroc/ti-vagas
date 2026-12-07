@@ -1746,6 +1746,12 @@ return [
                 'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
             ],
 
+            // Página oficial de carreiras da Siscobra; formulário próprio, sem ATS externo confirmado.
+            'siscobra' => [
+                'name' => 'Siscobra',
+                'url' => 'https://siscobra.com.br/vagas',
+            ],
+
             'ey' => [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
