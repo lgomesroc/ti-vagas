@@ -1820,6 +1820,12 @@ return [
                 'url' => 'https://www.colmeia.com.br/contato/trabalhe-conosco/',
             ],
 
+            // Página oficial de carreiras da Corbee; inclui vagas de desenvolvimento PHP/React.
+            'corbee' => [
+                'name' => 'Corbee',
+                'url' => 'https://corbee.com.br/trabalhe-conosco-2/',
+            ],
+
             'cognizant' => [
                 'name' => 'Cognizant',
                 'url' => 'https://careers.cognizant.com/latam-pt/vagas/',
