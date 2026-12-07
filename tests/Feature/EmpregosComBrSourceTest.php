@@ -17,7 +17,7 @@ class EmpregosComBrSourceTest extends TestCase
         ]);
 
         $source = new EmpregosComBrSource(maxPages: 1);
-        $vacancies = iterator_to_array($source->fetch());
+        $vacancies = collect($source->fetch())->all();
 
         $this->assertCount(1, $vacancies);
         $this->assertSame('Desenvolvedor PHP Júnior', $vacancies[0]['title']);
@@ -42,7 +42,7 @@ class EmpregosComBrSourceTest extends TestCase
         ]);
 
         $source = new EmpregosComBrSource(maxPages: 1);
-        $this->assertCount(0, iterator_to_array($source->fetch()));
+        $this->assertCount(0, collect($source->fetch())->all());
     }
 
     public function test_it_can_be_resolved_by_the_vacancy_source_factory(): void
