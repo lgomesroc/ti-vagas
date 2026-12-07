@@ -642,6 +642,20 @@ class VacancySourceFactory
             $sources[$source->name()] = $source;
         }
 
+        $convenia = config('vacancy_sources.convenia', []);
+
+        foreach ($convenia['companies'] ?? [] as $companyKey => $company) {
+            $source = new ConveniaSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $convenia['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
         $ownCareerPages = config('vacancy_sources.own_career_pages', []);
 
         foreach ($ownCareerPages['companies'] ?? [] as $companyKey => $company) {
