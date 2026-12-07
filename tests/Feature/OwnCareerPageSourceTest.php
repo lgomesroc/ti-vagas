@@ -246,4 +246,12 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:uds-tecnologia', $factory->all());
     }
 
+    public function test_citel_software_official_career_portal_is_registered(): void
+    {
+        $citel = config('vacancy_sources.own_career_pages.companies.citel-software');
+
+        $this->assertSame('Citel Software', $citel['name']);
+        $this->assertSame('https://www.citelsoftware.com.br/carreiras', $citel['url']);
+    }
+
 }
