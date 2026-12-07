@@ -208,6 +208,14 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Senior Sistemas', $vacancies['Desenvolvedor Java Júnior']['company']);
     }
 
+    public function test_sap_official_brazil_career_page_is_registered(): void
+    {
+        $sap = config('vacancy_sources.own_career_pages.companies.sap');
+
+        $this->assertSame('SAP', $sap['name']);
+        $this->assertSame('https://careers.sap.com/go/Brazil/8806901/', $sap['url']);
+    }
+
     public function test_new_way_official_career_page_is_registered(): void
     {
         $newWay = config('vacancy_sources.own_career_pages.companies.new-way');
