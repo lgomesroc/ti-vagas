@@ -57,7 +57,7 @@ class CheckVacancyLinksCommandTest extends TestCase
 
     private function makeVacancy(array $overrides = []): Vacancy
     {
-        return Vacancy::query()->create(array_replace([
+        return Vacancy::query()->forceCreate(array_replace([
             'title' => 'Desenvolvedor PHP Júnior',
             'company' => 'Empresa de Teste',
             'description' => 'Descrição da oportunidade.',
