@@ -94,6 +94,7 @@ O coletor pesquisa termos de desenvolvimento, suporte e infraestrutura, com jane
 | `linkedin-jobs-brq.yml` | BRQ | 03h30, 09h30, 15h30 e 21h30 |
 | `linkedin-jobs-cast.yml` | CAST Group | 04h30, 10h30, 16h30 e 22h30 |
 | `linkedin-jobs-gft.yml` | GFT Technologies | 04h30, 10h30, 16h30 e 22h30 |
+| `linkedin-jobs-mercado-eletronico.yml` | Mercado Eletrônico | 02h30, 08h30, 14h30 e 20h30 |
 
 Todos aceitam execução manual, fazem checkout de `main`, resolvem o banco ativo do serviço Render e processam a fila `linkedin`. Os fluxos dedicados aplicam filtro de empresa, mas continuam sujeitos aos filtros editoriais e à deduplicação centrais.
 
