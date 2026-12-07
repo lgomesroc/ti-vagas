@@ -14,6 +14,7 @@ use App\Sources\GreenhouseSource;
 use App\Sources\GoogleCareersSource;
 use App\Sources\GupyGlobalSource;
 use App\Sources\InhireGlobalSource;
+use App\Sources\InfoJobsSource;
 use App\Sources\IbmSource;
 use App\Sources\MicrosoftSource;
 use App\Sources\EightfoldSource;
@@ -87,6 +88,15 @@ class VacancySourceFactory
             locationFilter: $this->locationFilter,
         );
         $sources[$googleSource->name()] = $googleSource;
+
+        $infoJobs = config('vacancy_sources.infojobs', []);
+        $infoJobsSource = new InfoJobsSource(
+            caBundle: $infoJobs['ca_bundle'] ?? null,
+            maxPages: (int) ($infoJobs['max_pages'] ?? 5),
+            maxJobs: (int) ($infoJobs['max_jobs'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$infoJobsSource->name()] = $infoJobsSource;
 
         $bradescoCsod = config('vacancy_sources.bradesco_csod', []);
 
