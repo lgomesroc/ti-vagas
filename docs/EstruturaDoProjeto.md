@@ -18,9 +18,9 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   └── workflows/
 │       ├── abler.yml
 │       ├── ci.yml
+│       ├── copy-neon-to-prisma.yml
 │       ├── copy-prisma-to-neon.yml
 │       ├── gupy.yml
-│       ├── import-ey-production.yml
 │       ├── inhire.yml
 │       ├── linkedin-jobs-basis.yml
 │       ├── linkedin-jobs-brq.yml
