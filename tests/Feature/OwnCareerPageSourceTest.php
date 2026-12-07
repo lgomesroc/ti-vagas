@@ -254,6 +254,17 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://www.citelsoftware.com.br/carreiras', $citel['url']);
     }
   
+    public function test_gredom_sistemas_official_vacancy_page_is_registered(): void
+    {
+        $gredom = config('vacancy_sources.own_career_pages.companies.gredom-sistemas');
+
+        $this->assertSame('Gredom Sistemas', $gredom['name']);
+        $this->assertSame('https://www.gredom.com.br/vagas', $gredom['url']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:gredom-sistemas', $factory->all());
+    }
+
     public function test_siscobra_official_career_page_is_registered(): void
     {
         $siscobra = config('vacancy_sources.own_career_pages.companies.siscobra');
