@@ -1677,6 +1677,17 @@ return [
         'listing_url' => 'https://digitro.com/trabalhe-conosco/',
     ],
 
+    // ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
+    'senior_hcm' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'companies' => [
+            'esporte-clube-bahia' => [
+                'name' => 'Esporte Clube Bahia SAF',
+                'url' => 'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br#!/vacancies/list',
+            ],
+        ],
+    ],
+
     'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
@@ -1715,11 +1726,6 @@ return [
             'senior-sistemas' => [
                 'name' => 'Senior Sistemas',
                 'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
-            ],
-            // Portal de carreiras oficial do Bahia, que direciona ao ATS Senior HCM.
-            'esporte-clube-bahia' => [
-                'name' => 'Esporte Clube Bahia SAF',
-                'url' => 'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br',
             ],
 
             'ey' => [
