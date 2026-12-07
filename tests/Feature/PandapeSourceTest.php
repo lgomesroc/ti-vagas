@@ -120,6 +120,17 @@ class PandapeSourceTest extends TestCase
         );
     }
 
+    public function test_corinthians_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.corinthians');
+
+        $this->assertSame('Sport Club Corinthians Paulista', $company['name']);
+        $this->assertSame(
+            'https://sccorinthians.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
     public function test_source_name_uses_company_key(): void
     {
         $source = $this->makeSource();

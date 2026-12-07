@@ -8,6 +8,18 @@ use Tests\TestCase;
 
 class SolidesSourceTest extends TestCase
 {
+    public function test_flamengo_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.flamengo');
+
+        $this->assertSame('Clube de Regatas do Flamengo', $company['name']);
+        $this->assertSame('flamengo', $company['slug']);
+        $this->assertSame(
+            'https://flamengo.vagas.solides.com.br',
+            $company['url']
+        );
+    }
+
     public function test_factory_registers_ateliware_in_the_global_solides_source(): void
     {
         $factory = app(\App\Services\VacancySourceFactory::class);

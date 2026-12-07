@@ -1121,6 +1121,11 @@ return [
                 'url' => 'https://3corptechnology.pandape.infojobs.com.br/',
             ],
 
+            'corinthians' => [
+                'name' => 'Sport Club Corinthians Paulista',
+                'url' => 'https://sccorinthians.pandape.infojobs.com.br/',
+            ],
+
 
 
         ],
@@ -1281,6 +1286,12 @@ return [
                 'name' => 'FAST2 MINE',
                 'slug' => 'fast2mine',
                 'url' => 'https://fast2mine.vagas.solides.com.br',
+            ],
+
+            'flamengo' => [
+                'name' => 'Clube de Regatas do Flamengo',
+                'slug' => 'flamengo',
+                'url' => 'https://flamengo.vagas.solides.com.br',
             ],
         ],
     ],
