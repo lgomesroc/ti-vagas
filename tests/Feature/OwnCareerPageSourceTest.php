@@ -301,4 +301,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('lg-portal-candidato:ciss', $factory->all());
     }
 
+    public function test_corbee_official_career_page_is_registered(): void
+    {
+        $corbee = config('vacancy_sources.own_career_pages.companies.corbee');
+
+        $this->assertSame('Corbee', $corbee['name']);
+        $this->assertSame('https://corbee.com.br/trabalhe-conosco-2/', $corbee['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:corbee', $factory->all());
+    }
+
 }
