@@ -121,7 +121,7 @@ class EmpregosComBrSource implements VacancySource
     {
         $xpath = $this->xpath($html);
         $title = $this->nodeText($xpath, '//main//h1 | //h1');
-        $company = $this->nodeText($xpath, '//*[contains(normalize-space(.), "Sobre a empresa")]/following::*[self::h2 or self::h3][1]');
+        $company = $this->nodeText($xpath, '//*[self::h2 or self::h3][contains(normalize-space(.), "Sobre a empresa")]/following::*[self::h2 or self::h3][1]');
         if ($company === '') {
             $company = $this->nodeText($xpath, '//main//h2');
         }
@@ -276,8 +276,9 @@ class EmpregosComBrSource implements VacancySource
                 continue;
             }
 
-            $href = $this->absoluteUrl($node->getAttribute('href'));
-            if ($href === null) {
+            $href = trim($node->getAttribute('href'));
+            if (filter_var($href, FILTER_VALIDATE_URL) === false
+                || !in_array(Str::lower((string) parse_url($href, PHP_URL_SCHEME)), ['http', 'https'], true)) {
                 continue;
             }
 
