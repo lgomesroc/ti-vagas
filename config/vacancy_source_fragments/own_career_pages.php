@@ -150,6 +150,12 @@ return [
                 'name' => 'ITCODE Tech Systems',
                 'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',
             ],
+            // Página institucional oficial da Atomic Solutions; o portal de candidatura fica no ATS Convenia.
+            'atomic-solutions' => [
+                'name' => 'Atomic Solutions',
+                'url' => 'https://www.atomicsolutions.com.br/pt-br/trabalhe-conosco',
+            ],
+
         ],
     ],
 ];
