@@ -51,6 +51,8 @@ class InhireGlobalSource implements VacancySource
         'iteris',
         // Framework Digital: portal oficial de carreiras na InHire (frameworkdigital.inhire.app).
         'frameworkdigital',
+        // Premiersoft: portal oficial de carreiras (premiersoft.inhire.app).
+        'premiersoft',
     ];
 
     private const EXCLUDED_TENANTS = [
