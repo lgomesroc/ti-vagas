@@ -2,8 +2,7 @@ name: TI Vagas - Automação
 
 on:
   schedule:
-    - cron: "0 0,6,12,18 * * *"
-      timezone: "America/Sao_Paulo"
+    - cron: "37 */3 * * *"
 
     - cron: "0 3 * * 1"
       timezone: "America/Sao_Paulo"
@@ -15,8 +14,8 @@ permissions:
 
 # Shared lock: serialize production database collection workflows.
 concurrency:
-  group: ti-vagas-database-operations
-  cancel-in-progress: false
+  group: ti-vagas-ats-collection
+  queue: max
 
 jobs:
   vacancies:

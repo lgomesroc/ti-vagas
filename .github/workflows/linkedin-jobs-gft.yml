@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ti-vagas-database-operations
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   linkedin-jobs-gft:

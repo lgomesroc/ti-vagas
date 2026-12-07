@@ -2,16 +2,15 @@ name: TI Vagas - Coleta global Abler
 
 on:
   schedule:
-    - cron: "0 0,6,12,18 * * *"
-      timezone: "America/Sao_Paulo"
+    - cron: "27 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ti-vagas-database-operations
-  cancel-in-progress: false
+  group: ti-vagas-ats-collection
+  queue: max
 
 jobs:
   abler_global:
