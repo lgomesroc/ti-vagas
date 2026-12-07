@@ -1,10 +1,10 @@
 <?php
 
-namespace App\\Console\\Commands;
+namespace App\Console\Commands;
 
-use App\\Models\\Vacancy;
-use App\\Services\\VacancyLinkChecker;
-use Illuminate\\Console\\Command;
+use App\Models\Vacancy;
+use App\Services\VacancyLinkChecker;
+use Illuminate\Console\Command;
 use Throwable;
 
 class CheckVacancyLinks extends Command
