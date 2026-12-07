@@ -1356,6 +1356,10 @@ return [
                 'name' => 'Gerdau',
                 'url' => 'https://jobs.gerdau.com/viewalljobs/?locale=pt_BR',
             ],
+            'nestle' => [
+                'name' => 'Nestlé',
+                'url' => 'https://jobdetails.nestle.com/browse',
+            ],
             'ey' => [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
