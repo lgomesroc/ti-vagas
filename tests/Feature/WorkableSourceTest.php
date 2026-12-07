@@ -74,4 +74,14 @@ class WorkableSourceTest extends TestCase
 
         $this->assertSame([], collect($source->fetch())->all());
     }
+    public function test_bigdatacorp_official_workable_portal_is_registered(): void
+    {
+        $company = config('vacancy_sources.workable.companies.bigdatacorp');
+
+        $this->assertSame('BigDataCorp', $company['name']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('workable-bigdatacorp', $factory->all());
+    }
+
 }
