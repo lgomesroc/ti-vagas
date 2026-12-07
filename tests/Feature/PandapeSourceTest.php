@@ -12,6 +12,20 @@ use Tests\TestCase;
 
 class PandapeSourceTest extends TestCase
 {
+    public function test_3corp_technology_is_registered_with_its_verified_pandape_portal_only(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.3corp-technology');
+
+        $this->assertSame('3CORP Technology', $company['name']);
+        $this->assertSame(
+            'https://3corptechnology.pandape.infojobs.com.br/',
+            $company['url']
+        );
+        $this->assertNull(
+            config('vacancy_sources.own_career_pages.companies.3corp-technology')
+        );
+    }
+
     public function test_internacional_is_registered_with_its_verified_pandape_portal(): void
     {
         $company = config('vacancy_sources.pandape.companies.internacional');
