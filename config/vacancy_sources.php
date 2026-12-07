@@ -1635,6 +1635,12 @@ return [
             ],
 
             // Página oficial de carreiras direciona ao Portal de Talentos Senior.
+            // Portal oficial de carreiras da SAP no Brasil.
+            'sap' => [
+                'name' => 'SAP',
+                'url' => 'https://careers.sap.com/go/Brazil/8806901/',
+            ],
+
             'senior-sistemas' => [
                 'name' => 'Senior Sistemas',
                 'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
