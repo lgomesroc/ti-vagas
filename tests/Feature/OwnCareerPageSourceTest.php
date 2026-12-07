@@ -119,6 +119,23 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://careers.dxc.com/job-search-results/?country=Brazil', $dxc['url']);
     }
 
+    public function test_ilegra_official_career_page_is_registered_and_indaiatuba_hybrid_location_passes_collection_filter(): void
+    {
+        $ilegra = config('vacancy_sources.own_career_pages.companies.ilegra');
+
+        $this->assertSame('ilegra', $ilegra['name']);
+        $this->assertSame('https://vagas.ilegra.com/', $ilegra['url']);
+
+        $filter = new \\App\\Services\\VacancyLocationFilter();
+
+        $this->assertTrue($filter->isEligibleForCollection(
+            'Indaiatuba, SP, Brasil',
+            'Pessoa Engenheira de Software Júnior',
+            'Atuação em modelo híbrido, com presença em Indaiatuba, São Paulo.',
+            'Híbrido'
+        ));
+    }
+
     public function test_labcodes_official_career_page_is_registered(): void
     {
         $labcodes = config('vacancy_sources.own_career_pages.companies.labcodes');
