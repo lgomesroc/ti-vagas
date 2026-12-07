@@ -1,8 +1,8 @@
 <?php
 
-namespace App\\Sources;
+namespace App\Sources;
 
-use App\\Services\\VacancyLocationFilter;
+use App\Services\VacancyLocationFilter;
 
 /**
  * Adaptador das páginas públicas de vagas hospedadas no Convenia/Convagas.
