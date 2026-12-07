@@ -1204,6 +1204,10 @@ return [
                 'name' => 'Nava | Tech for Business',
                 'url' => 'https://atracaodetalentos.totvs.app/carreira/extended',
             ],
+            'santos-fc' => [
+                'name' => 'Santos Futebol Clube',
+                'url' => 'https://atracaodetalentos.totvs.app/santosfc',
+            ],
         ],
     ],
 
@@ -1307,6 +1311,29 @@ return [
                 'name' => 'Clube de Regatas do Flamengo',
                 'slug' => 'flamengo',
                 'url' => 'https://flamengo.vagas.solides.com.br',
+            ],
+            'cruzeiro' => [
+                'name' => 'Cruzeiro Esporte Clube SAF',
+                'slug' => 'cruzeiro',
+                'url' => 'https://cruzeiro.vagas.solides.com.br/',
+            ],
+
+            'sao-paulo-futebol-clube' => [
+                'name' => 'São Paulo Futebol Clube',
+                'slug' => 'saopaulofc',
+                'url' => 'https://saopaulofc.vagas.solides.com.br/',
+            ],
+
+            'gremio' => [
+                'name' => 'Grêmio Foot-Ball Porto Alegrense',
+                'slug' => 'gremio',
+                'url' => 'https://gremio.vagas.solides.com.br/',
+            ],
+
+            'fortaleza-ec' => [
+                'name' => 'Fortaleza Esporte Clube SAF',
+                'slug' => 'fortalezaesporteclubesaf',
+                'url' => 'https://fortalezaesporteclubesaf.vagas.solides.com.br/',
             ],
 
             'botafogo' => [
@@ -1688,6 +1715,11 @@ return [
             'senior-sistemas' => [
                 'name' => 'Senior Sistemas',
                 'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
+            ],
+            // Portal de carreiras oficial do Bahia, que direciona ao ATS Senior HCM.
+            'esporte-clube-bahia' => [
+                'name' => 'Esporte Clube Bahia SAF',
+                'url' => 'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br',
             ],
 
             'ey' => [
