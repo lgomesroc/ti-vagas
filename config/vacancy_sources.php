@@ -1716,7 +1716,6 @@ return [
                 'url' => 'https://mouts.info/',
             ],
 
-            // Página oficial de carreiras direciona ao Portal de Talentos Senior.
             // Portal oficial de carreiras da SAP no Brasil.
             'sap' => [
                 'name' => 'SAP',
