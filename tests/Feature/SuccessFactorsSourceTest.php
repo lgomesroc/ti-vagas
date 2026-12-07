@@ -17,6 +17,14 @@ class SuccessFactorsSourceTest extends TestCase
 
         $this->assertSame('successfactors-example', $source->name());
     }
+    public function test_gerdau_official_brazil_career_page_is_registered(): void
+    {
+        $gerdau = config('vacancy_sources.successfactors.companies.gerdau');
+
+        $this->assertSame('Gerdau', $gerdau['name']);
+        $this->assertSame('https://jobs.gerdau.com/viewalljobs/?locale=pt_BR', $gerdau['url']);
+    }
+
     public function test_cpfl_and_taesa_are_registered(): void
     {
         $companies = config('vacancy_sources.successfactors.companies');

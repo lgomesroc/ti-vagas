@@ -1352,6 +1352,10 @@ return [
                 'name' => 'GFT Technologies',
                 'url' => 'https://jobs.gft.com/Brazil/?locale=pt_BR',
             ],
+            'gerdau' => [
+                'name' => 'Gerdau',
+                'url' => 'https://jobs.gerdau.com/viewalljobs/?locale=pt_BR',
+            ],
             'ey' => [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
