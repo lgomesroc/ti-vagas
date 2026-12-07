@@ -76,6 +76,48 @@ class VacancyLinkCheckerTest extends TestCase
         $this->assertDatabaseCount('vacancy_availability_checks', 2);
     }
 
+    public function test_it_keeps_an_expired_vacancy_expired_when_recheck_returns_not_found(): void
+    {
+        Http::fake([
+            'careers.example.com/*' => Http::response('Not found', 404),
+        ]);
+
+        $vacancy = $this->makeVacancy();
+        $vacancy->forceFill([
+            'availability_status' => 'expired',
+            'availability_consecutive_not_found' => 0,
+        ])->save();
+
+        $status = app(VacancyLinkChecker::class)->check($vacancy->fresh());
+
+        $this->assertSame('expired', $status);
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $vacancy->id,
+            'availability_status' => 'expired',
+        ]);
+    }
+
+    public function test_it_does_not_reactivate_an_expired_vacancy_on_a_temporary_server_error(): void
+    {
+        Http::fake([
+            'careers.example.com/*' => Http::response('Service unavailable', 503),
+        ]);
+
+        $vacancy = $this->makeVacancy();
+        $vacancy->forceFill([
+            'availability_status' => 'expired',
+        ])->save();
+
+        $status = app(VacancyLinkChecker::class)->check($vacancy->fresh());
+
+        $this->assertSame('expired', $status);
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $vacancy->id,
+            'availability_status' => 'expired',
+            'availability_http_status' => 503,
+        ]);
+    }
+
     public function test_it_marks_http_gone_as_expired(): void
     {
         Http::fake([
