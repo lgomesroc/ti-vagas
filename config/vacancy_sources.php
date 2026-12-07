@@ -1435,6 +1435,10 @@ return [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
             ],
+            'fujitsu' => [
+                'name' => 'Fujitsu',
+                'url' => 'https://www.jobs.global.fujitsu.com/viewalljobs/?locale=en_US',
+            ],
         ],
     ],
 
