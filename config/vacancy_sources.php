@@ -832,6 +832,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'nuclea' => [
+                'name' => 'Núclea',
+                'url' => 'https://nuclea.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'benner' => [
                 'name' => 'Benner',
                 'url' => 'https://vemserbenner.gupy.io/',

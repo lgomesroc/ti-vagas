@@ -63,6 +63,16 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_nuclea_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.nuclea');
+
+        $this->assertSame('Núclea', $company['name']);
+        $this->assertSame('https://nuclea.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     public function test_it_registers_benner_gupy_board_for_targeted_collection(): void
     {
         $company = config('vacancy_sources.gupy.targeted_companies.benner');
