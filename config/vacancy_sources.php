@@ -1575,6 +1575,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal próprio de carreiras da ilegra; vagas de tecnologia em diferentes localidades.
+            'ilegra' => [
+                'name' => 'ilegra',
+                'url' => 'https://vagas.ilegra.com/',
+            ],
+
             // Página oficial de carreiras da Labcodes; sem ATS externo identificado.
             'labcodes' => [
                 'name' => 'Labcodes',
