@@ -10,8 +10,8 @@ class GupySourceTest extends TestCase
 {
     public function test_athletico_paranaense_and_atletico_mineiro_are_registered_with_verified_gupy_boards(): void
     {
-        $athletico = config('vacancy_sources.gupy.companies.athletico');
-        $atleticoMineiro = config('vacancy_sources.gupy.companies.atletico-mineiro');
+        $athletico = config('vacancy_sources.gupy.targeted_companies.athletico');
+        $atleticoMineiro = config('vacancy_sources.gupy.targeted_companies.atletico-mineiro');
 
         $this->assertSame('Club Athletico Paranaense', $athletico['name']);
         $this->assertSame('https://athletico.gupy.io/', $athletico['url']);
