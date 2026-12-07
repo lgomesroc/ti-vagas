@@ -6,6 +6,7 @@ use App\Sources\BizneoSource;
 use App\Sources\OwnCareerPageSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
+use App\Services\VacancyLocationFilter;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -126,7 +127,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('ilegra', $ilegra['name']);
         $this->assertSame('https://vagas.ilegra.com/', $ilegra['url']);
 
-        $filter = new \\App\\Services\\VacancyLocationFilter();
+        $filter = new VacancyLocationFilter();
 
         $this->assertTrue($filter->isEligibleForCollection(
             'Indaiatuba, SP, Brasil',
