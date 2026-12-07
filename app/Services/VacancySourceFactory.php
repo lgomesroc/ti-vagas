@@ -48,6 +48,7 @@ use App\Sources\TalentbrandSource;
 use App\Sources\TeamtailorSource;
 use App\Sources\TrakstarHireGlobalSource;
 use App\Sources\PersonioGlobalSource;
+use App\Sources\RipplingGlobalSource;
 use App\Sources\BizneoSource;
 use App\Sources\BtgPactualSource;
 use App\Sources\SolidesSource;
@@ -249,6 +250,20 @@ class VacancySourceFactory
         );
 
         $sources[$personioSource->name()] = $personioSource;
+
+        $rippling = config('vacancy_sources.rippling', []);
+
+        $ripplingSource = new RipplingGlobalSource(
+            companies: $rippling['companies'] ?? [],
+            caBundle: $rippling['ca_bundle'] ?? null,
+            maxJobs: (int) ($rippling['max_jobs'] ?? 3000),
+            maxJobsPerTenant: (int) ($rippling['max_jobs_per_tenant'] ?? 200),
+            pageSize: (int) ($rippling['page_size'] ?? 100),
+            requestDelayMs: (int) ($rippling['request_delay_ms'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$ripplingSource->name()] = $ripplingSource;
 
         $workable = config('vacancy_sources.workable', []);
 
