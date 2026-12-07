@@ -277,6 +277,14 @@ return [
         'max_jobs_per_tenant' => 200,
         'max_jobs_total' => 3000,
         'request_delay_ms' => 150,
+        'companies' => [
+            // Cadastro modular da empresa para a futura composição das fontes.
+            'premiersoft' => [
+                'name' => 'Premiersoft',
+                'tenant' => 'premiersoft',
+                'url' => 'https://premiersoft.inhire.app',
+            ],
+        ],
     ],
 
     'mindsight' => [
