@@ -889,6 +889,16 @@ return [
                 'url' => 'https://senaicetiqt.gupy.io/',
                 'enabled' => true,
             ],
+
+            'athletico' => [
+                'name' => 'Club Athletico Paranaense',
+                'url' => 'https://athletico.gupy.io/',
+            ],
+
+            'atletico-mineiro' => [
+                'name' => 'Clube Atlético Mineiro',
+                'url' => 'https://galo.gupy.io/',
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
@@ -1126,6 +1136,11 @@ return [
                 'url' => 'https://sccorinthians.pandape.infojobs.com.br/',
             ],
 
+            'internacional' => [
+                'name' => 'Sport Club Internacional',
+                'url' => 'https://internacional.pandape.infojobs.com.br/',
+            ],
+
 
 
         ],
@@ -1292,6 +1307,12 @@ return [
                 'name' => 'Clube de Regatas do Flamengo',
                 'slug' => 'flamengo',
                 'url' => 'https://flamengo.vagas.solides.com.br',
+            ],
+
+            'botafogo' => [
+                'name' => 'Botafogo de Futebol e Regatas',
+                'slug' => 'botafogofr',
+                'url' => 'https://botafogofr.vagas.solides.com.br',
             ],
         ],
     ],
