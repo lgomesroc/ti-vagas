@@ -54,14 +54,14 @@ class RipplingGlobalSource implements VacancySource
             }
 
             try {
-                $items = $this->listJobs($slug);
+                $items = $this->listJobs($slug, $this->maxJobsPerTenant);
                 $seen = [];
-                $tenantCount = 0;
+                $processedCount = 0;
 
                 foreach ($items as $item) {
                     if (
                         count($vacancies) >= $this->maxJobs
-                        || $tenantCount >= $this->maxJobsPerTenant
+                        || $processedCount >= $this->maxJobsPerTenant
                     ) {
                         break;
                     }
@@ -75,6 +75,7 @@ class RipplingGlobalSource implements VacancySource
                         continue;
                     }
                     $seen[$id] = true;
+                    $processedCount++;
 
                     try {
                         $detail = $this->fetchJobDetail($slug, $id);
@@ -92,7 +93,6 @@ class RipplingGlobalSource implements VacancySource
 
                         if ($vacancy !== null) {
                             $vacancies[] = $vacancy;
-                            $tenantCount++;
                         }
                     } catch (Throwable $exception) {
                         Log::warning('Rippling: falha isolada ao consultar vaga.', [
@@ -115,7 +115,7 @@ class RipplingGlobalSource implements VacancySource
         return $vacancies;
     }
 
-    private function listJobs(string $slug): array
+    private function listJobs(string $slug, int $maxItems): array
     {
         $items = [];
         $pageSize = min(1000, max(1, $this->pageSize));
@@ -140,6 +140,9 @@ class RipplingGlobalSource implements VacancySource
             foreach ($payload['items'] as $item) {
                 if (is_array($item)) {
                     $items[] = $item;
+                    if (count($items) >= $maxItems) {
+                        break 2;
+                    }
                 }
             }
 
