@@ -283,7 +283,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('ITCODE Tech Systems', $itcode['name']);
         $this->assertSame('https://www.itcodetech.com.br/trabalhe-conosco', $itcode['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:itcode-tech-systems', $factory->all());
     }
 
