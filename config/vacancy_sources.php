@@ -1149,6 +1149,12 @@ return [
                 'name' => 'V8.TECH',
                 'url' => 'https://atracaodetalentos.totvs.app/v8carreira',
             ],
+
+            // Portal oficial de carreiras da Nava no TOTVS Talent.
+            'nava' => [
+                'name' => 'Nava | Tech for Business',
+                'url' => 'https://atracaodetalentos.totvs.app/carreira/extended',
+            ],
         ],
     ],
 
