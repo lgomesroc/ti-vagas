@@ -80,7 +80,7 @@ class WorkableSourceTest extends TestCase
 
         $this->assertSame('BigDataCorp', $company['name']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('workable-bigdatacorp', $factory->all());
     }
 
