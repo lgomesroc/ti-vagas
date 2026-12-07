@@ -1727,6 +1727,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Página institucional oficial da Atomic Solutions; o portal de candidatura fica no ATS Convenia.
+            'atomic-solutions' => [
+                'name' => 'Atomic Solutions',
+                'url' => 'https://www.atomicsolutions.com.br/pt-br/trabalhe-conosco',
+            ],
+
             // Portal próprio de carreiras da ilegra; vagas de tecnologia em diferentes localidades.
             'ilegra' => [
                 'name' => 'ilegra',
