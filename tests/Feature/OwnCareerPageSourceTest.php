@@ -275,7 +275,7 @@ class OwnCareerPageSourceTest extends TestCase
             $ciss['url']
         );
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('lg-portal-candidato:ciss', $factory->all());
     }
 
