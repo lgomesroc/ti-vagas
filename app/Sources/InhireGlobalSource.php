@@ -45,6 +45,8 @@ class InhireGlobalSource implements VacancySource
         'gabriel',
         // Pitang: portal oficial de carreiras na InHire (carreira.inhire.com.br/pitang).
         'pitang',
+        // Zallpy: portal oficial de carreiras (zallpy.inhire.app).
+        'zallpy',
     ];
 
     private const EXCLUDED_TENANTS = [
