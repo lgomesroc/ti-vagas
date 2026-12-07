@@ -25,6 +25,15 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertContains('luby', $tenants);
     }
 
+    public function test_it_includes_zallpy_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('zallpy', $tenants);
+    }
+
     public function test_it_includes_matera_in_the_default_tenant_list(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
