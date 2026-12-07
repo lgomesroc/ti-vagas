@@ -17,6 +17,14 @@ class SuccessFactorsSourceTest extends TestCase
 
         $this->assertSame('successfactors-example', $source->name());
     }
+    public function test_nestle_official_career_page_is_registered(): void
+    {
+        $nestle = config('vacancy_sources.successfactors.companies.nestle');
+
+        $this->assertSame('Nestlé', $nestle['name']);
+        $this->assertSame('https://jobdetails.nestle.com/browse', $nestle['url']);
+    }
+
     public function test_gerdau_official_brazil_career_page_is_registered(): void
     {
         $gerdau = config('vacancy_sources.successfactors.companies.gerdau');
