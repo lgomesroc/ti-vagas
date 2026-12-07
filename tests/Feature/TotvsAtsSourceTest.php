@@ -19,6 +19,17 @@ class TotvsAtsSourceTest extends TestCase
         );
     }
 
+    public function test_it_registers_nava_career_portal_in_totvs_ats(): void
+    {
+        $company = config('vacancy_sources.totvs_ats.companies.nava');
+
+        $this->assertSame('Nava | Tech for Business', $company['name']);
+        $this->assertSame(
+            'https://atracaodetalentos.totvs.app/carreira/extended',
+            $company['url']
+        );
+    }
+
     public function test_it_returns_no_vacancies_when_the_listing_has_no_cards(): void
     {
         Http::fake([
