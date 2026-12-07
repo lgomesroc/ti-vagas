@@ -239,11 +239,23 @@ class OwnCareerPageSource implements VacancySource
         }
 
         $location = $this->extractLocation($posting);
-        $workModel = $this->locationFilter->classifyWorkModel(
-            $title,
-            $location,
-            $description
-        );
+        $jobLocationType = $posting['jobLocationType'] ?? null;
+        $isTelecommute = is_string($jobLocationType)
+            ? Str::upper(trim($jobLocationType)) === 'TELECOMMUTE'
+            : (is_array($jobLocationType) && in_array('TELECOMMUTE', array_map(
+                static fn ($type) => is_string($type) ? Str::upper(trim($type)) : '',
+                $jobLocationType
+            ), true));
+
+        // Schema.org informa explicitamente trabalho remoto por jobLocationType.
+        // A elegibilidade geográfica continua validando se a oportunidade aceita o Brasil.
+        $workModel = $isTelecommute
+            ? 'Remoto'
+            : $this->locationFilter->classifyWorkModel(
+                $title,
+                $location,
+                $description
+            );
 
         if (!$this->locationFilter->isEligibleForCollection(
             $location,
