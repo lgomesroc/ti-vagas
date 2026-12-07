@@ -50,9 +50,9 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 
 ## Alterações introduzidas nesta branch
 
-- Nova pasta: `config/vacancy_sources/`.
+- Nova pasta: `config/vacancy_source_fragments/`.
 - 57 fragmentos PHP, um para cada chave de primeiro nível de `config/vacancy_sources.php`.
-- Novo `config/vacancy_sources/README.md`, explicando que os fragmentos são preparatórios e ainda não são carregados pela aplicação.
+- Novo `config/vacancy_source_fragments/README.md`, explicando que os fragmentos são preparatórios e ainda não são carregados pela aplicação.
 - Novo teste `tests/Unit/VacancySourceConfigFragmentsTest.php`, que compara os fragmentos com o arquivo original.
 - Este documento foi atualizado para refletir a árvore real e registrar inclusões/exclusões.
 - Arquivos novos nesta branch: **59**.
