@@ -23,7 +23,7 @@ const PAGE = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"></he
 </body></html>`;
 
 // Substitui o serviço de push do navegador, inexistente em ambiente de teste.
-function fakePush(permission, initialPermission = 'default') {
+function fakePush({ permission, initialPermission = 'default' }) {
     window.__events = [];
     window.__asked = 0;
     let subscription = null;
@@ -67,7 +67,7 @@ async function setup(t, { permission = 'granted', analytics = true, initialNotif
     t.after(async () => { await browser.close(); server.closeAllConnections(); server.close(); });
     const context = await browser.newContext();
     await context.grantPermissions(['notifications'], { origin });
-    await context.addInitScript(fakePush, permission, initialNotificationPermission);
+    await context.addInitScript(fakePush, { permission, initialPermission: initialNotificationPermission });
     if (analytics) {
         await context.addInitScript(() => { window.gtag = (...args) => window.__events.push(args); });
     }
