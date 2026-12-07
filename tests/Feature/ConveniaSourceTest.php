@@ -39,10 +39,11 @@ class ConveniaSourceTest extends TestCase
                             "@context": "https://schema.org",
                             "@type": "JobPosting",
                             "title": "Desenvolvedor PHP Júnior",
-                            "description": "Atuação no desenvolvimento de aplicações PHP e Laravel, criação de APIs REST, manutenção de sistemas e participação em revisões de código e testes automatizados.",
+                            "description": "Atuação remota no desenvolvimento de aplicações PHP e Laravel, criação de APIs REST, manutenção de sistemas e participação em revisões de código e testes automatizados.",
                             "datePosted": "2026-12-01T10:00:00Z",
                             "identifier": {"value": "atomic-123"},
                             "url": "https://atomicsolutions.convagas.com.br/vagas/atomic-123",
+                            "jobLocation": {"address": {"addressCountry": {"name": "Brasil"}}},
                             "jobLocationType": "TELECOMMUTE",
                             "applicantLocationRequirements": {"@type": "Country", "name": "Brazil"}
                         }
