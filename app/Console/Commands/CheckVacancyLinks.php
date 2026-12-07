@@ -17,10 +17,23 @@ class CheckVacancyLinks extends Command
     {
         $limit = max(1, (int) $this->option('limit'));
 
+        $expiredRecheckAfter = now()->subDays(7);
+
         $vacancies = Vacancy::query()
             ->whereNotNull('application_url')
             ->where('application_url', '!=', '')
-            ->whereIn('availability_status', ['active', 'suspect'])
+            ->where(function ($query) use ($expiredRecheckAfter): void {
+                $query->whereIn('availability_status', ['active', 'suspect'])
+                    ->orWhere(function ($expired) use ($expiredRecheckAfter): void {
+                        // Reavalia encerradas periodicamente, sem deixar que
+                        // milhares de registros expirados monopolizem cada execução.
+                        $expired->where('availability_status', 'expired')
+                            ->where(function ($stale) use ($expiredRecheckAfter): void {
+                                $stale->whereNull('availability_checked_at')
+                                    ->orWhere('availability_checked_at', '<=', $expiredRecheckAfter);
+                            });
+                    });
+            })
             ->orderByRaw('availability_checked_at IS NULL DESC')
             ->orderBy('availability_checked_at')
             ->orderBy('id')

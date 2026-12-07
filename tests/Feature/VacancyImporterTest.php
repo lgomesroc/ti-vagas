@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Contracts\VacancySource;
 use App\Models\Vacancy;
+use App\Models\VacancyAvailabilityCheck;
 use App\Services\VacancyImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -167,6 +168,52 @@ class VacancyImporterTest extends TestCase
             $originalPublishedAt->format('Y-m-d H:i:s'),
             $vacancy->original_published_at->format('Y-m-d H:i:s')
         );
+    }
+
+    public function test_it_reactivates_an_expired_vacancy_when_it_reappears_in_a_valid_source_collection(): void
+    {
+        $vacancyData = $this->validVacancy();
+        app(VacancyImporter::class)->import(
+            $this->makeSource([$vacancyData])
+        );
+
+        $vacancy = Vacancy::query()
+            ->where('source', 'test-source')
+            ->where('external_id', 'vacancy-001')
+            ->firstOrFail();
+
+        $vacancy->forceFill([
+            'availability_status' => 'expired',
+            'availability_checked_at' => now()->subDays(2),
+            'availability_http_status' => 404,
+            'availability_consecutive_not_found' => 2,
+            'availability_last_error' => 'HTTP 404 confirmado anteriormente.',
+        ])->save();
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$vacancyData])
+        );
+
+        $this->assertSame([
+            'created' => 0,
+            'updated' => 1,
+            'skipped' => 0,
+        ], $result);
+
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $vacancy->id,
+            'availability_status' => 'active',
+            'availability_http_status' => null,
+            'availability_consecutive_not_found' => 0,
+            'availability_last_error' => null,
+        ]);
+
+        $this->assertDatabaseHas('vacancy_availability_checks', [
+            'vacancy_id' => $vacancy->id,
+            'check_type' => 'source',
+            'status' => 'active',
+            'reason' => 'A oportunidade reapareceu em uma coleta válida da fonte.',
+        ]);
     }
 
     public function test_linkedin_jobs_are_subject_to_the_editorial_filter(): void

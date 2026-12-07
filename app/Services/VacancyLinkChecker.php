@@ -30,7 +30,8 @@ class VacancyLinkChecker
         $httpStatus = null;
         $reason = null;
         $responseTime = null;
-        $newStatus = 'suspect';
+        $wasExpired = $vacancy->availability_status === 'expired';
+        $newStatus = $wasExpired ? 'expired' : 'suspect';
         $consecutiveFailures = (int) $vacancy->availability_consecutive_not_found;
 
         try {
@@ -45,12 +46,14 @@ class VacancyLinkChecker
                 $consecutiveFailures = 0;
             } elseif ($httpStatus === 404) {
                 $consecutiveFailures++;
-                $newStatus = $consecutiveFailures >= self::NOT_FOUND_FAILURES_TO_EXPIRE
+                $newStatus = $wasExpired || $consecutiveFailures >= self::NOT_FOUND_FAILURES_TO_EXPIRE
                     ? 'expired'
                     : 'suspect';
-                $reason = $newStatus === 'expired'
-                    ? 'A página respondeu HTTP 404 em verificações consecutivas.'
-                    : 'A página respondeu HTTP 404; aguardando confirmação em nova verificação.';
+                $reason = $wasExpired
+                    ? 'A vaga já estava encerrada e a página continua respondendo HTTP 404.'
+                    : ($newStatus === 'expired'
+                        ? 'A página respondeu HTTP 404 em verificações consecutivas.'
+                        : 'A página respondeu HTTP 404; aguardando confirmação em nova verificação.');
             } elseif ($httpStatus >= 200 && $httpStatus < 300) {
                 $body = $this->visibleText($response['response']->body());
 
@@ -65,14 +68,16 @@ class VacancyLinkChecker
                 }
             } else {
                 $consecutiveFailures = 0;
-                $newStatus = 'suspect';
+                $newStatus = $wasExpired ? 'expired' : 'suspect';
                 $reason = "A página respondeu HTTP {$httpStatus}; a indisponibilidade não pode ser confirmada.";
             }
         } catch (ConnectionException $exception) {
             $consecutiveFailures = 0;
+            $newStatus = $wasExpired ? 'expired' : 'suspect';
             $reason = 'Falha de conexão ou timeout: ' . $exception->getMessage();
         } catch (Throwable $exception) {
             $consecutiveFailures = 0;
+            $newStatus = $wasExpired ? 'expired' : 'suspect';
             $reason = 'Não foi possível validar a URL: ' . $exception->getMessage();
         }
 
