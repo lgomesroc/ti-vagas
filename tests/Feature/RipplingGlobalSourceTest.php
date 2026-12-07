@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use App\\Services\\VacancyLocationFilter;
-use App\\Services\\VacancySourceFactory;
-use App\\Sources\\RipplingGlobalSource;
-use Illuminate\\Support\\Facades\\Http;
-use Tests\\TestCase;
+use App\Services\VacancyLocationFilter;
+use App\Services\VacancySourceFactory;
+use App\Sources\RipplingGlobalSource;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class RipplingGlobalSourceTest extends TestCase
 {
