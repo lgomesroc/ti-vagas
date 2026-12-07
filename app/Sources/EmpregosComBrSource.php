@@ -158,7 +158,10 @@ class EmpregosComBrSource implements VacancySource
 
         $salary = $this->fieldAfterLabel($xpath, 'Remuneração');
         $applicationUrl = $this->applicationUrl($xpath) ?? $url;
-        $id = basename(rtrim((string) parse_url($url, PHP_URL_PATH), '/'));
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        $id = preg_match('~^/vaga/(\\d+)(?:/|$)~', $path, $matches) === 1
+            ? $matches[1]
+            : basename(rtrim($path, '/'));
 
         return [
             'title' => $title,
