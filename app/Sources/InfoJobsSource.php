@@ -129,7 +129,7 @@ class InfoJobsSource implements VacancySource
             return null;
         }
 
-        $location = $this->locationFromCard($cardText);
+        $location = $this->locationFromCard($cardText, $card);
         $workModel = $this->workModel($cardText);
         if (!$this->locationFilter->isEligibleForCollection(
             $location,
@@ -231,14 +231,32 @@ class InfoJobsSource implements VacancySource
         return null;
     }
 
-    private function locationFromCard(string $text): string
+    private function locationFromCard(string $text, ?DOMElement $card = null): string
     {
-        if (preg_match('/([\p{L}][\p{L} .\'-]{1,55}\s-\s[A-Z]{2})/u', $text, $match)) {
-            return trim($match[1]);
+        // A localização aparece em um elemento próprio no cartão. Priorize
+        // esse campo para não misturar título, data e nome da empresa.
+        if ($card !== null) {
+            $nodes = $card->getElementsByTagName('*');
+            foreach ($nodes as $node) {
+                $value = $this->cleanText($node->textContent);
+                if (preg_match('/^[\p{Lu}][\p{L} .\'-]{1,55}\s-\s[A-Z]{2}$/u', $value) === 1) {
+                    return $value;
+                }
+                if (preg_match('/^(Remoto|Todo Brasil|Brasil)$/iu', $value) === 1) {
+                    return Str::title($value);
+                }
+            }
         }
 
+        // Fallback para marcação sem um elemento isolado para a localidade.
         if (preg_match('/\b(Remoto|Todo Brasil|Brasil)\b/iu', $text, $match)) {
             return Str::title($match[1]);
+        }
+
+        if (preg_match_all('/(?=([\p{Lu}][\p{L}]+(?:\s+(?:de|da|do|das|dos|e)\s+[\p{Lu}][\p{L}]+|\s+[\p{Lu}][\p{L}]+){0,4}\s-\s[A-Z]{2})))/u', $text, $matches)
+            && $matches[1] !== []) {
+            usort($matches[1], static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+            return trim($matches[1][0]);
         }
 
         return '';
