@@ -1356,6 +1356,10 @@ return [
                 'name' => 'Gerdau',
                 'url' => 'https://jobs.gerdau.com/viewalljobs/?locale=pt_BR',
             ],
+            'mrs-logistica' => [
+                'name' => 'MRS Logística',
+                'url' => 'https://carreiras.mrs.com.br/viewalljobs/',
+            ],
             'nestle' => [
                 'name' => 'Nestlé',
                 'url' => 'https://jobdetails.nestle.com/browse',
