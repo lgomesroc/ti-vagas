@@ -8,6 +8,52 @@ use Tests\TestCase;
 
 class SolidesSourceTest extends TestCase
 {
+    public function test_cruzeiro_sao_paulo_gremio_and_fortaleza_are_registered_with_their_solides_boards(): void
+    {
+        $expected = [
+            'cruzeiro' => [
+                'Cruzeiro Esporte Clube SAF',
+                'cruzeiro',
+                'https://cruzeiro.vagas.solides.com.br/',
+            ],
+            'sao-paulo-futebol-clube' => [
+                'São Paulo Futebol Clube',
+                'saopaulofc',
+                'https://saopaulofc.vagas.solides.com.br/',
+            ],
+            'gremio' => [
+                'Grêmio Foot-Ball Porto Alegrense',
+                'gremio',
+                'https://gremio.vagas.solides.com.br/',
+            ],
+            'fortaleza-ec' => [
+                'Fortaleza Esporte Clube SAF',
+                'fortalezaesporteclubesaf',
+                'https://fortalezaesporteclubesaf.vagas.solides.com.br/',
+            ],
+        ];
+
+        foreach ($expected as $key => [$name, $slug, $url]) {
+            $company = config("vacancy_sources.solides.companies.{$key}");
+
+            $this->assertSame($name, $company['name']);
+            $this->assertSame($slug, $company['slug']);
+            $this->assertSame($url, $company['url']);
+        }
+    }
+
+    public function test_botafogo_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.botafogo');
+
+        $this->assertSame('Botafogo de Futebol e Regatas', $company['name']);
+        $this->assertSame('botafogofr', $company['slug']);
+        $this->assertSame(
+            'https://botafogofr.vagas.solides.com.br',
+            $company['url']
+        );
+    }
+
     public function test_flamengo_is_registered_with_its_verified_solides_portal(): void
     {
         $company = config('vacancy_sources.solides.companies.flamengo');

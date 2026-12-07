@@ -889,6 +889,16 @@ return [
                 'url' => 'https://senaicetiqt.gupy.io/',
                 'enabled' => true,
             ],
+
+            'athletico' => [
+                'name' => 'Club Athletico Paranaense',
+                'url' => 'https://athletico.gupy.io/',
+            ],
+
+            'atletico-mineiro' => [
+                'name' => 'Clube Atlético Mineiro',
+                'url' => 'https://galo.gupy.io/',
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
@@ -1126,6 +1136,11 @@ return [
                 'url' => 'https://sccorinthians.pandape.infojobs.com.br/',
             ],
 
+            'internacional' => [
+                'name' => 'Sport Club Internacional',
+                'url' => 'https://internacional.pandape.infojobs.com.br/',
+            ],
+
 
 
         ],
@@ -1188,6 +1203,10 @@ return [
             'nava' => [
                 'name' => 'Nava | Tech for Business',
                 'url' => 'https://atracaodetalentos.totvs.app/carreira/extended',
+            ],
+            'santos-fc' => [
+                'name' => 'Santos Futebol Clube',
+                'url' => 'https://atracaodetalentos.totvs.app/santosfc',
             ],
         ],
     ],
@@ -1292,6 +1311,35 @@ return [
                 'name' => 'Clube de Regatas do Flamengo',
                 'slug' => 'flamengo',
                 'url' => 'https://flamengo.vagas.solides.com.br',
+            ],
+            'cruzeiro' => [
+                'name' => 'Cruzeiro Esporte Clube SAF',
+                'slug' => 'cruzeiro',
+                'url' => 'https://cruzeiro.vagas.solides.com.br/',
+            ],
+
+            'sao-paulo-futebol-clube' => [
+                'name' => 'São Paulo Futebol Clube',
+                'slug' => 'saopaulofc',
+                'url' => 'https://saopaulofc.vagas.solides.com.br/',
+            ],
+
+            'gremio' => [
+                'name' => 'Grêmio Foot-Ball Porto Alegrense',
+                'slug' => 'gremio',
+                'url' => 'https://gremio.vagas.solides.com.br/',
+            ],
+
+            'fortaleza-ec' => [
+                'name' => 'Fortaleza Esporte Clube SAF',
+                'slug' => 'fortalezaesporteclubesaf',
+                'url' => 'https://fortalezaesporteclubesaf.vagas.solides.com.br/',
+            ],
+
+            'botafogo' => [
+                'name' => 'Botafogo de Futebol e Regatas',
+                'slug' => 'botafogofr',
+                'url' => 'https://botafogofr.vagas.solides.com.br',
             ],
         ],
     ],
@@ -1629,6 +1677,17 @@ return [
         'listing_url' => 'https://digitro.com/trabalhe-conosco/',
     ],
 
+    // ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
+    'senior_hcm' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'companies' => [
+            'esporte-clube-bahia' => [
+                'name' => 'Esporte Clube Bahia SAF',
+                'url' => 'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br#!/vacancies/list',
+            ],
+        ],
+    ],
+
     'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
@@ -1657,7 +1716,6 @@ return [
                 'url' => 'https://mouts.info/',
             ],
 
-            // Página oficial de carreiras direciona ao Portal de Talentos Senior.
             // Portal oficial de carreiras da SAP no Brasil.
             'sap' => [
                 'name' => 'SAP',

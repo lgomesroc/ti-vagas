@@ -8,6 +8,17 @@ use Tests\TestCase;
 
 class TotvsAtsSourceTest extends TestCase
 {
+    public function test_it_registers_santos_futebol_clube_in_totvs_ats(): void
+    {
+        $company = config('vacancy_sources.totvs_ats.companies.santos-fc');
+
+        $this->assertSame('Santos Futebol Clube', $company['name']);
+        $this->assertSame(
+            'https://atracaodetalentos.totvs.app/santosfc',
+            $company['url']
+        );
+    }
+
     public function test_it_registers_linx_career_portal_in_totvs_ats(): void
     {
         $company = config('vacancy_sources.totvs_ats.companies.carreiratotvslinx');

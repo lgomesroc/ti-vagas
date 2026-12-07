@@ -8,6 +8,17 @@ use Tests\TestCase;
 
 class GupySourceTest extends TestCase
 {
+    public function test_athletico_paranaense_and_atletico_mineiro_are_registered_with_verified_gupy_boards(): void
+    {
+        $athletico = config('vacancy_sources.gupy.targeted_companies.athletico');
+        $atleticoMineiro = config('vacancy_sources.gupy.targeted_companies.atletico-mineiro');
+
+        $this->assertSame('Club Athletico Paranaense', $athletico['name']);
+        $this->assertSame('https://athletico.gupy.io/', $athletico['url']);
+        $this->assertSame('Clube Atlético Mineiro', $atleticoMineiro['name']);
+        $this->assertSame('https://galo.gupy.io/', $atleticoMineiro['url']);
+    }
+
     public function test_it_extracts_a_job_posting_from_next_data_and_json_ld(): void
     {
         $baseUrl = 'https://empresa-teste.gupy.io';

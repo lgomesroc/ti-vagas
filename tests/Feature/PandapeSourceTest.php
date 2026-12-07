@@ -12,6 +12,17 @@ use Tests\TestCase;
 
 class PandapeSourceTest extends TestCase
 {
+    public function test_internacional_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.internacional');
+
+        $this->assertSame('Sport Club Internacional', $company['name']);
+        $this->assertSame(
+            'https://internacional.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
     private const BASE_URL = 'https://fiesc.pandape.infojobs.com.br/';
 
     private function makeSource(
