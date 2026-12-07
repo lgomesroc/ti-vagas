@@ -12,6 +12,10 @@ return [
             'workana-premium' => [
                 'name' => 'Workana',
             ],
+            // Portal oficial de carreiras da BigDataCorp publicado no Workable.
+            'bigdatacorp' => [
+                'name' => 'BigDataCorp',
+            ],
         ],
     ],
 ];
