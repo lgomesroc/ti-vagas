@@ -49,6 +49,8 @@ class InhireGlobalSource implements VacancySource
         'zallpy',
         // Iteris: portal oficial de carreiras (carreira.inhire.com.br/iteris).
         'iteris',
+        // Framework Digital: portal oficial de carreiras na InHire (frameworkdigital.inhire.app).
+        'frameworkdigital',
     ];
 
     private const EXCLUDED_TENANTS = [
