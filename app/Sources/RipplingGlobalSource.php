@@ -1,13 +1,13 @@
 <?php
 
-namespace App\\Sources;
+namespace App\Sources;
 
-use App\\Contracts\\VacancySource;
-use App\\Services\\VacancyLocationFilter;
-use Carbon\\CarbonImmutable;
-use Illuminate\\Support\\Facades\\Http;
-use Illuminate\\Support\\Facades\\Log;
-use Illuminate\\Support\\Str;
+use App\Contracts\VacancySource;
+use App\Services\VacancyLocationFilter;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Throwable;
 
 class RipplingGlobalSource implements VacancySource
@@ -316,11 +316,11 @@ class RipplingGlobalSource implements VacancySource
 
     private function cleanHtml(string $html): string
     {
-        $html = preg_replace('/<\\s*br\\s*\\/?\\s*>|<\\/\\s*(p|div|li|h[1-6])\\s*>/i', "\n", $html);
-        $html = preg_replace('/<\\s*li\\b[^>]*>/i', "\n- ", $html);
+        $html = preg_replace('/<\s*br\s*\/?\s*>|<\/\s*(p|div|li|h[1-6])\s*>/i', "\n", $html);
+        $html = preg_replace('/<\s*li\b[^>]*>/i', "\n- ", $html);
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
-        return trim(preg_replace('/\\n{3,}/', "\n\n", preg_replace('/[ \\t]+/', ' ', $text)));
+        return trim(preg_replace('/\n{3,}/', "\n\n", preg_replace('/[ \t]+/', ' ', $text)));
     }
 
     private function normalizeWorkModel(array $types): ?string
