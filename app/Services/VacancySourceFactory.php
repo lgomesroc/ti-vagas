@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Sources\AblerSource;
 use App\Sources\AshbySource;
 use App\Sources\CompleoSource;
+use App\Sources\ConveniaSource;
 use App\Sources\CwiSource;
 use App\Sources\BradescoCsodSource;
 use App\Sources\DerevoSource;
