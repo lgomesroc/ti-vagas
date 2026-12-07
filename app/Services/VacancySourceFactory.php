@@ -42,6 +42,7 @@ use App\Sources\QuickinSource;
 use App\Sources\RjEmpregosSource;
 use App\Sources\RioVagasSource;
 use App\Sources\BneSource;
+use App\Sources\BambooHrGlobalSource;
 use App\Sources\BreezyHrGlobalSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
@@ -238,6 +239,19 @@ class VacancySourceFactory
         );
 
         $sources[$trakstarHireSource->name()] = $trakstarHireSource;
+
+        $bambooHr = config('vacancy_sources.bamboohr', []);
+
+        $bambooHrSource = new BambooHrGlobalSource(
+            companies: $bambooHr['companies'] ?? [],
+            caBundle: $bambooHr['ca_bundle'] ?? null,
+            maxJobs: (int) ($bambooHr['max_jobs'] ?? 3000),
+            maxJobsPerTenant: (int) ($bambooHr['max_jobs_per_tenant'] ?? 200),
+            requestDelayMs: (int) ($bambooHr['request_delay_ms'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$bambooHrSource->name()] = $bambooHrSource;
 
         $personio = config('vacancy_sources.personio', []);
 
