@@ -18,6 +18,7 @@ use App\Sources\InfoJobsSource;
 use App\Sources\IbmSource;
 use App\Sources\MicrosoftSource;
 use App\Sources\EightfoldSource;
+use App\Sources\EmpregosComBrSource;
 use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
@@ -628,6 +629,15 @@ class VacancySourceFactory
 
             $sources[$source->name()] = $source;
         }
+
+        $empregos = config('vacancy_sources.empregos_com_br', []);
+        $empregosSource = new EmpregosComBrSource(
+            caBundle: $empregos['ca_bundle'] ?? null,
+            maxPages: (int) ($empregos['max_pages'] ?? 5),
+            maxJobs: (int) ($empregos['max_jobs'] ?? 100),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$empregosSource->name()] = $empregosSource;
 
         $rjEmpregos = config('vacancy_sources.rjempregos', []);
 
