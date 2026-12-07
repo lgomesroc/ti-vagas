@@ -22,7 +22,7 @@ class InfoJobsSourceTest extends TestCase
         $this->assertCount(1, $vacancies);
         $this->assertSame('Assistente Suporte Técnico TI', $vacancies[0]['title']);
         $this->assertSame('RHADAR RECURSOS HUMANOS', $vacancies[0]['company']);
-        $this->assertSame('Jundiaí - SP', $vacancies[0]['location']);
+        $this->assertSame('Rio de Janeiro - RJ', $vacancies[0]['location']);
         $this->assertSame('Presencial', $vacancies[0]['work_model']);
         $this->assertSame('infojobs:12209701', $vacancies[0]['external_id']);
         $this->assertSame('https://www.infojobs.com.br/vaga-de-assistente-suporte-tecnico-ti-em-sao-paulo__12209701.aspx', $vacancies[0]['application_url']);
@@ -56,7 +56,7 @@ class InfoJobsSourceTest extends TestCase
         <a href="/vaga-de-assistente-suporte-tecnico-ti-em-sao-paulo__12209701.aspx">Assistente Suporte Técnico TI</a>
         <span>Hoje</span>
         <a href="/empresas/rhadar-recursos-humanos">RHADAR RECURSOS HUMANOS</a>
-        <span>Jundiaí - SP</span>
+        <span>Rio de Janeiro - RJ</span>
         <span>R$ 3.000,00</span>
         <span>Presencial</span>
         <p>Suporte técnico e manutenção de computadores.</p>
