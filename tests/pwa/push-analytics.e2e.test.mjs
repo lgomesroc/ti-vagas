@@ -23,7 +23,7 @@ const PAGE = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"></he
 </body></html>`;
 
 // Substitui o serviço de push do navegador, inexistente em ambiente de teste.
-function fakePush(permission) {
+function fakePush({ permission, initialPermission = 'default' }) {
     window.__events = [];
     window.__asked = 0;
     let subscription = null;
@@ -34,12 +34,12 @@ function fakePush(permission) {
     });
     PushManager.prototype.subscribe = async () => (subscription = make());
     PushManager.prototype.getSubscription = async () => subscription;
-    let state = 'default';
+    let state = initialPermission;
     Object.defineProperty(Notification, 'permission', { get: () => state });
     Notification.requestPermission = async () => { window.__asked++; state = permission; return state; };
 }
 
-async function setup(t, { permission = 'granted', analytics = true } = {}) {
+async function setup(t, { permission = 'granted', analytics = true, initialNotificationPermission = 'default' } = {}) {
     const requests = [];
     const server = http.createServer(async (req, res) => {
         const { pathname } = new URL(req.url, 'http://x');
@@ -67,7 +67,7 @@ async function setup(t, { permission = 'granted', analytics = true } = {}) {
     t.after(async () => { await browser.close(); server.closeAllConnections(); server.close(); });
     const context = await browser.newContext();
     await context.grantPermissions(['notifications'], { origin });
-    await context.addInitScript(fakePush, permission);
+    await context.addInitScript(fakePush, { permission, initialPermission: initialNotificationPermission });
     if (analytics) {
         await context.addInitScript(() => { window.gtag = (...args) => window.__events.push(args); });
     }
@@ -123,7 +123,7 @@ test('sem consentimento ou configuração de Analytics nada é enviado nem quebr
 });
 
 test('o service worker exibe a notificação recebida', async (t) => {
-    const { page, context, origin } = await setup(t);
+    const { page, context, origin } = await setup(t, { initialNotificationPermission: 'granted' });
     await page.evaluate(() => navigator.serviceWorker.ready);
     const cdp = await context.newCDPSession(page);
     const registration = new Promise((resolve) => {
