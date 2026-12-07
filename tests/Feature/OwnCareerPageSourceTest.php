@@ -242,7 +242,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('UDS Tecnologia', $uds['name']);
         $this->assertSame('https://vagas.uds.com.br/', $uds['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:uds-tecnologia', $factory->all());
     }
 
