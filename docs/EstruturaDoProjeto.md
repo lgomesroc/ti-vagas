@@ -8,20 +8,20 @@
 A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore não inclui dependências instaladas, caches, arquivos temporários ou conteúdo ignorado pelo Git.
 
 - Branch de referência: `refactor/vacancy-sources-modular`
-- Commit-base da branch: `ff1ca17ea3ae590b0fe243f2e362a8d224943112`
-- Diretórios versionados na árvore desta branch: **69**
-- Arquivos versionados na árvore desta branch: **563**
+- Commit-base da branch: `2d47f2d0dd97b534314a6df3b789425ce8540a66`
+- Diretórios versionados na árvore desta branch: **68**
+- Arquivos versionados na árvore desta branch: **504**
 
 ## Inclusões e exclusões desde a estrutura documentada anteriormente
 
-Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa2`) e a versão de `main` usada como base desta branch (`ff1ca17ea3ae590b0fe243f2e362a8d224943112`).
+Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa2`) e a versão de `main` usada como base desta branch (`2d47f2d0dd97b534314a6df3b789425ce8540a66`).
 
 ### Pastas
 
-- Incluídas: `config/vacancy_sources/`.
+- Incluídas: nenhuma.
 - Excluídas: nenhuma.
 
-### Arquivos incluídos (77)
+### Arquivos incluídos (18)
 
 - `app/Sources/BambooHrGlobalSource.php`
 - `app/Sources/BreezyHrGlobalSource.php`
@@ -31,64 +31,6 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 - `app/Sources/RipplingGlobalSource.php`
 - `app/Sources/SeniorHcmSource.php`
 - `app/Sources/TrakstarHireGlobalSource.php`
-- `config/vacancy_sources/abler.php`
-- `config/vacancy_sources/ashby.php`
-- `config/vacancy_sources/bamboohr.php`
-- `config/vacancy_sources/bizneo.php`
-- `config/vacancy_sources/bne.php`
-- `config/vacancy_sources/bradesco_csod.php`
-- `config/vacancy_sources/breezy_hr.php`
-- `config/vacancy_sources/compleo.php`
-- `config/vacancy_sources/cwi.php`
-- `config/vacancy_sources/derevo.php`
-- `config/vacancy_sources/digitro.php`
-- `config/vacancy_sources/eightfold.php`
-- `config/vacancy_sources/empregos_com_br.php`
-- `config/vacancy_sources/factorial.php`
-- `config/vacancy_sources/geekhunter.php`
-- `config/vacancy_sources/google_careers.php`
-- `config/vacancy_sources/greenhouse.php`
-- `config/vacancy_sources/gupy.php`
-- `config/vacancy_sources/ibm.php`
-- `config/vacancy_sources/infojobs.php`
-- `config/vacancy_sources/inhire.php`
-- `config/vacancy_sources/jobconvo.php`
-- `config/vacancy_sources/jobylon.php`
-- `config/vacancy_sources/journy.php`
-- `config/vacancy_sources/lever.php`
-- `config/vacancy_sources/levty.php`
-- `config/vacancy_sources/microsoft.php`
-- `config/vacancy_sources/mindsight.php`
-- `config/vacancy_sources/nerdin.php`
-- `config/vacancy_sources/netvagas.php`
-- `config/vacancy_sources/oracle_hcm.php`
-- `config/vacancy_sources/own_career_pages.php`
-- `config/vacancy_sources/ozy.php`
-- `config/vacancy_sources/pandape.php`
-- `config/vacancy_sources/personio.php`
-- `config/vacancy_sources/plooral.php`
-- `config/vacancy_sources/programathor.php`
-- `config/vacancy_sources/quickin.php`
-- `config/vacancy_sources/radancy.php`
-- `config/vacancy_sources/radartec.php`
-- `config/vacancy_sources/README.md`
-- `config/vacancy_sources/recrutai.php`
-- `config/vacancy_sources/riovagas.php`
-- `config/vacancy_sources/rippling.php`
-- `config/vacancy_sources/rjempregos.php`
-- `config/vacancy_sources/senior_hcm.php`
-- `config/vacancy_sources/sensedia.php`
-- `config/vacancy_sources/smartrecruiters.php`
-- `config/vacancy_sources/solides.php`
-- `config/vacancy_sources/successfactors.php`
-- `config/vacancy_sources/talentbrand.php`
-- `config/vacancy_sources/teamtailor.php`
-- `config/vacancy_sources/totvs_ats.php`
-- `config/vacancy_sources/trakstar_hire.php`
-- `config/vacancy_sources/vagas.php`
-- `config/vacancy_sources/workable.php`
-- `config/vacancy_sources/workday.php`
-- `config/vacancy_sources/zoho_recruit.php`
 - `LICENSE`
 - `tests/Feature/BambooHrGlobalSourceTest.php`
 - `tests/Feature/BreezyHrGlobalSourceTest.php`
@@ -99,7 +41,6 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 - `tests/Feature/RipplingGlobalSourceTest.php`
 - `tests/Feature/SeniorHcmSourceTest.php`
 - `tests/Feature/TrakstarHireGlobalSourceTest.php`
-- `tests/Unit/VacancySourceConfigFragmentsTest.php`
 
 ### Arquivos excluídos (3)
 
@@ -321,120 +262,62 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 ├── config/
 │   ├── vacancy_sources/
 │   │   ├── abler.php
-│   │   ├── abler.php
-│   │   ├── ashby.php
 │   │   ├── ashby.php
 │   │   ├── bamboohr.php
-│   │   ├── bamboohr.php
-│   │   ├── bizneo.php
 │   │   ├── bizneo.php
 │   │   ├── bne.php
-│   │   ├── bne.php
-│   │   ├── bradesco_csod.php
 │   │   ├── bradesco_csod.php
 │   │   ├── breezy_hr.php
-│   │   ├── breezy_hr.php
-│   │   ├── compleo.php
 │   │   ├── compleo.php
 │   │   ├── cwi.php
-│   │   ├── cwi.php
-│   │   ├── derevo.php
 │   │   ├── derevo.php
 │   │   ├── digitro.php
-│   │   ├── digitro.php
-│   │   ├── eightfold.php
 │   │   ├── eightfold.php
 │   │   ├── empregos_com_br.php
-│   │   ├── empregos_com_br.php
-│   │   ├── factorial.php
 │   │   ├── factorial.php
 │   │   ├── geekhunter.php
-│   │   ├── geekhunter.php
-│   │   ├── google_careers.php
 │   │   ├── google_careers.php
 │   │   ├── greenhouse.php
-│   │   ├── greenhouse.php
-│   │   ├── gupy.php
 │   │   ├── gupy.php
 │   │   ├── ibm.php
-│   │   ├── ibm.php
-│   │   ├── infojobs.php
 │   │   ├── infojobs.php
 │   │   ├── inhire.php
-│   │   ├── inhire.php
-│   │   ├── jobconvo.php
 │   │   ├── jobconvo.php
 │   │   ├── jobylon.php
-│   │   ├── jobylon.php
-│   │   ├── journy.php
 │   │   ├── journy.php
 │   │   ├── lever.php
-│   │   ├── lever.php
-│   │   ├── levty.php
 │   │   ├── levty.php
 │   │   ├── microsoft.php
-│   │   ├── microsoft.php
-│   │   ├── mindsight.php
 │   │   ├── mindsight.php
 │   │   ├── nerdin.php
-│   │   ├── nerdin.php
-│   │   ├── netvagas.php
 │   │   ├── netvagas.php
 │   │   ├── oracle_hcm.php
-│   │   ├── oracle_hcm.php
-│   │   ├── own_career_pages.php
 │   │   ├── own_career_pages.php
 │   │   ├── ozy.php
-│   │   ├── ozy.php
-│   │   ├── pandape.php
 │   │   ├── pandape.php
 │   │   ├── personio.php
-│   │   ├── personio.php
-│   │   ├── plooral.php
 │   │   ├── plooral.php
 │   │   ├── programathor.php
-│   │   ├── programathor.php
-│   │   ├── quickin.php
 │   │   ├── quickin.php
 │   │   ├── radancy.php
-│   │   ├── radancy.php
-│   │   ├── radartec.php
 │   │   ├── radartec.php
 │   │   ├── README.md
-│   │   ├── README.md
-│   │   ├── recrutai.php
 │   │   ├── recrutai.php
 │   │   ├── riovagas.php
-│   │   ├── riovagas.php
-│   │   ├── rippling.php
 │   │   ├── rippling.php
 │   │   ├── rjempregos.php
-│   │   ├── rjempregos.php
-│   │   ├── senior_hcm.php
 │   │   ├── senior_hcm.php
 │   │   ├── sensedia.php
-│   │   ├── sensedia.php
-│   │   ├── smartrecruiters.php
 │   │   ├── smartrecruiters.php
 │   │   ├── solides.php
-│   │   ├── solides.php
-│   │   ├── successfactors.php
 │   │   ├── successfactors.php
 │   │   ├── talentbrand.php
-│   │   ├── talentbrand.php
-│   │   ├── teamtailor.php
 │   │   ├── teamtailor.php
 │   │   ├── totvs_ats.php
-│   │   ├── totvs_ats.php
-│   │   ├── trakstar_hire.php
 │   │   ├── trakstar_hire.php
 │   │   ├── vagas.php
-│   │   ├── vagas.php
-│   │   ├── workable.php
 │   │   ├── workable.php
 │   │   ├── workday.php
-│   │   ├── workday.php
-│   │   ├── zoho_recruit.php
 │   │   └── zoho_recruit.php
 │   ├── app.php
 │   ├── auth.php
@@ -730,7 +613,6 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── VacancyDuplicateDetectorTest.php
 │   │   ├── VacancyEditorialFilterTest.php
 │   │   ├── VacancyLocationFilterTest.php
-│   │   ├── VacancySourceConfigFragmentsTest.php
 │   │   ├── VacancySourceConfigFragmentsTest.php
 │   │   └── WebPushCryptoTest.php
 │   └── TestCase.php
