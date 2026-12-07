@@ -12,6 +12,17 @@ use Tests\TestCase;
 
 class OwnCareerPageSourceTest extends TestCase
 {
+    public function test_bahia_official_career_portal_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.esporte-clube-bahia');
+
+        $this->assertSame('Esporte Clube Bahia SAF', $company['name']);
+        $this->assertSame(
+            'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br',
+            $company['url']
+        );
+    }
+
     public function test_it_ignores_a_career_page_without_job_postings(): void
     {
         Http::fake([
