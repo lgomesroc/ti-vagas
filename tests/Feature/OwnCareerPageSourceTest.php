@@ -242,8 +242,22 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('UDS Tecnologia', $uds['name']);
         $this->assertSame('https://vagas.uds.com.br/', $uds['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:uds-tecnologia', $factory->all());
+    }
+
+    public function test_ciss_is_registered_in_lg_portal_do_candidato_ats(): void
+    {
+        $ciss = config('vacancy_sources.lg_portal_candidato.companies.ciss');
+
+        $this->assertSame('CISS S.A.', $ciss['name']);
+        $this->assertSame(
+            'https://prd-pc1.lg.com.br/Vagas/c/6C6ABB4D-4AA7-448F-9F0A-0CB9E95E0345/p/portaldocandidato/pt-BR/Busca/Index',
+            $ciss['url']
+        );
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('lg-portal-candidato:ciss', $factory->all());
     }
 
 }
