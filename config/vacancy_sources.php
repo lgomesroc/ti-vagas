@@ -1753,11 +1753,6 @@ return [
                 'url' => 'https://www.talklink.com.br/vagas',
             ],
 
-            '3corp-technology' => [
-                'name' => '3CORP Technology',
-                'url' => 'https://www.3corp.com.br/vagas',
-            ],
-
             'eduqo' => [
                 'name' => 'Eduqo',
                 'url' => 'https://eduqo.com.br/talentos',
