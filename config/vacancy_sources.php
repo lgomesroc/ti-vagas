@@ -1844,6 +1844,12 @@ return [
                 'name' => 'DXC Technology',
                 'url' => 'https://careers.dxc.com/job-search-results/?country=Brazil',
             ],
+
+            // Página oficial de vagas da Gredom Sistemas; candidatura por e-mail, sem ATS externo identificado.
+            'gredom-sistemas' => [
+                'name' => 'Gredom Sistemas',
+                'url' => 'https://www.gredom.com.br/vagas',
+            ],
         ],
     ],
 
