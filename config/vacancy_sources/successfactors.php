@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'successfactors' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            'dafiti' => [
+                'name' => 'Dafiti',
+                'url' => 'https://career4.successfactors.com/career?company=Dafiti',
+            ],
+            'b3' => [
+                'name' => 'B3',
+                'url' => 'https://vagas.b3.com.br/viewalljobs/',
+            ],
+            'cpfl' => [
+                'name' => 'CPFL Energia',
+                'url' => 'https://vagas.cpfl.com.br/viewalljobs/',
+            ],
+            'taesa' => [
+                'name' => 'TAESA',
+                'url' => 'https://vagas.taesa.com.br/search/',
+            ],
+            'capgemini-br' => [
+                'name' => 'Capgemini',
+                'url' => 'https://jobs.capgemini.com/viewalljobs/',
+            ],
+            'gft' => [
+                'name' => 'GFT Technologies',
+                'url' => 'https://jobs.gft.com/Brazil/?locale=pt_BR',
+            ],
+            'gerdau' => [
+                'name' => 'Gerdau',
+                'url' => 'https://jobs.gerdau.com/viewalljobs/?locale=pt_BR',
+            ],
+            'mrs-logistica' => [
+                'name' => 'MRS Logística',
+                'url' => 'https://carreiras.mrs.com.br/viewalljobs/',
+            ],
+            'nestle' => [
+                'name' => 'Nestlé',
+                'url' => 'https://jobdetails.nestle.com/browse',
+            ],
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+        ],
+    ],
+];

@@ -1,17 +1,66 @@
 # Estrutura do Projeto
 
-Árvore de diretórios e arquivos versionados no commit-base da branch `main`, atualizada nesta alteração para incluir também o arquivo `LICENSE` que será adicionado nesta branch.
+Árvore gerada a partir dos caminhos versionados pelo Git. A listagem é recursiva e segue a mesma regra em todas as pastas:
 
-**Ordenação aplicada recursivamente em cada pasta:**
 1. Diretórios primeiro, em ordem alfabética;
-2. Em seguida, os arquivos, em ordem alfabética.
+2. Arquivos depois, em ordem alfabética.
 
-A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore inclui somente conteúdo versionado pelo Git; dependências instaladas, arquivos temporários, caches e segredos ignorados pelo repositório não aparecem.
+A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore não inclui dependências instaladas, caches, arquivos temporários ou conteúdo ignorado pelo Git.
 
-- Branch de referência: `main`
-- Commit-base: `7b8ed01b5e5af50865491bab1d5436b6f129daa2`
-- Diretórios: 67
-- Arquivos: 431
+- Branch de referência: `refactor/vacancy-sources-modular`
+- Commit-base da branch: `2d47f2d0dd97b534314a6df3b789425ce8540a66`
+- Diretórios versionados na árvore desta branch: **68**
+- Arquivos versionados na árvore desta branch: **504**
+
+## Inclusões e exclusões desde a estrutura documentada anteriormente
+
+Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa2`) e a versão de `main` usada como base desta branch (`2d47f2d0dd97b534314a6df3b789425ce8540a66`).
+
+### Pastas
+
+- Incluídas: nenhuma.
+- Excluídas: nenhuma.
+
+### Arquivos incluídos (18)
+
+- `app/Sources/BambooHrGlobalSource.php`
+- `app/Sources/BreezyHrGlobalSource.php`
+- `app/Sources/EmpregosComBrSource.php`
+- `app/Sources/InfoJobsSource.php`
+- `app/Sources/PersonioGlobalSource.php`
+- `app/Sources/RipplingGlobalSource.php`
+- `app/Sources/SeniorHcmSource.php`
+- `app/Sources/TrakstarHireGlobalSource.php`
+- `LICENSE`
+- `tests/Feature/BambooHrGlobalSourceTest.php`
+- `tests/Feature/BreezyHrGlobalSourceTest.php`
+- `tests/Feature/EmpregosComBrSourceTest.php`
+- `tests/Feature/InfoJobsSourceTest.php`
+- `tests/Feature/InhireGlobalSourceTest.php`
+- `tests/Feature/PersonioGlobalSourceTest.php`
+- `tests/Feature/RipplingGlobalSourceTest.php`
+- `tests/Feature/SeniorHcmSourceTest.php`
+- `tests/Feature/TrakstarHireGlobalSourceTest.php`
+
+### Arquivos excluídos (3)
+
+- `.github/workflows/linkedin-session-monitor.yml`
+- `.github/workflows/run-neon-migrations-once.yml`
+- `.github/workflows/run-production-migrations.yml`
+
+## Alterações introduzidas nesta branch
+
+- Nova pasta: `config/vacancy_sources/`.
+- 57 fragmentos PHP, um para cada chave de primeiro nível de `config/vacancy_sources.php`.
+- Novo `config/vacancy_sources/README.md`, explicando que os fragmentos são preparatórios e ainda não são carregados pela aplicação.
+- Novo teste `tests/Unit/VacancySourceConfigFragmentsTest.php`, que compara os fragmentos com o arquivo original.
+- Este documento foi atualizado para refletir a árvore real e registrar inclusões/exclusões.
+- Arquivos novos nesta branch: **59**.
+- Arquivos excluídos nesta branch: **nenhum**.
+- Pastas excluídas nesta branch: **nenhuma**.
+- O arquivo original `config/vacancy_sources.php` permanece intacto e continua sendo a configuração efetivamente utilizada pelo projeto. Nenhuma alteração foi feita na fábrica de fontes ou no carregamento da configuração.
+
+## Árvore atual
 
 ```text
 ├── .github/
@@ -30,9 +79,6 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │       ├── linkedin-posts-ci.yml
 │       ├── linkedin-posts.yml
 │       ├── linkedin-secondary-search.yml
-│       ├── linkedin-session-monitor.yml
-│       ├── run-neon-migrations-once.yml
-│       ├── run-production-migrations.yml
 │       └── vacancies.yml
 ├── app/
 │   ├── Console/
@@ -145,15 +191,18 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   ├── Sources/
 │   │   ├── AblerSource.php
 │   │   ├── AshbySource.php
+│   │   ├── BambooHrGlobalSource.php
 │   │   ├── BizneoSource.php
 │   │   ├── BneSource.php
 │   │   ├── BradescoCsodSource.php
+│   │   ├── BreezyHrGlobalSource.php
 │   │   ├── BtgPactualSource.php
 │   │   ├── CompleoSource.php
 │   │   ├── CwiSource.php
 │   │   ├── DerevoSource.php
 │   │   ├── DigitroSource.php
 │   │   ├── EightfoldSource.php
+│   │   ├── EmpregosComBrSource.php
 │   │   ├── FactorialSource.php
 │   │   ├── GeekHunterSource.php
 │   │   ├── GoogleCareersSource.php
@@ -162,6 +211,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── GupyGlobalSource.php
 │   │   ├── GupySource.php
 │   │   ├── IbmSource.php
+│   │   ├── InfoJobsSource.php
 │   │   ├── InhireGlobalSource.php
 │   │   ├── InhireSource.php
 │   │   ├── JobConvoSource.php
@@ -179,6 +229,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── OwnCareerPageSource.php
 │   │   ├── OzySource.php
 │   │   ├── PandapeSource.php
+│   │   ├── PersonioGlobalSource.php
 │   │   ├── PlooralSource.php
 │   │   ├── ProgramathorSource.php
 │   │   ├── QuickinSource.php
@@ -186,7 +237,9 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── RadarTecSource.php
 │   │   ├── RecrutAiSource.php
 │   │   ├── RioVagasSource.php
+│   │   ├── RipplingGlobalSource.php
 │   │   ├── RjEmpregosSource.php
+│   │   ├── SeniorHcmSource.php
 │   │   ├── SensediaSource.php
 │   │   ├── SmartRecruitersSource.php
 │   │   ├── SolidesSource.php
@@ -194,6 +247,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── TalentbrandSource.php
 │   │   ├── TeamtailorSource.php
 │   │   ├── TotvsAtsSource.php
+│   │   ├── TrakstarHireGlobalSource.php
 │   │   ├── VagasSource.php
 │   │   ├── WorkableSource.php
 │   │   ├── WorkdaySource.php
@@ -206,6 +260,65 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   ├── app.php
 │   └── providers.php
 ├── config/
+│   ├── vacancy_sources/
+│   │   ├── abler.php
+│   │   ├── ashby.php
+│   │   ├── bamboohr.php
+│   │   ├── bizneo.php
+│   │   ├── bne.php
+│   │   ├── bradesco_csod.php
+│   │   ├── breezy_hr.php
+│   │   ├── compleo.php
+│   │   ├── cwi.php
+│   │   ├── derevo.php
+│   │   ├── digitro.php
+│   │   ├── eightfold.php
+│   │   ├── empregos_com_br.php
+│   │   ├── factorial.php
+│   │   ├── geekhunter.php
+│   │   ├── google_careers.php
+│   │   ├── greenhouse.php
+│   │   ├── gupy.php
+│   │   ├── ibm.php
+│   │   ├── infojobs.php
+│   │   ├── inhire.php
+│   │   ├── jobconvo.php
+│   │   ├── jobylon.php
+│   │   ├── journy.php
+│   │   ├── lever.php
+│   │   ├── levty.php
+│   │   ├── microsoft.php
+│   │   ├── mindsight.php
+│   │   ├── nerdin.php
+│   │   ├── netvagas.php
+│   │   ├── oracle_hcm.php
+│   │   ├── own_career_pages.php
+│   │   ├── ozy.php
+│   │   ├── pandape.php
+│   │   ├── personio.php
+│   │   ├── plooral.php
+│   │   ├── programathor.php
+│   │   ├── quickin.php
+│   │   ├── radancy.php
+│   │   ├── radartec.php
+│   │   ├── README.md
+│   │   ├── recrutai.php
+│   │   ├── riovagas.php
+│   │   ├── rippling.php
+│   │   ├── rjempregos.php
+│   │   ├── senior_hcm.php
+│   │   ├── sensedia.php
+│   │   ├── smartrecruiters.php
+│   │   ├── solides.php
+│   │   ├── successfactors.php
+│   │   ├── talentbrand.php
+│   │   ├── teamtailor.php
+│   │   ├── totvs_ats.php
+│   │   ├── trakstar_hire.php
+│   │   ├── vagas.php
+│   │   ├── workable.php
+│   │   ├── workday.php
+│   │   └── zoho_recruit.php
 │   ├── app.php
 │   ├── auth.php
 │   ├── cache.php
@@ -399,8 +512,10 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── AblerSourceTest.php
 │   │   ├── AbuseIpDbDetectorTest.php
 │   │   ├── AshbySourceTest.php
+│   │   ├── BambooHrGlobalSourceTest.php
 │   │   ├── BizneoSourceTest.php
 │   │   ├── BradescoCsodSourceTest.php
+│   │   ├── BreezyHrGlobalSourceTest.php
 │   │   ├── BtgPactualSourceTest.php
 │   │   ├── CollectLinkedInPostsTest.php
 │   │   ├── CompleoSourceTest.php
@@ -408,6 +523,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── DerevoSourceTest.php
 │   │   ├── DigitroSourceTest.php
 │   │   ├── EightfoldSourceTest.php
+│   │   ├── EmpregosComBrSourceTest.php
 │   │   ├── ErrorPagesTest.php
 │   │   ├── ExampleTest.php
 │   │   ├── FactorialSourceTest.php
@@ -419,6 +535,8 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── GupyGlobalSourceTest.php
 │   │   ├── GupySourceTest.php
 │   │   ├── IbmSourceTest.php
+│   │   ├── InfoJobsSourceTest.php
+│   │   ├── InhireGlobalSourceTest.php
 │   │   ├── InhireSourceTest.php
 │   │   ├── IpListStoreTest.php
 │   │   ├── JobConvoSourceTest.php
@@ -446,6 +564,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── OwnCareerPageSourceTest.php
 │   │   ├── OzySourceTest.php
 │   │   ├── PandapeSourceTest.php
+│   │   ├── PersonioGlobalSourceTest.php
 │   │   ├── PlooralSourceTest.php
 │   │   ├── ProgramathorSourceTest.php
 │   │   ├── PushNotificationTest.php
@@ -456,7 +575,9 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── RateLimitingTest.php
 │   │   ├── RecrutAiSourceTest.php
 │   │   ├── RegionalizationTest.php
+│   │   ├── RipplingGlobalSourceTest.php
 │   │   ├── RjEmpregosSourceTest.php
+│   │   ├── SeniorHcmSourceTest.php
 │   │   ├── SensediaSourceTest.php
 │   │   ├── SmartRecruitersSourceTest.php
 │   │   ├── SolidesSourceTest.php
@@ -464,6 +585,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── TalentbrandSourceTest.php
 │   │   ├── TeamtailorSourceTest.php
 │   │   ├── TotvsAtsSourceTest.php
+│   │   ├── TrakstarHireGlobalSourceTest.php
 │   │   ├── UtmAttributionTest.php
 │   │   ├── VacancyControllerTest.php
 │   │   ├── VacancyEmailApplicationTest.php
@@ -491,6 +613,7 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 │   │   ├── VacancyDuplicateDetectorTest.php
 │   │   ├── VacancyEditorialFilterTest.php
 │   │   ├── VacancyLocationFilterTest.php
+│   │   ├── VacancySourceConfigFragmentsTest.php
 │   │   └── WebPushCryptoTest.php
 │   └── TestCase.php
 ├── .editorconfig
@@ -513,5 +636,3 @@ A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore
 ├── render.yaml
 └── vite.config.js
 ```
-
-Para regenerar a árvore localmente, use `git ls-files` e ordene recursivamente os diretórios antes dos arquivos, ambos alfabeticamente. Atualize também os totais e o commit de referência quando a árvore for revisada.
