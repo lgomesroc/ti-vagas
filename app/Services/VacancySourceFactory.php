@@ -42,6 +42,7 @@ use App\Sources\QuickinSource;
 use App\Sources\RjEmpregosSource;
 use App\Sources\RioVagasSource;
 use App\Sources\BneSource;
+use App\Sources\BambooHrGlobalSource;
 use App\Sources\BreezyHrGlobalSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
