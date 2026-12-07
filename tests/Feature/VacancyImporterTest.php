@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Contracts\VacancySource;
 use App\Models\Vacancy;
+use App\Models\VacancyAvailabilityCheck;
 use App\Services\VacancyImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
