@@ -261,7 +261,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Gredom Sistemas', $gredom['name']);
         $this->assertSame('https://www.gredom.com.br/vagas', $gredom['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:gredom-sistemas', $factory->all());
     }
 
