@@ -1,7 +1,7 @@
 <?php
 
 return [
-'oracle_hcm' => [
+    'oracle_hcm' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 1000,
 

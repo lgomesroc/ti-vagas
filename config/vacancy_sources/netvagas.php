@@ -1,7 +1,7 @@
 <?php
 
 return [
-'netvagas' => [
+    'netvagas' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 2,
         'initial_lookback_days' => 60,

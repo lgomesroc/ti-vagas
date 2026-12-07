@@ -1,7 +1,7 @@
 <?php
 
 return [
-'bradesco_csod' => [
+    'bradesco_csod' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 500,
 

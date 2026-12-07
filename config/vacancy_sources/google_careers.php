@@ -1,7 +1,7 @@
 <?php
 
 return [
-'google_careers' => [
+    'google_careers' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 5,
         'max_jobs' => 150,

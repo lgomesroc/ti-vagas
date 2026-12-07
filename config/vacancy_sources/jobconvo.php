@@ -1,7 +1,7 @@
 <?php
 
 return [
-'jobconvo' => [
+    'jobconvo' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 110,
 

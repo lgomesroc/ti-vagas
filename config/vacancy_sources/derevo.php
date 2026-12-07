@@ -1,7 +1,7 @@
 <?php
 
 return [
-'derevo' => [
+    'derevo' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
     ],
 ];

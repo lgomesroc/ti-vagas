@@ -1,7 +1,7 @@
 <?php
 
 return [
-// ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
+    // ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
     'senior_hcm' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'companies' => [

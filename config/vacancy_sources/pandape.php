@@ -1,7 +1,7 @@
 <?php
 
 return [
-'pandape' => [
+    'pandape' => [
         'ca_bundle' => env(
             'PANDAPE_CA_BUNDLE',
             env('VACANCY_CA_BUNDLE')

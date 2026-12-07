@@ -1,7 +1,7 @@
 <?php
 
 return [
-'journy' => [
+    'journy' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 10,
         'max_jobs' => 300,

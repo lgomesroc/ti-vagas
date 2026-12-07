@@ -1,7 +1,7 @@
 <?php
 
 return [
-'own_career_pages' => [
+    'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [

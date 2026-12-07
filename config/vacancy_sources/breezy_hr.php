@@ -1,7 +1,7 @@
 <?php
 
 return [
-'breezy_hr' => [
+    'breezy_hr' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 100,
 

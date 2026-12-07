@@ -1,7 +1,7 @@
 <?php
 
 return [
-'quickin' => [
+    'quickin' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [

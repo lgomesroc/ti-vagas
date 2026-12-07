@@ -1,7 +1,7 @@
 <?php
 
 return [
-'rjempregos' => [
+    'rjempregos' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'base_url' => 'https://rjempregos.net',
         'max_pages' => 5,

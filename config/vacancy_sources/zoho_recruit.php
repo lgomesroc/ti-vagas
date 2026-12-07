@@ -1,7 +1,7 @@
 <?php
 
 return [
-'zoho_recruit' => [
+    'zoho_recruit' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 200,
 

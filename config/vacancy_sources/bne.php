@@ -1,7 +1,7 @@
 <?php
 
 return [
-'bne' => [
+    'bne' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 3,
         'max_jobs' => 250,

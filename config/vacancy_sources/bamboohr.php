@@ -1,7 +1,7 @@
 <?php
 
 return [
-// BambooHR publica listagem e detalhes JSON nas páginas públicas de carreiras.
+    // BambooHR publica listagem e detalhes JSON nas páginas públicas de carreiras.
     // Cadastre o slug do subdomínio de cada empresa em companies.
     'bamboohr' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),

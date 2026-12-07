@@ -1,7 +1,7 @@
 <?php
 
 return [
-'sensedia' => [
+    'sensedia' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
     ],
 ];

@@ -1,7 +1,7 @@
 <?php
 
 return [
-'solides' => [
+    'solides' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 20,
         'page_size' => 25,

@@ -1,7 +1,7 @@
 <?php
 
 return [
-'trakstar_hire' => [
+    'trakstar_hire' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 3000,
 

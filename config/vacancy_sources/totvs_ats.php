@@ -1,7 +1,7 @@
 <?php
 
 return [
-'totvs_ats' => [
+    'totvs_ats' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 500,
 

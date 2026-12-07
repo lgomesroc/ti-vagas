@@ -1,7 +1,7 @@
 <?php
 
 return [
-'factorial' => [
+    'factorial' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 100,
 

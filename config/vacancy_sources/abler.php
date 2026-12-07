@@ -1,7 +1,7 @@
 <?php
 
 return [
-'abler' => [
+    'abler' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_pages' => 250,
         'page_size' => 12,

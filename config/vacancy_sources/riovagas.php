@@ -1,7 +1,7 @@
 <?php
 
 return [
-'riovagas' => [
+    'riovagas' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'base_url' => 'https://riovagas.com.br',
         'max_pages' => 3,
