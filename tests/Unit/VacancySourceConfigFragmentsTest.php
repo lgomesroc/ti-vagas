@@ -10,7 +10,7 @@ class VacancySourceConfigFragmentsTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $legacy = require $root . '/config/vacancy_sources.php';
-        $fragmentPaths = glob($root . '/config/vacancy_sources/*.php');
+        $fragmentPaths = glob($root . '/config/vacancy_source_fragments/*.php');
 
         $this->assertIsArray($legacy);
         $this->assertIsArray($fragmentPaths);

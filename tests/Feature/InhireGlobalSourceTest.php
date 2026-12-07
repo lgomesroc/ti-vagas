@@ -60,4 +60,13 @@ class InhireGlobalSourceTest extends TestCase
 
         $this->assertContains('matera', $tenants);
     }
+
+    public function test_it_includes_premiersoft_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('premiersoft', $tenants);
+    }
 }
