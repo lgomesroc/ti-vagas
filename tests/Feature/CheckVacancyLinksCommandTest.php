@@ -55,6 +55,47 @@ class CheckVacancyLinksCommandTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_expired_only_dry_run_lists_only_old_expired_vacancies_without_mutating_them(): void
+    {
+        Http::fake();
+
+        $oldExpired = $this->makeVacancy([
+            'external_id' => 'dry-run-expired-old',
+            'availability_status' => 'expired',
+            'availability_checked_at' => now()->subDays(9),
+        ]);
+
+        $this->makeVacancy([
+            'external_id' => 'dry-run-expired-recent',
+            'availability_status' => 'expired',
+            'availability_checked_at' => now()->subDays(2),
+        ]);
+
+        $active = $this->makeVacancy([
+            'external_id' => 'dry-run-active',
+            'availability_status' => 'active',
+            'availability_checked_at' => now(),
+        ]);
+
+        $this->artisan('vacancies:check-links --expired-only --dry-run --limit=10')
+            ->expectsOutputToContain('Vagas elegíveis para verificação: 1')
+            ->expectsOutputToContain("#{$oldExpired->id} Empresa de Teste")
+            ->assertExitCode(0);
+
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $oldExpired->id,
+            'availability_status' => 'expired',
+        ]);
+
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $active->id,
+            'availability_status' => 'active',
+        ]);
+
+        $this->assertDatabaseCount('vacancy_availability_checks', 0);
+        Http::assertNothingSent();
+    }
+
     private function makeVacancy(array $overrides = []): Vacancy
     {
         return Vacancy::query()->forceCreate(array_replace([
