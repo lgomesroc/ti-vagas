@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Sources\AblerSource;
 use App\Sources\AshbySource;
 use App\Sources\CompleoSource;
+use App\Sources\ConveniaSource;
 use App\Sources\CwiSource;
 use App\Sources\BradescoCsodSource;
 use App\Sources\DerevoSource;
@@ -636,6 +637,20 @@ class VacancySourceFactory
                 companyName: $company['name'] ?? $companyKey,
                 url: $company['url'],
                 caBundle: $seniorHcm['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $convenia = config('vacancy_sources.convenia', []);
+
+        foreach ($convenia['companies'] ?? [] as $companyKey => $company) {
+            $source = new ConveniaSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $convenia['ca_bundle'] ?? null,
                 locationFilter: $this->locationFilter,
             );
 

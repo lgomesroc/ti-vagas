@@ -51,14 +51,15 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 ## Alterações introduzidas nesta branch
 
 - Nova pasta: `config/vacancy_source_fragments/`.
-- 57 fragmentos PHP, um para cada chave de primeiro nível de `config/vacancy_sources.php`.
+- 58 fragmentos PHP, um para cada chave de primeiro nível de `config/vacancy_sources.php`.
 - Novo `config/vacancy_source_fragments/README.md`, explicando que os fragmentos são preparatórios e ainda não são carregados pela aplicação.
 - Novo teste `tests/Unit/VacancySourceConfigFragmentsTest.php`, que compara os fragmentos com o arquivo original.
 - Este documento foi atualizado para refletir a árvore real e registrar inclusões/exclusões.
 - Arquivos novos nesta branch: **59**.
 - Arquivos excluídos nesta branch: **nenhum**.
 - Pastas excluídas nesta branch: **nenhuma**.
-- O arquivo original `config/vacancy_sources.php` permanece intacto e continua sendo a configuração efetivamente utilizada pelo projeto. Nenhuma alteração foi feita na fábrica de fontes ou no carregamento da configuração.
+- O arquivo `config/vacancy_sources.php` continua sendo a configuração efetivamente utilizada pelo projeto; os fragmentos permanecem preparatórios.
+- A integração Convenia adiciona um adaptador de páginas públicas baseado em `JobPosting` JSON-LD e registra a Atomic Solutions como primeiro tenant.
 
 ## Árvore atual
 
@@ -227,6 +228,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── NortJobsSource.php
 │   │   ├── OracleHcmSource.php
 │   │   ├── OwnCareerPageSource.php
+│   │   ├── ConveniaSource.php
 │   │   ├── OzySource.php
 │   │   ├── PandapeSource.php
 │   │   ├── PersonioGlobalSource.php
@@ -289,6 +291,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── levty.php
 │   │   ├── microsoft.php
 │   │   ├── mindsight.php
+│   │   ├── convenia.php
 │   │   ├── nerdin.php
 │   │   ├── netvagas.php
 │   │   ├── oracle_hcm.php
@@ -562,6 +565,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── OracleHcmSourceTest.php
 │   │   ├── OutboundLinkTest.php
 │   │   ├── OwnCareerPageSourceTest.php
+│   │   ├── ConveniaSourceTest.php
 │   │   ├── OzySourceTest.php
 │   │   ├── PandapeSourceTest.php
 │   │   ├── PersonioGlobalSourceTest.php
