@@ -239,6 +239,19 @@ class VacancySourceFactory
 
         $sources[$trakstarHireSource->name()] = $trakstarHireSource;
 
+        $bambooHr = config('vacancy_sources.bamboohr', []);
+
+        $bambooHrSource = new BambooHrGlobalSource(
+            companies: $bambooHr['companies'] ?? [],
+            caBundle: $bambooHr['ca_bundle'] ?? null,
+            maxJobs: (int) ($bambooHr['max_jobs'] ?? 3000),
+            maxJobsPerTenant: (int) ($bambooHr['max_jobs_per_tenant'] ?? 200),
+            requestDelayMs: (int) ($bambooHr['request_delay_ms'] ?? 150),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$bambooHrSource->name()] = $bambooHrSource;
+
         $personio = config('vacancy_sources.personio', []);
 
         $personioSource = new PersonioGlobalSource(
