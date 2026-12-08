@@ -155,8 +155,28 @@ class VacancyImporter
             }
 
             $storedVacancy = $legacyVacancy ?? $existingVacancy;
-            $publicationDate = $storedVacancy?->original_published_at
-                ?? ($data['original_published_at'] ?? null);
+            $publicationDate = $storedVacancy?->original_published_at;
+            $sourcePublicationDate = $data['original_published_at'] ?? null;
+
+            // Uma republicação pode reutilizar o mesmo external_id. Nesse caso,
+            // aceita a data mais recente informada pela fonte; datas antigas ou
+            // inválidas nunca retrocedem/substituem a data já armazenada.
+            if ($sourcePublicationDate !== null) {
+                try {
+                    $sourcePublishedAt = Carbon::parse($sourcePublicationDate);
+
+                    if (
+                        $publicationDate === null
+                        || $sourcePublishedAt->gt(Carbon::parse($publicationDate))
+                    ) {
+                        $publicationDate = $sourcePublishedAt;
+                    }
+                } catch (Throwable) {
+                    if ($publicationDate === null) {
+                        $publicationDate = $sourcePublicationDate;
+                    }
+                }
+            }
 
             $applicationUrl = is_string($data['application_url'] ?? null) && trim($data['application_url']) !== '' ? trim($data['application_url']) : null;
             $applicationEmail = is_string($data['application_email'] ?? null) && trim($data['application_email']) !== '' ? strtolower(trim($data['application_email'])) : null;
@@ -289,7 +309,11 @@ class VacancyImporter
                 }
             }
 
-            if ($isNew) {
+            if (
+                $isNew
+                || $vacancy->original_published_at === null
+                || $publishedAt->gt($vacancy->original_published_at)
+            ) {
                 $vacancy->original_published_at = $publishedAt;
             }
 
