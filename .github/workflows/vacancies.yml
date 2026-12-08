@@ -87,6 +87,10 @@ jobs:
         continue-on-error: true
         run: php artisan vacancies:collect-source career-page:mouts-ti
 
+      - name: Despachar coleta de todas as fontes configuradas
+        if: github.event_name == 'schedule'
+        run: php artisan vacancies:collect
+
       - name: Executar coleta manual
         if: github.event_name == 'workflow_dispatch'
         run: php artisan vacancies:collect
