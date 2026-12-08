@@ -125,6 +125,43 @@ class GupyGlobalSourceTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_lookback_override_ignores_the_last_successful_collection(): void
+    {
+        Cache::put(
+            GupyGlobalSource::LAST_SUCCESSFUL_AT_KEY,
+            '2026-11-21T11:00:00+00:00',
+            now()->addDays(90)
+        );
+
+        Http::fake([
+            'portal.gupy.io/api/job-search/jobs*' => Http::response(['data' => [[
+                'id' => 555001,
+                'name' => 'Desenvolvedor PHP Júnior',
+                'careerPageName' => 'Empresa Teste',
+                'careerPageSlug' => 'empresa-teste',
+                'description' => '<p>Atuação com PHP e Laravel.</p>',
+                'publishedDate' => '2026-11-05T10:00:00Z',
+                'jobUrl' => 'https://empresa-teste.gupy.io/jobs/555001',
+                'workplaceType' => 'remote',
+                'type' => 'vacancy_type_effective',
+                'city' => 'Rio de Janeiro',
+                'state' => 'RJ',
+            ]]]),
+        ]);
+
+        $incremental = new GupyGlobalSource(terms: ['desenvolvedor'], pageSize: 50, maxPages: 5);
+        $this->assertCount(0, $incremental->fetch());
+        $this->assertSame(1, $incremental->diagnostics()['outside_lookback']);
+
+        $deep = (new GupyGlobalSource(terms: ['desenvolvedor'], pageSize: 50, maxPages: 5))
+            ->withLookbackDays(30);
+        $jobs = $deep->fetch();
+
+        $this->assertCount(1, $jobs);
+        $this->assertSame('555001', $jobs[0]['external_id']);
+        $this->assertSame(0, $deep->diagnostics()['outside_lookback']);
+    }
+
     public function test_it_stops_when_results_are_older_than_the_last_successful_collection(): void
     {
         Cache::put(

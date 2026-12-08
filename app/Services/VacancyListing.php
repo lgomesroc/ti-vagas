@@ -394,7 +394,8 @@ class VacancyListing
         ?RegionScope $visitorScope = null,
         string $search = '',
         string $companyFilter = '',
-        ?array $onlyIds = null
+        ?array $onlyIds = null,
+        bool $skipRegionFilter = false
     ): \Generator {
         $query = Vacancy::query()
             ->select([
@@ -452,7 +453,7 @@ class VacancyListing
                 ->startOfDay()
                 ->diffInDays(now()->startOfDay());
 
-            if (!$this->locationFilter->isEligibleForVisitor(
+            if (!$skipRegionFilter && !$this->locationFilter->isEligibleForVisitor(
                 $vacancy->location,
                 $vacancy->title,
                 $vacancy->description,

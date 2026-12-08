@@ -196,16 +196,29 @@ class InhireGlobalSource implements VacancySource
         return array_map('strtolower', $matches[1] ?? []);
     }
 
+    private function notExpired($query): void
+    {
+        $query->whereNull('availability_status')
+            ->orWhere('availability_status', '<>', 'expired');
+    }
+
     private function knownJobIdsByTenant(array $tenants): array
     {
         $known = array_fill_keys($tenants, []);
 
         // Duas leituras compartilhadas substituem duas consultas por tenant.
+        //
+        // Vagas `expired` NÃO contam como conhecidas: a InHire só lista vagas
+        // ainda publicadas, então uma vaga encerrada aqui que continua na lista
+        // da empresa precisa ser baixada de novo para o importador reativá-la.
+        // Se ficassem "conhecidas", seriam puladas para sempre e uma expiração
+        // indevida seria permanente.
         $legacyRows = Vacancy::query()
             ->whereIn('source', array_map(
                 static fn ($tenant) => 'inhire-' . $tenant,
                 $tenants
             ))
+            ->where(fn ($query) => $this->notExpired($query))
             ->get(['source', 'external_id']);
 
         foreach ($legacyRows as $row) {
@@ -217,6 +230,7 @@ class InhireGlobalSource implements VacancySource
 
         $globalIds = Vacancy::query()
             ->where('source', $this->name())
+            ->where(fn ($query) => $this->notExpired($query))
             ->pluck('external_id');
 
         foreach ($globalIds as $externalId) {

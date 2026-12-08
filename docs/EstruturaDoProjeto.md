@@ -80,7 +80,8 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │       ├── linkedin-posts-ci.yml
 │       ├── linkedin-posts.yml
 │       ├── linkedin-secondary-search.yml
-│       └── vacancies.yml
+│       ├── vacancies.yml
+│       └── visibility-report.yml
 ├── app/
 │   ├── Console/
 │   │   └── Commands/

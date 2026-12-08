@@ -69,7 +69,9 @@ php artisan test
 php artisan vacancies:collect
 php artisan vacancies:collect --sync
 php artisan vacancies:collect-gupy
+php artisan vacancies:collect-gupy --lookback-days=60   # varredura profunda: reativa vagas encerradas por engano que continuam abertas
 php artisan vacancies:collect-inhire
+php artisan vacancies:visibility-report                 # somente leitura: por que vagas de Gupy/InHire estão ocultas
 php artisan vacancies:collect-source abler-global
 php artisan vacancies:check-links --limit=500
 php artisan vacancies:prune-expired
