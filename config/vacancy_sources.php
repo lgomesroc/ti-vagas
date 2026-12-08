@@ -1890,6 +1890,12 @@ return [
             ],
 
             // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
+            // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            'cloudwalk' => [
+                'name' => 'CloudWalk',
+                'url' => 'https://lp.cloudwalk.io/jobs',
+            ],
+
             'itcode-tech-systems' => [
                 'name' => 'ITCODE Tech Systems',
                 'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',

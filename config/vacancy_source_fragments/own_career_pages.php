@@ -162,6 +162,18 @@ return [
                 'url' => 'https://www.gredom.com.br/vagas',
             ],
 
+            // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            'cloudwalk' => [
+                'name' => 'CloudWalk',
+                'url' => 'https://lp.cloudwalk.io/jobs',
+            ],
+
+            // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            'cloudwalk' => [
+                'name' => 'CloudWalk',
+                'url' => 'https://lp.cloudwalk.io/jobs',
+            ],
+
             // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
             'itcode-tech-systems' => [
                 'name' => 'ITCODE Tech Systems',

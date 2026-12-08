@@ -323,4 +323,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:dotkon', $factory->all());
     }
 
+    public function test_cloudwalk_official_career_page_is_registered(): void
+    {
+        $cloudwalk = config('vacancy_sources.own_career_pages.companies.cloudwalk');
+
+        $this->assertSame('CloudWalk', $cloudwalk['name']);
+        $this->assertSame('https://lp.cloudwalk.io/jobs', $cloudwalk['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:cloudwalk', $factory->all());
+    }
+
 }
