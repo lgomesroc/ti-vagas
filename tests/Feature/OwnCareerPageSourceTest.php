@@ -330,7 +330,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('CloudWalk', $cloudwalk['name']);
         $this->assertSame('https://lp.cloudwalk.io/jobs', $cloudwalk['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:cloudwalk', $factory->all());
     }
 
