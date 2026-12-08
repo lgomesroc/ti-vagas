@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Sources\InhireGlobalSource;
 use App\Services\VacancyImporter;
 use App\Services\VacancySourceFactory;
+use App\Support\SkipReasonCounter;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +40,8 @@ class CollectInhireVacancies extends Command
             }
 
             $received = count($vacancies);
-            $result = $importer->importFetched($source->name(), $vacancies);
+            $skipReasons = new SkipReasonCounter();
+            $result = $importer->importFetched($source->name(), $vacancies, $skipReasons->callback());
             $duration = round(microtime(true) - $startedAt, 2);
 
             $this->table(
@@ -54,10 +56,16 @@ class CollectInhireVacancies extends Command
                 ]]
             );
 
+            if ($skipReasons->total() > 0) {
+                $this->line('Motivos das vagas ignoradas:');
+                $this->table(['Motivo', 'Quantidade'], $skipReasons->rows());
+            }
+
             Log::info('InHire global: importação isolada concluída.', [
                 'tenants_consultados' => $source->tenantCount(),
                 'received' => $received,
                 'result' => $result,
+                'skip_reasons' => $skipReasons->toArray(),
                 'duration_seconds' => $duration,
             ]);
 

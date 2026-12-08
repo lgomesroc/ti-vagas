@@ -15,6 +15,8 @@ class GupyGlobalSource implements VacancySource
     public const LAST_SUCCESSFUL_AT_KEY = 'vacancies:gupy-global:last-successful-at';
     private const API_URL = 'https://portal.gupy.io/api/job-search/jobs';
 
+    private ?int $lookbackOverrideDays = null;
+
     private array $diagnostics = [
         'terms' => 0, 'pages' => 0, 'results_received' => 0,
         'unique_jobs' => 0, 'missing_publication_date' => 0, 'outside_lookback' => 0,
@@ -33,6 +35,21 @@ class GupyGlobalSource implements VacancySource
     ) {}
 
     public function name(): string { return 'gupy-global'; }
+
+    /**
+     * Ignora a data da última coleta e busca a partir de N dias atrás.
+     *
+     * A janela incremental só enxerga vagas publicadas depois da última coleta;
+     * uma vaga antiga que foi marcada como encerrada por engano e continua
+     * aberta na Gupy só volta (o importador a reativa) numa varredura mais
+     * profunda. Use com valor de 1 a 60 dias (o portal só exibe até 60 dias).
+     */
+    public function withLookbackDays(?int $days): static
+    {
+        $this->lookbackOverrideDays = $days === null ? null : max(1, min(60, $days));
+
+        return $this;
+    }
     public function diagnostics(): array { return $this->diagnostics; }
 
     public function fetch(): iterable
@@ -101,6 +118,10 @@ class GupyGlobalSource implements VacancySource
 
     private function lastSuccessfulWindowStart(): Carbon
     {
+        if ($this->lookbackOverrideDays !== null) {
+            return now()->subDays($this->lookbackOverrideDays);
+        }
+
         $last = Cache::get(self::LAST_SUCCESSFUL_AT_KEY);
         if (is_string($last) && trim($last) !== '') {
             try {

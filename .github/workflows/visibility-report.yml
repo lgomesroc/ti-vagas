@@ -1,0 +1,77 @@
+name: TI Vagas - Relatório de visibilidade das vagas
+
+# Somente leitura. Mostra, por fonte, quantas vagas estão ocultas do portal e
+# por quê (encerradas, antigas, filtro editorial, região do visitante).
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Prefixos de fonte separados por espaço (ex.: gupy inhire linkedin)"
+        required: false
+        type: string
+        default: "gupy inhire"
+      ibge:
+        description: "Código IBGE do município do visitante simulado (padrão: Rio de Janeiro)"
+        required: false
+        type: string
+        default: "3304557"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${{ secrets.APP_KEY }}
+      DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
+      DB_SSLMODE: require
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      SOURCES: ${{ inputs.sources }}
+      IBGE: ${{ inputs.ibge }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+
+      - name: Instalar dependências
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Gerar relatório
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for source in ${SOURCES:-gupy inhire}; do
+            if [[ ! "$source" =~ ^[a-z0-9-]+$ ]]; then
+              echo "::error::Prefixo de fonte inválido: $source"
+              exit 1
+            fi
+            args+=("--source=$source")
+          done
+          if [[ ! "${IBGE:-3304557}" =~ ^[0-9]{7}$ ]]; then
+            echo "::error::O código IBGE deve ter 7 dígitos."
+            exit 1
+          fi
+          php artisan vacancies:visibility-report "${args[@]}" --ibge="${IBGE:-3304557}" | tee report.txt
+          {
+            echo '## Relatório de visibilidade'
+            echo '```'
+            cat report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

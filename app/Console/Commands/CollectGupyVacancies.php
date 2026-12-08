@@ -6,6 +6,7 @@ use App\Sources\GupyGlobalSource;
 use App\Sources\GupySource;
 use App\Services\VacancyImporter;
 use App\Services\VacancySourceFactory;
+use App\Support\SkipReasonCounter;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -13,7 +14,8 @@ use Throwable;
 
 class CollectGupyVacancies extends Command
 {
-    protected $signature = 'vacancies:collect-gupy';
+    protected $signature = 'vacancies:collect-gupy
+        {--lookback-days= : Ignora a última coleta e busca vagas publicadas nos últimos N dias (1 a 60), para reativar vagas encerradas por engano}';
     protected $description = 'Coleta vagas pela API global pública da Gupy';
 
     public function handle(VacancySourceFactory $factory, VacancyImporter $importer): int
@@ -27,6 +29,20 @@ class CollectGupyVacancies extends Command
         $startedAt = microtime(true);
         try {
             $source = $factory->make('gupy-global');
+
+            $lookbackDays = $this->option('lookback-days');
+            if ($lookbackDays !== null && $lookbackDays !== '') {
+                if (!ctype_digit((string) $lookbackDays) || (int) $lookbackDays < 1 || (int) $lookbackDays > 60) {
+                    $this->error('--lookback-days deve ser um número inteiro entre 1 e 60.');
+                    return self::INVALID;
+                }
+
+                if ($source instanceof GupyGlobalSource) {
+                    $source->withLookbackDays((int) $lookbackDays);
+                    $this->line("Varredura profunda: buscando vagas dos últimos {$lookbackDays} dias.");
+                }
+            }
+
             $vacancies = $source->fetch();
             if ($vacancies instanceof \Traversable) {
                 $vacancies = iterator_to_array($vacancies, false);
@@ -65,7 +81,8 @@ class CollectGupyVacancies extends Command
 
             $vacancies = array_slice(array_values($vacanciesById), 0, 3000);
             $received = count($vacancies);
-            $result = $importer->importFetched($source->name(), $vacancies);
+            $skipReasons = new SkipReasonCounter();
+            $result = $importer->importFetched($source->name(), $vacancies, $skipReasons->callback());
 
             // Só avança a janela depois que a importação terminou sem exceções.
             Cache::put(
@@ -83,6 +100,10 @@ class CollectGupyVacancies extends Command
                     round(microtime(true) - $startedAt, 2),
                 ]]
             );
+            if ($skipReasons->total() > 0) {
+                $this->line('Motivos das vagas ignoradas:');
+                $this->table(['Motivo', 'Quantidade'], $skipReasons->rows());
+            }
             $this->table(
                 ['Métrica', 'Quantidade'],
                 array_map(
@@ -95,6 +116,7 @@ class CollectGupyVacancies extends Command
             Log::info('Gupy global: importação concluída.', [
                 'result' => $result,
                 'diagnostics' => $diagnostics,
+                'skip_reasons' => $skipReasons->toArray(),
                 'targeted_boards_received' => $targetedReceived,
                 'duration_seconds' => round(microtime(true) - $startedAt, 2),
             ]);

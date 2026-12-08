@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "7 */2 * * *"
   workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Opcional (1-60): varredura profunda dos últimos N dias, para reativar vagas encerradas por engano. Vazio = coleta incremental normal."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -46,4 +52,11 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Coletar e importar Gupy global
-        run: php artisan vacancies:collect-gupy
+        env:
+          LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+        run: |
+          if [ -n "$LOOKBACK_DAYS" ]; then
+            php artisan vacancies:collect-gupy --lookback-days="$LOOKBACK_DAYS"
+          else
+            php artisan vacancies:collect-gupy
+          fi

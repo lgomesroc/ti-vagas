@@ -68,14 +68,23 @@ jobs:
 
       - name: Coletar página própria da Senior Sistemas
         if: github.event_name == 'schedule'
+        # Uma página de carreiras fora do ar não pode abortar o job e impedir
+        # o processamento da fila e o envio das notificações.
+        continue-on-error: true
         run: php artisan vacancies:collect-source career-page:senior-sistemas
 
       - name: Coletar página própria da Globant
         if: github.event_name == 'schedule'
+        # Uma página de carreiras fora do ar não pode abortar o job e impedir
+        # o processamento da fila e o envio das notificações.
+        continue-on-error: true
         run: php artisan vacancies:collect-source career-page:globant
 
       - name: Coletar página própria da Mouts TI
         if: github.event_name == 'schedule'
+        # Uma página de carreiras fora do ar não pode abortar o job e impedir
+        # o processamento da fila e o envio das notificações.
+        continue-on-error: true
         run: php artisan vacancies:collect-source career-page:mouts-ti
 
       - name: Executar coleta manual
