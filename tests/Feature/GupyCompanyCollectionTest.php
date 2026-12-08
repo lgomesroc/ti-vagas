@@ -97,7 +97,8 @@ class GupyCompanyCollectionTest extends TestCase
         $this->assertSame('SP', $vacancy->state_code);
         $this->assertSame('Híbrido', $vacancy->work_model);
         $this->assertSame('CLT', $vacancy->employment_type);
-        $this->assertSame('2026-11-20', $vacancy->original_published_at->toDateString());
+        // A fonte informou uma republicação em 01/12; a data mais recente deve prevalecer.
+        $this->assertSame('2026-12-01', $vacancy->original_published_at->toDateString());
     }
 
     public function test_it_reads_the_whole_embedded_list_and_deduplicates(): void
