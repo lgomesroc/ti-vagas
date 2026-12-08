@@ -216,6 +216,94 @@ class VacancyImporterTest extends TestCase
         ]);
     }
 
+    public function test_it_reactivates_a_republished_expired_vacancy_using_the_new_source_publication_date(): void
+    {
+        $initialPublicationDate = now()->subDays(70);
+
+        $initialVacancy = $this->validVacancy([
+            'original_published_at' => now()->subDays(5),
+        ]);
+
+        app(VacancyImporter::class)->import(
+            $this->makeSource([$initialVacancy])
+        );
+
+        $vacancy = Vacancy::query()
+            ->where('source', 'test-source')
+            ->where('external_id', 'vacancy-001')
+            ->firstOrFail();
+
+        $vacancy->forceFill([
+            'original_published_at' => $initialPublicationDate,
+            'availability_status' => 'expired',
+            'availability_checked_at' => now()->subDays(2),
+        ])->save();
+
+        $republishedVacancy = $this->validVacancy([
+            'original_published_at' => now()->subDays(2),
+        ]);
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$republishedVacancy])
+        );
+
+        $this->assertSame([
+            'created' => 0,
+            'updated' => 1,
+            'skipped' => 0,
+        ], $result);
+
+        $vacancy->refresh();
+
+        $this->assertSame('active', $vacancy->availability_status);
+        $this->assertSame(
+            now()->subDays(2)->toDateString(),
+            $vacancy->original_published_at->toDateString()
+        );
+    }
+
+    public function test_it_does_not_reactivate_an_expired_vacancy_when_the_source_still_reports_the_old_date(): void
+    {
+        $initialVacancy = $this->validVacancy([
+            'original_published_at' => now()->subDays(5),
+        ]);
+
+        app(VacancyImporter::class)->import(
+            $this->makeSource([$initialVacancy])
+        );
+
+        $vacancy = Vacancy::query()
+            ->where('source', 'test-source')
+            ->where('external_id', 'vacancy-001')
+            ->firstOrFail();
+
+        $oldPublicationDate = now()->subDays(70);
+
+        $vacancy->forceFill([
+            'original_published_at' => $oldPublicationDate,
+            'availability_status' => 'expired',
+        ])->save();
+
+        $oldListing = $this->validVacancy([
+            'original_published_at' => $oldPublicationDate,
+        ]);
+
+        $result = app(VacancyImporter::class)->import(
+            $this->makeSource([$oldListing])
+        );
+
+        $this->assertSame([
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 1,
+        ], $result);
+
+        $this->assertDatabaseHas('vacancies', [
+            'id' => $vacancy->id,
+            'availability_status' => 'expired',
+        ]);
+    }
+
     public function test_linkedin_jobs_are_subject_to_the_editorial_filter(): void
     {
         $vacancy = $this->validVacancy([
