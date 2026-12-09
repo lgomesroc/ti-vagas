@@ -109,6 +109,17 @@ class VacancyEditorialFilter
      */
     public function isEligible(array $vacancy, string $sourceName): bool
     {
+        return $this->rejectionReason($vacancy, $sourceName) === null;
+    }
+
+    /**
+     * Informa qual regra rejeitou a vaga (null quando ela é elegível), para
+     * que o resumo das coletas diga o motivo em vez de só "editorial_filter".
+     *
+     * @param array<string, mixed> $vacancy
+     */
+    public function rejectionReason(array $vacancy, string $sourceName): ?string
+    {
         $title = is_string($vacancy['title'] ?? null)
             ? $vacancy['title']
             : '';
@@ -122,23 +133,23 @@ class VacancyEditorialFilter
         $descriptionText = $this->normalize($description);
 
         if ($titleText === '' || $descriptionText === '') {
-            return false;
+            return 'empty_title_or_description';
         }
 
         // Telecomunicações especializadas (operadoras/NOC de telecom) não fazem parte do escopo atual.
         if ($this->isOutOfScopeTelecomRole($titleText, $descriptionText)) {
-            return false;
+            return 'telecom';
         }
 
         if ($this->containsAny($titleText, self::EXCLUDED_SENIORITY_TERMS)) {
-            return false;
+            return 'seniority_in_title';
         }
 
         if (
             preg_match('/\\bpl\\s*$/i', $titleText) === 1
             || preg_match('/\\bsoftware engineer\\s+(?:iii|iv|v)\\b/i', $titleText) === 1
         ) {
-            return false;
+            return 'seniority_pl_or_engineer_level';
         }
 
         // Rejeita exigência explícita de três ou mais anos de experiência.
@@ -146,7 +157,7 @@ class VacancyEditorialFilter
             '/\\b(?:3|[4-9]|\\d{2,})\\s*(?:(?:\\+|plus)\\s*)?(?:[-–]\\s*(?:3|[4-9]|\\d{2,})\\s*)?(?:years?|anos)\\b/i',
             $descriptionText
         ) === 1) {
-            return false;
+            return 'three_or_more_years';
         }
 
         $nonJuniorSeniority = '(?:pleno|senior|sr|staff|principal|lead|mid(?:[- ]level)?|middle(?:[- ]level)?|intermediate)';
@@ -154,7 +165,7 @@ class VacancyEditorialFilter
             '/(?:desenvolvedor|developer|software engineer|engineer|consultor|consultant|programador|programmer).{0,80}\\b' . $nonJuniorSeniority . '\\b|\\b' . $nonJuniorSeniority . '\\b.{0,80}(?:desenvolvedor|developer|software engineer|engineer|consultor|consultant|programador|programmer)/i',
             $descriptionText
         ) === 1) {
-            return false;
+            return 'seniority_in_description';
         }
 
         $radarTecException = $sourceName === 'radartec'
@@ -168,15 +179,15 @@ class VacancyEditorialFilter
                 $descriptionText
             ) === 1
         ) {
-            return false;
+            return 'strong_experience_required';
         }
 
         if ($this->containsAny($titleText, self::IRRELEVANT_TERMS)) {
-            return false;
+            return 'irrelevant_term_in_title';
         }
 
         if (!$this->isTechnologyRole($titleText, $descriptionText)) {
-            return false;
+            return 'not_technology_role';
         }
 
         $workModel = is_string($vacancy['work_model'] ?? null)
@@ -193,7 +204,7 @@ class VacancyEditorialFilter
             $title,
             $description,
             $workModel
-        );
+        ) ? null : 'location';
     }
 
     private function isOutOfScopeTelecomRole(string $title, string $description): bool

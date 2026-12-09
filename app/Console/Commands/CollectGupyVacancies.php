@@ -103,6 +103,9 @@ class CollectGupyVacancies extends Command
             if ($skipReasons->total() > 0) {
                 $this->line('Motivos das vagas ignoradas:');
                 $this->table(['Motivo', 'Quantidade'], $skipReasons->rows());
+                foreach ($skipReasons->samples() as $reason => $titles) {
+                    $this->line('  ' . $reason . ': ' . implode(' | ', $titles));
+                }
             }
             $this->table(
                 ['Métrica', 'Quantidade'],

@@ -8,6 +8,8 @@ namespace App\Support;
  */
 final class SkipReasonCounter
 {
+    private const MAX_SAMPLES = 5;
+
     /** @var array<string,int> */
     private array $counts = [];
 
@@ -17,13 +19,34 @@ final class SkipReasonCounter
     public function callback(): callable
     {
         return function (string $reason, array $data = []): void {
-            $this->record($reason);
+            $this->record($reason, $data);
         };
     }
 
-    public function record(string $reason): void
+    /** @var array<string,array<int,string>> */
+    private array $samples = [];
+
+    /**
+     * @param array<string,mixed> $data
+     */
+    public function record(string $reason, array $data = []): void
     {
         $this->counts[$reason] = ($this->counts[$reason] ?? 0) + 1;
+
+        $title = $data['title'] ?? null;
+        if (is_string($title) && $title !== '' && count($this->samples[$reason] ?? []) < self::MAX_SAMPLES) {
+            $this->samples[$reason][] = mb_substr($title, 0, 90);
+        }
+    }
+
+    /**
+     * Até MAX_SAMPLES títulos ignorados por motivo, para auditar se a regra acerta.
+     *
+     * @return array<string,array<int,string>>
+     */
+    public function samples(): array
+    {
+        return $this->samples;
     }
 
     public function total(): int

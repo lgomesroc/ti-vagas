@@ -41,4 +41,17 @@ class SkipReasonCounterTest extends TestCase
         $this->assertSame(0, $counter->total());
         $this->assertSame([], $counter->rows());
     }
+
+    public function test_it_keeps_a_few_sample_titles_per_reason(): void
+    {
+        $counter = new SkipReasonCounter();
+        $callback = $counter->callback();
+
+        foreach (range(1, 8) as $n) {
+            $callback('editorial_filter:seniority_in_title', ['title' => "Dev $n"]);
+        }
+
+        $this->assertSame(8, $counter->total());
+        $this->assertSame(['Dev 1', 'Dev 2', 'Dev 3', 'Dev 4', 'Dev 5'], $counter->samples()['editorial_filter:seniority_in_title']);
+    }
 }
