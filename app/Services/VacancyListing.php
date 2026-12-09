@@ -441,7 +441,8 @@ class VacancyListing
         $seenDuplicateKeys = [];
 
         foreach ($query->cursor() as $vacancy) {
-            $workModel = $this->locationFilter->classifyWorkModel(
+            $workModel = $this->locationFilter->resolveWorkModel(
+                $vacancy->work_model,
                 $vacancy->title,
                 $vacancy->location,
                 $vacancy->description

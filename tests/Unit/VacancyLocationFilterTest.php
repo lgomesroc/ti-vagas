@@ -255,4 +255,28 @@ class VacancyLocationFilterTest extends TestCase
             )
         );
     }
+
+    public function test_remote_vacancy_with_identified_brazilian_municipality_is_visible(): void
+    {
+        $municipality = ['ibge_code' => '3550308', 'intermediate_region_code' => '3501'];
+
+        $this->assertTrue($this->filter->isEligibleForVisitor(
+            'São Paulo/SP', 'Desenvolvedor Backend', 'Atuação com PHP.', 'Remoto', null, $municipality
+        ));
+        $this->assertFalse($this->filter->isEligibleForVisitor(
+            'São Paulo/SP', 'Desenvolvedor Backend', 'Atuação com PHP.', 'Remoto', null, null
+        ));
+        $this->assertFalse($this->filter->isEligibleForVisitor(
+            'Lisbon, Portugal', 'Desenvolvedor Backend', 'Atuação com PHP.', 'Remoto', null, $municipality
+        ));
+    }
+
+    public function test_stored_work_model_takes_priority_over_text_classification(): void
+    {
+        $this->assertSame('Remoto', $this->filter->resolveWorkModel('remote', 'Dev', 'São Paulo/SP', 'Descrição'));
+        $this->assertSame('Híbrido', $this->filter->resolveWorkModel('Híbrido', 'Dev Remoto', 'São Paulo/SP', null));
+        $this->assertSame('Presencial', $this->filter->resolveWorkModel('on-site', 'Dev', 'Rio', null));
+        $this->assertSame('Remoto', $this->filter->resolveWorkModel(null, 'Dev Remoto', 'Rio', null));
+        $this->assertNull($this->filter->resolveWorkModel('', 'Dev', 'Rio', 'Descrição'));
+    }
 }

@@ -97,6 +97,29 @@ class VacancyLocationFilter
         return null;
     }
 
+    /**
+     * Modelo de trabalho efetivo da vaga: o valor gravado na coleta (vindo, por
+     * exemplo, do workplaceType da InHire/Gupy) tem prioridade; só quando ele
+     * falta ou é desconhecido a classificação por texto entra como fallback.
+     */
+    public function resolveWorkModel(
+        ?string $stored,
+        ?string $title,
+        ?string $location,
+        ?string $description
+    ): ?string {
+        $normalized = trim($this->normalize($stored));
+
+        $canonical = match (true) {
+            in_array($normalized, ['remoto', 'remote'], true) => 'Remoto',
+            in_array($normalized, ['hibrido', 'hybrid'], true) => 'Híbrido',
+            in_array($normalized, ['presencial', 'on-site', 'onsite', 'on site'], true) => 'Presencial',
+            default => null,
+        };
+
+        return $canonical ?? $this->classifyWorkModel($title, $location, $description);
+    }
+
     public function isEligibleForCollection(
         ?string $location,
         ?string $title,
@@ -168,11 +191,14 @@ class VacancyLocationFilter
         }
 
         if ($workModel === 'Remoto') {
-            return $this->isBrazilCompatible(
-                $locationText,
-                $titleText,
-                $descriptionText
-            );
+            // Vaga remota publicada com um município brasileiro identificado
+            // (ex.: "São Paulo/SP") é remota no Brasil, mesmo sem a palavra "Brasil".
+            return $vacancyMunicipality !== null
+                || $this->isBrazilCompatible(
+                    $locationText,
+                    $titleText,
+                    $descriptionText
+                );
         }
 
         if (!in_array($workModel, ['Híbrido', 'Presencial', null], true)) {
