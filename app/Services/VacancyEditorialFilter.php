@@ -13,7 +13,8 @@ use Illuminate\Support\Str;
 class VacancyEditorialFilter
 {
     private const DEVELOPMENT_TERMS = [
-        'desenvolvedor', 'developer', 'programador', 'software engineer',
+        'desenvolvedor', 'desenvolvedora', 'programadora', 'developer',
+        'programador', 'software engineer',
         'engenheiro de software', 'backend', 'back-end', 'frontend',
         'front-end', 'full stack', 'fullstack', 'integration developer',
         'php developer', '.net developer', 'java developer', 'python developer',
@@ -152,16 +153,24 @@ class VacancyEditorialFilter
             return 'seniority_pl_or_engineer_level';
         }
 
-        // Rejeita exigência explícita de três ou mais anos de experiência.
+        // Rejeita exigência explícita de três ou mais anos de experiência. O número
+        // precisa aparecer junto de um termo de experiência: "20 anos de mercado"
+        // (idade da empresa) não é requisito e não deve descartar a vaga.
+        $years = '\\b(?:3|[4-9]|\\d{2,})\\s*(?:(?:\\+|plus)\\s*)?(?:[-–]\\s*(?:3|[4-9]|\\d{2,})\\s*)?(?:years?|anos)\\b';
+        $experience = '(?:experiencia|experience|atuacao|vivencia|background|trabalhado|atuado|minimo|minimum|at least|pelo menos|ao menos)';
         if (preg_match(
-            '/\\b(?:3|[4-9]|\\d{2,})\\s*(?:(?:\\+|plus)\\s*)?(?:[-–]\\s*(?:3|[4-9]|\\d{2,})\\s*)?(?:years?|anos)\\b/i',
+            '/' . $years . '.{0,60}' . $experience . '|' . $experience . '.{0,60}' . $years . '|' . $years . '\\s+(?:com|with|in)\\b/i',
             $descriptionText
         ) === 1) {
             return 'three_or_more_years';
         }
 
+        // Título explicitamente júnior prevalece sobre menções de senioridade e
+        // "forte experiência" na descrição (texto institucional, equipe, etc.).
+        $explicitJunior = preg_match('/\\b(?:junior|jr)\\b/', $titleText) === 1;
+
         $nonJuniorSeniority = '(?:pleno|senior|sr|staff|principal|lead|mid(?:[- ]level)?|middle(?:[- ]level)?|intermediate)';
-        if (preg_match(
+        if (!$explicitJunior && preg_match(
             '/(?:desenvolvedor|developer|software engineer|engineer|consultor|consultant|programador|programmer).{0,80}\\b' . $nonJuniorSeniority . '\\b|\\b' . $nonJuniorSeniority . '\\b.{0,80}(?:desenvolvedor|developer|software engineer|engineer|consultor|consultant|programador|programmer)/i',
             $descriptionText
         ) === 1) {
@@ -174,6 +183,7 @@ class VacancyEditorialFilter
 
         if (
             !$radarTecException
+            && !$explicitJunior
             && preg_match(
                 '/(?:forte|solida|solido|ampla|vasta|extensa|extenso|strong|extensive).{0,40}(?:experiencia|experience|knowledge|conhecimento)/i',
                 $descriptionText

@@ -142,4 +142,54 @@ class VacancyEditorialFilterTest extends TestCase
             $this->filter->rejectionReason($this->vacancy(['title' => 'Desenvolvedor PHP Senior']), 'greenhouse')
         );
     }
+
+    public function test_company_age_is_not_treated_as_required_experience(): void
+    {
+        $this->assertTrue($this->filter->isEligible(
+            $this->vacancy([
+                'title' => 'Analista de Service Desk Junior - Rio de Janeiro/RJ',
+                'description' => 'Somos uma empresa com mais de 20 anos de mercado. Atendimento de suporte técnico N1 a usuários.',
+                'location' => 'Rio de Janeiro/RJ',
+                'work_model' => 'Presencial',
+            ]),
+            'inhire'
+        ));
+    }
+
+    public function test_minimum_years_requirement_is_still_rejected(): void
+    {
+        foreach (['Mínimo de 4 anos com PHP.', 'Pelo menos 3 anos em desenvolvimento.', '5+ years with Java.'] as $description) {
+            $this->assertFalse($this->filter->isEligible(
+                $this->vacancy(['description' => $description]),
+                'inhire'
+            ), $description);
+        }
+    }
+
+    public function test_feminine_developer_titles_are_recognised(): void
+    {
+        $this->assertTrue($this->filter->isEligible(
+            $this->vacancy(['title' => 'Pessoa Desenvolvedora Júnior', 'description' => 'Atuação com Java e Spring.']),
+            'inhire'
+        ));
+    }
+
+    public function test_explicit_junior_title_overrides_description_seniority_mentions(): void
+    {
+        $this->assertTrue($this->filter->isEligible(
+            $this->vacancy([
+                'title' => 'Analista de Sistemas Java - JR',
+                'description' => 'Você trabalhará ao lado de desenvolvedores plenos e sêniores. Forte conhecimento em lógica de programação.',
+            ]),
+            'inhire'
+        ));
+    }
+
+    public function test_senior_title_is_still_rejected_even_if_description_says_junior(): void
+    {
+        $this->assertFalse($this->filter->isEligible(
+            $this->vacancy(['title' => 'Desenvolvedor Backend Sênior', 'description' => 'Time com vagas junior também. Atuação com PHP.']),
+            'inhire'
+        ));
+    }
 }
