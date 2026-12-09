@@ -109,5 +109,10 @@ jobs:
             --timeout=0 \
             --sleep=3
 
+      - name: Resumo da fila e falhas de coleta
+        if: always()
+        continue-on-error: true
+        run: php artisan vacancies:queue-report --hours=6
+
       - name: Enviar notificações de vagas novas
         run: php artisan push:send

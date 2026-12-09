@@ -17,6 +17,9 @@ class OwnCareerPageSource implements VacancySource
 {
     private readonly VacancyLocationFilter $locationFilter;
 
+    /** @var array<string,int|string> */
+    private array $diagnostics = [];
+
     public function __construct(
         private readonly string $companyKey,
         private readonly string $companyName,
@@ -32,9 +35,29 @@ class OwnCareerPageSource implements VacancySource
         return 'career-page:' . $this->companyKey;
     }
 
+    /**
+     * Explica um resultado vazio: página baixada, links de detalhe, vagas
+     * estruturadas encontradas e quantas passaram na normalização.
+     *
+     * @return array<string,int|string>
+     */
+    public function diagnostics(): array
+    {
+        return $this->diagnostics;
+    }
+
     public function fetch(): iterable
     {
+        $this->diagnostics = [
+            'html_bytes' => 0, 'detail_pages' => 0, 'job_postings_found' => 0,
+            'postings_normalized' => 0, 'page_title' => '',
+        ];
+
         $html = $this->getPage($this->url);
+        $this->diagnostics['html_bytes'] = strlen($html);
+        $this->diagnostics['page_title'] = preg_match('~<title[^>]*>(.*?)</title>~is', $html, $titleMatch)
+            ? mb_substr(trim(html_entity_decode(strip_tags($titleMatch[1]))), 0, 80)
+            : '';
         $pages = [$this->url => $html];
 
         // Se a oportunidade tiver uma página própria, consultá-la também.
@@ -45,6 +68,7 @@ class OwnCareerPageSource implements VacancySource
 
             try {
                 $pages[$detailUrl] = $this->getPage($detailUrl);
+                $this->diagnostics['detail_pages']++;
             } catch (\Throwable $exception) {
                 Log::warning('Falha ao abrir página de detalhes de carreira.', [
                     'company' => $this->companyName,
@@ -59,9 +83,11 @@ class OwnCareerPageSource implements VacancySource
 
         foreach ($pages as $pageUrl => $pageHtml) {
             foreach ($this->extractJobPostings($pageHtml) as $posting) {
+                $this->diagnostics['job_postings_found']++;
                 $vacancy = $this->normalizePosting($posting, $pageUrl);
 
                 if ($vacancy !== null) {
+                    $this->diagnostics['postings_normalized']++;
                     $key = $vacancy['external_id'];
                     if (!isset($seen[$key])) {
                         $seen[$key] = true;

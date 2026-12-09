@@ -1,20 +1,22 @@
 import { chromium } from 'playwright';
 
 const TERMS = ['Visionnaire','desenvolvedor júnior','desenvolvedora júnior','programador júnior','developer junior','software engineer junior','PHP júnior','Laravel júnior','C# júnior','.NET júnior','Java júnior','Python júnior','JavaScript júnior','frontend júnior','backend júnior','full stack júnior','PeopleStars','analista de sistemas júnior','analista de suporte júnior','suporte técnico júnior','infraestrutura júnior','QA júnior'];
+const diagnostics = {};
 const MAX_PAGES = 100, MAX_LINKS = 150, MAX_JOBS = 3000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function search(page, term) {
   const url = new URL('https://candidatos.abler.com.br/vagas');
   url.searchParams.set('q', term);
-  await page.goto(url.toString(), { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const response = await page.goto(url.toString(), { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
   await page.waitForTimeout(1500);
   const found = new Set();
   for (let p = 0; p < MAX_PAGES && found.size < MAX_LINKS; p++) {
     const hrefs = await page.locator('a[href]').evaluateAll(as => as.map(a => a.href));
     for (const href of hrefs) {
-      const id = href.match(/(?:abler\.in\/v|\/v)(\d+)(?:[/?#]|$)/i)?.[1];
+      // Aceita o formato curto (abler.in/v123) e URLs de detalhe (/vagas/123, /vaga/123).
+      const id = href.match(/(?:abler\.in\/v|\/v|\/vagas?\/)(\d+)(?:[/?#]|$)/i)?.[1];
       if (id) found.add('https://abler.in/v' + id);
       if (found.size >= MAX_LINKS) break;
     }
@@ -23,6 +25,17 @@ async function search(page, term) {
     if (!(await next.count()) || !(await next.isVisible().catch(() => false)) || !(await next.isEnabled().catch(() => false))) break;
     await next.click();
     await page.waitForTimeout(1200);
+  }
+  if (!found.size && !diagnostics.probe) {
+    // Nenhum link: guarda o que a página mostrou para explicar o motivo (bloqueio, HTML novo...).
+    const hrefs = await page.locator('a[href]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+    const body = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').trim());
+    diagnostics.probe = JSON.stringify({
+      term, status: response?.status() ?? null, final_url: page.url(),
+      title: await page.title(), anchors: hrefs.length,
+      sample_hrefs: [...new Set(hrefs.filter(Boolean))].slice(0, 12),
+      body_start: body.slice(0, 220)
+    }).slice(0, 900);
   }
   return [...found].slice(0, MAX_LINKS);
 }
@@ -61,7 +74,7 @@ async function detail(page, url) {
 const browser = await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const page = await browser.newPage({locale:'pt-BR',viewport:{width:1440,height:1000}});
 const vacancies = new Map();
-const diagnostics = {terms:TERMS.length,pages_per_term:MAX_PAGES,links_per_term:MAX_LINKS,max_jobs:MAX_JOBS,links_found:0,details_opened:0,errors:[]};
+Object.assign(diagnostics, {terms:TERMS.length,pages_per_term:MAX_PAGES,links_per_term:MAX_LINKS,max_jobs:MAX_JOBS,links_found:0,details_opened:0,errors:[]});
 try {
   for (const term of TERMS) {
     if (vacancies.size >= MAX_JOBS) break;

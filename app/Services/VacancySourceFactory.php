@@ -834,6 +834,7 @@ class VacancySourceFactory
                 locationFilter: $this->locationFilter,
                 delayMs: (int) ($inhire['request_delay_ms'] ?? 150),
                 onlyTenant: $inhireTenant,
+                ignoredRegistry: app(\App\Services\IgnoredJobRegistry::class),
             );
         }
 

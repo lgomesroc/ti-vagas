@@ -14,6 +14,7 @@ use Throwable;
 class AblerSource implements VacancySource
 {
     private readonly VacancyLocationFilter $locationFilter;
+    /** @var array<string,int|string> */
     private array $diagnostics = [
         'terms' => 0, 'links_found' => 0, 'details_opened' => 0,
         'records_received' => 0, 'vacancies_importable' => 0,
@@ -62,6 +63,10 @@ class AblerSource implements VacancySource
         $this->diagnostics['details_opened'] = (int) ($raw['details_opened'] ?? 0);
         $this->diagnostics['errors'] = count($raw['errors'] ?? []);
         $this->diagnostics['records_received'] = count($payload['vacancies']);
+        if (is_string($raw['probe'] ?? null) && $raw['probe'] !== '') {
+            // Só existe quando a busca não achou nenhum link: explica o porquê.
+            $this->diagnostics['probe'] = $raw['probe'];
+        }
 
         $cutoff = CarbonImmutable::now()->subDays($this->initialLookbackDays);
         $vacancies = [];

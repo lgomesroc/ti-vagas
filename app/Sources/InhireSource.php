@@ -21,6 +21,8 @@ class InhireSource implements VacancySource
         private readonly int $maxJobs = 200,
         private readonly ?VacancyLocationFilter $locationFilter = null,
         private readonly array $knownJobIds = [],
+        /** @var (callable(string,string):void)|null recebe (jobId, motivo) das vagas descartadas pela própria fonte */
+        private readonly mixed $onIgnored = null,
     ) {
     }
 
@@ -66,6 +68,13 @@ class InhireSource implements VacancySource
                 break;
             }
 
+            // A lista já traz a data de publicação: vaga com mais de 60 dias nunca
+            // será importada, então nem baixamos os detalhes dela.
+            if ($this->isListedAsTooOld($job)) {
+                $this->ignored((string) $job['jobId'], 'older_than_60_days');
+                continue;
+            }
+
             $processed++;
 
             try {
@@ -84,6 +93,28 @@ class InhireSource implements VacancySource
         }
 
         return $vacancies;
+    }
+
+    private function isListedAsTooOld(array $job): bool
+    {
+        $publishedAt = $job['publishedAt'] ?? null;
+
+        if (empty($publishedAt)) {
+            return false;
+        }
+
+        try {
+            return CarbonImmutable::parse($publishedAt)->lt(now()->subDays(60)->startOfDay());
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private function ignored(string $jobId, string $reason): void
+    {
+        if (is_callable($this->onIgnored)) {
+            ($this->onIgnored)($jobId, $reason);
+        }
     }
 
     private function fetchJobDetails(array $job, string $companyName): ?array
@@ -122,6 +153,8 @@ class InhireSource implements VacancySource
         // Filtra apenas a área profissional.
         // Senioridade é responsabilidade dos filtros gerais do projeto.
         if (!$this->isTechnologyVacancy($title, $description)) {
+            $this->ignored($jobId, 'not_technology');
+
             return null;
         }
 
@@ -166,6 +199,8 @@ class InhireSource implements VacancySource
                 $workModel
             )
         ) {
+            $this->ignored($jobId, 'location');
+
             return null;
         }
 

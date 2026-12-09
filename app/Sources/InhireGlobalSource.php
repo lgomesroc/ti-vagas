@@ -5,6 +5,7 @@ namespace App\Sources;
 use App\Contracts\VacancySource;
 use App\Models\LinkedInPostCandidate;
 use App\Models\Vacancy;
+use App\Services\IgnoredJobRegistry;
 use App\Services\VacancyLocationFilter;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -66,6 +67,7 @@ class InhireGlobalSource implements VacancySource
         private readonly int $delayMs = 150,
         private readonly ?string $onlyTenant = null,
         private readonly int $maxJobsTotal = 3000,
+        private readonly ?IgnoredJobRegistry $ignoredRegistry = null,
     ) {
     }
 
@@ -96,6 +98,11 @@ class InhireGlobalSource implements VacancySource
                     maxJobs: $this->maxJobsPerTenant,
                     locationFilter: $this->locationFilter,
                     knownJobIds: $knownIdsByTenant[$tenant] ?? [],
+                    onIgnored: fn (string $jobId, string $reason) => $this->ignoredRegistry?->record(
+                        $this->name(),
+                        $tenant . ':' . $jobId,
+                        $reason
+                    ),
                 );
 
                 foreach ($source->fetch() as $vacancy) {
@@ -245,6 +252,19 @@ class InhireGlobalSource implements VacancySource
 
             if (isset($known[$tenant])) {
                 $known[$tenant][] = $jobId;
+            }
+        }
+
+        // Vagas já descartadas (e ainda dentro da validade) também não são baixadas.
+        foreach ($this->ignoredRegistry?->ignoredExternalIds($this->name()) ?? [] as $externalId) {
+            $separator = strpos($externalId, ':');
+            if ($separator === false) {
+                continue;
+            }
+
+            $tenant = substr($externalId, 0, $separator);
+            if (isset($known[$tenant])) {
+                $known[$tenant][] = substr($externalId, $separator + 1);
             }
         }
 

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Sources\InhireGlobalSource;
+use App\Services\IgnoredJobRegistry;
 use App\Services\VacancyImporter;
 use App\Services\VacancySourceFactory;
 use App\Support\SkipReasonCounter;
@@ -16,7 +17,7 @@ class CollectInhireVacancies extends Command
     protected $signature = 'vacancies:collect-inhire';
     protected $description = 'Executa isoladamente a coleta global da InHire';
 
-    public function handle(VacancySourceFactory $factory, VacancyImporter $importer): int
+    public function handle(VacancySourceFactory $factory, VacancyImporter $importer, IgnoredJobRegistry $ignored): int
     {
         $lock = Cache::lock('vacancies:inhire-global:collector', 3600);
 
@@ -41,7 +42,19 @@ class CollectInhireVacancies extends Command
 
             $received = count($vacancies);
             $skipReasons = new SkipReasonCounter();
-            $result = $importer->importFetched($source->name(), $vacancies, $skipReasons->callback());
+            $countSkip = $skipReasons->callback();
+            $result = $importer->importFetched(
+                $source->name(),
+                $vacancies,
+                function (string $reason, array $data = []) use ($countSkip, $ignored, $source): void {
+                    $countSkip($reason, $data);
+
+                    // Guarda o descarte para a próxima coleta não baixar a vaga de novo.
+                    if (IgnoredJobRegistry::isRecordableImporterReason($reason)) {
+                        $ignored->record($source->name(), (string) ($data['external_id'] ?? ''), $reason);
+                    }
+                }
+            );
             $duration = round(microtime(true) - $startedAt, 2);
 
             $this->table(
