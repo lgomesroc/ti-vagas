@@ -133,4 +133,13 @@ class VacancyEditorialFilterTest extends TestCase
             'external_id' => 'job-123',
         ], $overrides);
     }
+
+    public function test_it_reports_which_rule_rejected_a_vacancy(): void
+    {
+        $this->assertNull($this->filter->rejectionReason($this->vacancy(), 'greenhouse'));
+        $this->assertSame(
+            'seniority_in_title',
+            $this->filter->rejectionReason($this->vacancy(['title' => 'Desenvolvedor PHP Senior']), 'greenhouse')
+        );
+    }
 }

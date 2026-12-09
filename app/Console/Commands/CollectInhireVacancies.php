@@ -59,6 +59,9 @@ class CollectInhireVacancies extends Command
             if ($skipReasons->total() > 0) {
                 $this->line('Motivos das vagas ignoradas:');
                 $this->table(['Motivo', 'Quantidade'], $skipReasons->rows());
+                foreach ($skipReasons->samples() as $reason => $titles) {
+                    $this->line('  ' . $reason . ': ' . implode(' | ', $titles));
+                }
             }
 
             Log::info('InHire global: importação isolada concluída.', [
@@ -66,6 +69,7 @@ class CollectInhireVacancies extends Command
                 'received' => $received,
                 'result' => $result,
                 'skip_reasons' => $skipReasons->toArray(),
+                'skip_samples' => $skipReasons->samples(),
                 'duration_seconds' => $duration,
             ]);
 

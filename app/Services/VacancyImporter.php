@@ -214,8 +214,9 @@ class VacancyImporter
             // LinkedIn Jobs também passa pelos filtros editoriais e geográficos
             // centrais. A coleta pública altera apenas a descoberta dos cartões;
             // não amplia os critérios de elegibilidade do TI Vagas.
-            if (!$this->editorialFilter->isEligible($data, $sourceName)) {
-                $this->skip($result, $sourceName, $data, 'editorial_filter');
+            $editorialReason = $this->editorialFilter->rejectionReason($data, $sourceName);
+            if ($editorialReason !== null) {
+                $this->skip($result, $sourceName, $data, 'editorial_filter:' . $editorialReason);
                 continue;
             }
 
