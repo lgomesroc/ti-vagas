@@ -18,7 +18,8 @@ class AblerSource implements VacancySource
     private array $diagnostics = [
         'terms' => 0, 'links_found' => 0, 'details_opened' => 0,
         'records_received' => 0, 'vacancies_importable' => 0,
-        'ignored_by_filter' => 0, 'errors' => 0,
+        'ignored_by_filter' => 0, 'ignored_without_date' => 0,
+        'ignored_older_than_lookback' => 0, 'errors' => 0,
     ];
 
     public function __construct(
@@ -79,7 +80,14 @@ class AblerSource implements VacancySource
             $seen[$id] = true;
 
             $publishedAt = $this->normalizeDate($job['published_at'] ?? null);
-            if ($publishedAt === null || CarbonImmutable::parse($publishedAt)->lt($cutoff)) continue;
+            if ($publishedAt === null) {
+                $this->diagnostics['ignored_without_date']++;
+                continue;
+            }
+            if (CarbonImmutable::parse($publishedAt)->lt($cutoff)) {
+                $this->diagnostics['ignored_older_than_lookback']++;
+                continue;
+            }
 
             $vacancy = $this->normalizeVacancy($job, $publishedAt);
             if ($vacancy === null) {

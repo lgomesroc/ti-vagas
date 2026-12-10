@@ -2,6 +2,21 @@
 
 Este documento registra alterações relevantes incorporadas à branch `main`. O histórico não substitui os documentos técnicos específicos nem representa garantia de disponibilidade contínua das plataformas externas.
 
+## Atualizações de 10/12/2026
+
+### Automação: fila de coleta travada
+
+O worker da Automação processava um único job e encerrava com "Queue empty", embora a fila acumulasse milhares de jobs (2.680 em 10/12). Um job no início da fila falhava ao ser reservado; o Laravel o marcava como falho sem conseguir removê-lo, e com `--stop-when-empty` o worker encerrava a cada execução sem processar as fontes.
+
+- Novo comando `vacancies:queue-prune` remove, antes do despacho, jobs da fila `vacancies` criados há mais de 60 minutos ou com 3 tentativas ou mais, e lista os primeiros para diagnóstico (`--dry-run` só mostra);
+- O worker usa `--stop-when-empty-for=150` (espera as novas tentativas e não encerra no primeiro erro de reserva) e `--max-time=5400`;
+- Os erros do worker passam a ser registrados em stderr, visíveis no log do Actions;
+- As fontes são despachadas em ordem aleatória.
+
+### Abler
+
+A coleta da Abler não encontrava nenhum link desde a criação. Os anúncios usam hoje o formato `/vagas/<slug>-<id>`, que o coletor não reconhecia, e a busca por `?q=` mostrava 0 vagas. O coletor passou a usar o formulário de busca da página, a reconhecer os formatos atuais de link, a ler os dados das respostas JSON que a própria página carrega e a registrar no diagnóstico as requisições feitas pela página e os anúncios descartados por falta de data.
+
 ## 1. Atualizações de 27/11/2026
 
 ### Aplicativo Progressivo (PWA)
