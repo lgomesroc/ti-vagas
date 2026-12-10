@@ -46,7 +46,12 @@ class CollectVacancies extends Command
 
         $dispatched = 0;
 
-        foreach (array_keys($sources) as $sourceName) {
+        // Ordem aleatória: se o worker atingir o tempo máximo, as fontes que
+        // ficam para a próxima execução variam, em vez de serem sempre as últimas.
+        $sourceNames = array_keys($sources);
+        shuffle($sourceNames);
+
+        foreach ($sourceNames as $sourceName) {
             FetchVacancySourceJob::dispatch($sourceName);
 
             $dispatched++;

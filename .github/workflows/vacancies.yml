@@ -87,6 +87,13 @@ jobs:
         continue-on-error: true
         run: php artisan vacancies:collect-source career-page:mouts-ti
 
+      - name: Limpar jobs acumulados ou travados da fila
+        # Cada execução despacha todas as fontes de novo; o que sobrou das
+        # anteriores é acúmulo. Um job corrompido no início da fila fazia o
+        # worker falhar ao reservá-lo e encerrar como se a fila estivesse vazia.
+        continue-on-error: true
+        run: php artisan vacancies:queue-prune --minutes=60 --max-attempts=3
+
       - name: Despachar coleta de todas as fontes configuradas
         if: github.event_name == 'schedule'
         run: php artisan vacancies:collect
@@ -101,10 +108,18 @@ jobs:
         run: php artisan network:update-lists
 
       - name: Processar fila de vagas disponíveis
+        env:
+          # Erros do worker (inclusive ao reservar um job) aparecem no log do Actions.
+          LOG_CHANNEL: stderr
+          LOG_LEVEL: warning
+        # --stop-when-empty-for espera as novas tentativas (backoff de 30s e 120s)
+        # e não encerra no primeiro erro ao reservar um job; --max-time garante
+        # tempo para o envio das notificações dentro do limite do job.
         run: |
           php artisan queue:work database \
             --queue=vacancies \
-            --stop-when-empty \
+            --stop-when-empty-for=150 \
+            --max-time=5400 \
             --tries=3 \
             --timeout=0 \
             --sleep=3
