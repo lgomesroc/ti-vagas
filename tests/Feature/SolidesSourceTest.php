@@ -8,6 +8,18 @@ use Tests\TestCase;
 
 class SolidesSourceTest extends TestCase
 {
+    public function test_lw_tecnologia_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.lwtecnologia');
+
+        $this->assertSame('LW Tecnologia', $company['name']);
+        $this->assertSame('lwtecnologia', $company['slug']);
+        $this->assertSame(
+            'https://lwtecnologia.vagas.solides.com.br',
+            $company['url']
+        );
+    }
+
     public function test_cruzeiro_sao_paulo_gremio_and_fortaleza_are_registered_with_their_solides_boards(): void
     {
         $expected = [

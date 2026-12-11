@@ -1298,6 +1298,12 @@ return [
         'page_size' => 25,
 
         'companies' => [
+            'lwtecnologia' => [
+                'name' => 'LW Tecnologia',
+                'slug' => 'lwtecnologia',
+                'url' => 'https://lwtecnologia.vagas.solides.com.br',
+            ],
+
             'ateliware' => [
                 'name' => 'Ateliware',
                 'slug' => 'ateliware',
