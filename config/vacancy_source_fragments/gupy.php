@@ -496,6 +496,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+            ],
+
 
 
         ],
@@ -608,6 +614,13 @@ return [
             'atletico-mineiro' => [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
+            ],
+
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
             ],
         ],
 
