@@ -809,6 +809,12 @@ return [
 
 
         'targeted_companies' => [
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'gruporezende' => [
                 'name' => 'Grupo Rezende',
                 'url' => 'https://gruporezende.gupy.io/',

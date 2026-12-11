@@ -10,6 +10,16 @@ use Tests\TestCase;
 
 class GupyGlobalSourceTest extends TestCase
 {
+    public function test_it_registers_tim_brasil_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.tim-brasil');
+
+        $this->assertSame('TIM Brasil', $company['name']);
+        $this->assertSame('https://vemprotime.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
