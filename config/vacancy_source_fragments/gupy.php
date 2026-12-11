@@ -599,6 +599,12 @@ return [
                 'url' => 'https://senaicetiqt.gupy.io/',
                 'enabled' => true,
             ],
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
 
             'athletico' => [
                 'name' => 'Club Athletico Paranaense',
