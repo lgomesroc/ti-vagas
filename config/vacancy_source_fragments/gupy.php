@@ -495,6 +495,11 @@ return [
                 'url' => 'https://vemprotime.gupy.io/',
                 'technology_only' => true,
             ],
+            'saipos' => [
+                'name' => 'Saipos',
+                'url' => 'https://saipos.gupy.io/',
+                'technology_only' => true,
+            ],
 
 
 
@@ -597,6 +602,12 @@ return [
             'senaicetiqt' => [
                 'name' => 'SENAI CETIQT',
                 'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
+            'saipos' => [
+                'name' => 'Saipos',
+                'url' => 'https://saipos.gupy.io/',
+                'technology_only' => true,
                 'enabled' => true,
             ],
 
