@@ -345,7 +345,7 @@ class OwnCareerPageSourceTest extends TestCase
             $ginga['url']
         );
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:ginga-labs', $factory->all());
     }
 
