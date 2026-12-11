@@ -1148,6 +1148,12 @@ return [
                 'url' => 'https://3corptechnology.pandape.infojobs.com.br/',
             ],
 
+            // Painel compartilhado da Crefisa e empresas parceiras; não representa vagas exclusivas da Crefisa.
+            'crefisa-e-parceiras' => [
+                'name' => 'Crefisa e empresas parceiras',
+                'url' => 'https://crefisaeempresasparceiras.pandape.infojobs.com.br/',
+            ],
+
             'corinthians' => [
                 'name' => 'Sport Club Corinthians Paulista',
                 'url' => 'https://sccorinthians.pandape.infojobs.com.br/',
