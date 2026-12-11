@@ -9,6 +9,9 @@ return [
             'providerit' => [
                 'name' => 'Provider IT',
             ],
+            'ntconsult' => [
+                'name' => 'NTConsult',
+            ],
         ],
     ],
 ];
