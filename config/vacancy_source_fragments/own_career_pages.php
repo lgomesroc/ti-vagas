@@ -185,6 +185,11 @@ return [
                 'name' => 'ITCODE Tech Systems',
                 'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',
             ],
+            // Página oficial de carreiras da Donuz; atualmente informa não haver vagas abertas.
+            'donuz' => [
+                'name' => 'Donuz',
+                'url' => 'https://donuz.com.br/trabalhe-conosco',
+            ],
 
         ],
     ],
