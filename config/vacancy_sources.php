@@ -94,3 +94,1884 @@ return [
             ],
 
             'avanade' => [
+                'host' => 'accenture.wd103.myworkdayjobs.com',
+                'tenant' => 'accenture',
+                'site' => 'AvanadeCareers',
+                'locale' => 'pt-BR',
+                'name' => 'Avanade',
+            ],
+
+            'kyndryl' => [
+                'host' => 'kyndryl.wd5.myworkdayjobs.com',
+                'tenant' => 'kyndryl',
+                'site' => 'KyndrylProfessionalCareers',
+                'locale' => 'en-US',
+                'name' => 'Kyndryl',
+            ],
+
+            'capital-group' => [
+                'host' => 'capgroup.wd1.myworkdayjobs.com',
+                'tenant' => 'capgroup',
+                'site' => 'capitalgroupcareers',
+                'locale' => 'en-US',
+                'name' => 'Capital Group',
+            ],
+
+            'mars' => [
+                'host' => 'mars.wd3.myworkdayjobs.com',
+                'tenant' => 'mars',
+                'site' => 'External',
+                'locale' => 'pt-BR',
+                'name' => 'Mars',
+            ],
+
+            // Pismo publica suas vagas no Workday da Visa; o filtro evita importar vagas corporativas da Visa.
+            'pismo' => [
+                'host' => 'visa.wd5.myworkdayjobs.com',
+                'tenant' => 'visa',
+                'site' => 'Visa',
+                'locale' => 'en-US',
+                'name' => 'Pismo',
+                'company_filter' => 'Pismo',
+            ],
+
+
+        ],
+    ],
+
+    'lever' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'ciandt' => [
+                'name' => 'CI&T',
+                'region' => 'global',
+            ],
+            'swile' => [
+                'name' => 'Swile',
+                'region' => 'global',
+            ],
+            'tryjeeves' => [
+                'name' => 'Jeeves',
+                'region' => 'global',
+            ],
+            'Ubiminds' => [
+                'name' => 'Ubiminds',
+                'region' => 'global',
+            ],
+            'oowlish' => [
+                'name' => 'Oowlish',
+                'region' => 'global',
+            ],
+            'Flex' => [
+                'name' => 'Flex',
+                'region' => 'global',
+            ],
+            'bv' => [
+                'name' => 'Banco BV',
+                'region' => 'global',
+            ],
+            'bluelightconsulting' => [
+                'name' => 'Bluelight Consulting',
+                'region' => 'global',
+            ],
+        ],
+    ],
+
+    'ozy' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+    ],
+
+    'teamtailor' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'abgi' => [
+                'name' => 'ABGi Consulting',
+                'feed_url' => 'https://jobs.abgi-consulting.com/jobs.rss',
+            ],
+            'amanco-wavin' => [
+                'name' => 'Amanco Wavin',
+                'feed_url' => 'https://careers.wavin.com/jobs.rss',
+            ],
+            'keyrus' => [
+                'name' => 'Keyrus Brazil',
+                'feed_url' => 'https://jobs.keyrus.com.br/jobs.rss',
+            ],
+        ],
+    ],
+
+    'breezy_hr' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 100,
+
+        'companies' => [
+            // Cadastre aqui cada tenant público no formato https://{slug}.breezy.hr.
+        ],
+    ],
+
+    // BambooHR publica listagem e detalhes JSON nas páginas públicas de carreiras.
+    // Cadastre o slug do subdomínio de cada empresa em companies.
+    'bamboohr' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 3000,
+        'max_jobs_per_tenant' => 200,
+        'request_delay_ms' => 150,
+        'companies' => [
+            // Exemplo: 'empresa' => ['name' => 'Empresa', 'slug' => 'empresa'],
+        ],
+    ],
+
+    // Personio publica vagas por tenant em um feed XML público.
+    // Empresas entram aqui somente após confirmação do subdomínio oficial.
+    'personio' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 3000,
+        'language' => 'pt',
+        'companies' => [],
+    ],
+
+    // Rippling expõe listagem e detalhes de vagas em endpoints públicos JSON.
+    // Cadastre somente tenants cujo portal oficial seja ats.rippling.com/{slug}/jobs.
+    'rippling' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 3000,
+        'max_jobs_per_tenant' => 200,
+        'page_size' => 100,
+        'request_delay_ms' => 150,
+        'companies' => [],
+    ],
+
+    'trakstar_hire' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 3000,
+
+        'companies' => [
+            // Cheesecake Labs usa o feed RSS público do Trakstar Hire.
+            'cheesecakelabs' => [
+                'name' => 'Cheesecake Labs',
+                'feed_url' => 'https://cheesecakelabs.hire.trakstar.com/jobfeeds/cheesecakelabs',
+            ],
+        ],
+    ],
+
+    'workable' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'recargapay' => [
+                'name' => 'RecargaPay',
+            ],
+            'workana-premium' => [
+                'name' => 'Workana',
+            ],
+            // Portal oficial de carreiras da BigDataCorp publicado no Workable.
+            'bigdatacorp' => [
+                'name' => 'BigDataCorp',
+            ],
+        ],
+    ],
+
+    'inhire' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs_per_tenant' => 200,
+        'max_jobs_total' => 3000,
+        'request_delay_ms' => 150,
+        'companies' => [
+            // Cadastro modular da empresa para a futura composição das fontes.
+            'premiersoft' => [
+                'name' => 'Premiersoft',
+                'tenant' => 'premiersoft',
+                'url' => 'https://premiersoft.inhire.app',
+            ],
+        ],
+    ],
+
+    'mindsight' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'guidance' => [
+                'name' => 'Guidance',
+                'url' => 'https://oportunidades.mindsight.com.br/guidance',
+            ],
+
+            'sankhya' => [
+                'name' => 'Sankhya',
+                'url' => 'https://oportunidades.mindsight.com.br/sankhya',
+            ],
+        ],
+    ],
+
+    'gupy' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'agrotis' => [
+                'name' => 'AGROTIS',
+                'url' => 'https://agrotis.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'brasilprev' => [
+                'name' => 'Brasilprev',
+                'url' => 'https://brasilprev.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ciee' => [
+                'name' => 'CIEE',
+                'url' => 'https://ciee.gupy.io/',
+            ],
+
+            'solarcocacola' => [
+                'name' => 'Solar Coca-Cola',
+                'url' => 'https://solarcocacola.gupy.io/',
+            ],
+
+            'semparar' => [
+                'name' => 'Sem Parar Corpay',
+                'url' => 'https://semparar.gupy.io/',
+            ],
+
+            'globalweb' => [
+                'name' => 'Globalweb',
+                'url' => 'https://sejaglobalweb.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ztech' => [
+                'name' => 'Z-Tech',
+                'url' => 'https://ztech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'talentoslight' => [
+                'name' => 'Light',
+                'url' => 'https://talentoslight.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemprabip' => [
+                'name' => 'BIP Brasil',
+                'url' => 'https://vemprabip.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'riachuelo' => [
+                'name' => 'Riachuelo',
+                'url' => 'https://riachuelo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'dasa-tech' => [
+                'name' => 'Dasa Tech',
+                'url' => 'https://dasatecnologia.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ciahering' => [
+                'name' => 'Cia. Hering',
+                'url' => 'https://ciahering.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'rdsaude-corporativo' => [
+                'name' => 'RD Saúde',
+                'url' => 'https://rdsaude-corporativo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'neogridcarreiras' => [
+                'name' => 'Neogrid',
+                'url' => 'https://neogridcarreiras.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'samsungsds' => [
+                'name' => 'Samsung SDS Latin America',
+                'url' => 'https://samsungsds.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'lopes-gupy' => [
+                'name' => 'Lopes Consultoria',
+                'url' => 'https://vagaslopes.gupy.io/',
+                'technology_only' => true,
+            ],
+
+
+            'claro' => [
+                'name' => 'Claro',
+                'url' => 'https://vempraclaro.gupy.io/',
+            ],
+
+            'globalhitss' => [
+                'name' => 'Global Hitss',
+                'url' => 'https://globalhitss.gupy.io/',
+            ],
+
+            'embarquejca' => [
+                'name' => 'Grupo JCA',
+                'url' => 'https://embarquejca.gupy.io/',
+            ],
+
+            'brasilcenter' => [
+                'name' => 'Brasil Center (BCC)',
+                'url' => 'https://vemprabcc.gupy.io/',
+            ],
+
+            'azzas' => [
+                'name' => 'AZZAS 2154',
+                'url' => 'https://azzasfashion.gupy.io/',
+            ],
+
+            'cepel' => [
+                'name' => 'CEPEL',
+                'url' => 'https://cepel.gupy.io/',
+            ],
+
+            'e-deploy' => [
+                'name' => 'E-Deploy / 3S Checkout',
+                'url' => 'https://e-deploy.gupy.io/',
+            ],
+
+            'smartnx' => [
+                'name' => 'Smart NX',
+                'url' => 'https://smartnx.gupy.io/',
+            ],
+
+            'cea' => [
+                'name' => 'C&A',
+                'url' => 'https://cea.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'viceri-vagas' => [
+                'name' => 'Viceri',
+                'url' => 'https://viceri-vagas.gupy.io/',
+            ],
+
+            'daniel-ip' => [
+                'name' => 'DANIEL / Daniel Advogados',
+                'url' => 'https://daniel-ip.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'alpargatas' => [
+                'name' => 'Alpargatas',
+                'url' => 'https://alpargatas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'oceanica' => [
+                'name' => 'Oceânica Engenharia e Consultoria S.A.',
+                'url' => 'https://sejaoceanica.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'axiaenergia' => [
+                'name' => 'AXIA Energia',
+                'url' => 'https://axiaenergia.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'netsecurity' => [
+                'name' => 'NetSecurity',
+                'url' => 'https://netsecurity.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'caju' => [
+                'name' => 'Caju',
+                'url' => 'https://caju.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'globo' => [
+                'name' => 'Globo',
+                'url' => 'https://globo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'drogaria-globo' => [
+                'name' => 'Drogaria Globo',
+                'url' => 'https://drogariaglobo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'supergasbras' => [
+                'name' => 'Supergasbras',
+                'url' => 'https://supergasbras.gupy.io/',
+            ],
+
+            'skill-consultoria' => [
+                'name' => 'Skill Consultoria',
+                'url' => 'https://skillconsultoria.gupy.io/',
+            ],
+
+            'unidas' => [
+                'name' => 'Unidas',
+                'url' => 'https://unidas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'assai' => [
+                'name' => 'Assaí Atacadista',
+                'url' => 'https://assai.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'stefanini' => [
+                'name' => 'Stefanini Group',
+                'url' => 'https://stefanini.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vivodigital' => [
+                'name' => 'Vivo — Tech e Digital',
+                'url' => 'https://vivodigital.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'areastecnicasvivo' => [
+                'name' => 'Áreas Técnicas Vivo',
+                'url' => 'https://areastecnicasvivo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'novaescola' => [
+                'name' => 'Nova Escola',
+                'url' => 'https://novaescola.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ativa' => [
+                'name' => 'Ativa',
+                'url' => 'https://ativa.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemproitau' => [
+                'name' => 'Itaú',
+                'url' => 'https://vemproitau.gupy.io/',
+                'career_page_url' => 'https://carreiras.itau.com.br/',
+                'technology_only' => true,
+            ],
+
+            'grupoboticario' => [
+                'name' => 'Grupo Boticário',
+                'url' => 'https://grupoboticario.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'cogna' => [
+                'name' => 'Cogna (Kroton)',
+                'url' => 'https://cogna.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ambev' => [
+                'name' => 'Ambev (Anheuser-Busch InBev)',
+                'url' => 'https://ambev.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vemprarede' => [
+                'name' => 'Rede',
+                'url' => 'https://vemprarede.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'yduqs-tech' => [
+                'name' => 'YDUQS - Vagas Tech',
+                'url' => 'https://yduqstech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'uol' => [
+                'name' => 'UOL',
+                'url' => 'https://uol.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'pagseguro' => [
+                'name' => 'PagBank (PagSeguro)',
+                'url' => 'https://pagseguro.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'compass' => [
+                'name' => 'Compass UOL',
+                'url' => 'https://compass.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'uoledtech' => [
+                'name' => 'UOL EdTech',
+                'url' => 'https://uoledtech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'edgeuol' => [
+                'name' => 'Edge.UOL',
+                'url' => 'https://edgeuol.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vagas-youse' => [
+                'name' => 'Youse Seguros',
+                'url' => 'https://vagas-youse.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'cvccorp' => [
+                'name' => 'CVC Corp',
+                'url' => 'https://cvccorp.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'hurb' => [
+                'name' => 'Hurb',
+                'url' => 'https://hurb.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'intelipost' => [
+                'name' => 'Intelipost',
+                'url' => 'https://intelipost.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'porto' => [
+                'name' => 'Porto (Porto Seguro)',
+                'url' => 'https://porto.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'vivo' => [
+                'name' => 'Vivo — Telefônica Brasil',
+                'url' => 'https://vivo.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'afya' => [
+                'name' => 'Afya Educacional',
+                'url' => 'https://afya.gupy.io/',
+            ],
+
+            'localiza' => [
+                'name' => 'Localiza&Co',
+                'url' => 'https://localiza.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'qualitydigital' => [
+                'name' => 'Quality Digital',
+                'url' => 'https://qualitydigital.gupy.io/',
+            ],
+            'evoluservices' => [
+                'name' => 'Evoluservices',
+                'url' => 'https://evoluservices.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'eletromidia' => [
+                'name' => 'Eletromidia',
+                'url' => 'https://eletromidia.gupy.io/',
+            ],
+
+            'tecnologiarededor' => [
+                'name' => "Rede D'Or | Tecnologia",
+                'url' => 'https://tecnologiarededor.gupy.io/',
+            ],
+
+            'darede' => [
+                'name' => 'Darede',
+                'url' => 'https://darede.gupy.io/',
+            ],
+
+            'vempranexdom' => [
+                'name' => 'NEXDOM Healthtech',
+                'url' => 'https://vempranexdom.gupy.io/',
+            ],
+            'anbima' => [
+                'name' => 'ANBIMA',
+                'url' => 'https://anbima.gupy.io/',
+            ],
+
+            'golcarreiras' => [
+                'name' => 'GOL Linhas Aéreas',
+                'url' => 'https://golcarreiras.gupy.io/',
+            ],
+
+            'voeazul' => [
+                'name' => 'Azul Linhas Aéreas',
+                'url' => 'https://voeazul.gupy.io/',
+            ],
+
+            'asaas' => [
+                'name' => 'Asaas',
+                'url' => 'https://asaas.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'clicksign' => [
+                'name' => 'Clicksign',
+                'url' => 'https://clicksign.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'gruposysmap' => [
+                'name' => 'Grupo SysMap',
+                'url' => 'https://gruposysmap.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'alterdata' => [
+                'name' => 'Alterdata Software',
+                'url' => 'https://alterdata.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'ipiranga' => [
+                'name' => 'Ipiranga',
+                'url' => 'https://ipiranga.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'atento-ti' => [
+                'name' => 'Atento TI',
+                'url' => 'https://atentoti.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'grupotecnospeed' => [
+                'name' => 'Grupo TecnoSpeed',
+                'url' => 'https://grupotecnospeed.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'icarotech' => [
+                'name' => 'Ícaro Tech',
+                'url' => 'https://icarotech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'raizen' => [
+                'name' => 'Raízen',
+                'url' => 'https://genteraizen.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'bancosofisa' => [
+                'name' => 'Banco Sofisa',
+                'url' => 'https://bancosofisa.gupy.io/',
+            ],
+
+            'inmetrics' => [
+                'name' => 'Inmetrics',
+                'url' => 'https://inmetrics.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'mrvco' => [
+                'name' => 'MRV&CO',
+                'url' => 'https://vagas-mrveco.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'keeggotech' => [
+                'name' => 'Keeggo Tech',
+                'url' => 'https://keeggotech.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+            ],
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+            ],
+            'saipos' => [
+                'name' => 'Saipos',
+                'url' => 'https://saipos.gupy.io/',
+                'technology_only' => true,
+            ],
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+            ],
+
+
+
+        ],
+
+
+        'targeted_companies' => [
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'gruporezende' => [
+                'name' => 'Grupo Rezende',
+                'url' => 'https://gruporezende.gupy.io/',
+                'technology_only' => true,
+            ],
+            'softexpert' => [
+                'name' => 'SoftExpert',
+                'url' => 'https://softexpert.gupy.io/',
+                'technology_only' => true,
+            ],
+            'softplan' => [
+                'name' => 'Softplan',
+                'url' => 'https://softplan.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'omie' => [
+                'name' => 'Omie',
+                'url' => 'https://carreirasomie.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vexpenses' => [
+                'name' => 'VExpenses',
+                'url' => 'https://vexpenses.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vindi' => [
+                'name' => 'Vindi',
+                'url' => 'https://vindi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pixeon' => [
+                'name' => 'Pixeon',
+                'url' => 'https://vemprapixeon.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'nuclea' => [
+                'name' => 'Núclea',
+                'url' => 'https://nuclea.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'benner' => [
+                'name' => 'Benner',
+                'url' => 'https://vemserbenner.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'viasoft' => [
+                'name' => 'VIASOFT',
+                'url' => 'https://viasoft.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fcamara' => [
+                'name' => 'FCamara',
+                'url' => 'https://fcamara.gupy.io/',
+                'technology_only' => true,
+            ],
+            'encantech' => [
+                'name' => 'Encantech (Lojas Renner S.A. - Tecnologia, Dados e Canais Digitais)',
+                'url' => 'https://encantech.gupy.io/',
+                'technology_only' => true,
+            ],
+            'wiz-co' => [
+                'name' => 'Wiz Co (Wiz Soluções)',
+                'url' => 'https://wiz.gupy.io/',
+                'technology_only' => true,
+            ],
+            'daycoval-tech' => [
+                'name' => 'Daycoval Tech',
+                'url' => 'https://daycoval-tech.gupy.io/',
+                'technology_only' => true,
+            ],
+            'teltec-solutions' => [
+                'name' => 'Teltec Solutions',
+                'url' => 'https://teltecsolutions.gupy.io/',
+                'technology_only' => true,
+            ],
+            'qualitydigital' => [
+                'name' => 'Quality Digital',
+                'url' => 'https://qualitydigital.gupy.io/',
+            ],
+            'montreal' => [
+                'name' => 'Montreal',
+                'url' => 'https://montreal.gupy.io/',
+                // Piloto da coleta individual.
+                'enabled' => true,
+            ],
+            'yaman' => [
+                'name' => 'Yaman',
+                'url' => 'https://vemprayaman.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'senaicetiqt' => [
+                'name' => 'SENAI CETIQT',
+                'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
+            'saipos' => [
+                'name' => 'Saipos',
+                'url' => 'https://saipos.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            'athletico' => [
+                'name' => 'Club Athletico Paranaense',
+                'url' => 'https://athletico.gupy.io/',
+            ],
+
+            'atletico-mineiro' => [
+                'name' => 'Clube Atlético Mineiro',
+                'url' => 'https://galo.gupy.io/',
+            ],
+        ],
+
+        // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
+        // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
+        // A página inicial do board traz a lista de vagas inteira, sem paginação.
+        'individual' => [
+            'enabled_by_default' => true,
+            'max_jobs' => 500,
+            'request_delay_ms' => 500,
+        ],
+
+        'global' => [
+            'page_size' => 50,
+            'max_pages' => 60,
+            'max_jobs' => 3000,
+            'initial_lookback_days' => 60,
+            'overlap_minutes' => 60,
+            'request_delay_ms' => 250,
+            'terms' => [
+                'Supergasbras',
+                'desenvolvedor',
+                'desenvolvedora',
+                'developer',
+                'programador',
+                'programadora',
+                'software engineer',
+                'backend',
+                'back-end',
+                'frontend',
+                'front-end',
+                'full stack',
+                'analista de suporte',
+                'suporte técnico',
+                'help desk',
+                'service desk',
+                'infraestrutura',
+                'analista de redes',
+                'devops',
+                'cloud',
+                'QA',
+                'quality assurance',
+                'cibersegurança',
+                'segurança da informação',
+                'NOC',
+                'SOC',
+            ],
+        ],
+    ],
+    'oracle_hcm' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 1000,
+
+        'companies' => [
+            'uber' => [
+                'base_url' => 'https://iaziqy.fa.ocs.oraclecloud.com',
+                'site_number' => 'CX_1',
+                'site_name' => 'UberCareers',
+                'name' => 'Uber',
+            ],
+
+            'dell' => [
+                'base_url' => 'https://iawmqy.fa.ocs.oraclecloud.com',
+                'site_number' => 'careers',
+                'site_name' => 'careers',
+                'name' => 'Dell Technologies',
+            ],
+
+            'picpay' => [
+                'base_url' => 'https://epdm.fa.la1.oraclecloud.com',
+                'site_number' => 'PicPay',
+                'site_name' => 'PicPay',
+                'name' => 'PicPay',
+            ],
+
+            'oracle' => [
+                'base_url' => 'https://eeho.fa.us2.oraclecloud.com',
+                'site_number' => 'jobsearch',
+                'site_name' => 'jobsearch',
+                'name' => 'Oracle',
+            ],
+        ],
+    ],
+
+    'radartec' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+    ],
+
+    'derevo' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+    ],
+
+    'ashby' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'nubank' => [
+                'name' => 'Nubank',
+            ],
+            'truelogic' => [
+                'name' => 'Truelogic',
+            ],
+            'latamcent' => [
+                'name' => 'LatamCent',
+            ],
+            'constructor' => [
+                'name' => 'Constructor',
+            ],
+            'openai' => [
+                'name' => 'OpenAI',
+            ],
+            'hostinger' => [
+                'name' => 'Hostinger',
+            ],
+            'toku' => [
+                'name' => 'Toku',
+            ],
+        ],
+    ],
+
+    'geekhunter' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 50,
+    ],
+
+    'recrutai' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'grupobamaq' => [
+                'name' => 'Grupo Bamaq',
+                'domain' => 'grupobamaq.jobs.recrut.ai',
+            ],
+
+            'tpfengenharia' => [
+                'name' => 'TPF Engenharia',
+                'domain' => 'tpfengenharia.jobs.recrut.ai',
+            ],
+
+            'itrecruiter' => [
+                'name' => 'iTRecruiter',
+                'domain' => 'itrecruiter.jobs.recrut.ai',
+            ],
+        ],
+    ],
+
+    'pandape' => [
+        'ca_bundle' => env(
+            'PANDAPE_CA_BUNDLE',
+            env('VACANCY_CA_BUNDLE')
+        ),
+        'max_pages' => 100,
+
+        'companies' => [
+            'fiesc' => [
+                'name' => 'FIESC',
+                'url' => 'https://fiesc.pandape.infojobs.com.br/',
+            ],
+            'sonda' => [
+                'name' => 'SONDA IT',
+                'url' => 'https://sondait.pandape.infojobs.com.br/',
+            ],
+            'adecco' => [
+                'name' => 'Adecco',
+                'url' => 'https://adecco.pandape.infojobs.com.br/',
+            ],
+            'catho' => [
+                'name' => 'Catho',
+                'url' => 'https://catho.pandape.infojobs.com.br/',
+            ],
+            'inklua' => [
+                'name' => 'Inklua',
+                'url' => 'https://inklua.pandape.infojobs.com.br/',
+            ],
+            'minsaitbrasil' => [
+                'name' => 'Minsait Brasil',
+                'url' => 'https://minsaitbrasil.pandape.infojobs.com.br/',
+            ],
+            '3am' => [
+                'name' => '3AM IT Services',
+                'url' => 'https://3amitservices.pandape.infojobs.com.br/',
+            ],
+            'aec' => [
+                'name' => 'AeC',
+                'url' => 'https://aec.pandape.infojobs.com.br/',
+            ],
+
+            'sodexo-interno' => [
+                'name' => 'Sodexo — Corporativo',
+                'url' => 'https://sodexointerno.pandape.infojobs.com.br/',
+            ],
+            'sodexo-operacao' => [
+                'name' => 'Sodexo — Operações',
+                'url' => 'https://sodexoonsiteoperacao.pandape.infojobs.com.br/',
+            ],
+            'sodexo-administrativo' => [
+                'name' => 'Sodexo — Administrativo',
+                'url' => 'https://sodexoonsiteadministrativo.pandape.infojobs.com.br/',
+            ],
+
+            'ik' => [
+                'name' => 'iK Ecossistema da Inovação',
+                'url' => 'https://ik.pandape.infojobs.com.br/',
+            ],
+
+            'ilhaservicetecnologia' => [
+                'name' => 'Ilha Service Tecnologia',
+                'url' => 'https://ilhaservicetecnologia.pandape.infojobs.com.br/',
+            ],
+
+            'animaeducacao' => [
+                'name' => 'Ânima Educação',
+                'url' => 'https://animaeducacao.pandape.infojobs.com.br/',
+            ],
+
+            'tivit' => [
+                'name' => 'TIVIT',
+                'url' => 'https://tivitalmavivagroup.pandape.infojobs.com.br/',
+            ],
+
+            'dxc-technology' => [
+                'name' => 'DXC Technology',
+                'url' => 'https://dxctechnology.pandape.infojobs.com.br/',
+            ],
+
+            '3corp-technology' => [
+                'name' => '3CORP Technology',
+                'url' => 'https://3corptechnology.pandape.infojobs.com.br/',
+            ],
+
+            // Painel compartilhado da Crefisa e empresas parceiras; não representa vagas exclusivas da Crefisa.
+            'crefisa-e-parceiras' => [
+                'name' => 'Crefisa e empresas parceiras',
+                'url' => 'https://crefisaeempresasparceiras.pandape.infojobs.com.br/',
+            ],
+
+            'corinthians' => [
+                'name' => 'Sport Club Corinthians Paulista',
+                'url' => 'https://sccorinthians.pandape.infojobs.com.br/',
+            ],
+
+            'internacional' => [
+                'name' => 'Sport Club Internacional',
+                'url' => 'https://internacional.pandape.infojobs.com.br/',
+            ],
+
+
+
+        ],
+    ],
+
+    'zoho_recruit' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'spassu' => [
+                'name' => 'Spassu',
+                'page_name' => 'Careers',
+                'remote_country' => 'BR',
+            ],
+        ],
+    ],
+
+    'totvs_ats' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 500,
+
+        'companies' => [
+            'vempratotvs' => [
+                'name' => 'TOTVS',
+                'url' => 'https://atracaodetalentos.totvs.app/vempratotvs/extended',
+            ],
+
+            'carreiratotvslinx' => [
+                'name' => 'Linx',
+                'url' => 'https://atracaodetalentos.totvs.app/carreiratotvslinx/extended',
+            ],
+
+            'elotech' => [
+                'name' => 'Elotech',
+                'url' => 'https://atracaodetalentos.totvs.app/elotech/extended',
+            ],
+
+            'vagasnetfive' => [
+                'name' => 'Netfive',
+                'url' => 'https://atracaodetalentos.totals.app/vagasnetfive',
+            ],
+
+            'vagasolor' => [
+                'name' => 'Solor Tecnologia',
+                'url' => 'https://atracaodetalentos.totvs.app/vagasolor',
+            ],
+
+            'performait' => [
+                'name' => 'PERFORMA_IT',
+                'url' => 'https://atracaodetalentos.totvs.app/performait/extended',
+            ],
+
+            'v8carreira' => [
+                'name' => 'V8.TECH',
+                'url' => 'https://atracaodetalentos.totvs.app/v8carreira',
+            ],
+
+            // Portal oficial de carreiras da Nava no TOTVS Talent.
+            'nava' => [
+                'name' => 'Nava | Tech for Business',
+                'url' => 'https://atracaodetalentos.totvs.app/carreira/extended',
+            ],
+            'santos-fc' => [
+                'name' => 'Santos Futebol Clube',
+                'url' => 'https://atracaodetalentos.totvs.app/santosfc',
+            ],
+        ],
+    ],
+
+    'compleo' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'providerit' => [
+                'name' => 'Provider IT',
+            ],
+        ],
+    ],
+
+    'jobconvo' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 110,
+
+        'companies' => [
+            'adecco' => [
+                'name' => 'Adecco',
+                'url' => 'https://app.jobconvo.com/pt-br/careers/Adecco/7b3711ce-e38f-4f76-ab5c-1fbef972c147/',
+                'career_page_id' => '7b3711ce-e38f-4f76-ab5c-1fbef972c147',
+            ],
+        ],
+    ],
+
+    'solides' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 20,
+        'page_size' => 25,
+
+        'companies' => [
+            'ateliware' => [
+                'name' => 'Ateliware',
+                'slug' => 'ateliware',
+                'url' => 'https://ateliware.vagas.solides.com.br',
+            ],
+
+            'nethouserj' => [
+                'name' => 'NHT FIBER LTDA',
+                'slug' => 'nethouserj',
+                'url' => 'https://nethouserj.vagas.solides.com.br',
+            ],
+
+            'animativa' => [
+                'name' => 'ANIMATIVA',
+                'slug' => 'animativa',
+                'url' => 'https://vagas.solides.com.br',
+            ],
+
+            'magis5' => [
+                'name' => 'Magis5',
+                'slug' => 'recrutamentomagis5',
+                'url' => 'https://recrutamentomagis5.vagas.solides.com.br',
+            ],
+
+            'aztecnologia' => [
+                'name' => 'AZ TECNOLOGIA EM GESTÃO',
+                'slug' => 'aztecnologia',
+                'url' => 'https://aztecnologia.vagas.solides.com.br',
+            ],
+
+            'cashway' => [
+                'name' => 'CashWay',
+                'slug' => 'cashway',
+                'url' => 'https://cashway.vagas.solides.com.br',
+            ],
+
+            'sondotecnica' => [
+                'name' => 'SONDOTECNICA ENGENHARIA DE SOLOS S A',
+                'slug' => 'sondotecnica',
+                'url' => 'https://sondotecnica.vagas.solides.com.br',
+            ],
+
+            'grupoabril' => [
+                'name' => 'Grupo Abril',
+                'slug' => 'grupoabril',
+                'url' => 'https://grupoabril.vagas.solides.com.br',
+            ],
+
+            'amlabs' => [
+                'name' => 'AMLabs',
+                'slug' => 'amlabsventures',
+                'url' => 'https://amlabsventures.vagas.solides.com.br',
+            ],
+
+            'g4f' => [
+                'name' => 'G4F',
+                'slug' => 'g4f',
+                'url' => 'https://g4f.vagas.solides.com.br',
+            ],
+
+            'fast2mine' => [
+                'name' => 'FAST2 MINE',
+                'slug' => 'fast2mine',
+                'url' => 'https://fast2mine.vagas.solides.com.br',
+            ],
+
+            'flamengo' => [
+                'name' => 'Clube de Regatas do Flamengo',
+                'slug' => 'flamengo',
+                'url' => 'https://flamengo.vagas.solides.com.br',
+            ],
+            'cruzeiro' => [
+                'name' => 'Cruzeiro Esporte Clube SAF',
+                'slug' => 'cruzeiro',
+                'url' => 'https://cruzeiro.vagas.solides.com.br/',
+            ],
+
+            'sao-paulo-futebol-clube' => [
+                'name' => 'São Paulo Futebol Clube',
+                'slug' => 'saopaulofc',
+                'url' => 'https://saopaulofc.vagas.solides.com.br/',
+            ],
+
+            'gremio' => [
+                'name' => 'Grêmio Foot-Ball Porto Alegrense',
+                'slug' => 'gremio',
+                'url' => 'https://gremio.vagas.solides.com.br/',
+            ],
+
+            'fortaleza-ec' => [
+                'name' => 'Fortaleza Esporte Clube SAF',
+                'slug' => 'fortalezaesporteclubesaf',
+                'url' => 'https://fortalezaesporteclubesaf.vagas.solides.com.br/',
+            ],
+
+            'botafogo' => [
+                'name' => 'Botafogo de Futebol e Regatas',
+                'slug' => 'botafogofr',
+                'url' => 'https://botafogofr.vagas.solides.com.br',
+            ],
+        ],
+    ],
+
+    'factorial' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 100,
+
+        'companies' => [
+            'ibrowse' => [
+                'name' => 'Ibrowse Consultoria e Informatica Ltda',
+                'url' => 'https://ibrowse.factorialhr.com.br',
+            ],
+        ],
+    ],
+
+    'quickin' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            'sinqia' => [
+                'name' => 'Sinqia (Evertec Brasil)',
+                'url' => 'https://jobs.quickin.io/sinqia/jobs',
+            ],
+            'paranabanco' => [
+                'name' => 'Paraná Banco',
+                'url' => 'https://jobs.quickin.io/paranabanco/jobs',
+            ],
+            'finayatech' => [
+                'name' => 'Finaya',
+                'url' => 'https://jobs.quickin.io/finayatech/jobs',
+            ],
+            'domvsit' => [
+                'name' => 'DOMVS iT',
+                'url' => 'https://jobs.quickin.io/domvsit/jobs',
+            ],
+            'qintess' => [
+                'name' => 'Qintess (antiga Resource IT)',
+                'url' => 'https://jobs.quickin.io/qintess/jobs',
+            ],
+        ],
+    ],
+
+    'successfactors' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            'dafiti' => [
+                'name' => 'Dafiti',
+                'url' => 'https://career4.successfactors.com/career?company=Dafiti',
+            ],
+            'b3' => [
+                'name' => 'B3',
+                'url' => 'https://vagas.b3.com.br/viewalljobs/',
+            ],
+            'cpfl' => [
+                'name' => 'CPFL Energia',
+                'url' => 'https://vagas.cpfl.com.br/viewalljobs/',
+            ],
+            'taesa' => [
+                'name' => 'TAESA',
+                'url' => 'https://vagas.taesa.com.br/search/',
+            ],
+            'capgemini-br' => [
+                'name' => 'Capgemini',
+                'url' => 'https://jobs.capgemini.com/viewalljobs/',
+            ],
+            'gft' => [
+                'name' => 'GFT Technologies',
+                'url' => 'https://jobs.gft.com/Brazil/?locale=pt_BR',
+            ],
+            'gerdau' => [
+                'name' => 'Gerdau',
+                'url' => 'https://jobs.gerdau.com/viewalljobs/?locale=pt_BR',
+            ],
+            'mrs-logistica' => [
+                'name' => 'MRS Logística',
+                'url' => 'https://carreiras.mrs.com.br/viewalljobs/',
+            ],
+            'nestle' => [
+                'name' => 'Nestlé',
+                'url' => 'https://jobdetails.nestle.com/browse',
+            ],
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+            'fujitsu' => [
+                'name' => 'Fujitsu',
+                'url' => 'https://www.jobs.global.fujitsu.com/viewalljobs/?locale=en_US',
+            ],
+        ],
+    ],
+
+    'bizneo' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            'veloe' => [
+                'name' => 'Veloe',
+                'url' => 'https://vagas.veloe.com.br/',
+            ],
+        ],
+    ],
+
+    'talentbrand' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            'vr-beneficios' => [
+                'name' => 'VR Benefícios',
+                'url' => 'https://app.talentbrand.com.br/c/vr-beneficios',
+            ],
+        ],
+    ],
+
+    'jobylon' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'agiletv' => [
+                'name' => 'AgileTV (Agile Content)',
+                'company_id' => 2371,
+                'url' => 'https://emp.jobylon.com/companies/2371-agiletv/',
+            ],
+        ],
+    ],
+
+    'plooral' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'lopes' => [
+                'name' => 'Lopes Consultoria',
+                'subdomain' => 'lopes',
+            ],
+        ],
+    ],
+
+    'vagas' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+
+        'companies' => [
+            'sgr' => [
+                'name' => 'SGR',
+                'url' => 'https://trabalheconosco.vagas.com.br/editoragloboeradio/oportunidades',
+            ],
+            'editora-globo' => [
+                'name' => 'EDITORA GLOBO',
+                'url' => 'https://trabalheconosco.vagas.com.br/editoragloboeradio/oportunidades',
+            ],
+
+            'vagas-com' => [
+                'name' => 'Vagas.com',
+                'url' => 'https://trabalheconosco.vagas.com.br/vagas',
+            ],
+
+        ],
+    ],
+
+    'nerdin' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 45,
+        'max_jobs' => 500,
+    ],
+
+    'bne' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 3,
+        'max_jobs' => 250,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 200,
+        'terms' => [
+            'desenvolvedor',
+            'programador',
+            'analista de sistemas',
+            'analista de suporte',
+            'suporte técnico',
+            'infraestrutura de TI',
+            'redes de computadores',
+            'estágio em tecnologia',
+            'qa',
+        ],
+    ],
+
+    'netvagas' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 2,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 150,
+        'terms' => [
+            'desenvolvedor',
+            'desenvolvedora',
+            'programador',
+            'software',
+            'backend',
+            'frontend',
+            'full stack',
+            'php',
+            'laravel',
+            'dotnet',
+            'java',
+            'python',
+            'javascript',
+            'analista de sistemas',
+            'analista de suporte',
+            'suporte técnico',
+            'infraestrutura',
+            'redes',
+            'devops',
+            'qa',
+            'testes',
+            'dados',
+            'cloud',
+            'segurança da informação',
+            'noc',
+            'soc',
+        ],
+    ],
+
+    'riovagas' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'base_url' => 'https://riovagas.com.br',
+        'max_pages' => 3,
+        'max_jobs' => 80,
+        'initial_lookback_days' => 60,
+    ],
+
+    // Agregador público: categoria de vagas de Informática/TI.
+    'infojobs' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 5,
+        'max_jobs' => 150,
+    ],
+    // Coleta pública da categoria de Informática/TI; evita a rota de busca bloqueada.
+    'empregos_com_br' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 5,
+        'max_jobs' => 100,
+    ],
+
+    'rjempregos' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'base_url' => 'https://rjempregos.net',
+        'max_pages' => 5,
+        'max_jobs' => 50,
+    ],
+
+    'levty' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 500,
+    ],
+
+    'bradesco_csod' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 500,
+
+        'companies' => [
+            'bradesco' => [
+                'name' => 'Bradesco',
+                'url' => 'https://bradesco.csod.com/ux/ats/careersite/1/home?c=bradesco',
+                'site_number' => 1,
+            ],
+            'bradesco-seguros' => [
+                'name' => 'Bradesco Seguros',
+                'url' => 'https://bradesco.csod.com/ux/ats/careersite/3/home?c=bradesco',
+                'site_number' => 3,
+            ],
+        ],
+    ],
+
+    'ibm' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 500,
+    ],
+
+    'microsoft' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 300,
+    ],
+
+    'eightfold' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 300,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 150,
+        'companies' => [
+            'mercadolibre' => [
+                'name' => 'Mercado Livre',
+                'tenant' => 'mercadolibre',
+                'domain' => 'mercadolibre.com',
+                'career_url' => 'https://mercadolibre.eightfold.ai/careers',
+            ],
+        ],
+    ],
+
+    'cwi' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+    ],
+
+    'radancy' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 10,
+        'max_jobs' => 200,
+        'companies' => [
+            'loreal' => [
+                'name' => "L'Oréal",
+                'url' => 'https://careers.loreal.com/en',
+                'countries' => ['Brazil'],
+                'technology_facet_name' => 'Professional Field',
+                'technology_facet_value' => 'Tech & Data',
+            ],
+        ],
+    ],
+
+    'journy' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 10,
+        'max_jobs' => 300,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 150,
+
+        'companies' => [
+            'onebrain' => [
+                'name' => 'Onebrain',
+            ],
+            'outforce' => [
+                'name' => 'Outforce',
+            ],
+        ],
+    ],
+
+    'digitro' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 100,
+        'listing_url' => 'https://digitro.com/trabalhe-conosco/',
+    ],
+
+    // ATS LG lugar de gente: Portal do Candidato.
+    'lg_portal_candidato' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'companies' => [
+            'ciss' => [
+                'name' => 'CISS S.A.',
+                'url' => 'https://prd-pc1.lg.com.br/Vagas/c/6C6ABB4D-4AA7-448F-9F0A-0CB9E95E0345/p/portaldocandidato/pt-BR/Busca/Index',
+            ],
+        ],
+    ],
+
+    // ATS Senior HCM: portais públicos do Portal do Candidato / Portal de Talentos.
+    'senior_hcm' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'companies' => [
+            'esporte-clube-bahia' => [
+                'name' => 'Esporte Clube Bahia SAF',
+                'url' => 'https://platform.senior.com.br/hcmrs/hcm/curriculo/?tenant=esporteclubebahiacombr&tenantdomain=esporteclubebahia.com.br#!/vacancies/list',
+            ],
+        ],
+    ],
+
+    // Portal ATS Convenia/Convagas. O coletor lê páginas públicas e dados JobPosting estruturados.
+    'convenia' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 200,
+        'companies' => [
+            'atomic-solutions' => [
+                'name' => 'Atomic Solutions',
+                'url' => 'https://atomicsolutions.convagas.com.br/',
+            ],
+        ],
+    ],
+
+    'own_career_pages' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+
+        'companies' => [
+            // Página institucional oficial da Atomic Solutions; o portal de candidatura fica no ATS Convenia.
+            'atomic-solutions' => [
+                'name' => 'Atomic Solutions',
+                'url' => 'https://www.atomicsolutions.com.br/pt-br/trabalhe-conosco',
+            ],
+
+            // Portal próprio de carreiras da ilegra; vagas de tecnologia em diferentes localidades.
+            'ilegra' => [
+                'name' => 'ilegra',
+                'url' => 'https://vagas.ilegra.com/',
+            ],
+
+            // Página oficial de carreiras da Labcodes; sem ATS externo identificado.
+            'labcodes' => [
+                'name' => 'Labcodes',
+                'url' => 'https://labcodes.com.br/careers',
+            ],
+
+            // Portal brasileiro de carreiras da Globant; coleta pelo adaptador de páginas próprias.
+            'globant' => [
+                'name' => 'Globant',
+                'url' => 'https://career.globant.com/?country=BR',
+            ],
+
+            // Página oficial da Mouts TI; a listagem de vagas é exibida no site institucional.
+            'mouts-ti' => [
+                'name' => 'Mouts TI',
+                'url' => 'https://mouts.info/',
+            ],
+
+            // Portal oficial de carreiras da SAP no Brasil.
+            'sap' => [
+                'name' => 'SAP',
+                'url' => 'https://careers.sap.com/go/Brazil/8806901/',
+            ],
+
+            'senior-sistemas' => [
+                'name' => 'Senior Sistemas',
+                'url' => 'https://vemprasenior.portaldetalentos.senior.com.br/',
+            ],
+
+            // Página oficial de carreiras da Siscobra; formulário próprio, sem ATS externo confirmado.
+            'siscobra' => [
+                'name' => 'Siscobra',
+                'url' => 'https://siscobra.com.br/vagas',
+            ],
+
+            'ey' => [
+                'name' => 'EY',
+                'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
+            ],
+
+            'extreme-digital-solutions' => [
+                'name' => 'Extreme Digital Solutions (EDS)',
+                'url' => 'https://www2.extremedigital.com.br/carreiras/',
+            ],
+
+            // Agregador de vagas: consulta limitada à categoria Informática / TI.
+            'jobbol' => [
+                'name' => 'Jobbol (agregador de vagas de TI)',
+                'url' => 'https://www.jobbol.com.br/areas/informatica-ti?nacional=1',
+            ],
+
+            'construcode' => [
+                'name' => 'ConstruCode',
+                'url' => 'https://site.construcode.com.br/quem-somos/',
+            ],
+
+            'talklink' => [
+                'name' => 'Talklink',
+                'url' => 'https://www.talklink.com.br/vagas',
+            ],
+
+            'eduqo' => [
+                'name' => 'Eduqo',
+                'url' => 'https://eduqo.com.br/talentos',
+            ],
+
+            'colmeia-cx' => [
+                'name' => 'ColmeIA',
+                'url' => 'https://colmeia.cx/carreiras/',
+            ],
+
+            'colmeia-tec' => [
+                'name' => 'Colmeia Soluções em Tecnologia',
+                'url' => 'https://colmeia.tec.br/trabalhe-conosco/',
+            ],
+
+            'colmeia-fortaleza' => [
+                'name' => 'Colmeia',
+                'url' => 'https://www.colmeia.com.br/contato/trabalhe-conosco/',
+            ],
+
+            // Página oficial de carreiras da Corbee; inclui vagas de desenvolvimento PHP/React.
+            'corbee' => [
+                'name' => 'Corbee',
+                'url' => 'https://corbee.com.br/trabalhe-conosco-2/',
+            ],
+
+            // Portal próprio de carreiras da Dotkon; oportunidades de tecnologia e banco de talentos.
+            'dotkon' => [
+                'name' => 'Dotkon',
+                'url' => 'https://carreiras.dotkon.co/vagas/',
+            ],
+
+            'cognizant' => [
+                'name' => 'Cognizant',
+                'url' => 'https://careers.cognizant.com/latam-pt/vagas/',
+            ],
+
+            'accenture' => [
+                'name' => 'Accenture',
+                'url' => 'https://www.accenture.com/br-pt/careers/jobsearch',
+            ],
+
+            'ntt-data' => [
+                'name' => 'NTT DATA',
+                'url' => 'https://careers.nttdata.com/br/pt/search-results',
+            ],
+
+            // Portal próprio de carreiras da New Way (tecnologia, WhatsApp e IA).
+            'new-way' => [
+                'name' => 'New Way',
+                'url' => 'https://gonewway.ai/trabalhe-conosco/',
+            ],
+
+            // Página oficial de carreiras da Citel; vagas e banco de talentos no próprio domínio.
+            'citel-software' => [
+                'name' => 'Citel Software',
+                'url' => 'https://www.citelsoftware.com.br/carreiras',
+            ],
+
+            // Portal oficial de vagas da UDS Tecnologia; plataforma própria em vagas.uds.com.br.
+            'uds-tecnologia' => [
+                'name' => 'UDS Tecnologia',
+                'url' => 'https://vagas.uds.com.br/',
+            ],
+
+            // Página oficial de carreiras da Hands On Tecnologia.
+            // O portal publica vagas e orienta candidatura por e-mail; a extração automática ainda requer validação.
+            'hands-on' => [
+                'name' => 'Hands On Tecnologia',
+                'url' => 'https://handson-ti.com.br/carreira',
+            ],
+
+            // Portal global DXC: limitar a busca ao país Brasil; a validação
+            // editorial de TI e senioridade permanece nos filtros do coletor.
+            'dxc-technology' => [
+                'name' => 'DXC Technology',
+                'url' => 'https://careers.dxc.com/job-search-results/?country=Brazil',
+            ],
+
+            // Página oficial de vagas da Gredom Sistemas; candidatura por e-mail, sem ATS externo identificado.
+            'gredom-sistemas' => [
+                'name' => 'Gredom Sistemas',
+                'url' => 'https://www.gredom.com.br/vagas',
+            ],
+
+            // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
+            // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            'cloudwalk' => [
+                'name' => 'CloudWalk',
+                'url' => 'https://lp.cloudwalk.io/jobs',
+            ],
+
+            'itcode-tech-systems' => [
+                'name' => 'ITCODE Tech Systems',
+                'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',
+            ],
+        ],
+    ],
+
+    'smartrecruiters' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 500,
+
+        'companies' => [
+            // Portal oficial de carreiras da Bosch Brasil.
+            'BoschGroup' => [
+                'name' => 'Bosch Group',
+            ],
+        ],
+    ],
+    'programathor' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 5,
+        'max_jobs' => 150,
+        'initial_lookback_days' => 60,
+        'request_delay_ms' => 200,
+    ],
+
+    'abler' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_pages' => 250,
+        'page_size' => 12,
+        'max_jobs' => 3000,
+        'initial_lookback_days' => 60,
+    ],
+];
