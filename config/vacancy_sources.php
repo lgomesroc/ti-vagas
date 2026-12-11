@@ -1995,6 +1995,12 @@ return [
                 'name' => 'Softo',
                 'url' => 'https://sof.to/pt-BR/for-talents',
             ],
+
+            // Página oficial de carreiras da Mind Group; candidaturas por formulário próprio.
+            'mind-group' => [
+                'name' => 'Mind Group',
+                'url' => 'https://mindconsulting.com.br/careers/',
+            ],
         ],
     ],
 
