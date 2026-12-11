@@ -1101,6 +1101,12 @@ return [
                 'name' => 'iTRecruiter',
                 'domain' => 'itrecruiter.jobs.recrut.ai',
             ],
+
+            // Datum: portal oficial de carreiras na Recrut.AI.
+            'datum' => [
+                'name' => 'Datum',
+                'domain' => 'datum.jobs.recrut.ai',
+            ],
         ],
     ],
 
