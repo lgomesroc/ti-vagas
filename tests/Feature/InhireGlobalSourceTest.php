@@ -77,7 +77,7 @@ class InhireGlobalSourceTest extends TestCase
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
-        $this->assertContains('raro_labscarreiras', $tenants);
+        $this->assertContains('raro-labs', $tenants);
     }
 
     public function test_it_includes_ntconsult_in_the_default_tenant_list(): void
