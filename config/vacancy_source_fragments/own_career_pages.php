@@ -163,6 +163,12 @@ return [
             ],
 
             // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            // Página oficial de carreiras da Ginga Labs; candidaturas divulgadas por formulários externos.
+            'ginga-labs' => [
+                'name' => 'Ginga Labs',
+                'url' => 'https://www.gingalabs.com.br/trabalhe-conosco',
+            ],
+
             'cloudwalk' => [
                 'name' => 'CloudWalk',
                 'url' => 'https://lp.cloudwalk.io/jobs',
