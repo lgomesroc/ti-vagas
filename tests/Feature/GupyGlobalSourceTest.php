@@ -33,6 +33,21 @@ class GupyGlobalSourceTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_it_registers_melhor_envio_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.melhorenvio');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.melhorenvio');
+
+        $this->assertSame('Melhor Envio', $legacy['name']);
+        $this->assertSame('https://melhorenvio.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Melhor Envio', $targeted['name']);
+        $this->assertSame('https://melhorenvio.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_registers_omie_gupy_board_for_targeted_collection(): void
     {
         $company = config('vacancy_sources.gupy.targeted_companies.omie');

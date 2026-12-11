@@ -802,6 +802,11 @@ return [
                 'url' => 'https://vemprotime.gupy.io/',
                 'technology_only' => true,
             ],
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+            ],
 
 
 
@@ -916,6 +921,12 @@ return [
             'senaicetiqt' => [
                 'name' => 'SENAI CETIQT',
                 'url' => 'https://senaicetiqt.gupy.io/',
+                'enabled' => true,
+            ],
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
                 'enabled' => true,
             ],
 

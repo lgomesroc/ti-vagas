@@ -496,6 +496,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+            ],
+
 
 
         ],
@@ -612,6 +618,13 @@ return [
                 'enabled' => true,
             ],
 
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
             'athletico' => [
                 'name' => 'Club Athletico Paranaense',
                 'url' => 'https://athletico.gupy.io/',
@@ -621,6 +634,7 @@ return [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
             ],
+
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
