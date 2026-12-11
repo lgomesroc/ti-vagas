@@ -1931,8 +1931,10 @@ return [
         'max_jobs' => 500,
 
         'companies' => [
-            // Use o identificador no endereço:
-            // https://careers.smartrecruiters.com/{companyIdentifier}
+            // Portal oficial de carreiras da Bosch Brasil.
+            'BoschGroup' => [
+                'name' => 'Bosch Group',
+            ],
         ],
     ],
     'programathor' => [
