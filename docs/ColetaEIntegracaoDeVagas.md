@@ -127,7 +127,7 @@ php artisan vacancies:collect-gupy-company --all
 php artisan vacancies:collect-gupy-company --company=montreal --dry-run
 ```
 
-- Empresas: `vacancy_sources.gupy.companies` e `targeted_companies`. Só entram as que têm `'enabled' => true` (hoje, apenas a Montreal).
+- Empresas: `vacancy_sources.gupy.companies` e `targeted_companies`. Na coleta individual, só entram as que têm `'enabled' => true`; a Yaman também está habilitada.
 - Limites: `vacancy_sources.gupy.individual` (`max_jobs`, `request_delay_ms`), com sobrescrita por empresa.
 - Paginação: o coletor lê a lista completa de `props.pageProps.jobs` da página inicial. Se o board indicar paginação, a execução falha. Não há parâmetros de página ou tamanho de página.
 - As vagas são gravadas como `gupy-global`, para não duplicar a busca global.

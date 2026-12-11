@@ -83,6 +83,16 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_yaman_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.yaman');
+
+        $this->assertSame('Yaman', $company['name']);
+        $this->assertSame('https://vemprayaman.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     public function test_it_maps_public_api_results_without_requesting_each_job_page(): void
     {
         Http::fake([
