@@ -13,6 +13,12 @@ return [
                 'url' => 'https://lwtecnologia.vagas.solides.com.br',
             ],
 
+            'rarolabs' => [
+                'name' => 'Raro Labs',
+                'slug' => 'rarolabs',
+                'url' => 'https://rarolabs.vagas.solides.com.br',
+            ],
+
             'ateliware' => [
                 'name' => 'Ateliware',
                 'slug' => 'ateliware',
