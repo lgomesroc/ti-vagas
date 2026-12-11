@@ -797,6 +797,11 @@ return [
                 'name' => 'SENAI CETIQT',
                 'url' => 'https://senaicetiqt.gupy.io/',
             ],
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+            ],
 
 
 
