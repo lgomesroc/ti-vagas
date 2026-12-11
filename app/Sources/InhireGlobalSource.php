@@ -56,6 +56,8 @@ class InhireGlobalSource implements VacancySource
         'premiersoft',
         // Falconi: portal oficial de carreiras (falconicarreiras.inhire.app).
         'falconicarreiras',
+        // Raro Labs: portal oficial de carreiras na InHire.
+        'raro-labs',
         // NTConsult: portal oficial de carreiras (ntconsult.inhire.app).
         'ntconsult',
     ];

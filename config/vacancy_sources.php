@@ -288,6 +288,12 @@ return [
                 'tenant' => 'premiersoft',
                 'url' => 'https://premiersoft.inhire.app',
             ],
+            // Portal oficial de carreiras da Raro Labs na InHire.
+            'raro-labs' => [
+                'name' => 'Raro Labs',
+                'tenant' => 'raro-labs',
+                'url' => 'https://carreira.inhire.com.br/raro-labs',
+            ],
             // Portal oficial de carreiras da NTConsult na InHire.
             'ntconsult' => [
                 'name' => 'NTConsult',
@@ -1317,6 +1323,12 @@ return [
                 'name' => 'LW Tecnologia',
                 'slug' => 'lwtecnologia',
                 'url' => 'https://lwtecnologia.vagas.solides.com.br',
+            ],
+
+            'rarolabs' => [
+                'name' => 'Raro Labs',
+                'slug' => 'rarolabs',
+                'url' => 'https://rarolabs.vagas.solides.com.br',
             ],
 
             'ateliware' => [
