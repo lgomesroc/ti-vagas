@@ -13,6 +13,12 @@ return [
                 'tenant' => 'premiersoft',
                 'url' => 'https://premiersoft.inhire.app',
             ],
+            // Portal oficial de carreiras da NTConsult na InHire.
+            'ntconsult' => [
+                'name' => 'NTConsult',
+                'tenant' => 'ntconsult',
+                'url' => 'https://ntconsult.inhire.app',
+            ],
         ],
     ],
 ];

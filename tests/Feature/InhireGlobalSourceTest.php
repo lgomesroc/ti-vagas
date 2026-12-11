@@ -70,6 +70,15 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertContains('falconicarreiras', $tenants);
     }
 
+    public function test_it_includes_ntconsult_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('ntconsult', $tenants);
+    }
+
     public function test_it_includes_premiersoft_in_the_default_tenant_list(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
