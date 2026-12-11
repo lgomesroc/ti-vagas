@@ -23,6 +23,21 @@ class GupyGlobalSourceTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_it_registers_saipos_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.saipos');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.saipos');
+
+        $this->assertSame('Saipos', $legacy['name']);
+        $this->assertSame('https://saipos.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Saipos', $targeted['name']);
+        $this->assertSame('https://saipos.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_registers_omie_gupy_board_for_targeted_collection(): void
     {
         $company = config('vacancy_sources.gupy.targeted_companies.omie');
