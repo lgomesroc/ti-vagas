@@ -1989,6 +1989,12 @@ return [
                 'name' => 'Donuz',
                 'url' => 'https://donuz.com.br/trabalhe-conosco',
             ],
+
+            // Página oficial de carreiras da Softo; pool de talentos e oportunidades remotas.
+            'softo' => [
+                'name' => 'Softo',
+                'url' => 'https://sof.to/pt-BR/for-talents',
+            ],
         ],
     ],
 
