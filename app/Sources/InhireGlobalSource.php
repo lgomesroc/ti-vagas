@@ -54,6 +54,8 @@ class InhireGlobalSource implements VacancySource
         'frameworkdigital',
         // Premiersoft: portal oficial de carreiras (premiersoft.inhire.app).
         'premiersoft',
+        // Falconi: portal oficial de carreiras (falconicarreiras.inhire.app).
+        'falconicarreiras',
     ];
 
     private const EXCLUDED_TENANTS = [

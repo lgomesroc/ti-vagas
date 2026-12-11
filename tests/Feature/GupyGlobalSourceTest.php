@@ -10,6 +10,16 @@ use Tests\TestCase;
 
 class GupyGlobalSourceTest extends TestCase
 {
+    public function test_it_registers_tim_brasil_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.tim-brasil');
+
+        $this->assertSame('TIM Brasil', $company['name']);
+        $this->assertSame('https://vemprotime.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -34,6 +44,21 @@ class GupyGlobalSourceTest extends TestCase
 
         $this->assertSame('Saipos', $targeted['name']);
         $this->assertSame('https://saipos.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
+    public function test_it_registers_melhor_envio_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.melhorenvio');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.melhorenvio');
+
+        $this->assertSame('Melhor Envio', $legacy['name']);
+        $this->assertSame('https://melhorenvio.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Melhor Envio', $targeted['name']);
+        $this->assertSame('https://melhorenvio.gupy.io/', $targeted['url']);
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
@@ -94,6 +119,16 @@ class GupyGlobalSourceTest extends TestCase
 
         $this->assertSame('Benner', $company['name']);
         $this->assertSame('https://vemserbenner.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+        $this->assertTrue($company['enabled']);
+    }
+
+    public function test_it_registers_yaman_gupy_board_for_targeted_collection(): void
+    {
+        $company = config('vacancy_sources.gupy.targeted_companies.yaman');
+
+        $this->assertSame('Yaman', $company['name']);
+        $this->assertSame('https://vemprayaman.gupy.io/', $company['url']);
         $this->assertTrue($company['technology_only']);
         $this->assertTrue($company['enabled']);
     }

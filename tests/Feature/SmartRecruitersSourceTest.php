@@ -78,6 +78,13 @@ class SmartRecruitersSourceTest extends TestCase
         $this->assertSame('smartrecruiters-acme-br', $source->name());
     }
 
+    public function test_it_registers_bosch_group_in_smartrecruiters_configuration(): void
+    {
+        $companies = config('vacancy_sources.smartrecruiters.companies');
+
+        $this->assertSame('Bosch Group', $companies['BoschGroup']['name']);
+    }
+
     private function details(array $overrides = []): array
     {
         return array_replace_recursive([

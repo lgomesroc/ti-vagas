@@ -501,12 +501,24 @@ return [
                 'technology_only' => true,
             ],
 
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+            ],
+
 
 
         ],
 
 
         'targeted_companies' => [
+            'tim-brasil' => [
+                'name' => 'TIM Brasil',
+                'url' => 'https://vemprotime.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'gruporezende' => [
                 'name' => 'Grupo Rezende',
                 'url' => 'https://gruporezende.gupy.io/',
@@ -599,6 +611,12 @@ return [
                 // Piloto da coleta individual.
                 'enabled' => true,
             ],
+            'yaman' => [
+                'name' => 'Yaman',
+                'url' => 'https://vemprayaman.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'senaicetiqt' => [
                 'name' => 'SENAI CETIQT',
                 'url' => 'https://senaicetiqt.gupy.io/',
@@ -607,6 +625,13 @@ return [
             'saipos' => [
                 'name' => 'Saipos',
                 'url' => 'https://saipos.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            'melhorenvio' => [
+                'name' => 'Melhor Envio',
+                'url' => 'https://melhorenvio.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
@@ -620,6 +645,7 @@ return [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
             ],
+
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
