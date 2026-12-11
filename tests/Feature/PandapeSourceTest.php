@@ -12,6 +12,17 @@ use Tests\TestCase;
 
 class PandapeSourceTest extends TestCase
 {
+    public function test_crefisa_and_partner_companies_are_registered_as_a_shared_pandape_board(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.crefisa-e-parceiras');
+
+        $this->assertSame('Crefisa e empresas parceiras', $company['name']);
+        $this->assertSame(
+            'https://crefisaeempresasparceiras.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
     public function test_3corp_technology_is_registered_with_its_verified_pandape_portal_only(): void
     {
         $company = config('vacancy_sources.pandape.companies.3corp-technology');
