@@ -589,6 +589,12 @@ return [
                 // Piloto da coleta individual.
                 'enabled' => true,
             ],
+            'yaman' => [
+                'name' => 'Yaman',
+                'url' => 'https://vemprayaman.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'senaicetiqt' => [
                 'name' => 'SENAI CETIQT',
                 'url' => 'https://senaicetiqt.gupy.io/',
