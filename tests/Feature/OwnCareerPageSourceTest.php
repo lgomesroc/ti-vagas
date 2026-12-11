@@ -334,4 +334,19 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:cloudwalk', $factory->all());
     }
 
+
+    public function test_ginga_labs_official_career_page_is_registered(): void
+    {
+        $ginga = config('vacancy_sources.own_career_pages.companies.ginga-labs');
+
+        $this->assertSame('Ginga Labs', $ginga['name']);
+        $this->assertSame(
+            'https://www.gingalabs.com.br/trabalhe-conosco',
+            $ginga['url']
+        );
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:ginga-labs', $factory->all());
+    }
+
 }
