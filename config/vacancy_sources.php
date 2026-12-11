@@ -1996,6 +1996,12 @@ return [
                 'url' => 'https://sof.to/pt-BR/for-talents',
             ],
 
+            // Página oficial de carreiras da Espresso Labs; página própria, sem ATS externo identificado.
+            'espresso-labs' => [
+                'name' => 'Espresso Labs',
+                'url' => 'https://espresso-labs.com/carreiras/',
+            ],
+
             // Página oficial de carreiras da Mind Group; candidaturas por formulário próprio.
             'mind-group' => [
                 'name' => 'Mind Group',
