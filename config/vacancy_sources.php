@@ -5,6 +5,11 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'capemisa' => [
+                'name' => 'CAPEMISA',
+                'url' => 'https://capemisa.gupy.io/',
+                'technology_only' => true,
+            ],
             'vtex' => 'VTEX',
             'hotmartcareersbr' => 'Hotmart',
             'capco' => 'Capco',
@@ -831,6 +836,12 @@ return [
 
 
         'targeted_companies' => [
+            'capemisa' => [
+                'name' => 'CAPEMISA',
+                'url' => 'https://capemisa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'tim-brasil' => [
                 'name' => 'TIM Brasil',
                 'url' => 'https://vemprotime.gupy.io/',
