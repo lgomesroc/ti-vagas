@@ -28,6 +28,9 @@ jobs:
       DB_QUEUE: linkedin
       DB_QUEUE_RETRY_AFTER: "1860"
       CACHE_STORE: database
+      # Mostra no log do Actions o resultado da coleta e os erros do worker.
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: info
       LINKEDIN_JOBS_ENABLED: "true"
       LINKEDIN_JOBS_LOOKBACK_HOURS: "168"
       LINKEDIN_JOBS_COMPANY_FILTER: "BASIS"
