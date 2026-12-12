@@ -2092,6 +2092,13 @@ return [
                 'url' => 'https://remsoft.com.br/trabalhe-conosco/',
             ],
 
+            // Portal oficial de carreiras da PepsiCo Brasil. O coletor genérico só importa anúncios
+            // com JobPosting estruturado e data original verificável; o portal deve ser validado em execução.
+            'pepsico' => [
+                'name' => 'PepsiCo',
+                'url' => 'https://www.pepsicojobs.com/brazil/jobs',
+            ],
+
             // Portal público da InCicle na Recrutei; manter a validação de data original e o limite de 60 dias.
             'incicle' => [
                 'name' => 'InCicle',

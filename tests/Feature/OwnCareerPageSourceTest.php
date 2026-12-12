@@ -361,6 +361,17 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:rem-soft-sistemas', $factory->all());
     }
 
+    public function test_pepsico_official_brazil_career_portal_is_registered(): void
+    {
+        $pepsico = config('vacancy_sources.own_career_pages.companies.pepsico');
+
+        $this->assertSame('PepsiCo', $pepsico['name']);
+        $this->assertSame('https://www.pepsicojobs.com/brazil/jobs', $pepsico['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:pepsico', $factory->all());
+    }
+
     public function test_incicle_public_recrutei_portal_is_registered(): void
     {
         $incicle = config('vacancy_sources.own_career_pages.companies.incicle');
