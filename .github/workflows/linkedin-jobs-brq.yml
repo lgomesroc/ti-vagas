@@ -1,9 +1,6 @@
 name: TI Vagas - LinkedIn Jobs BRQ
 
 on:
-  schedule:
-    - cron: "30 3,9,15,21 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:

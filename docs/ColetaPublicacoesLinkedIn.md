@@ -90,11 +90,11 @@ O coletor pesquisa termos de desenvolvimento, suporte e infraestrutura, com jane
 
 | Workflow | Empresa/filtro | Agenda em Brasília |
 |---|---|---|
-| `linkedin-jobs.yml` | Busca geral | 00h30, 06h30, 12h30 e 18h30 |
-| `linkedin-jobs-brq.yml` | BRQ | 03h30, 09h30, 15h30 e 21h30 |
-| `linkedin-jobs-cast.yml` | CAST Group | 04h30, 10h30, 16h30 e 22h30 |
-| `linkedin-jobs-gft.yml` | GFT Technologies | 04h30, 10h30, 16h30 e 22h30 |
-| `linkedin-jobs-mercado-eletronico.yml` | Mercado Eletrônico | 02h30, 08h30, 14h30 e 20h30 |
+| `linkedin-jobs.yml` | Busca geral | Somente manual |
+| `linkedin-jobs-brq.yml` | BRQ | Somente manual |
+| `linkedin-jobs-cast.yml` | CAST Group | Somente manual |
+| `linkedin-jobs-gft.yml` | GFT Technologies | Somente manual |
+| `linkedin-jobs-mercado-eletronico.yml` | Mercado Eletrônico | Somente manual |
 
 Todos aceitam execução manual, fazem checkout de `main`, resolvem o banco ativo do serviço Render e processam a fila `linkedin`. Os fluxos dedicados aplicam filtro de empresa, mas continuam sujeitos aos filtros editoriais e à deduplicação centrais.
 

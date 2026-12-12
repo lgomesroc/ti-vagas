@@ -36,16 +36,16 @@ O workflow `vacancies.yml` processa a fila `vacancies` em ciclos e consulta `vac
 | `gupy.yml` | 00h, 06h, 12h e 18h | Coleta global Gupy |
 | `inhire.yml` | 02h, 08h, 14h e 20h | Coleta global InHire isolada |
 | `abler.yml` | 01h, 07h, 13h e 19h | Coleta global Abler |
-| `linkedin-jobs.yml` | 00h30, 06h30, 12h30 e 18h30 | Busca geral LinkedIn Jobs |
-| `linkedin-jobs-brq.yml` | 03h30, 09h30, 15h30 e 21h30 | Busca LinkedIn Jobs dedicada à BRQ |
-| `linkedin-jobs-cast.yml` | 04h30, 10h30, 16h30 e 22h30 | Busca LinkedIn Jobs dedicada à CAST Group |
-| `linkedin-jobs-gft.yml` | 04h30, 10h30, 16h30 e 22h30 | Busca LinkedIn Jobs dedicada à GFT Technologies |
+| `linkedin-jobs.yml` | Somente manual | Busca geral LinkedIn Jobs |
+| `linkedin-jobs-brq.yml` | Somente manual | Busca LinkedIn Jobs dedicada à BRQ |
+| `linkedin-jobs-cast.yml` | Somente manual | Busca LinkedIn Jobs dedicada à CAST Group |
+| `linkedin-jobs-gft.yml` | Somente manual | Busca LinkedIn Jobs dedicada à GFT Technologies |
 | `linkedin-posts.yml` | 00h e 12h | Publicações públicas de recrutamento no LinkedIn |
 | `linkedin-session-monitor.yml` | 06h15 | Verifica a validade da sessão secundária; cron configurado em UTC |
 
 Os horários com fuso explícito utilizam `America/Sao_Paulo`. O monitor de sessão usa cron sem campo `timezone`, portanto o GitHub interpreta esse horário em UTC. Workflows agendados podem iniciar com atraso; o cron não garante execução exatamente no minuto programado.
 
-Os horários de CAST e GFT coincidem. Os workflows compartilham o grupo de concorrência de operações do banco, portanto suas execuções são serializadas quando disputam esse grupo.
+Os workflows do LinkedIn Jobs não têm agendamento. Os workflows compartilham o grupo de concorrência de operações do banco, portanto suas execuções são serializadas quando disputam esse grupo.
 
 ## CI e testes
 
