@@ -306,6 +306,12 @@ return [
                 'tenant' => 'estapar',
                 'url' => 'https://carreira.inhire.com.br/carreiras/estapar/',
             ],
+            // Portal oficial de carreiras da Skopia Digital na InHire.
+            'skopia-digital' => [
+                'name' => 'Skopia Digital',
+                'tenant' => 'skopia-digital',
+                'url' => 'https://carreira.inhire.com.br/carreiras/skopia-digital/',
+            ],
             // Portal oficial de carreiras da Prime Control na InHire.
             'primecontrol' => [
                 'name' => 'Prime Control',
