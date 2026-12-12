@@ -25,6 +25,9 @@ class JobiiSourceTest extends TestCase
                     'identifier' => ['value' => '2543'],
                     'url' => 'https://vagas.jobii.com.br/vagas/2543',
                     'jobLocationType' => 'TELECOMMUTE',
+                    'jobLocation' => [
+                        'address' => ['addressCountry' => 'BR'],
+                    ],
                     'hiringOrganization' => ['name' => 'South System'],
                 ]) . '</script></head><body></body></html>',
                 200
