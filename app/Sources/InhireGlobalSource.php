@@ -62,6 +62,8 @@ class InhireGlobalSource implements VacancySource
         'ntconsult',
         // Magazine Luiza / Magalu Cloud: portal público InHire (magazineluiza.inhire.app).
         'magazineluiza',
+        // Estapar: portal oficial de carreiras na InHire.
+        'estapar',
     ];
 
     private const EXCLUDED_TENANTS = [
