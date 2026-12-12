@@ -1,9 +1,6 @@
 name: TI Vagas - LinkedIn Jobs Mercado Eletrônico
 
 on:
-  schedule:
-    - cron: "30 2,8,14,20 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:

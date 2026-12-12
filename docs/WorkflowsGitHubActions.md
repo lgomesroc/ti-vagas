@@ -10,12 +10,12 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `ci.yml` | Push e pull request em `main` | Branch do evento | CI PHP, PostgreSQL de teste, Node e build frontend |
 | `gupy.yml` | 00h, 06h, 12h, 18h; manual | `main` | Coleta global Gupy |
 | `inhire.yml` | 02h, 08h, 14h, 20h; manual | `main` | Coleta global InHire isolada |
-| `linkedin-jobs.yml` | 00h30, 06h30, 12h30, 18h30; manual | `main` | LinkedIn Jobs geral |
-| `linkedin-jobs-basis.yml` | 05h30, 11h30, 17h30, 23h30; manual | `main` | LinkedIn Jobs BASIS |
-| `linkedin-jobs-brq.yml` | 03h30, 09h30, 15h30, 21h30; manual | `main` | LinkedIn Jobs BRQ |
-| `linkedin-jobs-mercado-eletronico.yml` | 02h30, 08h30, 14h30, 20h30; manual | `main` | LinkedIn Jobs Mercado Eletrônico |
-| `linkedin-jobs-cast.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs CAST Group |
-| `linkedin-jobs-gft.yml` | 04h30, 10h30, 16h30, 22h30; manual | `main` | LinkedIn Jobs GFT Technologies |
+| `linkedin-jobs.yml` | Somente manual | `main` | LinkedIn Jobs geral |
+| `linkedin-jobs-basis.yml` | Somente manual | `main` | LinkedIn Jobs BASIS |
+| `linkedin-jobs-brq.yml` | Somente manual | `main` | LinkedIn Jobs BRQ |
+| `linkedin-jobs-mercado-eletronico.yml` | Somente manual | `main` | LinkedIn Jobs Mercado Eletrônico |
+| `linkedin-jobs-cast.yml` | Somente manual | `main` | LinkedIn Jobs CAST Group |
+| `linkedin-jobs-gft.yml` | Somente manual | `main` | LinkedIn Jobs GFT Technologies |
 | `linkedin-posts-ci.yml` | Push, pull request e manual | Branch do evento | CI offline dos coletores LinkedIn |
 | `linkedin-posts.yml` | 00h, 12h; manual | `github.ref` | Coleta de publicações de recrutamento |
 | `linkedin-secondary-search.yml` | Manual | Branch padrão do evento | Pesquisa com conta secundária |
@@ -92,7 +92,7 @@ Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, ap
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
 - `linkedin-jobs-gft.yml`: filtro de empresa GFT.
 
-Os seis workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. BASIS, CAST e GFT têm horários próprios; o grupo serializa as operações de banco.
+Os seis workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. Os seis são disparados somente manualmente; o grupo serializa as operações de banco.
 
 ## 6. Publicações de recrutamento
 

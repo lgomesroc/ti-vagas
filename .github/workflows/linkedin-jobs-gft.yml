@@ -1,9 +1,6 @@
 name: TI Vagas - LinkedIn Jobs GFT Technologies
 
 on:
-  schedule:
-    - cron: "30 4,10,16,22 * * *"
-      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 permissions:
