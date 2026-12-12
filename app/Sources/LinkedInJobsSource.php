@@ -58,6 +58,7 @@ class LinkedInJobsSource implements VacancySource
                     'LINKEDIN_JOBS_LOOKBACK_HOURS' => (string) config('linkedin.jobs.lookback_hours', 168),
                     'LINKEDIN_JOBS_SEARCH_TERMS' => implode(';', config('linkedin.jobs.search_terms', [])),
                     'LINKEDIN_JOBS_COMPANY_FILTER' => (string) config('linkedin.jobs.company_filter', ''),
+                    'LINKEDIN_JOBS_COMPANY_IDS' => (string) config('linkedin.jobs.company_ids', ''),
                     'LINKEDIN_JOBS_MAX_PAGES' => (string) config('linkedin.jobs.max_pages', 5),
                     'LINKEDIN_JOBS_DELAY_MS' => (string) config('linkedin.jobs.delay_ms', 2500),
                     'LINKEDIN_JOBS_JITTER_MS' => (string) config('linkedin.jobs.jitter_ms', 500),
@@ -99,6 +100,9 @@ class LinkedInJobsSource implements VacancySource
                 . trim($result->errorOutput() ?: $result->output())
             );
         }
+
+        // O stderr do Node traz o resumo das pesquisas (páginas, anúncios achados).
+        Log::info('Resumo da coleta LinkedIn Jobs.', ['detail' => trim($result->errorOutput())]);
 
         $vacancies = json_decode($result->output(), true);
         if (!is_array($vacancies)) {

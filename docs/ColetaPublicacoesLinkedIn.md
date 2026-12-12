@@ -129,3 +129,7 @@ A descrição completa dos anúncios novos continua sendo consultada antes dos f
 - Um workflow verde comprova a execução técnica daquele run, não a cobertura integral das vagas publicadas.
 
 Para agenda, concorrência, CI e configuração dos demais workflows, consulte [Workflows do GitHub Actions](WorkflowsGitHubActions.md).
+
+### Busca dedicada a uma empresa
+
+Com `LINKEDIN_JOBS_COMPANY_FILTER` definido, a coleta pesquisa os anúncios da própria empresa (pelo ID no LinkedIn e, se não encontrar, pelo nome como palavra-chave) em vez de percorrer os termos de busca no Brasil inteiro. `LINKEDIN_JOBS_COMPANY_IDS` permite informar os IDs manualmente. Cada workflow usa a sua fila (`LINKEDIN_JOBS_QUEUE`).

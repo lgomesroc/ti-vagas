@@ -14,6 +14,9 @@ return [
         'lookback_hours' => max(1, (int) env('LINKEDIN_JOBS_LOOKBACK_HOURS', 168)),
         'search_terms' => array_values(array_filter(array_map('trim', explode(';', (string) env('LINKEDIN_JOBS_SEARCH_TERMS', ''))))),
         'company_filter' => trim((string) env('LINKEDIN_JOBS_COMPANY_FILTER', '')),
+        // IDs da empresa no LinkedIn (opcional; sem eles são descobertos pelo nome).
+        'company_ids' => trim((string) env('LINKEDIN_JOBS_COMPANY_IDS', '')),
+        'queue' => env('LINKEDIN_JOBS_QUEUE', 'linkedin'),
         'max_pages' => max(1, (int) env('LINKEDIN_JOBS_MAX_PAGES', 5)),
         // Intervalo mínimo entre requisições (mais conservador que o anterior, 1200ms).
         'delay_ms' => max(500, (int) env('LINKEDIN_JOBS_DELAY_MS', 2500)),
