@@ -844,6 +844,11 @@ return [
 
 
 
+            'gran' => [
+                'name' => 'GRAN',
+                'url' => 'https://vemsergran.gupy.io/',
+                'technology_only' => true,
+            ],
             'recordtv' => [
                 'name' => 'Record TV (Grupo Record)',
                 'url' => 'https://recordtv.gupy.io/',
@@ -996,6 +1001,12 @@ return [
             'atletico-mineiro' => [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
+            ],
+            'gran' => [
+                'name' => 'GRAN',
+                'url' => 'https://vemsergran.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
             ],
             'recordtv' => [
                 'name' => 'Record TV (Grupo Record)',
