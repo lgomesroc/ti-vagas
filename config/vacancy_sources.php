@@ -861,9 +861,16 @@ return [
                 'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
             ],
+
             'softdesign' => [
                 'name' => 'SoftDesign',
                 'url' => 'https://softdesign.gupy.io/',
+             ],
+
+            // Portal oficial da Spread Tecnologia na Gupy.
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
             ],
         ],
@@ -1033,9 +1040,15 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+
             'softdesign' => [
                 'name' => 'SoftDesign',
                 'url' => 'https://softdesign.gupy.io/',
+            ],
+          
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
