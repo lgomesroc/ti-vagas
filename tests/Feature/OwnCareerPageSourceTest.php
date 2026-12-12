@@ -383,5 +383,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:incicle', $factory->all());
     }
 
+    public function test_dbc_company_official_career_portal_is_registered(): void
+    {
+        $dbc = config('vacancy_sources.own_career_pages.companies.dbc-company');
+
+        $this->assertSame('DBC Company', $dbc['name']);
+        $this->assertSame('https://vagas.dbccompany.com.br/', $dbc['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:dbc-company', $factory->all());
+    }
 
 }
