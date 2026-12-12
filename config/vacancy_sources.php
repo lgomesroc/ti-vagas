@@ -2025,6 +2025,12 @@ return [
                 'name' => 'Rem Soft Sistemas',
                 'url' => 'https://remsoft.com.br/trabalhe-conosco/',
             ],
+
+            // Portal público da InCicle na Recrutei; manter a validação de data original e o limite de 60 dias.
+            'incicle' => [
+                'name' => 'InCicle',
+                'url' => 'https://jobs.recrutei.com.br/incicle',
+            ],
         ],
     ],
 
