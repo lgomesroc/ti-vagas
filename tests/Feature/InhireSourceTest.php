@@ -137,6 +137,22 @@ class InhireSourceTest extends TestCase
     }
 
 
+    public function test_it_registers_skopia_digital_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Skopia Digital',
+            'tenant' => 'skopia-digital',
+            'url' => 'https://carreira.inhire.com.br/carreiras/skopia-digital/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['skopia-digital']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['skopia-digital']);
+    }
+
     public function test_it_registers_prime_control_in_the_legacy_and_modular_inhire_configurations(): void
     {
         $root = dirname(__DIR__, 2);
