@@ -861,6 +861,11 @@ return [
                 'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
             ],
+            'sofist' => [
+                'name' => 'Sofist',
+                'url' => 'https://vemprasofist.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1025,6 +1030,12 @@ return [
             'inventsoftware' => [
                 'name' => 'Invent Software',
                 'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'sofist' => [
+                'name' => 'Sofist',
+                'url' => 'https://vemprasofist.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

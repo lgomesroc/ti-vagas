@@ -315,4 +315,19 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+    public function test_it_registers_sofist_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.sofist');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.sofist');
+
+        $this->assertSame('Sofist', $legacy['name']);
+        $this->assertSame('https://vemprasofist.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Sofist', $targeted['name']);
+        $this->assertSame('https://vemprasofist.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
