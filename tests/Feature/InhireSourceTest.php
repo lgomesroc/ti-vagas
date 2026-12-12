@@ -136,6 +136,23 @@ class InhireSourceTest extends TestCase
         Http::assertSentCount(1);
     }
 
+
+    public function test_it_registers_prime_control_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Prime Control',
+            'tenant' => 'primecontrol',
+            'url' => 'https://carreira.inhire.com.br/carreiras/primecontrol',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['primecontrol']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['primecontrol']);
+    }
+
     private function makeSource(): InhireSource
     {
         return new InhireSource(

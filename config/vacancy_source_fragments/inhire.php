@@ -31,6 +31,12 @@ return [
                 'tenant' => 'estapar',
                 'url' => 'https://carreira.inhire.com.br/carreiras/estapar/',
             ],
+            // Portal oficial de carreiras da Prime Control na InHire.
+            'primecontrol' => [
+                'name' => 'Prime Control',
+                'tenant' => 'primecontrol',
+                'url' => 'https://carreira.inhire.com.br/carreiras/primecontrol',
+            ],
         ],
     ],
 ];
