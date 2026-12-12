@@ -5,11 +5,6 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
-            'capemisa' => [
-                'name' => 'CAPEMISA',
-                'url' => 'https://capemisa.gupy.io/',
-                'technology_only' => true,
-            ],
             'vtex' => 'VTEX',
             'hotmartcareersbr' => 'Hotmart',
             'capco' => 'Capco',
@@ -330,6 +325,11 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'capemisa' => [
+                'name' => 'CAPEMISA',
+                'url' => 'https://capemisa.gupy.io/',
+                'technology_only' => true,
+            ],
             'agrotis' => [
                 'name' => 'AGROTIS',
                 'url' => 'https://agrotis.gupy.io/',
