@@ -175,4 +175,20 @@ HTML;
             )
             . '</script>';
     }
+
+    public function test_tpf_engenharia_is_registered_as_a_recrutai_tenant(): void
+    {
+        $company = config('vacancy_sources.recrutai.companies.tpfengenharia');
+
+        $this->assertSame('TPF Engenharia', $company['name']);
+        $this->assertSame(
+            'tpfengenharia.jobs.recrut.ai',
+            $company['domain']
+        );
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+
+        $this->assertArrayHasKey('recrutai-tpfengenharia', $factory->all());
+    }
+
 }
