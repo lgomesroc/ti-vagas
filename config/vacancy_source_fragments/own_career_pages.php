@@ -215,6 +215,13 @@ return [
                 'url' => 'https://remsoft.com.br/trabalhe-conosco/',
             ],
 
+            // Portal oficial de carreiras da PepsiCo Brasil. A coleta depende de JobPosting estruturado
+            // e data original verificável na página pública de cada oportunidade.
+            'pepsico' => [
+                'name' => 'PepsiCo',
+                'url' => 'https://www.pepsicojobs.com/brazil/jobs',
+            ],
+
             // Portal público da InCicle na Recrutei; manter a validação de data original e o limite de 60 dias.
             'incicle' => [
                 'name' => 'InCicle',
