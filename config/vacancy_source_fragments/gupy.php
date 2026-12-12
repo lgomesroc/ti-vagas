@@ -537,6 +537,11 @@ return [
                 'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
             ],
+            'softdesign' => [
+                'name' => 'SoftDesign',
+                'url' => 'https://softdesign.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -703,6 +708,12 @@ return [
             'inventsoftware' => [
                 'name' => 'Invent Software',
                 'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'softdesign' => [
+                'name' => 'SoftDesign',
+                'url' => 'https://softdesign.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

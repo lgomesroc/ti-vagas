@@ -315,4 +315,19 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+    public function test_it_registers_softdesign_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.softdesign');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.softdesign');
+
+        $this->assertSame('SoftDesign', $legacy['name']);
+        $this->assertSame('https://softdesign.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('SoftDesign', $targeted['name']);
+        $this->assertSame('https://softdesign.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
