@@ -240,4 +240,20 @@ class GupyGlobalSourceTest extends TestCase
         Http::assertSentCount(1);
         $this->assertSame(1, $source->diagnostics()['outside_lookback']);
     }
+
+    public function test_it_registers_sbt_gupy_board_for_legacy_and_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.sbt');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.sbt');
+
+        $this->assertSame('SBT', $legacy['name']);
+        $this->assertSame('https://sejasbt.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('SBT', $targeted['name']);
+        $this->assertSame('https://sejasbt.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }

@@ -501,6 +501,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'sbt' => [
+                'name' => 'SBT',
+                'url' => 'https://sejasbt.gupy.io/',
+                'technology_only' => true,
+            ],
+
             'melhorenvio' => [
                 'name' => 'Melhor Envio',
                 'url' => 'https://melhorenvio.gupy.io/',
@@ -632,6 +638,13 @@ return [
             'melhorenvio' => [
                 'name' => 'Melhor Envio',
                 'url' => 'https://melhorenvio.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            'sbt' => [
+                'name' => 'SBT',
+                'url' => 'https://sejasbt.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
