@@ -186,7 +186,7 @@ HTML;
             $company['domain']
         );
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
 
         $this->assertArrayHasKey('recrutai-tpfengenharia', $factory->all());
     }
