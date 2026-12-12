@@ -368,7 +368,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('PepsiCo', $pepsico['name']);
         $this->assertSame('https://www.pepsicojobs.com/brazil/jobs', $pepsico['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:pepsico', $factory->all());
     }
 
