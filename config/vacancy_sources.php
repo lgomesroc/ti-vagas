@@ -2007,6 +2007,13 @@ return [
                 'name' => 'Mind Group',
                 'url' => 'https://mindconsulting.com.br/careers/',
             ],
+
+            // Agência General passou a se chamar SiNCORE Digital.
+            // Site institucional monitorado; não há portal público de vagas/ATS confirmado.
+            'sincore-digital' => [
+                'name' => 'SiNCORE Digital (Agência General)',
+                'url' => 'http://sincore.digital',
+            ],
         ],
     ],
 
