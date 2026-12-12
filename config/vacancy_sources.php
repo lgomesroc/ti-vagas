@@ -861,6 +861,13 @@ return [
                 'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
             ],
+
+            // Portal oficial da Spread Tecnologia na Gupy.
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1025,6 +1032,12 @@ return [
             'inventsoftware' => [
                 'name' => 'Invent Software',
                 'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

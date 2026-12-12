@@ -505,7 +505,6 @@ return [
                 'url' => 'https://saipos.gupy.io/',
                 'technology_only' => true,
             ],
-
             'sbt' => [
                 'name' => 'SBT',
                 'url' => 'https://sejasbt.gupy.io/',
@@ -535,6 +534,13 @@ return [
             'inventsoftware' => [
                 'name' => 'Invent Software',
                 'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+            ],
+
+            // Portal oficial da Spread Tecnologia na Gupy.
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
             ],
         ],
@@ -662,7 +668,6 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
-
             'melhorenvio' => [
                 'name' => 'Melhor Envio',
                 'url' => 'https://melhorenvio.gupy.io/',
@@ -686,7 +691,6 @@ return [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
             ],
-
             'gran' => [
                 'name' => 'GRAN',
                 'url' => 'https://vemsergran.gupy.io/',
@@ -703,6 +707,12 @@ return [
             'inventsoftware' => [
                 'name' => 'Invent Software',
                 'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
