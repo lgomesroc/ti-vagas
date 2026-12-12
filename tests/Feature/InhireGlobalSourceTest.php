@@ -107,4 +107,13 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertContains('magazineluiza', $tenants);
     }
 
+    public function test_it_includes_estapar_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('estapar', $tenants);
+    }
+
 }
