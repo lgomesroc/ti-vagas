@@ -1805,6 +1805,18 @@ return [
         ],
     ],
 
+    // ATS Jobii: portal público utilizado pela South System.
+    'jobii' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
+        'max_jobs' => 300,
+        'companies' => [
+            'south-system' => [
+                'name' => 'South System',
+                'url' => 'https://vagas.jobii.com.br/vagas',
+            ],
+        ],
+    ],
+
     'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
