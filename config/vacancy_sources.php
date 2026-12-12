@@ -300,6 +300,12 @@ return [
                 'tenant' => 'ntconsult',
                 'url' => 'https://ntconsult.inhire.app',
             ],
+            // Portal oficial de carreiras da Estapar na InHire.
+            'estapar' => [
+                'name' => 'Estapar',
+                'tenant' => 'estapar',
+                'url' => 'https://carreira.inhire.com.br/carreiras/estapar/',
+            ],
         ],
     ],
 
