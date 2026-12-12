@@ -31,6 +31,12 @@ return [
                 'tenant' => 'estapar',
                 'url' => 'https://carreira.inhire.com.br/carreiras/estapar/',
             ],
+            // Portal oficial de carreiras da Skopia Digital na InHire.
+            'skopia-digital' => [
+                'name' => 'Skopia Digital',
+                'tenant' => 'skopia-digital',
+                'url' => 'https://carreira.inhire.com.br/carreiras/skopia-digital/',
+            ],
             // Portal oficial de carreiras da MJV Technology & Innovation na InHire.
             'mjv' => [
                 'name' => 'MJV Technology & Innovation',
@@ -42,6 +48,12 @@ return [
                 'name' => 'Prime Control',
                 'tenant' => 'primecontrol',
                 'url' => 'https://carreira.inhire.com.br/carreiras/primecontrol',
+            ],
+            // Portal oficial de carreiras da Zallpy Digital na InHire.
+            'zallpy' => [
+                'name' => 'Zallpy Digital',
+                'tenant' => 'zallpy',
+                'url' => 'https://carreira.inhire.com.br/carreiras-zallpy/',
             ],
         ],
     ],
