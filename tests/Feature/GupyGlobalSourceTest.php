@@ -133,6 +133,21 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_gran_gupy_board_for_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.gran');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.gran');
+
+        $this->assertSame('GRAN', $legacy['name']);
+        $this->assertSame('https://vemsergran.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('GRAN', $targeted['name']);
+        $this->assertSame('https://vemsergran.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_registers_record_tv_gupy_board_for_targeted_collection(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.recordtv');
