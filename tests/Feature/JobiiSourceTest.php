@@ -47,6 +47,7 @@ class JobiiSourceTest extends TestCase
         $this->assertSame('Desenvolvedor Backend', $vacancies->first()['title']);
         $this->assertSame('South System', $vacancies->first()['company']);
         $this->assertSame('Remoto', $vacancies->first()['work_model']);
+        $this->assertSame('Brasil', $vacancies->first()['location']);
         $this->assertSame('2026-12-10T00:00:00+00:00', $vacancies->first()['original_published_at']);
     }
 
