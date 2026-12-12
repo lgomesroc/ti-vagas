@@ -176,6 +176,21 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+    public function test_it_registers_spread_tecnologia_gupy_board_for_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.spread');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.spread');
+
+        $this->assertSame('Spread Tecnologia', $legacy['name']);
+        $this->assertSame('https://spread.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Spread Tecnologia', $targeted['name']);
+        $this->assertSame('https://spread.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_maps_public_api_results_without_requesting_each_job_page(): void
     {
         Http::fake([

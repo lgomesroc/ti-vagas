@@ -706,6 +706,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'spread' => [
+                'name' => 'Spread Tecnologia',
+                'url' => 'https://spread.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
