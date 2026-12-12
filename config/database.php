@@ -74,6 +74,15 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // O endpoint "-pooler" do Neon é um PgBouncer em modo transação. Com
+            // prepared statements nomeados, o PHP < 8.4 envia DEALLOCATE para uma
+            // conexão que não os conhece; o erro passa despercebido e aborta a
+            // transação (SQLSTATE 25P02), travando a reserva de jobs da fila.
+            'options' => extension_loaded('pdo_pgsql') ? [
+                (class_exists(\Pdo\Pgsql::class)
+                    ? \Pdo\Pgsql::ATTR_DISABLE_PREPARES
+                    : PDO::PGSQL_ATTR_DISABLE_PREPARES) => true,
+            ] : [],
         ],
 
         'sqlsrv' => [
