@@ -79,7 +79,6 @@ class InhireSourceTest extends TestCase
         $this->assertSame('Remoto', $vacancies[0]['work_model']);
     }
 
-
     public function test_it_excludes_data_and_bi_roles(): void
     {
         $this->mockInhire([
@@ -111,7 +110,6 @@ class InhireSourceTest extends TestCase
         );
     }
 
-
     public function test_it_does_not_fetch_details_for_already_known_job_ids(): void
     {
         Http::fake([
@@ -136,7 +134,6 @@ class InhireSourceTest extends TestCase
         Http::assertSentCount(1);
     }
 
-
     public function test_it_registers_skopia_digital_in_the_legacy_and_modular_inhire_configurations(): void
     {
         $root = dirname(__DIR__, 2);
@@ -153,6 +150,22 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['skopia-digital']);
     }
 
+    public function test_it_registers_mjv_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'MJV Technology & Innovation',
+            'tenant' => 'mjv',
+            'url' => 'https://mjv.inhire.app/vagas',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['mjv']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['mjv']);
+    }
+
     public function test_it_registers_prime_control_in_the_legacy_and_modular_inhire_configurations(): void
     {
         $root = dirname(__DIR__, 2);
@@ -167,6 +180,22 @@ class InhireSourceTest extends TestCase
 
         $this->assertSame($expected, $legacy['inhire']['companies']['primecontrol']);
         $this->assertSame($expected, $fragment['inhire']['companies']['primecontrol']);
+    }
+
+    public function test_it_registers_zallpy_digital_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Zallpy Digital',
+            'tenant' => 'zallpy',
+            'url' => 'https://carreira.inhire.com.br/carreiras-zallpy/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['zallpy']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['zallpy']);
     }
 
     private function makeSource(): InhireSource

@@ -37,6 +37,12 @@ return [
                 'tenant' => 'skopia-digital',
                 'url' => 'https://carreira.inhire.com.br/carreiras/skopia-digital/',
             ],
+            // Portal oficial de carreiras da MJV Technology & Innovation na InHire.
+            'mjv' => [
+                'name' => 'MJV Technology & Innovation',
+                'tenant' => 'mjv',
+                'url' => 'https://mjv.inhire.app/vagas',
+            ],
             // Portal oficial de carreiras da Prime Control na InHire.
             'primecontrol' => [
                 'name' => 'Prime Control',
