@@ -144,6 +144,8 @@ class GupyGlobalSourceTest extends TestCase
 
         $this->assertSame('GRAN', $targeted['name']);
         $this->assertSame('https://vemsergran.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
     }
   
     public function test_it_registers_capemisa_gupy_board_for_targeted_collection(): void
