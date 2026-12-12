@@ -1046,6 +1046,7 @@ return [
                 'name' => 'SoftDesign',
                 'url' => 'https://softdesign.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
           
             'spread' => [
