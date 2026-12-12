@@ -33,15 +33,16 @@ const SEARCH_TERMS = (process.env.LINKEDIN_JOBS_SEARCH_TERMS ?? '')
 if (SEARCH_TERMS.length === 0) SEARCH_TERMS.push(...DEFAULT_SEARCH_TERMS);
 const COMPANY_FILTER = (process.env.LINKEDIN_JOBS_COMPANY_FILTER ?? '').trim();
 // IDs numéricos da empresa no LinkedIn (separados por vírgula). Opcional: sem
-// eles, o ID é descoberto pelo nome no typeahead público.
+// eles, a busca usa o nome da empresa como palavra-chave.
 const COMPANY_IDS = (process.env.LINKEDIN_JOBS_COMPANY_IDS ?? '')
   .split(',').map(value => value.trim()).filter(value => /^\d+$/.test(value));
 
 const LOOKBACK_HOURS = Math.max(1, Number(process.env.LINKEDIN_JOBS_LOOKBACK_HOURS ?? 168));
 const MAX_PAGES = Math.max(1, Number(process.env.LINKEDIN_JOBS_MAX_PAGES ?? 5));
 const PAGE_SIZE = 10;
+const BRAZIL_GEO_ID = '106057199';
 // Na busca por empresa há uma única pesquisa, então pode ir mais fundo.
-const COMPANY_MAX_PAGES = Math.max(1, Number(process.env.LINKEDIN_JOBS_COMPANY_MAX_PAGES ?? 20));
+const COMPANY_MAX_PAGES = Math.max(1, Number(process.env.LINKEDIN_JOBS_COMPANY_MAX_PAGES ?? 10));
 // Títulos que o filtro editorial sempre rejeita: não vale gastar uma requisição
 // de detalhe (e arriscar um HTTP 429) com eles.
 const SENIOR_TITLE = /\b(pleno|senior|sr|staff|principal|lead|manager|gerente|diretor|head|arquiteto|architect|especialista|coordenador|coordenadora|lider|supervisor|supervisora|estagio|estagiario|trainee|intern|internship)\b/;
@@ -174,27 +175,11 @@ function matchesCompany(company) {
   return new RegExp('(^|[^a-z0-9])' + wanted + '([^a-z0-9]|$)').test(normalize(company));
 }
 
-async function companyIds() {
-  if (COMPANY_IDS.length > 0) return COMPANY_IDS;
-
-  const params = new URLSearchParams({ typeaheadType: 'COMPANY', query: COMPANY_FILTER });
-
-  try {
-    const hits = JSON.parse(await request(BASE_URL + '/jobs-guest/api/typeaheadHits?' + params));
-
-    return (Array.isArray(hits) ? hits : [])
-      .filter(hit => /^\d+$/.test(String(hit?.id)) && matchesCompany(hit?.displayName))
-      .slice(0, 5)
-      .map(hit => String(hit.id));
-  } catch (error) {
-    if (error instanceof RateLimitError) throw error;
-    log('Não foi possível descobrir o ID da empresa: ' + error.message);
-    return [];
-  }
-}
-
 async function geoId(location) {
   if (/^\d+$/.test(location)) return location;
+  // O geoId do Brasil é fixo: consultar o typeahead só gastava requisições, e
+  // esse endpoint responde HTTP 429 com facilidade.
+  if (/^bra[sz]il$/i.test(location.trim())) return BRAZIL_GEO_ID;
 
   const params = new URLSearchParams({
     origin: 'jserp',
@@ -367,14 +352,13 @@ export async function collectLinkedInJobs() {
     // Uma empresa: pesquisa os anúncios dela, em vez de garimpar o Brasil
     // inteiro termo a termo e descartar quase tudo (e levar HTTP 429).
     const options = { label: COMPANY_FILTER, maxPages: COMPANY_MAX_PAGES, shouldStop: searchExpired };
-    const ids = await companyIds();
     let matched = 0;
 
     progress.searches = 1;
 
-    if (ids.length > 0) {
-      log('Pesquisando pelo ID da empresa: ' + ids.join(','));
-      matched = collect(await searchJobs({ f_C: ids.join(',') }, geo, options), COMPANY_FILTER);
+    if (COMPANY_IDS.length > 0) {
+      log('Pesquisando pelo ID da empresa: ' + COMPANY_IDS.join(','));
+      matched = collect(await searchJobs({ f_C: COMPANY_IDS.join(',') }, geo, options), COMPANY_FILTER);
     }
 
     if (matched === 0) {

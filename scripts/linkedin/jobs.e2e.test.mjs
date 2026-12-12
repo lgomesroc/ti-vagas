@@ -33,6 +33,8 @@ function runScript(baseUrl, extraEnv = {}) {
       env: {
         ...process.env,
         LINKEDIN_JOBS_BASE_URL: baseUrl,
+        // Fora do Brasil o geoId vem do typeahead, que os testes simulam.
+        LINKEDIN_JOBS_LOCATION: 'Portugal',
         LINKEDIN_JOBS_DELAY_MS: '500',
         LINKEDIN_JOBS_JITTER_MS: '0',
         LINKEDIN_JOBS_MAX_RETRIES: '2',
@@ -291,14 +293,14 @@ const companyCard = (id, title, company) => `<li>
   <span class="job-search-card__location">Brasil</span>
 </li>`;
 
-test('com empresa definida, pesquisa pelo ID dela e não gasta detalhe com vaga sênior', async () => {
+test('com o ID da empresa informado, pesquisa por ele e não gasta detalhe com vaga sênior', async () => {
   await withServer(companyServer({
-    typeahead: [{ id: '999', displayName: 'Castrol' }, { id: '42', displayName: 'CAST group' }],
+    typeahead: [],
     cardsFor: () => companyCard(1, 'Desenvolvedor Júnior', 'CAST group')
       + companyCard(2, 'Desenvolvedor Sênior', 'CAST group')
       + companyCard(3, 'Desenvolvedor Júnior', 'Castrol'),
   }), async (baseUrl, requests) => {
-    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'CAST' });
+    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'CAST', LINKEDIN_JOBS_COMPANY_IDS: '42' });
     assert.equal(result.code, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout).map(job => job.external_id), ['linkedin-jobs:1']);
 
@@ -309,18 +311,21 @@ test('com empresa definida, pesquisa pelo ID dela e não gasta detalhe com vaga 
   });
 });
 
-test('sem ID da empresa, pesquisa o nome como palavra-chave (ignorando acentos)', async () => {
+test('sem ID, pesquisa o nome da empresa e não consulta o typeahead', async () => {
   await withServer(companyServer({
     typeahead: [],
     cardsFor: () => companyCard(7, 'Analista de Suporte Júnior', 'Mercado Eletronico'),
   }), async (baseUrl, requests) => {
-    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'Mercado Eletrônico' });
+    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'Mercado Eletrônico', LINKEDIN_JOBS_LOCATION: 'Brasil' });
     assert.equal(result.code, 0, result.stderr);
     assert.equal(JSON.parse(result.stdout).length, 1);
+    assert.equal(requests.filter(url => url.includes('typeaheadHits')).length, 0);
 
     const searches = requests.filter(url => url.includes('/search'));
     assert.equal(searches.length, 1);
-    assert.equal(new URL(searches[0], baseUrl).searchParams.get('keywords'), 'Mercado Eletrônico');
+    const params = new URL(searches[0], baseUrl).searchParams;
+    assert.equal(params.get('keywords'), 'Mercado Eletrônico');
+    assert.equal(params.get('geoId'), '106057199');
   });
 });
 
