@@ -60,6 +60,8 @@ class InhireGlobalSource implements VacancySource
         'raro-labs',
         // NTConsult: portal oficial de carreiras (ntconsult.inhire.app).
         'ntconsult',
+        // Magazine Luiza / Magalu Cloud: portal público InHire (magazineluiza.inhire.app).
+        'magazineluiza',
     ];
 
     private const EXCLUDED_TENANTS = [
