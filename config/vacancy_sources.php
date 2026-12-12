@@ -876,13 +876,6 @@ return [
             ],
 
             // Portal oficial da Spread Tecnologia na Gupy.
-            'instituto-eldorado' => [
-                'name' => 'Instituto de Pesquisas ELDORADO',
-                'url' => 'https://institutoeldorado.gupy.io/',
-                'technology_only' => true,
-                'enabled' => true,
-            ],
-
             'spread' => [
                 'name' => 'Spread Tecnologia',
                 'url' => 'https://spread.gupy.io/',
@@ -1063,6 +1056,14 @@ return [
                 'enabled' => true,
             ],
           
+            // Portal oficial do Instituto de Pesquisas ELDORADO na Gupy.
+            'instituto-eldorado' => [
+                'name' => 'Instituto de Pesquisas ELDORADO',
+                'url' => 'https://institutoeldorado.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
             'spread' => [
                 'name' => 'Spread Tecnologia',
                 'url' => 'https://spread.gupy.io/',
