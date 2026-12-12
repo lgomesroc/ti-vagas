@@ -862,6 +862,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'softdesign' => [
+                'name' => 'SoftDesign',
+                'url' => 'https://softdesign.gupy.io/',
+                'technology_only' => true,
+             ],
+
             // Portal oficial da Spread Tecnologia na Gupy.
             'spread' => [
                 'name' => 'Spread Tecnologia',
@@ -1035,6 +1041,14 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+
+            'softdesign' => [
+                'name' => 'SoftDesign',
+                'url' => 'https://softdesign.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+          
             'spread' => [
                 'name' => 'Spread Tecnologia',
                 'url' => 'https://spread.gupy.io/',
