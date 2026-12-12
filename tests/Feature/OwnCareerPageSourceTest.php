@@ -349,4 +349,17 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:ginga-labs', $factory->all());
     }
 
+
+    public function test_rem_soft_sistemas_official_career_page_is_registered(): void
+    {
+        $remSoft = config('vacancy_sources.own_career_pages.companies.rem-soft-sistemas');
+
+        $this->assertSame('Rem Soft Sistemas', $remSoft['name']);
+        $this->assertSame('https://remsoft.com.br/trabalhe-conosco/', $remSoft['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:rem-soft-sistemas', $factory->all());
+    }
+
+
 }

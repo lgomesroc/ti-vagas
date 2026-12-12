@@ -209,6 +209,12 @@ return [
                 'url' => 'https://mindconsulting.com.br/careers/',
             ],
 
+            // Página oficial de oportunidades da Rem Soft Sistemas; manter a validação de data original do coletor.
+            'rem-soft-sistemas' => [
+                'name' => 'Rem Soft Sistemas',
+                'url' => 'https://remsoft.com.br/trabalhe-conosco/',
+            ],
+
         ],
     ],
 ];
