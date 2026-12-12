@@ -390,7 +390,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('DBC Company', $dbc['name']);
         $this->assertSame('https://vagas.dbccompany.com.br/', $dbc['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:dbc-company', $factory->all());
     }
 
