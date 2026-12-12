@@ -361,5 +361,16 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:rem-soft-sistemas', $factory->all());
     }
 
+    public function test_incicle_public_recrutei_portal_is_registered(): void
+    {
+        $incicle = config('vacancy_sources.own_career_pages.companies.incicle');
+
+        $this->assertSame('InCicle', $incicle['name']);
+        $this->assertSame('https://jobs.recrutei.com.br/incicle', $incicle['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:incicle', $factory->all());
+    }
+
 
 }
