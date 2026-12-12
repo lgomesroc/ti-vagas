@@ -228,6 +228,12 @@ return [
                 'url' => 'https://jobs.recrutei.com.br/incicle',
             ],
 
+            // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
+            'dbc-company' => [
+                'name' => 'DBC Company',
+                'url' => 'https://vagas.dbccompany.com.br/',
+            ],
+
         ],
     ],
 ];
