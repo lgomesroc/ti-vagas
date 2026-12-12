@@ -24,6 +24,7 @@ use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
 use App\Sources\JobConvoSource;
+use App\Sources\JobiiSource;
 use App\Sources\JournySource;
 use App\Sources\JobylonSource;
 use App\Sources\LeverSource;
@@ -651,6 +652,21 @@ class VacancySourceFactory
                 companyName: $company['name'] ?? $companyKey,
                 url: $company['url'],
                 caBundle: $convenia['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $jobii = config('vacancy_sources.jobii', []);
+
+        foreach ($jobii['companies'] ?? [] as $companyKey => $company) {
+            $source = new JobiiSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                listingUrl: $company['url'],
+                caBundle: $jobii['ca_bundle'] ?? null,
+                maxJobs: (int) ($jobii['max_jobs'] ?? 300),
                 locationFilter: $this->locationFilter,
             );
 
