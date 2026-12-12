@@ -457,7 +457,14 @@ export async function collectLinkedInJobs() {
       });
     } catch (error) {
       log('Falha ao consultar detalhe ' + job.id + ': ' + error.message);
-      if (error instanceof RateLimitError) throw error;
+      if (error instanceof RateLimitError) {
+        // As vagas já lidas foram registradas como consultadas: se fossem
+        // descartadas aqui, nunca mais seriam importadas.
+        if (results.length === 0) throw error;
+
+        log('HTTP 429 persistente: entregando ' + results.length + ' vaga(s) já lida(s); o restante fica para a próxima execução.');
+        break;
+      }
     }
   }
 

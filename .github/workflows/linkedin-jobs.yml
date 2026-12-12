@@ -34,6 +34,8 @@ jobs:
       LOG_LEVEL: info
       LINKEDIN_JOBS_ENABLED: "true"
       LINKEDIN_JOBS_LOOKBACK_HOURS: "72"
+      # 15 termos x 5 páginas provocava HTTP 429; os resultados vêm por data.
+      LINKEDIN_JOBS_MAX_PAGES: "2"
 
     steps:
       - name: Checkout main

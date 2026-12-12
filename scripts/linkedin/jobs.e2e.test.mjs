@@ -323,3 +323,22 @@ test('sem ID da empresa, pesquisa o nome como palavra-chave (ignorando acentos)'
     assert.equal(new URL(searches[0], baseUrl).searchParams.get('keywords'), 'Mercado Eletrônico');
   });
 });
+
+test('429 no meio dos detalhes entrega as vagas já lidas, em vez de perdê-las', async () => {
+  const serve = companyServer({
+    typeahead: [],
+    cardsFor: () => companyCard(11, 'Desenvolvedor Júnior', 'BRQ') + companyCard(12, 'Programador Júnior', 'BRQ'),
+  });
+
+  await withServer((req, res) => {
+    if (req.url.includes('/jobPosting/12')) {
+      res.writeHead(429, { 'Retry-After': '0' });
+      return res.end();
+    }
+    serve(req, res);
+  }, async baseUrl => {
+    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'BRQ' });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(job => job.external_id), ['linkedin-jobs:11']);
+  });
+});
