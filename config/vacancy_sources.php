@@ -854,6 +854,13 @@ return [
                 'url' => 'https://recordtv.gupy.io/',
                 'technology_only' => true,
             ],
+
+            // Portal oficial da Invent Software na Gupy; monitoramento restrito a vagas de tecnologia.
+            'inventsoftware' => [
+                'name' => 'Invent Software',
+                'url' => 'https://inventsoftware.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1011,6 +1018,13 @@ return [
             'recordtv' => [
                 'name' => 'Record TV (Grupo Record)',
                 'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            'inventsoftware' => [
+                'name' => 'Invent Software',
+                'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
