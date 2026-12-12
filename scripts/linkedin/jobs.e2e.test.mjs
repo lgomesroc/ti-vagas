@@ -268,3 +268,58 @@ test('orçamento de tempo esgotado devolve resultado parcial (código 0), mais r
     assert.deepEqual(detailIds, [...detailIds].sort((a, b) => a - b), 'detalhes das vagas mais recentes primeiro');
   });
 });
+
+/** Imita o LinkedIn para a busca dedicada a uma empresa. */
+function companyServer({ typeahead, cardsFor }) {
+  return (req, res) => {
+    const url = new URL(req.url, 'http://local');
+    if (url.pathname.endsWith('/typeaheadHits')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(url.searchParams.get('typeaheadType') === 'GEO' ? [{ id: '1' }] : typeahead));
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    if (url.pathname.endsWith('/search')) return res.end(cardsFor(url.searchParams));
+    res.end('<div class="show-more-less-html__markup">Descrição completa da vaga para pessoa desenvolvedora júnior.</div></section>');
+  };
+}
+
+const companyCard = (id, title, company) => `<li>
+  <div data-entity-urn="urn:li:jobPosting:${id}"></div>
+  <time datetime="${new Date().toISOString()}"></time>
+  <h3 class="base-search-card__title">${title}</h3>
+  <h4 class="base-search-card__subtitle">${company}</h4>
+  <span class="job-search-card__location">Brasil</span>
+</li>`;
+
+test('com empresa definida, pesquisa pelo ID dela e não gasta detalhe com vaga sênior', async () => {
+  await withServer(companyServer({
+    typeahead: [{ id: '999', displayName: 'Castrol' }, { id: '42', displayName: 'CAST group' }],
+    cardsFor: () => companyCard(1, 'Desenvolvedor Júnior', 'CAST group')
+      + companyCard(2, 'Desenvolvedor Sênior', 'CAST group')
+      + companyCard(3, 'Desenvolvedor Júnior', 'Castrol'),
+  }), async (baseUrl, requests) => {
+    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'CAST' });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout).map(job => job.external_id), ['linkedin-jobs:1']);
+
+    const searches = requests.filter(url => url.includes('/search'));
+    assert.equal(searches.length, 1, 'uma única pesquisa, em vez de uma por termo');
+    assert.match(searches[0], /f_C=42(&|$)/);
+    assert.equal(requests.filter(url => url.includes('/jobPosting/')).length, 1);
+  });
+});
+
+test('sem ID da empresa, pesquisa o nome como palavra-chave (ignorando acentos)', async () => {
+  await withServer(companyServer({
+    typeahead: [],
+    cardsFor: () => companyCard(7, 'Analista de Suporte Júnior', 'Mercado Eletronico'),
+  }), async (baseUrl, requests) => {
+    const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'Mercado Eletrônico' });
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(JSON.parse(result.stdout).length, 1);
+
+    const searches = requests.filter(url => url.includes('/search'));
+    assert.equal(searches.length, 1);
+    assert.equal(new URL(searches[0], baseUrl).searchParams.get('keywords'), 'Mercado Eletrônico');
+  });
+});

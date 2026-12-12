@@ -169,7 +169,7 @@ class LinkedInJobsRateLimitTest extends TestCase
         $importer = Mockery::mock(VacancyImporter::class);
         $importer->shouldReceive('importFetched')
             ->once()
-            ->with('linkedin-jobs', $vacancies)
+            ->with('linkedin-jobs', $vacancies, Mockery::type(\Closure::class))
             ->andReturn(['created' => 1, 'updated' => 2, 'skipped' => 3]);
 
         $queueJob = Mockery::mock(QueueJob::class);

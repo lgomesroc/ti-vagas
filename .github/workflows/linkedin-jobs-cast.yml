@@ -25,7 +25,8 @@ jobs:
       DB_URL: ${{ secrets.NEON_DATABASE_URL }}
       DB_SSLMODE: require
       QUEUE_CONNECTION: database
-      DB_QUEUE: linkedin
+      DB_QUEUE: linkedin-cast
+      LINKEDIN_JOBS_QUEUE: linkedin-cast
       DB_QUEUE_RETRY_AFTER: "1860"
       CACHE_STORE: database
       # Mostra no log do Actions o resultado da coleta e os erros do worker.
@@ -34,7 +35,6 @@ jobs:
       LINKEDIN_JOBS_ENABLED: "true"
       LINKEDIN_JOBS_LOOKBACK_HOURS: "168"
       LINKEDIN_JOBS_COMPANY_FILTER: "CAST"
-      LINKEDIN_JOBS_SEARCH_TERMS: "desenvolvedor júnior;desenvolvedor backend júnior;desenvolvedor frontend júnior;desenvolvedor full stack júnior;programador júnior;analista de suporte júnior;técnico de suporte júnior;help desk júnior;service desk júnior;infraestrutura júnior;analista de redes júnior;analista de QA júnior;junior software engineer;junior developer;junior IT support"
 
     steps:
       - name: Checkout main
@@ -71,4 +71,4 @@ jobs:
         run: php artisan linkedin:collect-jobs
 
       - name: Processar fila LinkedIn e aguardar reagendamentos por HTTP 429
-        run: php artisan queue:work database --queue=linkedin --max-time=2400 --timeout=1800 --tries=5 --sleep=10
+        run: php artisan queue:work database --queue=linkedin-cast --stop-when-empty-for=960 --max-time=2400 --timeout=1800 --tries=5 --sleep=10

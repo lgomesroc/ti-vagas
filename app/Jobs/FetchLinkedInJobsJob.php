@@ -55,7 +55,14 @@ class FetchLinkedInJobsJob implements ShouldQueue, ShouldBeUnique
 
     public function __construct()
     {
-        $this->onQueue('linkedin');
+        // Uma fila por workflow: o filtro de empresa vem do ambiente do worker,
+        // então um job pendente não pode ser executado pelo workflow de outra.
+        $this->onQueue((string) config('linkedin.jobs.queue', 'linkedin'));
+    }
+
+    public function uniqueId(): string
+    {
+        return (string) $this->queue;
     }
 
     public function middleware(): array
@@ -85,13 +92,21 @@ class FetchLinkedInJobsJob implements ShouldQueue, ShouldBeUnique
             return;
         }
 
-        $result = $importer->importFetched($source->name(), $vacancies);
+        $skipReasons = [];
+        $result = $importer->importFetched(
+            $source->name(),
+            $vacancies,
+            function (string $reason) use (&$skipReasons): void {
+                $skipReasons[$reason] = ($skipReasons[$reason] ?? 0) + 1;
+            }
+        );
 
         Log::info('Job de coleta LinkedIn Jobs concluído.', [
             'received' => count($vacancies),
             'created' => $result['created'],
             'updated' => $result['updated'],
             'skipped' => $result['skipped'],
+            'skip_reasons' => $skipReasons,
             'duration_seconds' => round(microtime(true) - $startedAt, 2),
         ]);
     }

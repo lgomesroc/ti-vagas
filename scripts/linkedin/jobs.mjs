@@ -31,11 +31,20 @@ const DEFAULT_SEARCH_TERMS = [
 const SEARCH_TERMS = (process.env.LINKEDIN_JOBS_SEARCH_TERMS ?? '')
   .split(';').map(value => value.trim()).filter(Boolean);
 if (SEARCH_TERMS.length === 0) SEARCH_TERMS.push(...DEFAULT_SEARCH_TERMS);
-const COMPANY_FILTER = (process.env.LINKEDIN_JOBS_COMPANY_FILTER ?? '').trim().toLocaleLowerCase();
+const COMPANY_FILTER = (process.env.LINKEDIN_JOBS_COMPANY_FILTER ?? '').trim();
+// IDs numéricos da empresa no LinkedIn (separados por vírgula). Opcional: sem
+// eles, o ID é descoberto pelo nome no typeahead público.
+const COMPANY_IDS = (process.env.LINKEDIN_JOBS_COMPANY_IDS ?? '')
+  .split(',').map(value => value.trim()).filter(value => /^\d+$/.test(value));
 
 const LOOKBACK_HOURS = Math.max(1, Number(process.env.LINKEDIN_JOBS_LOOKBACK_HOURS ?? 168));
 const MAX_PAGES = Math.max(1, Number(process.env.LINKEDIN_JOBS_MAX_PAGES ?? 5));
 const PAGE_SIZE = 10;
+// Na busca por empresa há uma única pesquisa, então pode ir mais fundo.
+const COMPANY_MAX_PAGES = Math.max(1, Number(process.env.LINKEDIN_JOBS_COMPANY_MAX_PAGES ?? 20));
+// Títulos que o filtro editorial sempre rejeita: não vale gastar uma requisição
+// de detalhe (e arriscar um HTTP 429) com eles.
+const SENIOR_TITLE = /\b(pleno|senior|sr|staff|principal|lead|manager|gerente|diretor|head|arquiteto|architect|especialista|coordenador|coordenadora|lider|supervisor|supervisora|estagio|estagiario|trainee|intern|internship)\b/;
 const LOCATION = process.env.LINKEDIN_JOBS_LOCATION ?? 'Brasil';
 // Permite apontar para um servidor local nos testes; em produção é o LinkedIn.
 const BASE_URL = (process.env.LINKEDIN_JOBS_BASE_URL ?? 'https://www.linkedin.com').replace(/\/+$/, '');
@@ -74,6 +83,7 @@ const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
 // Contadores para diferenciar o que foi alcançado caso a coleta seja interrompida.
 const progress = {
   searchesDone: 0,
+  searches: SEARCH_TERMS.length,
   uniqueCards: 0,
   detailsRequested: 0,
   withDescription: 0,
@@ -150,6 +160,37 @@ async function request(url, { onResponse = null } = {}) {
   }
 
   return response.text();
+}
+
+/** Minúsculas e sem acentos, para comparar nomes e títulos. */
+const normalize = value => clean(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** A empresa deve conter o filtro como palavra inteira: "CAST" não é "Castrol". */
+function matchesCompany(company) {
+  if (!COMPANY_FILTER) return true;
+
+  const wanted = normalize(COMPANY_FILTER).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  return new RegExp('(^|[^a-z0-9])' + wanted + '([^a-z0-9]|$)').test(normalize(company));
+}
+
+async function companyIds() {
+  if (COMPANY_IDS.length > 0) return COMPANY_IDS;
+
+  const params = new URLSearchParams({ typeaheadType: 'COMPANY', query: COMPANY_FILTER });
+
+  try {
+    const hits = JSON.parse(await request(BASE_URL + '/jobs-guest/api/typeaheadHits?' + params));
+
+    return (Array.isArray(hits) ? hits : [])
+      .filter(hit => /^\d+$/.test(String(hit?.id)) && matchesCompany(hit?.displayName))
+      .slice(0, 5)
+      .map(hit => String(hit.id));
+  } catch (error) {
+    if (error instanceof RateLimitError) throw error;
+    log('Não foi possível descobrir o ID da empresa: ' + error.message);
+    return [];
+  }
 }
 
 async function geoId(location) {
@@ -255,28 +296,33 @@ function classifyEmployment(text) {
   return null;
 }
 
-async function searchJobs(term, geo, shouldStop = () => false) {
+async function searchJobs(query, geo, { label, maxPages = MAX_PAGES, shouldStop = () => false } = {}) {
   const found = new Map();
   const params = new URLSearchParams({
-    keywords: term,
+    ...query,
     geoId: geo,
     f_TPR: 'r' + String(Math.round(LOOKBACK_HOURS * 3600)),
     sortBy: 'DD',
   });
+  let offset = 0;
 
-  for (let page = 0; page < MAX_PAGES; page++) {
+  for (let page = 0; page < maxPages; page++) {
     if (shouldStop()) break;
 
-    params.set('start', String(page * PAGE_SIZE));
+    params.set('start', String(offset));
     const url = BASE_URL + '/jobs-guest/jobs/api/seeMoreJobPostings/search?' + params;
     const html = await request(url);
     const cards = parseCards(html);
+    const before = found.size;
 
     for (const card of cards) found.set(card.id, card);
 
-    log('"' + term + '" | página ' + (page + 1) + ' | ' + cards.length + ' cartões únicos');
+    log('"' + label + '" | página ' + (page + 1) + ' | ' + cards.length + ' cartões');
 
-    if (cards.length < PAGE_SIZE) break;
+    // Fim dos resultados: página incompleta ou só com anúncios repetidos.
+    if (cards.length < PAGE_SIZE || found.size === before) break;
+
+    offset += cards.length;
   }
 
   return [...found.values()];
@@ -294,30 +340,62 @@ export async function collectLinkedInJobs() {
 
   log(
     'Busca pública sem login. Localização: ' + LOCATION + ' | janela: ' + LOOKBACK_HOURS + 'h | ' +
-    'empresa: ' + (COMPANY_FILTER || 'todas') + ' | termos: ' + SEARCH_TERMS.length + ' | ' +
+    'empresa: ' + (COMPANY_FILTER || 'todas') + ' | ' +
+    (COMPANY_FILTER ? '' : 'termos: ' + SEARCH_TERMS.length + ' | ') +
     'intervalo mínimo: ' + RATE_LIMIT.requestDelayMs + 'ms | orçamento: ' +
     (TIME_BUDGET_SECONDS > 0 ? TIME_BUDGET_SECONDS + 's' : 'sem limite') + ' | até ' +
     RATE_LIMIT.maxRetries + ' novas tentativas por 429'
   );
 
-  for (const term of SEARCH_TERMS) {
-    if (searchExpired()) {
-      log('Orçamento de tempo das pesquisas esgotado; pulando os termos restantes a partir de "' + term + '".');
-      break;
+  const collect = (cards, term) => {
+    let matched = 0;
+
+    for (const job of cards) {
+      if (!matchesCompany(job.company)) continue;
+      matched++;
+      if (!unique.has(job.id)) unique.set(job.id, { ...job, matchedKeywords: [term] });
+      else unique.get(job.id).matchedKeywords.push(term);
     }
 
-    try {
-      for (const job of await searchJobs(term, geo, searchExpired)) {
-        if (COMPANY_FILTER && !job.company.toLocaleLowerCase().includes(COMPANY_FILTER)) continue;
-        if (!unique.has(job.id)) unique.set(job.id, { ...job, matchedKeywords: [term] });
-        else unique.get(job.id).matchedKeywords.push(term);
+    progress.searchesDone++;
+    progress.uniqueCards = unique.size;
+
+    return matched;
+  };
+
+  if (COMPANY_FILTER) {
+    // Uma empresa: pesquisa os anúncios dela, em vez de garimpar o Brasil
+    // inteiro termo a termo e descartar quase tudo (e levar HTTP 429).
+    const options = { label: COMPANY_FILTER, maxPages: COMPANY_MAX_PAGES, shouldStop: searchExpired };
+    const ids = await companyIds();
+    let matched = 0;
+
+    progress.searches = 1;
+
+    if (ids.length > 0) {
+      log('Pesquisando pelo ID da empresa: ' + ids.join(','));
+      matched = collect(await searchJobs({ f_C: ids.join(',') }, geo, options), COMPANY_FILTER);
+    }
+
+    if (matched === 0) {
+      log('Pesquisando pelo nome da empresa como palavra-chave.');
+      matched = collect(await searchJobs({ keywords: COMPANY_FILTER }, geo, options), COMPANY_FILTER);
+    }
+
+    log('Anúncios da empresa encontrados: ' + unique.size);
+  } else {
+    for (const term of SEARCH_TERMS) {
+      if (searchExpired()) {
+        log('Orçamento de tempo das pesquisas esgotado; pulando os termos restantes a partir de "' + term + '".');
+        break;
       }
 
-      progress.searchesDone++;
-      progress.uniqueCards = unique.size;
-    } catch (error) {
-      log('Pesquisa interrompida para "' + term + '": ' + error.message);
-      if (error instanceof RateLimitError) throw error;
+      try {
+        collect(await searchJobs({ keywords: term }, geo, { label: term, shouldStop: searchExpired }), term);
+      } catch (error) {
+        log('Pesquisa interrompida para "' + term + '": ' + error.message);
+        if (error instanceof RateLimitError) throw error;
+      }
     }
   }
 
@@ -326,11 +404,13 @@ export async function collectLinkedInJobs() {
   // Mais recentes primeiro: se o tempo acabar, o que fica para a próxima execução
   // são as vagas mais antigas.
   const jobs = discoveredJobs
-    .filter(job => !knownJobIds.has(String(job.id)))
+    .filter(job => !knownJobIds.has(String(job.id)) && !SENIOR_TITLE.test(normalize(job.title)))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   log('Vagas únicas nos cartões: ' + discoveredJobs.length);
-  log('Detalhes já consultados e ignorados: ' + (discoveredJobs.length - jobs.length));
+  const known = discoveredJobs.filter(job => knownJobIds.has(String(job.id))).length;
+  log('Detalhes já consultados e ignorados: ' + known);
+  log('Ignorados pelo título (não júnior): ' + (discoveredJobs.length - known - jobs.length));
   log('Novos detalhes que serão consultados: ' + jobs.length);
 
   for (const job of jobs) {
@@ -392,7 +472,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (error instanceof RateLimitError) {
         log(
           'COLETA INTERROMPIDA por limitação do LinkedIn (HTTP 429). Motivo: ' + error.message +
-          ' | pesquisas concluídas: ' + progress.searchesDone + '/' + SEARCH_TERMS.length +
+          ' | pesquisas concluídas: ' + progress.searchesDone + '/' + progress.searches +
           ' | vagas únicas nos cartões: ' + progress.uniqueCards +
           ' | detalhes consultados: ' + progress.detailsRequested +
           ' | com descrição extraída: ' + progress.withDescription +
