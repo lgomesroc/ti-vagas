@@ -506,6 +506,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'sbt' => [
+                'name' => 'SBT',
+                'url' => 'https://sejasbt.gupy.io/',
+                'technology_only' => true,
+            ],
+
             'melhorenvio' => [
                 'name' => 'Melhor Envio',
                 'url' => 'https://melhorenvio.gupy.io/',
@@ -514,6 +520,11 @@ return [
 
 
 
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -647,6 +658,13 @@ return [
                 'enabled' => true,
             ],
 
+            'sbt' => [
+                'name' => 'SBT',
+                'url' => 'https://sejasbt.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
             'athletico' => [
                 'name' => 'Club Athletico Paranaense',
                 'url' => 'https://athletico.gupy.io/',
@@ -657,6 +675,12 @@ return [
                 'url' => 'https://galo.gupy.io/',
             ],
 
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de

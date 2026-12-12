@@ -144,6 +144,17 @@ class GupyGlobalSourceTest extends TestCase
 
         $this->assertSame('CAPEMISA', $targeted['name']);
         $this->assertSame('https://capemisa.gupy.io/', $targeted['url']);
+    public function test_it_registers_record_tv_gupy_board_for_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.recordtv');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.recordtv');
+
+        $this->assertSame('Record TV (Grupo Record)', $legacy['name']);
+        $this->assertSame('https://recordtv.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Record TV (Grupo Record)', $targeted['name']);
+        $this->assertSame('https://recordtv.gupy.io/', $targeted['url']);
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
@@ -255,4 +266,20 @@ class GupyGlobalSourceTest extends TestCase
         Http::assertSentCount(1);
         $this->assertSame(1, $source->diagnostics()['outside_lookback']);
     }
+
+    public function test_it_registers_sbt_gupy_board_for_legacy_and_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.sbt');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.sbt');
+
+        $this->assertSame('SBT', $legacy['name']);
+        $this->assertSame('https://sejasbt.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('SBT', $targeted['name']);
+        $this->assertSame('https://sejasbt.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
