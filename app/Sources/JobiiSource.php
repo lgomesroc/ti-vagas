@@ -224,10 +224,16 @@ class JobiiSource implements VacancySource
                 continue;
             }
 
+            $country = $this->scalar($address['addressCountry'] ?? null);
+            $country = match (Str::upper($country)) {
+                'BR', 'BRA' => 'Brasil',
+                default => $country,
+            };
+
             $parts = array_filter([
                 $this->scalar($address['addressLocality'] ?? null),
                 $this->scalar($address['addressRegion'] ?? null),
-                $this->scalar($address['addressCountry'] ?? null),
+                $country,
             ]);
 
             if ($parts !== []) {
