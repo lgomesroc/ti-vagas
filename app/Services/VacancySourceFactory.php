@@ -140,7 +140,7 @@ class VacancySourceFactory
         foreach ($greenhouse['companies'] ?? [] as $board => $company) {
             $source = new GreenhouseSource(
                 boardToken: $board,
-                companyName: $company,
+                companyName: is_array($company) ? ($company['name'] ?? $board) : $company,
                 caBundle: $greenhouse['ca_bundle'] ?? null,
                 locationFilter: $this->locationFilter,
             );

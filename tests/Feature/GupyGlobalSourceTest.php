@@ -144,6 +144,19 @@ class GupyGlobalSourceTest extends TestCase
 
         $this->assertSame('GRAN', $targeted['name']);
         $this->assertSame('https://vemsergran.gupy.io/', $targeted['url']);
+    }
+  
+    public function test_it_registers_capemisa_gupy_board_for_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.capemisa');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.capemisa');
+
+        $this->assertSame('CAPEMISA', $legacy['name']);
+        $this->assertSame('https://capemisa.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('CAPEMISA', $targeted['name']);
+        $this->assertSame('https://capemisa.gupy.io/', $targeted['url']);
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
