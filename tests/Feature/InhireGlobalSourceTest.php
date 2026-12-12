@@ -100,7 +100,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_it_includes_magazineluiza_in_the_default_tenant_list(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
