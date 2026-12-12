@@ -133,6 +133,21 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_record_tv_gupy_board_for_targeted_collection(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.recordtv');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.recordtv');
+
+        $this->assertSame('Record TV (Grupo Record)', $legacy['name']);
+        $this->assertSame('https://recordtv.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Record TV (Grupo Record)', $targeted['name']);
+        $this->assertSame('https://recordtv.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_maps_public_api_results_without_requesting_each_job_page(): void
     {
         Http::fake([

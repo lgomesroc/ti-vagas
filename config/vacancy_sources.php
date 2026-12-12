@@ -833,6 +833,11 @@ return [
 
 
 
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -974,6 +979,12 @@ return [
             'atletico-mineiro' => [
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
+            ],
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
             ],
         ],
 

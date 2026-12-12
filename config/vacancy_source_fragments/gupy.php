@@ -515,6 +515,11 @@ return [
 
 
 
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -659,6 +664,12 @@ return [
                 'url' => 'https://galo.gupy.io/',
             ],
 
+            'recordtv' => [
+                'name' => 'Record TV (Grupo Record)',
+                'url' => 'https://recordtv.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
