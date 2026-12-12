@@ -6,6 +6,11 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'capemisa' => [
+                'name' => 'CAPEMISA',
+                'url' => 'https://capemisa.gupy.io/',
+                'technology_only' => true,
+            ],
             'agrotis' => [
                 'name' => 'AGROTIS',
                 'url' => 'https://agrotis.gupy.io/',
@@ -513,6 +518,12 @@ return [
 
 
         'targeted_companies' => [
+            'capemisa' => [
+                'name' => 'CAPEMISA',
+                'url' => 'https://capemisa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'tim-brasil' => [
                 'name' => 'TIM Brasil',
                 'url' => 'https://vemprotime.gupy.io/',
