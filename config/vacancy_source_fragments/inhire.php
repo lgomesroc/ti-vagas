@@ -49,6 +49,12 @@ return [
                 'tenant' => 'primecontrol',
                 'url' => 'https://carreira.inhire.com.br/carreiras/primecontrol',
             ],
+            // Portal oficial de carreiras da Zallpy Digital na InHire.
+            'zallpy' => [
+                'name' => 'Zallpy Digital',
+                'tenant' => 'zallpy',
+                'url' => 'https://carreira.inhire.com.br/carreiras-zallpy/',
+            ],
         ],
     ],
 ];
