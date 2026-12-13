@@ -562,6 +562,12 @@ return [
                 'url' => 'https://digibee.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da Mercos na Gupy.
+            'mercos' => [
+                'name' => 'Mercos',
+                'url' => 'https://mercos.gupy.io/',
+                'technology_only' => true,
+            ],
 
         ],
 
@@ -756,6 +762,13 @@ return [
             'digibee' => [
                 'name' => 'Digibee',
                 'url' => 'https://digibee.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            // Portal oficial de carreiras da Mercos na Gupy.
+            'mercos' => [
+                'name' => 'Mercos',
+                'url' => 'https://mercos.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
