@@ -68,7 +68,13 @@ return [
                 'tenant' => 'db1',
                 'url' => 'https://carreira.inhire.com.br/carreiras/db1/',
             ],
-            // Portal oficial de carreiras da Azos na InHire.
+            // Portal oficial de carreiras da Brasoftware na InHire.
+            'brasoftware' => [
+                'name' => 'Brasoftware',
+                'tenant' => 'brasoftware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/brasoftware/',
+            ],
+              // Portal oficial de carreiras da Azos na InHire.
             'azos' => [
                 'name' => 'Azos',
                 'tenant' => 'azos',
