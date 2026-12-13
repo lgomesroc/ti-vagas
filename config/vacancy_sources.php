@@ -1614,6 +1614,10 @@ return [
                 'name' => 'Qintess (antiga Resource IT)',
                 'url' => 'https://jobs.quickin.io/qintess/jobs',
             ],
+            'ipm' => [
+                'name' => 'IPM Sistemas',
+                'url' => 'https://jobs.quickin.io/ipm/jobs',
+            ],
         ],
     ],
 
