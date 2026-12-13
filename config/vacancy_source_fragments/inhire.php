@@ -68,6 +68,12 @@ return [
                 'tenant' => 'db1',
                 'url' => 'https://carreira.inhire.com.br/carreiras/db1/',
             ],
+            // Portal oficial de carreiras da Outsera na InHire.
+            'outsera' => [
+                'name' => 'Outsera',
+                'tenant' => 'outsera',
+                'url' => 'https://carreira.inhire.com.br/carreiras/outsera/',
+            ],
         ],
     ],
 ];
