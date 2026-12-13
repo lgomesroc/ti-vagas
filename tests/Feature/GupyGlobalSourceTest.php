@@ -378,4 +378,19 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+    public function test_it_registers_mercos_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.mercos');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.mercos');
+
+        $this->assertSame('Mercos', $legacy['name']);
+        $this->assertSame('https://mercos.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Mercos', $targeted['name']);
+        $this->assertSame('https://mercos.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
