@@ -100,6 +100,11 @@ return [
                 'name' => 'Sport Club Internacional',
                 'url' => 'https://internacional.pandape.infojobs.com.br/',
             ],
+            // Portal oficial da Ewave do Brasil no Pandapé.
+            'ewave' => [
+                'name' => 'Ewave do Brasil',
+                'url' => 'https://ewavedobrasil.pandape.infojobs.com.br/',
+            ],
         ],
     ],
 ];
