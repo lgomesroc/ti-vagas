@@ -23,4 +23,14 @@ class PlooralSourceTest extends TestCase
         $this->assertSame('plooral-example', $source->name());
         $this->assertSame([], collect($source->fetch())->all());
     }
+    public function test_it_registers_betha_sistemas_in_the_public_plooral_source(): void
+    {
+        $company = config('vacancy_sources.plooral.companies.betha');
+
+        $this->assertSame([
+            'name' => 'Betha Sistemas',
+            'subdomain' => 'betha',
+        ], $company);
+    }
+
 }
