@@ -9,13 +9,12 @@ return [
             'lopes' => [
                 'name' => 'Lopes Consultoria',
                 'subdomain' => 'lopes',
-    
+            ],
             // Exact Sales: portal oficial de carreiras na Plooral/Enlizt.
             'exact-sales' => [
                 'name' => 'Exact Sales',
                 'subdomain' => 'exactsales',
             ],
-        ],
             // Betha Sistemas: portal oficial de carreiras na Plooral/Enlizt.
             'betha' => [
                 'name' => 'Betha Sistemas',
