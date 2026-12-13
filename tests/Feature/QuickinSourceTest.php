@@ -27,4 +27,12 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('quickin-example', $source->name());
         $this->assertSame([], collect($source->fetch())->all());
     }
+    public function test_it_registers_ipm_sistemas_in_the_quickin_source(): void
+    {
+        $company = config('vacancy_sources.quickin.companies.ipm');
+
+        $this->assertSame('IPM Sistemas', $company['name']);
+        $this->assertSame('https://jobs.quickin.io/ipm/jobs', $company['url']);
+    }
+
 }
