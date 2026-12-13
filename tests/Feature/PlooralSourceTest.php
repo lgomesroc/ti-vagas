@@ -33,4 +33,15 @@ class PlooralSourceTest extends TestCase
         ], $company);
     }
 
+
+    public function test_it_registers_exact_sales_in_the_public_plooral_source(): void
+    {
+        $company = config('vacancy_sources.plooral.companies.exact-sales');
+
+        $this->assertSame([
+            'name' => 'Exact Sales',
+            'subdomain' => 'exactsales',
+        ], $company);
+    }
+
 }
