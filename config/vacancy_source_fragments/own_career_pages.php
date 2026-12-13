@@ -58,7 +58,7 @@ return [
 
             'extreme-digital-solutions' => [
                 'name' => 'Extreme Digital Solutions (EDS)',
-                'url' => 'https://www2.extremedigital.com.br/carreiras/',
+                'url' => 'https://extremegroup.com.br/carreiras.html',
             ],
 
             // Agregador de vagas: consulta limitada à categoria Informática / TI.
