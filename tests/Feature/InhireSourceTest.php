@@ -214,6 +214,22 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['zallpy']);
     }
 
+    public function test_it_registers_db1_group_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'DB1 Group',
+            'tenant' => 'db1',
+            'url' => 'https://carreira.inhire.com.br/carreiras/db1/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['db1']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['db1']);
+    }
+
     private function makeSource(): InhireSource
     {
         return new InhireSource(
