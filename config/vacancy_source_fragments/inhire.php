@@ -74,6 +74,12 @@ return [
                 'tenant' => 'azos',
                 'url' => 'https://carreira.inhire.com.br/carreiras-azos/',
             ],
+              // Portal oficial de carreiras da Outsera na InHire.
+            'outsera' => [
+                'name' => 'Outsera',
+                'tenant' => 'outsera',
+                'url' => 'https://carreira.inhire.com.br/carreiras/outsera/',
+            ],
         ],
     ],
 ];
