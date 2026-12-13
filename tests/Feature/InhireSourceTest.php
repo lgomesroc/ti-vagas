@@ -230,6 +230,22 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['db1']);
     }
 
+    public function test_it_registers_outsera_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Outsera',
+            'tenant' => 'outsera',
+            'url' => 'https://carreira.inhire.com.br/carreiras/outsera/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['outsera']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['outsera']);
+    }
+
     private function makeSource(): InhireSource
     {
         return new InhireSource(
