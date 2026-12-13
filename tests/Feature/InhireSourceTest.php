@@ -182,6 +182,22 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['primecontrol']);
     }
 
+    public function test_it_registers_tqi_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'TQI',
+            'tenant' => 'tqi',
+            'url' => 'https://tqi.inhire.app/vagas',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['tqi']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['tqi']);
+    }
+
     public function test_it_registers_zallpy_digital_in_the_legacy_and_modular_inhire_configurations(): void
     {
         $root = dirname(__DIR__, 2);

@@ -324,6 +324,12 @@ return [
                 'tenant' => 'primecontrol',
                 'url' => 'https://carreira.inhire.com.br/carreiras/primecontrol',
             ],
+            // Portal oficial de carreiras da TQI na InHire.
+            'tqi' => [
+                'name' => 'TQI',
+                'tenant' => 'tqi',
+                'url' => 'https://tqi.inhire.app/vagas',
+            ],
             // Portal oficial de carreiras da Zallpy Digital na InHire.
             'zallpy' => [
                 'name' => 'Zallpy Digital',
