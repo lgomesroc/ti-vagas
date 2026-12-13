@@ -62,6 +62,12 @@ return [
                 'tenant' => 'zallpy',
                 'url' => 'https://carreira.inhire.com.br/carreiras-zallpy/',
             ],
+            // Portal oficial de carreiras da DB1 Group na InHire.
+            'db1' => [
+                'name' => 'DB1 Group',
+                'tenant' => 'db1',
+                'url' => 'https://carreira.inhire.com.br/carreiras/db1/',
+            ],
         ],
     ],
 ];
