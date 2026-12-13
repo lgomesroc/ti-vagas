@@ -1390,6 +1390,11 @@ return [
 
 
 
+            // Portal oficial da Ewave do Brasil no Pandapé.
+            'ewave' => [
+                'name' => 'Ewave do Brasil',
+                'url' => 'https://ewavedobrasil.pandape.infojobs.com.br/',
+            ],
         ],
     ],
 
