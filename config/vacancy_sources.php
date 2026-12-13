@@ -917,6 +917,13 @@ return [
                 'url' => 'https://spread.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial da Digibee na Gupy; monitoramento restrito a vagas de tecnologia.
+            'digibee' => [
+                'name' => 'Digibee',
+                'url' => 'https://digibee.gupy.io/',
+                'technology_only' => true,
+            ],
+
         ],
 
 
@@ -1106,6 +1113,14 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            // Portal oficial da Digibee na Gupy; monitoramento restrito a vagas de tecnologia.
+            'digibee' => [
+                'name' => 'Digibee',
+                'url' => 'https://digibee.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
