@@ -262,7 +262,7 @@ class SolidesSourceTest extends TestCase
             $company['url']
         );
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
 
         $this->assertArrayHasKey('solides:solides-tecnologia', $factory->all());
     }
