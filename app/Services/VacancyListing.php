@@ -430,7 +430,9 @@ class VacancyListing
             ->orderByDesc('original_published_at')
             ->orderByDesc('collected_at')
             ->orderByRaw("CASE WHEN lower(title) LIKE '%exclusivo pcd%' THEN 1 ELSE 0 END ASC")
-            ->orderByDesc('id');
+            ->orderByDesc('id')
+            // Publicações retiradas manualmente (config/hidden_vacancies.php).
+            ->whereKeyNot(config('hidden_vacancies.ids', []));
 
         $this->applySqlEditorialFilters($query, $search, $companyFilter);
 
