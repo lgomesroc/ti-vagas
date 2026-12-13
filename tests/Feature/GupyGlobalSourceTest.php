@@ -362,4 +362,20 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+
+    public function test_it_registers_digibee_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.digibee');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.digibee');
+
+        $this->assertSame('Digibee', $legacy['name']);
+        $this->assertSame('https://digibee.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Digibee', $targeted['name']);
+        $this->assertSame('https://digibee.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
