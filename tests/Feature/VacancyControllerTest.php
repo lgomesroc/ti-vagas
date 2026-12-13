@@ -52,6 +52,28 @@ class VacancyControllerTest extends TestCase
         $response->assertRedirect(route('welcome'));
     }
 
+    public function test_manually_hidden_vacancy_is_removed_without_affecting_others(): void
+    {
+        $hidden = $this->createVacancy(['title' => 'Desenvolvedor PHP Junior Retirada']);
+        $visible = $this->createVacancy(['title' => 'Desenvolvedor PHP Junior Mantida']);
+        config(['hidden_vacancies.ids' => [$hidden->id]]);
+
+        $this->getAcceptedTerms()
+            ->get(route('vacancies.index'))
+            ->assertOk()
+            ->assertDontSee($hidden->title)
+            ->assertSee($visible->title);
+
+        $this->getAcceptedTerms()
+            ->get(route('vacancies.show', $hidden))
+            ->assertNotFound();
+        $this->getAcceptedTerms()
+            ->get(route('vacancies.show', $visible))
+            ->assertOk();
+
+        $this->assertDatabaseHas('vacancies', ['id' => $hidden->id]);
+    }
+
     public function test_unavailable_vacancy_does_not_appear_in_listing(): void
     {
         $vacancy = $this->createVacancy([
