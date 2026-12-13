@@ -10,6 +10,11 @@ return [
                 'name' => 'Lopes Consultoria',
                 'subdomain' => 'lopes',
             ],
+            // Betha Sistemas: portal oficial de carreiras na Plooral/Enlizt.
+            'betha' => [
+                'name' => 'Betha Sistemas',
+                'subdomain' => 'betha',
+            ],
         ],
     ],
 ];
