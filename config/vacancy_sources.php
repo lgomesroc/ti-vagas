@@ -348,6 +348,12 @@ return [
                 'tenant' => 'brasoftware',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brasoftware/',
             ],
+              // Portal oficial de carreiras da Outsera na InHire.
+            'outsera' => [
+                'name' => 'Outsera',
+                'tenant' => 'outsera',
+                'url' => 'https://carreira.inhire.com.br/carreiras/outsera/',
+            ],
         ],
     ],
 
