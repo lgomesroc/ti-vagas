@@ -1603,6 +1603,13 @@ return [
                 'slug' => 'botafogofr',
                 'url' => 'https://botafogofr.vagas.solides.com.br',
             ],
+
+            // Sólides Tecnologia: portal oficial de carreiras na Sólides Vagas.
+            'solides-tecnologia' => [
+                'name' => 'Sólides Tecnologia',
+                'slug' => 'solides',
+                'url' => 'https://solides.vagas.solides.com.br',
+            ],
         ],
     ],
 

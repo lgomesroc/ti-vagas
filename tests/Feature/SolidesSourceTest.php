@@ -250,4 +250,21 @@ class SolidesSourceTest extends TestCase
             return ($query['take'] ?? null) === '25';
         });
     }
+
+    public function test_solides_tecnologia_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.solides-tecnologia');
+
+        $this->assertSame('Sólides Tecnologia', $company['name']);
+        $this->assertSame('solides', $company['slug']);
+        $this->assertSame(
+            'https://solides.vagas.solides.com.br',
+            $company['url']
+        );
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+
+        $this->assertArrayHasKey('solides:solides-tecnologia', $factory->all());
+    }
+
 }
