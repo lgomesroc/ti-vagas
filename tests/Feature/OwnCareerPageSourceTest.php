@@ -115,7 +115,11 @@ class OwnCareerPageSourceTest extends TestCase
         $dxc = config('vacancy_sources.own_career_pages.companies.dxc-technology');
 
         $this->assertSame('Extreme Digital Solutions (EDS)', $eds['name']);
-        $this->assertSame('https://www2.extremedigital.com.br/carreiras/', $eds['url']);
+        $this->assertSame('https://extremegroup.com.br/carreiras.html', $eds['url']);
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+        $fragmentEds = $fragment['own_career_pages']['companies']['extreme-digital-solutions'];
+
+        $this->assertSame($eds, $fragmentEds);
         $this->assertSame('DXC Technology', $dxc['name']);
         $this->assertSame('https://careers.dxc.com/job-search-results/?country=Brazil', $dxc['url']);
     }
