@@ -342,7 +342,13 @@ return [
                 'tenant' => 'db1',
                 'url' => 'https://carreira.inhire.com.br/carreiras/db1/',
             ],
-            // Portal oficial de carreiras da Outsera na InHire.
+            // Portal oficial de carreiras da Azos na InHire.
+            'azos' => [
+                'name' => 'Azos',
+                'tenant' => 'azos',
+                'url' => 'https://carreira.inhire.com.br/carreiras-azos/',
+            ],
+              // Portal oficial de carreiras da Outsera na InHire.
             'outsera' => [
                 'name' => 'Outsera',
                 'tenant' => 'outsera',
