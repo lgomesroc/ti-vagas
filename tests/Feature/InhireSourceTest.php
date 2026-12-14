@@ -278,6 +278,46 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['outsera']);
     }
 
+    public function test_it_registers_venturus_ccm_numbers_lwsa_and_lighthouse_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'venturus' => [
+                'name' => 'Venturus',
+                'tenant' => 'venturus',
+                'url' => 'https://carreira.inhire.com.br/carreira-venturus/',
+            ],
+            'ccmtecnologia' => [
+                'name' => 'CCM Tecnologia',
+                'tenant' => 'ccmtecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ccmtecnologia/',
+            ],
+            'numbers' => [
+                'name' => '[N]umbers',
+                'tenant' => 'numbers',
+                'url' => 'https://carreira.inhire.com.br/carreiras/carreiras-numbers/',
+            ],
+            'lwsa' => [
+                'name' => 'LWSA',
+                'tenant' => 'lwsa',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
+            ],
+            'lighthouseit' => [
+                'name' => 'Lighthouse IT',
+                'tenant' => 'lighthouseit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lighthouseit/',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
     public function test_it_registers_the_five_requested_companies_in_both_inhire_configurations(): void
     {
         $root = dirname(__DIR__, 2);
