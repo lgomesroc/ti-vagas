@@ -86,6 +86,32 @@ return [
                 'tenant' => 'outsera',
                 'url' => 'https://carreira.inhire.com.br/carreiras/outsera/',
             ],
+            // Portais oficiais de carreira das empresas InHire.
+            'monest' => [
+                'name' => 'Monest',
+                'tenant' => 'monest',
+                'url' => 'https://carreira.inhire.com.br/carreiras/monest/',
+            ],
+            'contabilizei' => [
+                'name' => 'Contabilizei',
+                'tenant' => 'contabilizei',
+                'url' => 'https://carreira.inhire.com.br/carreiras/contabilizei/',
+            ],
+            'tempest' => [
+                'name' => 'Tempest Security Intelligence',
+                'tenant' => 'tempest',
+                'url' => 'https://carreira.inhire.com.br/carreiras/tempest/',
+            ],
+            'cappta' => [
+                'name' => 'Cappta',
+                'tenant' => 'cappta',
+                'url' => 'https://carreira.inhire.com.br/carreiras/cappta/',
+            ],
+            'brivia' => [
+                'name' => 'Brivia',
+                'tenant' => 'brivia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
+            ],
         ],
     ],
 ];
