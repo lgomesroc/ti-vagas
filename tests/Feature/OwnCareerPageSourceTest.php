@@ -410,7 +410,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('KCMS', $kcms['name']);
         $this->assertSame('https://www.kcms.com.br/trabalhe-conosco/', $kcms['url']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:teros', $factory->all());
         $this->assertArrayHasKey('career-page:kcms', $factory->all());
 
