@@ -409,6 +409,10 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('KCMS', $kcms['name']);
         $this->assertSame('https://www.kcms.com.br/trabalhe-conosco/', $kcms['url']);
 
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:teros', $factory->all());
+        $this->assertArrayHasKey('career-page:kcms', $factory->all());
+
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
         $this->assertSame($teros, $fragment['own_career_pages']['companies']['teros']);
         $this->assertSame($kcms, $fragment['own_career_pages']['companies']['kcms']);
