@@ -162,4 +162,16 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_qive_is_registered_in_the_inhire_tenant_list_and_fragment(): void
+    {
+        $qive = config('vacancy_sources.inhire.companies.qive');
+
+        $this->assertSame('Qive', $qive['name']);
+        $this->assertSame('qive', $qive['tenant']);
+        $this->assertSame('https://qive.inhire.app', $qive['url']);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $this->assertSame($qive, $fragment['inhire']['companies']['qive']);
+    }
 }
