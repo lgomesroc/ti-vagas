@@ -192,6 +192,12 @@ return [
                 'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
             ],
             // Portal oficial de carreiras da Lighthouse IT na InHire.
+            // Portal oficial de carreiras da Qive na InHire.
+            'qive' => [
+                'name' => 'Qive',
+                'tenant' => 'qive',
+                'url' => 'https://qive.inhire.app',
+            ],
             'lighthouseit' => [
                 'name' => 'Lighthouse IT',
                 'tenant' => 'lighthouseit',
