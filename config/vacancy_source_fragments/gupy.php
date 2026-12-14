@@ -642,6 +642,28 @@ return [
                 'technology_only' => true,
             ],
 
+            // Portais oficiais adicionados para monitoramento direcionado na Gupy.
+            'bib' => [
+                'name' => 'Banco Industrial do Brasil (BIB)',
+                'url' => 'https://bib.gupy.io/',
+                'technology_only' => true,
+            ],
+            'ncs' => [
+                'name' => 'Grupo ITG',
+                'url' => 'https://ncs.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pessemdor' => [
+                'name' => 'Pés Sem Dor',
+                'url' => 'https://pessemdor.gupy.io/',
+                'technology_only' => true,
+            ],
+            'agendaassessoria' => [
+                'name' => 'Agenda Assessoria',
+                'url' => 'https://agendaassessoria.gupy.io/',
+                'technology_only' => true,
+            ],
+
         ],
 
 
@@ -930,6 +952,32 @@ return [
             'mercos' => [
                 'name' => 'Mercos',
                 'url' => 'https://mercos.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            // Portais oficiais adicionados para coleta individual e direcionada na Gupy.
+            'bib' => [
+                'name' => 'Banco Industrial do Brasil (BIB)',
+                'url' => 'https://bib.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'ncs' => [
+                'name' => 'Grupo ITG',
+                'url' => 'https://ncs.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pessemdor' => [
+                'name' => 'Pés Sem Dor',
+                'url' => 'https://pessemdor.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'agendaassessoria' => [
+                'name' => 'Agenda Assessoria',
+                'url' => 'https://agendaassessoria.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
