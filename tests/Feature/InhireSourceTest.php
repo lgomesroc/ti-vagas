@@ -278,6 +278,46 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['outsera']);
     }
 
+    public function test_it_registers_the_five_requested_companies_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'monest' => [
+                'name' => 'Monest',
+                'tenant' => 'monest',
+                'url' => 'https://carreira.inhire.com.br/carreiras/monest/',
+            ],
+            'contabilizei' => [
+                'name' => 'Contabilizei',
+                'tenant' => 'contabilizei',
+                'url' => 'https://carreira.inhire.com.br/carreiras/contabilizei/',
+            ],
+            'tempest' => [
+                'name' => 'Tempest Security Intelligence',
+                'tenant' => 'tempest',
+                'url' => 'https://carreira.inhire.com.br/carreiras/tempest/',
+            ],
+            'cappta' => [
+                'name' => 'Cappta',
+                'tenant' => 'cappta',
+                'url' => 'https://carreira.inhire.com.br/carreiras/cappta/',
+            ],
+            'brivia' => [
+                'name' => 'Brivia',
+                'tenant' => 'brivia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
     private function makeSource(): InhireSource
     {
         return new InhireSource(
