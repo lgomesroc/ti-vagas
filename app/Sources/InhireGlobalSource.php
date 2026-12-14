@@ -77,6 +77,8 @@ class InhireGlobalSource implements VacancySource
         'unitech', 'movecta',
         // Insider Store, CSP Tech e Quero Passagem: portais oficiais InHire.
         'insiderstore', 'csptech', 'queropassagem',
+        // Essence IT: portal oficial de carreiras na InHire.
+        'essenceit',
         // Novos portais oficiais confirmados para AMcom, OSBR, weme e Orangefox.
         'amcom', 'osbr', 'weme', 'orangefox',
         // Novos portais oficiais confirmados para Dati, Lampp-it, Rock Encantech, Certta e Hubla.
