@@ -26,6 +26,7 @@ return [
             'knowbe4' => 'KnowBe4',
             'incognia' => 'Incognia',
             'zupinnovation' => 'Zup Innovation',
+            'rocketchat' => 'Rocket.Chat',
         ],
     ],
 
@@ -662,6 +663,12 @@ return [
                 'name' => 'PX.Center',
                 'tenant' => 'pxcenter',
                 'url' => 'https://carreira.inhire.com.br/carreiras/pxcenter/',
+            ],
+            // Portal oficial de carreiras da Cobli na InHire.
+            'cobli' => [
+                'name' => 'Cobli',
+                'tenant' => 'cobli',
+                'url' => 'https://cobli.inhire.app/vagas',
             ],
         ],
     ],
@@ -1391,6 +1398,12 @@ return [
                 'technology_only' => true,
             ],
 
+            // Portal oficial da Docket na Gupy.
+            'docket' => [
+                'name' => 'Docket',
+                'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1762,6 +1775,13 @@ return [
                 'enabled' => true,
             ],
 
+            // Portal oficial da Docket na Gupy.
+            'docket' => [
+                'name' => 'Docket',
+                'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
@@ -2246,6 +2266,12 @@ return [
                 'name' => 'Sólides Tecnologia',
                 'slug' => 'solides',
                 'url' => 'https://solides.vagas.solides.com.br',
+            ],
+            // Portal oficial de vagas da Logcomex na Sólides.
+            'logcomex' => [
+                'name' => 'Logcomex',
+                'slug' => 'logcomex',
+                'url' => 'https://logcomex.vagas.solides.com.br',
             ],
         ],
     ],
@@ -2933,6 +2959,11 @@ return [
             'dbc-company' => [
                 'name' => 'DBC Company',
                 'url' => 'https://vagas.dbccompany.com.br/',
+            ],
+            // Portal oficial de carreiras da Accerte, com listagem pública de oportunidades.
+            'accerte' => [
+                'name' => 'Accerte',
+                'url' => 'https://carreiras.accerte.com.br/',
             ],
         ],
     ],
