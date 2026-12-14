@@ -446,4 +446,18 @@ class GupyGlobalSourceTest extends TestCase
     }
 
 
+    public function test_it_registers_aurum_in_legacy_and_targeted_gupy_sources_with_its_official_career_page(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.aurum');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.aurum');
+
+        $this->assertSame('Aurum Software', $legacy['name']);
+        $this->assertSame('https://aurum.gupy.io/', $legacy['url']);
+        $this->assertSame('https://www.aurum.com.br/trabalhe-conosco/', $legacy['career_page_url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame($legacy, array_diff_key($targeted, ['enabled' => true]));
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
