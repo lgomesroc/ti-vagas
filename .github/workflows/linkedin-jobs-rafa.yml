@@ -1,0 +1,77 @@
+name: TI Vagas - LinkedIn Jobs Rafa
+
+on:
+  workflow_dispatch:
+  # Agendamento futuro (desativado por enquanto).
+  # Para ativar, descomente o bloco schedule abaixo.
+  # schedule:
+  #   - cron: "0 12 * * 1-5" # 09h de Brasília, de segunda a sexta (UTC-3)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ti-vagas-database-operations
+  queue: max
+
+jobs:
+  linkedin-jobs-rafa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${{ secrets.APP_KEY }}
+      DB_CONNECTION: pgsql
+      DB_URL: ${{ secrets.NEON_DATABASE_URL }}
+      DB_SSLMODE: require
+      QUEUE_CONNECTION: database
+      DB_QUEUE: linkedin-rafa
+      LINKEDIN_JOBS_QUEUE: linkedin-rafa
+      DB_QUEUE_RETRY_AFTER: "1860"
+      CACHE_STORE: database
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: info
+      LINKEDIN_JOBS_ENABLED: "true"
+      LINKEDIN_JOBS_LOOKBACK_HOURS: "168"
+      # O LinkedIn exibe o nome da empresa como "Rafa".
+      # A página oficial de carreiras da Rafa Software aponta para /company/rafa-softwares.
+      LINKEDIN_JOBS_COMPANY_FILTER: "Rafa"
+      LINKEDIN_JOBS_COMPANY_MAX_PAGES: "10"
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql, pgsql, curl, zip, pcntl
+          coverage: none
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Instalar dependências Node
+        run: npm ci
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Aplicar migrações
+        run: php artisan migrate --force
+
+      - name: Despachar coleta LinkedIn Jobs da Rafa
+        run: php artisan linkedin:collect-jobs
+
+      - name: Processar fila LinkedIn da Rafa e aguardar reagendamentos por HTTP 429
+        run: php artisan queue:work database --queue=linkedin-rafa --stop-when-empty-for=960 --max-time=2400 --timeout=1800 --tries=5 --sleep=10
