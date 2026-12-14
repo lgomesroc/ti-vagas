@@ -109,6 +109,7 @@ class OwnCareerPageSourceTest extends TestCase
             (new TalentbrandSource('example', 'Empresa Exemplo', 'https://careers.example.com'))->name()
         );
     }
+
     public function test_eds_and_dxc_official_career_pages_are_registered(): void
     {
         $eds = config('vacancy_sources.own_career_pages.companies.extreme-digital-solutions');
@@ -116,6 +117,7 @@ class OwnCareerPageSourceTest extends TestCase
 
         $this->assertSame('Extreme Digital Solutions (EDS)', $eds['name']);
         $this->assertSame('https://extremegroup.com.br/carreiras.html', $eds['url']);
+
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
         $fragmentEds = $fragment['own_career_pages']['companies']['extreme-digital-solutions'];
 
@@ -164,7 +166,6 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Mouts TI', $mouts['name']);
         $this->assertSame('https://mouts.info/', $mouts['url']);
     }
-
 
     public function test_senior_portal_keeps_one_source_and_separates_explicit_cigam_vacancies(): void
     {
@@ -257,7 +258,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Citel Software', $citel['name']);
         $this->assertSame('https://www.citelsoftware.com.br/carreiras', $citel['url']);
     }
-  
+
     public function test_gredom_sistemas_official_vacancy_page_is_registered(): void
     {
         $gredom = config('vacancy_sources.own_career_pages.companies.gredom-sistemas');
@@ -338,7 +339,6 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:cloudwalk', $factory->all());
     }
 
-
     public function test_ginga_labs_official_career_page_is_registered(): void
     {
         $ginga = config('vacancy_sources.own_career_pages.companies.ginga-labs');
@@ -352,7 +352,6 @@ class OwnCareerPageSourceTest extends TestCase
         $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:ginga-labs', $factory->all());
     }
-
 
     public function test_rem_soft_sistemas_official_career_page_is_registered(): void
     {
@@ -398,7 +397,6 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:dbc-company', $factory->all());
     }
 
-
     public function test_teros_and_kcms_official_career_pages_are_registered(): void
     {
         $teros = config('vacancy_sources.own_career_pages.companies.teros');
@@ -406,7 +404,6 @@ class OwnCareerPageSourceTest extends TestCase
 
         $this->assertSame('Teros', $teros['name']);
         $this->assertSame('https://teros.com.br/empresa/trabalhe-conosco', $teros['url']);
-
         $this->assertSame('KCMS', $kcms['name']);
         $this->assertSame('https://www.kcms.com.br/trabalhe-conosco/', $kcms['url']);
 
@@ -415,15 +412,8 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:kcms', $factory->all());
 
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
-        $this->assertSame(
-            $teros,
-            $fragment['own_career_pages']['companies']['teros']
-        );
-        $this->assertSame(
-            $kcms,
-            $fragment['own_career_pages']['companies']['kcms']
-        );
+
+        $this->assertSame($teros, $fragment['own_career_pages']['companies']['teros']);
+        $this->assertSame($kcms, $fragment['own_career_pages']['companies']['kcms']);
     }
-
-
 }
