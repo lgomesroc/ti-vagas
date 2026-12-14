@@ -187,6 +187,29 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame('https://carreira.inhire.com.br/carreiras-csu-digital/', $companies['csu-digital']['url']);
     }
 
+    public function test_klavi_digix_and_open_labs_are_registered_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        foreach (['klavi', 'digix', 'openlabs'] as $tenant) {
+            $this->assertContains($tenant, $tenants);
+        }
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        foreach (['klavi', 'digix', 'openlabs'] as $company) {
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+        }
+
+        $this->assertSame('https://carreira.inhire.com.br/carreiras-klavi/', $companies['klavi']['url']);
+        $this->assertSame('https://digix.inhire.app/vagas', $companies['digix']['url']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/openlabs/', $companies['openlabs']['url']);
+    }
+
     public function test_qive_is_registered_in_the_inhire_tenant_list_and_fragment(): void
     {
         $qive = config('vacancy_sources.inhire.companies.qive');

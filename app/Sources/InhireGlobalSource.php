@@ -71,6 +71,8 @@ class InhireGlobalSource implements VacancySource
         'estapar',
         // Portais oficiais adicionais confirmados na InHire.
         'celcoin', 'gx2', 'csu',
+        // Novos portais oficiais de carreiras InHire.
+        'klavi', 'digix', 'openlabs',
     ];
 
     private const EXCLUDED_TENANTS = [
