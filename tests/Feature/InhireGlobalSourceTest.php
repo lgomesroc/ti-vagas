@@ -130,7 +130,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_it_includes_amigo_ctc_ecommit_vinta_and_listo_in_the_default_tenant_list(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
