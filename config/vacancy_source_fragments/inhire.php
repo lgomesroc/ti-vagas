@@ -7,6 +7,17 @@ return [
         'max_jobs_total' => 3000,
         'request_delay_ms' => 150,
         'companies' => [
+            // Portais oficiais confirmados da PM3 e da Unitech.
+            'pm3' => [
+                'name' => 'PM3',
+                'tenant' => 'pm3',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pm3/',
+            ],
+            'unitech' => [
+                'name' => 'Unitech',
+                'tenant' => 'unitech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/unitech/',
+            ],
             // Cadastro modular da empresa para a futura composição das fontes.
             'premiersoft' => [
                 'name' => 'Premiersoft',

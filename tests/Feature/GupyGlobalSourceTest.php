@@ -460,4 +460,20 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+
+    public function test_it_registers_crown_brasil_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.crownbrasil');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.crownbrasil');
+
+        $this->assertSame('Crown Brasil', $legacy['name']);
+        $this->assertSame('https://crownbrasil.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('Crown Brasil', $targeted['name']);
+        $this->assertSame('https://crownbrasil.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }

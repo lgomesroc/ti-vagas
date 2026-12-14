@@ -282,6 +282,17 @@ return [
         'max_jobs_total' => 3000,
         'request_delay_ms' => 150,
         'companies' => [
+            // Portais oficiais confirmados da PM3 e da Unitech.
+            'pm3' => [
+                'name' => 'PM3',
+                'tenant' => 'pm3',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pm3/',
+            ],
+            'unitech' => [
+                'name' => 'Unitech',
+                'tenant' => 'unitech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/unitech/',
+            ],
             // Cadastro modular da empresa para a futura composição das fontes.
             'premiersoft' => [
                 'name' => 'Premiersoft',
@@ -535,6 +546,12 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
+            'crownbrasil' => [
+                'name' => 'Crown Brasil',
+                'url' => 'https://crownbrasil.gupy.io/',
+                'technology_only' => true,
+            ],
             'mtpbrasil' => [
                 'name' => 'MTP Métodos e Tecnologia',
                 'url' => 'https://mtpbrasil.gupy.io/',
@@ -1159,6 +1176,13 @@ return [
 
 
         'targeted_companies' => [
+            // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
+            'crownbrasil' => [
+                'name' => 'Crown Brasil',
+                'url' => 'https://crownbrasil.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'mtpbrasil' => [
                 'name' => 'MTP Métodos e Tecnologia',
                 'url' => 'https://mtpbrasil.gupy.io/',
