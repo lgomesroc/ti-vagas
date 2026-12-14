@@ -462,6 +462,12 @@ return [
                 'tenant' => 'lwsa',
                 'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
             ],
+            // Portal oficial de carreiras da Qive na InHire.
+            'qive' => [
+                'name' => 'Qive',
+                'tenant' => 'qive',
+                'url' => 'https://qive.inhire.app',
+            ],
             'lighthouseit' => [
                 'name' => 'Lighthouse IT',
                 'tenant' => 'lighthouseit',
@@ -2524,6 +2530,18 @@ return [
             ],
 
             // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
+            // Página oficial de carreiras da Teros; divulga vagas de engenharia, produto e dados.
+            'teros' => [
+                'name' => 'Teros',
+                'url' => 'https://teros.com.br/empresa/trabalhe-conosco',
+            ],
+
+            // Página oficial de carreiras da KCMS; divulga vagas de desenvolvimento e suporte.
+            'kcms' => [
+                'name' => 'KCMS',
+                'url' => 'https://www.kcms.com.br/trabalhe-conosco/',
+            ],
+
             'dbc-company' => [
                 'name' => 'DBC Company',
                 'url' => 'https://vagas.dbccompany.com.br/',
