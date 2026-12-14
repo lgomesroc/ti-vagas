@@ -25,7 +25,7 @@ class InhireGlobalSource implements VacancySource
         'jump', 'orizon', 'dock', 'rentbrella', 'edge', 'ninecon', 'mambape',
         // Empresas InHire identificadas e selecionadas para o TI Vagas.
         'monest', 'contabilizei', 'tempest', 'cappta',
-        'brivia', 'idwall', 'rposolutions', 'aarin', 'uhuu', 'amaro', 'bionexo', 'cerc', 'enjoei', 'alelo',
+        'brivia', 'ccmtecnologia', 'numbers', 'lwsa', 'lighthouseit', 'idwall', 'rposolutions', 'aarin', 'uhuu', 'amaro', 'bionexo', 'cerc', 'enjoei', 'alelo',
         'mjv', 'instacarro', 'bancopine', 'riachuelo', 'fiap', 'alura',
         'pm3', 'avenue', 'dtidigital', 'trinca', 'brq', 'mottu',
         // Empresas adicionais com portais públicos InHire identificados.
