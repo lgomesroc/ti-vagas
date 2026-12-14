@@ -94,9 +94,10 @@ O coletor pesquisa termos de desenvolvimento, suporte e infraestrutura, com jane
 | `linkedin-jobs-brq.yml` | BRQ | Somente manual |
 | `linkedin-jobs-cast.yml` | CAST Group | Somente manual |
 | `linkedin-jobs-gft.yml` | GFT Technologies | Somente manual |
+| `linkedin-jobs-rafa.yml` | Rafa (nome exibido pela página oficial no LinkedIn) | Somente manual; cron futuro documentado e desativado |
 | `linkedin-jobs-mercado-eletronico.yml` | Mercado Eletrônico | Somente manual |
 
-Todos aceitam execução manual, fazem checkout de `main`, resolvem o banco ativo do serviço Render e processam a fila `linkedin`. Os fluxos dedicados aplicam filtro de empresa, mas continuam sujeitos aos filtros editoriais e à deduplicação centrais.
+Todos aceitam execução manual, fazem checkout de `main`, usam `NEON_DATABASE_URL` e processam uma fila exclusiva por workflow. O filtro dedicado da Rafa usa o nome `Rafa`, conforme exibido na página oficial da empresa no LinkedIn. Os fluxos dedicados continuam sujeitos aos filtros editoriais e à deduplicação centrais. O cron da Rafa está comentado no YAML: para ativá-lo futuramente, basta descomentar o bloco `schedule`.
 
 ### Tratamento de HTTP 429
 
