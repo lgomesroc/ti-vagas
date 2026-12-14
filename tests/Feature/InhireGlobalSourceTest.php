@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Sources\InhireGlobalSource;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class InhireGlobalSourceTest extends TestCase
 {
