@@ -9,6 +9,10 @@ return [
         'max_pages' => 100,
 
         'companies' => [
+            'capitanigroup' => [
+                'name' => 'Capitani Group',
+                'url' => 'https://capitanigroup.pandape.infojobs.com.br/',
+            ],
             'fiesc' => [
                 'name' => 'FIESC',
                 'url' => 'https://fiesc.pandape.infojobs.com.br/',
