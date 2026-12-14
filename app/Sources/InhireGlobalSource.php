@@ -85,6 +85,8 @@ class InhireGlobalSource implements VacancySource
         'sek', 'elevor', 'meliuz', 'supercomm', 'vericode',
         // Equanimus: portal oficial de carreiras na InHire.
         'equanimus',
+        // Portais oficiais de byx, Nomad, SOW IT Talent e PX.Center.
+        'byx', 'nomad', 'sowittalent', 'pxcenter',
     ];
 
     private const EXCLUDED_TENANTS = [
