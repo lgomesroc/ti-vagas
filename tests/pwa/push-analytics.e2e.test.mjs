@@ -126,15 +126,23 @@ test('o service worker exibe a notificação recebida', async (t) => {
     const { page, context, origin } = await setup(t, { initialNotificationPermission: 'granted' });
     await page.evaluate(() => navigator.serviceWorker.ready);
     const cdp = await context.newCDPSession(page);
+    const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope);
     const registration = new Promise((resolve) => {
         cdp.on('ServiceWorker.workerRegistrationUpdated', ({ registrations }) => {
-            if (registrations[0]) resolve(registrations[0].registrationId);
+            const current = registrations.find((item) => item.scopeURL === scope && !item.isDeleted);
+
+            if (current) resolve(current.registrationId);
         });
     });
+
     await cdp.send('ServiceWorker.enable');
+
+    const registrationId = await registration;
+    assert.ok(registrationId, `não foi possível localizar o registro do service worker em ${scope}`);
+
     await cdp.send('ServiceWorker.deliverPushMessage', {
-        origin,
-        registrationId: await registration,
+        origin: new URL(origin).origin,
+        registrationId,
         data: JSON.stringify({ title: '5 novas vagas de TI disponíveis no TI Vagas', url: '/' }),
     });
     const handle = await page.waitForFunction(async () => {
