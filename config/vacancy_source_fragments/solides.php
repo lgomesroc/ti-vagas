@@ -126,6 +126,12 @@ return [
                 'slug' => 'solides',
                 'url' => 'https://solides.vagas.solides.com.br',
             ],
+            // Portal oficial de vagas da Logcomex na Sólides.
+            'logcomex' => [
+                'name' => 'Logcomex',
+                'slug' => 'logcomex',
+                'url' => 'https://logcomex.vagas.solides.com.br',
+            ],
         ],
     ],
 

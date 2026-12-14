@@ -447,4 +447,19 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame($company, $fragment['inhire']['companies']['essenceit']);
     }
 
+    public function test_cobli_is_registered_in_inhire_config_fragment_and_default_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.cobli');
+
+        $this->assertContains('cobli', $tenants);
+        $this->assertSame('Cobli', $company['name']);
+        $this->assertSame('cobli', $company['tenant']);
+        $this->assertSame('https://cobli.inhire.app/vagas', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['cobli']);
+    }
 }

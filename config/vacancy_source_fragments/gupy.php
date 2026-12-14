@@ -709,6 +709,12 @@ return [
                 'technology_only' => true,
             ],
 
+            // Portal oficial da Docket na Gupy.
+            'docket' => [
+                'name' => 'Docket',
+                'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1081,6 +1087,13 @@ return [
                 'enabled' => true,
             ],
 
+            // Portal oficial da Docket na Gupy.
+            'docket' => [
+                'name' => 'Docket',
+                'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de

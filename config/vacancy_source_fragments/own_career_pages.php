@@ -258,6 +258,11 @@ return [
                 'url' => 'https://vagas.dbccompany.com.br/',
             ],
 
+            // Portal oficial de carreiras da Accerte, com listagem pública de oportunidades.
+            'accerte' => [
+                'name' => 'Accerte',
+                'url' => 'https://carreiras.accerte.com.br/',
+            ],
         ],
     ],
 ];

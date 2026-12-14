@@ -393,6 +393,12 @@ return [
                 'tenant' => 'pxcenter',
                 'url' => 'https://carreira.inhire.com.br/carreiras/pxcenter/',
             ],
+            // Portal oficial de carreiras da Cobli na InHire.
+            'cobli' => [
+                'name' => 'Cobli',
+                'tenant' => 'cobli',
+                'url' => 'https://cobli.inhire.app/vagas',
+            ],
         ],
     ],
 ];
