@@ -37,6 +37,8 @@ class InhireGlobalSource implements VacancySource
         'ctctech',
         // Outros portais oficiais de carreiras InHire.
         'amigotech', 'ecommit', 'vintasoftware', 'listo',
+        // Novos portais oficiais InHire confirmados.
+        'liggatelecom', 'imagemtecnologia', 'mazzatech', 'atlantico', 'dotgroup',
         // Betha Sistemas: portal oficial de vagas (betha.inhire.app).
         'betha',
         // Conta Azul: portal oficial de carreiras na InHire (contaazul.inhire.app).
