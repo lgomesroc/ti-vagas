@@ -391,4 +391,43 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame($company, $fragment['inhire']['companies']['equanimus']);
     }
 
+
+    public function test_byx_nomad_sow_it_talent_and_px_center_are_registered_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expected = [
+            'byx' => [
+                'name' => 'byx',
+                'url' => 'https://byx.inhire.app',
+            ],
+            'nomad' => [
+                'name' => 'Nomad',
+                'url' => 'https://carreira.inhire.com.br/carreiras/nomad/',
+            ],
+            'sowittalent' => [
+                'name' => 'SOW IT Talent',
+                'url' => 'https://carreira.inhire.com.br/carreiras/sowittalent/',
+            ],
+            'pxcenter' => [
+                'name' => 'PX.Center',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pxcenter/',
+            ],
+        ];
+
+        foreach ($expected as $tenant => $company) {
+            $this->assertContains($tenant, $tenants);
+            $this->assertArrayHasKey($tenant, $companies);
+            $this->assertSame($company['name'], $companies[$tenant]['name']);
+            $this->assertSame($tenant, $companies[$tenant]['tenant']);
+            $this->assertSame($company['url'], $companies[$tenant]['url']);
+            $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
+        }
+    }
+
 }
