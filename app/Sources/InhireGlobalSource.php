@@ -75,6 +75,8 @@ class InhireGlobalSource implements VacancySource
         'klavi', 'digix', 'openlabs',
         // Unitech: portal oficial de carreiras na InHire.
         'unitech',
+        // Novos portais oficiais confirmados para AMcom, OSBR, weme e Orangefox.
+        'amcom', 'osbr', 'weme', 'orangefox',
     ];
 
     private const EXCLUDED_TENANTS = [

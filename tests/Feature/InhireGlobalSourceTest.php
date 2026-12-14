@@ -243,4 +243,30 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame('https://carreira.inhire.com.br/carreiras/unitech/', $companies['unitech']['url']);
     }
 
+ 
+    public function test_amcom_osbr_weme_and_orangefox_are_registered_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expectedUrls = [
+            'amcom' => 'https://carreira.inhire.com.br/carreiras-amcom/',
+            'osbr' => 'https://carreira.inhire.com.br/carreiras/osbr/',
+            'weme' => 'https://carreira.inhire.com.br/carreiras-weme/',
+            'orangefox' => 'https://carreira.inhire.com.br/carreiras/orangefox/',
+        ];
+
+        foreach ($expectedUrls as $company => $url) {
+            $this->assertContains($company, $tenants);
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($url, $companies[$company]['url']);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+            $this->assertSame($company, $companies[$company]['tenant']);
+        }
+    }
+
 }
