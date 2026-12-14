@@ -242,7 +242,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_insider_store_csp_tech_and_quero_passagem_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
