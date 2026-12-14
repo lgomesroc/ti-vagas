@@ -176,6 +176,12 @@ return [
                 'tenant' => 'hubla',
                 'url' => 'https://carreira.inhire.com.br/carreiras/hubla/',
             ],
+            // Portal oficial de carreiras da Equanimus na InHire.
+            'equanimus' => [
+                'name' => 'Equanimus',
+                'tenant' => 'equanimus',
+                'url' => 'https://carreira.inhire.com.br/carreiras/equanimus/',
+            ],
             // Portal oficial de carreiras da SEK na InHire.
             'sek' => [
                 'name' => 'SEK',

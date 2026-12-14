@@ -81,6 +81,8 @@ class InhireGlobalSource implements VacancySource
         'dati', 'lampp-it', 'rockencantech', 'certta', 'hubla',
         // Novos portais oficiais confirmados para SEK, Elevor, Méliuz, Supercomm e Vericode.
         'sek', 'elevor', 'meliuz', 'supercomm', 'vericode',
+        // Equanimus: portal oficial de carreiras na InHire.
+        'equanimus',
     ];
 
     private const EXCLUDED_TENANTS = [
