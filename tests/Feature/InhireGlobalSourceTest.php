@@ -150,4 +150,16 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_includes_ligga_imagem_mazzatech_atlantico_and_dot_group_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        foreach (['liggatelecom', 'imagemtecnologia', 'mazzatech', 'atlantico', 'dotgroup'] as $tenant) {
+            $this->assertContains($tenant, $tenants);
+        }
+    }
+
 }
