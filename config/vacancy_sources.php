@@ -397,6 +397,30 @@ return [
                 'tenant' => 'brivia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
             ],
+            // Portal oficial de carreiras da AMcom na InHire.
+            'amcom' => [
+                'name' => 'AMcom',
+                'tenant' => 'amcom',
+                'url' => 'https://carreira.inhire.com.br/carreiras-amcom/',
+            ],
+            // Portal oficial de carreiras da OSBR na InHire.
+            'osbr' => [
+                'name' => 'OSBR',
+                'tenant' => 'osbr',
+                'url' => 'https://carreira.inhire.com.br/carreiras/osbr/',
+            ],
+            // Portal oficial de carreiras da weme na InHire.
+            'weme' => [
+                'name' => 'weme',
+                'tenant' => 'weme',
+                'url' => 'https://carreira.inhire.com.br/carreiras-weme/',
+            ],
+            // Portal oficial de carreiras da Orangefox na InHire.
+            'orangefox' => [
+                'name' => 'Orangefox',
+                'tenant' => 'orangefox',
+                'url' => 'https://carreira.inhire.com.br/carreiras/orangefox/',
+            ],
             // Portal oficial de carreiras da Amigo Tech na InHire.
             'amigotech' => [
                 'name' => 'Amigo Tech',
