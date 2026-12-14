@@ -435,4 +435,16 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame($reavo, $fragment['own_career_pages']['companies']['reavo']);
         $this->assertSame($algorix, $fragment['own_career_pages']['companies']['algorix']);
     }
+    public function test_accerte_official_career_portal_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.accerte');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Accerte', $company['name']);
+        $this->assertSame('https://carreiras.accerte.com.br/', $company['url']);
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['accerte']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:accerte', $factory->all());
+    }
 }
