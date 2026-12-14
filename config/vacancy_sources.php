@@ -1345,6 +1345,36 @@ return [
                 'url' => 'https://agendaassessoria.gupy.io/',
                 'technology_only' => true,
             ],
+            'cloudplusplus' => [
+                'name' => 'CPP Digital',
+                'url' => 'https://cloudplusplus.gupy.io/',
+                'technology_only' => true,
+            ],
+            'arteristecnologia' => [
+                'name' => 'Arteris Tecnologia e Inovação',
+                'url' => 'https://arteristecnologia.gupy.io/',
+                'technology_only' => true,
+            ],
+            'prophixlatam' => [
+                'name' => 'Prophix Latam',
+                'url' => 'https://prophixlatam.gupy.io/',
+                'technology_only' => true,
+            ],
+            'technomar' => [
+                'name' => 'Technomar Engenharia',
+                'url' => 'https://technomar.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gntech' => [
+                'name' => 'GnTech Exames',
+                'url' => 'https://gntech.gupy.io/',
+                'technology_only' => true,
+            ],
+            'justsolutions' => [
+                'name' => 'Just Solutions',
+                'url' => 'https://justsolutions.gupy.io/',
+                'technology_only' => true,
+            ],
             'b4a' => [
                 'name' => 'B4A',
                 'url' => 'https://b4a.gupy.io/',
@@ -1674,6 +1704,42 @@ return [
             'agendaassessoria' => [
                 'name' => 'Agenda Assessoria',
                 'url' => 'https://agendaassessoria.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'cloudplusplus' => [
+                'name' => 'CPP Digital',
+                'url' => 'https://cloudplusplus.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'arteristecnologia' => [
+                'name' => 'Arteris Tecnologia e Inovação',
+                'url' => 'https://arteristecnologia.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'prophixlatam' => [
+                'name' => 'Prophix Latam',
+                'url' => 'https://prophixlatam.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'technomar' => [
+                'name' => 'Technomar Engenharia',
+                'url' => 'https://technomar.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'gntech' => [
+                'name' => 'GnTech Exames',
+                'url' => 'https://gntech.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'justsolutions' => [
+                'name' => 'Just Solutions',
+                'url' => 'https://justsolutions.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
