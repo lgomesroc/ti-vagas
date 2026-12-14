@@ -224,7 +224,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_pm3_and_unitech_are_registered_in_inhire_config_and_fragment(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
