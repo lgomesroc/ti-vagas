@@ -562,4 +562,38 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_cpp_digital_arteris_prophix_technomar_gntech_and_just_solutions_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $companies = [
+            'cloudplusplus' => ['CPP Digital', 'https://cloudplusplus.gupy.io/'],
+            'arteristecnologia' => ['Arteris Tecnologia e Inovação', 'https://arteristecnologia.gupy.io/'],
+            'prophixlatam' => ['Prophix Latam', 'https://prophixlatam.gupy.io/'],
+            'technomar' => ['Technomar Engenharia', 'https://technomar.gupy.io/'],
+            'gntech' => ['GnTech Exames', 'https://gntech.gupy.io/'],
+            'justsolutions' => ['Just Solutions', 'https://justsolutions.gupy.io/'],
+        ];
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+
+            $this->assertSame($legacy, $modularLegacy);
+            $this->assertSame($targeted, $modularTargeted);
+        }
+    }
+
 }
