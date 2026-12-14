@@ -267,4 +267,17 @@ class SolidesSourceTest extends TestCase
         $this->assertArrayHasKey('solides:solides-tecnologia', $factory->all());
     }
 
+    public function test_logcomex_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.logcomex');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/solides.php';
+
+        $this->assertSame('Logcomex', $company['name']);
+        $this->assertSame('logcomex', $company['slug']);
+        $this->assertSame('https://logcomex.vagas.solides.com.br', $company['url']);
+        $this->assertSame($company, $fragment['solides']['companies']['logcomex']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('solides:logcomex', $factory->all());
+    }
 }
