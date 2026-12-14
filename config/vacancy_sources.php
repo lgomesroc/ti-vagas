@@ -2524,6 +2524,18 @@ return [
             ],
 
             // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
+            // Página oficial de carreiras da Teros; divulga oportunidades de engenharia e tecnologia.
+            'teros' => [
+                'name' => 'Teros',
+                'url' => 'https://teros.com.br/empresa/trabalhe-conosco',
+            ],
+
+            // Página oficial de carreiras da KCMS; divulga vagas de desenvolvimento e suporte.
+            'kcms' => [
+                'name' => 'KCMS',
+                'url' => 'https://www.kcms.com.br/trabalhe-conosco/',
+            ],
+
             'dbc-company' => [
                 'name' => 'DBC Company',
                 'url' => 'https://vagas.dbccompany.com.br/',
