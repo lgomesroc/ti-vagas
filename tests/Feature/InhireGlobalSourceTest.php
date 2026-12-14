@@ -271,7 +271,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_dati_lampp_it_rock_encantech_certta_and_hubla_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
