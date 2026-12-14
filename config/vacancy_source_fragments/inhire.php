@@ -150,6 +150,12 @@ return [
                 'tenant' => 'amcom',
                 'url' => 'https://carreira.inhire.com.br/carreiras-amcom/',
             ],
+            // Portal oficial de carreiras da Essence IT na InHire.
+            'essenceit' => [
+                'name' => 'Essence IT',
+                'tenant' => 'essenceit',
+                'url' => 'https://carreira.inhire.com.br/carreiras/essenceit/',
+            ],
             // Portal oficial de carreiras da OSBR na InHire.
             'osbr' => [
                 'name' => 'OSBR',
