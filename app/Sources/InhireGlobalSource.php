@@ -20,7 +20,7 @@ class InhireGlobalSource implements VacancySource
     }
 
     private const DEFAULT_TENANTS = [
-        'tqi', 'atlastechnol', 'clinicaexperts', 'objective', 'sympla',
+        'tqi', 'atlastechnol', 'clinicaexperts', 'objective', 'sympla', 'cobli',
         'db1', 'zappts', 'lyncas', 'bixtecnologia', 'programmers',
         'jump', 'orizon', 'dock', 'rentbrella', 'edge', 'ninecon', 'mambape',
         // Empresas InHire identificadas e selecionadas para o TI Vagas.
