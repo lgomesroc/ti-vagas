@@ -229,7 +229,7 @@ return [
             ],
 
             // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
-            // Página oficial de carreiras da Teros; divulga vagas de engenharia, produto e dados.
+
             'teros' => [
                 'name' => 'Teros',
                 'url' => 'https://teros.com.br/empresa/trabalhe-conosco',
