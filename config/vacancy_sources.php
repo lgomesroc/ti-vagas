@@ -5,6 +5,31 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'mtpbrasil' => [
+                'name' => 'MTP Métodos e Tecnologia',
+                'url' => 'https://mtpbrasil.gupy.io/',
+                'technology_only' => true,
+            ],
+            'aliare' => [
+                'name' => 'Aliare',
+                'url' => 'https://aliare.gupy.io/',
+                'technology_only' => true,
+            ],
+            'agriness' => [
+                'name' => 'Agriness',
+                'url' => 'https://agriness.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fadami' => [
+                'name' => 'Fadami',
+                'url' => 'https://fadami.gupy.io/',
+                'technology_only' => true,
+            ],
+            'ambevtech' => [
+                'name' => 'Ambev Tech',
+                'url' => 'https://ambevtech.gupy.io/',
+                'technology_only' => true,
+            ],
             'vtex' => 'VTEX',
             'hotmartcareersbr' => 'Hotmart',
             'capco' => 'Capco',
@@ -1085,6 +1110,36 @@ return [
 
 
         'targeted_companies' => [
+            'mtpbrasil' => [
+                'name' => 'MTP Métodos e Tecnologia',
+                'url' => 'https://mtpbrasil.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'aliare' => [
+                'name' => 'Aliare',
+                'url' => 'https://aliare.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'agriness' => [
+                'name' => 'Agriness',
+                'url' => 'https://agriness.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'fadami' => [
+                'name' => 'Fadami',
+                'url' => 'https://fadami.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'ambevtech' => [
+                'name' => 'Ambev Tech',
+                'url' => 'https://ambevtech.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'claranet' => [
                 'name' => 'Claranet',
                 'url' => 'https://claranet.gupy.io/',
