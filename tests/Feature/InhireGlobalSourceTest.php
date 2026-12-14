@@ -221,4 +221,26 @@ class InhireGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
         $this->assertSame($qive, $fragment['inhire']['companies']['qive']);
     }
+
+    public function test_pm3_and_unitech_are_registered_in_inhire_config_and_fragment(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('pm3', $tenants);
+        $this->assertContains('unitech', $tenants);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        foreach (['pm3', 'unitech'] as $company) {
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+        }
+
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/pm3/', $companies['pm3']['url']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/unitech/', $companies['unitech']['url']);
+    }
+
 }
