@@ -685,6 +685,7 @@ return [
                 'enabled' => true,
             ],
 
+
             'capemisa' => [
                 'name' => 'CAPEMISA',
                 'url' => 'https://capemisa.gupy.io/',
