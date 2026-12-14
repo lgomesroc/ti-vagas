@@ -77,6 +77,8 @@ class InhireGlobalSource implements VacancySource
         'unitech',
         // Novos portais oficiais confirmados para AMcom, OSBR, weme e Orangefox.
         'amcom', 'osbr', 'weme', 'orangefox',
+        // Novos portais oficiais confirmados para Dati, Lampp-it, Rock Encantech, Certta e Hubla.
+        'dati', 'lampp-it', 'rockencantech', 'certta', 'hubla',
     ];
 
     private const EXCLUDED_TENANTS = [
