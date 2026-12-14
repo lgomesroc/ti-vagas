@@ -32,6 +32,16 @@ return [
                 'url' => 'https://fadami.gupy.io/',
                 'technology_only' => true,
             ],
+            'sidi' => [
+                'name' => 'SiDi',
+                'url' => 'https://sidi.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fueltech' => [
+                'name' => 'FuelTech',
+                'url' => 'https://fueltech.gupy.io/',
+                'technology_only' => true,
+            ],
             'ambevtech' => [
                 'name' => 'Ambev Tech',
                 'url' => 'https://ambevtech.gupy.io/',
@@ -664,6 +674,18 @@ return [
             'fadami' => [
                 'name' => 'Fadami',
                 'url' => 'https://fadami.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'sidi' => [
+                'name' => 'SiDi',
+                'url' => 'https://sidi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'fueltech' => [
+                'name' => 'FuelTech',
+                'url' => 'https://fueltech.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
