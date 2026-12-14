@@ -433,7 +433,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_essence_it_is_registered_in_inhire_config_fragment_and_default_tenants(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
