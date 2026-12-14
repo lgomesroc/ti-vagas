@@ -416,4 +416,23 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame($teros, $fragment['own_career_pages']['companies']['teros']);
         $this->assertSame($kcms, $fragment['own_career_pages']['companies']['kcms']);
     }
+
+    public function test_reavo_and_algorix_official_career_pages_are_registered(): void
+    {
+        $reavo = config('vacancy_sources.own_career_pages.companies.reavo');
+        $algorix = config('vacancy_sources.own_career_pages.companies.algorix');
+
+        $this->assertSame('Reavo', $reavo['name']);
+        $this->assertSame('https://www.reavo.com.br/vagas/', $reavo['url']);
+        $this->assertSame('Algorix', $algorix['name']);
+        $this->assertSame('https://algorix.com/carreiras', $algorix['url']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:reavo', $factory->all());
+        $this->assertArrayHasKey('career-page:algorix', $factory->all());
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+        $this->assertSame($reavo, $fragment['own_career_pages']['companies']['reavo']);
+        $this->assertSame($algorix, $fragment['own_career_pages']['companies']['algorix']);
+    }
 }

@@ -59,6 +59,18 @@ class PandapeSourceTest extends TestCase
         );
     }
 
+
+    public function test_capitani_group_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.capitanigroup');
+
+        $this->assertSame('Capitani Group', $company['name']);
+        $this->assertSame(
+            'https://capitanigroup.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
     private const BASE_URL = 'https://fiesc.pandape.infojobs.com.br/';
 
     private function makeSource(
