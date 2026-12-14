@@ -73,6 +73,8 @@ class InhireGlobalSource implements VacancySource
         'celcoin', 'gx2', 'csu',
         // Novos portais oficiais de carreiras InHire.
         'klavi', 'digix', 'openlabs',
+        // Unitech: portal oficial de carreiras na InHire.
+        'unitech',
     ];
 
     private const EXCLUDED_TENANTS = [
