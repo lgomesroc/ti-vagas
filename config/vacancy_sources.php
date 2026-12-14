@@ -386,6 +386,31 @@ return [
                 'tenant' => 'brivia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
             ],
+            'venturus' => [
+                'name' => 'Venturus',
+                'tenant' => 'venturus',
+                'url' => 'https://carreira.inhire.com.br/carreira-venturus/',
+            ],
+            'ccmtecnologia' => [
+                'name' => 'CCM Tecnologia',
+                'tenant' => 'ccmtecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ccmtecnologia/',
+            ],
+            'numbers' => [
+                'name' => '[N]umbers',
+                'tenant' => 'numbers',
+                'url' => 'https://carreira.inhire.com.br/carreiras/carreiras-numbers/',
+            ],
+            'lwsa' => [
+                'name' => 'LWSA',
+                'tenant' => 'lwsa',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
+            ],
+            'lighthouseit' => [
+                'name' => 'Lighthouse IT',
+                'tenant' => 'lighthouseit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lighthouseit/',
+            ],
         ],
     ],
 
