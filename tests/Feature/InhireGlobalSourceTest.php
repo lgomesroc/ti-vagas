@@ -189,7 +189,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_klavi_digix_and_open_labs_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
