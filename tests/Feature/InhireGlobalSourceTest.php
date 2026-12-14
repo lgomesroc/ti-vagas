@@ -322,4 +322,21 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_equanimus_is_registered_in_inhire_configuration_and_global_tenants(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.equanimus');
+
+        $this->assertContains('equanimus', $tenants);
+        $this->assertSame('Equanimus', $company['name']);
+        $this->assertSame('equanimus', $company['tenant']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/equanimus/', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['equanimus']);
+    }
+
 }
