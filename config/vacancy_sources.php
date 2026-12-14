@@ -299,6 +299,22 @@ return [
                 'tenant' => 'movecta',
                 'url' => 'https://carreira.inhire.com.br/carreiras-movecta/',
             ],
+            // Portais oficiais confirmados da Insider Store, CSP Tech e Quero Passagem.
+            'insiderstore' => [
+                'name' => 'Insider Store',
+                'tenant' => 'insiderstore',
+                'url' => 'https://carreira.inhire.com.br/carreiras-insider-store/',
+            ],
+            'csptech' => [
+                'name' => 'CSP Tech',
+                'tenant' => 'csptech',
+                'url' => 'https://csptech.inhire.app/vagas',
+            ],
+            'queropassagem' => [
+                'name' => 'Quero Passagem',
+                'tenant' => 'queropassagem',
+                'url' => 'https://carreira.inhire.com.br/carreiras/queropassagem/',
+            ],
             // Cadastro modular da empresa para a futura composição das fontes.
             'premiersoft' => [
                 'name' => 'Premiersoft',
