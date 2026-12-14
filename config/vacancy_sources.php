@@ -451,6 +451,12 @@ return [
                 'tenant' => 'hubla',
                 'url' => 'https://carreira.inhire.com.br/carreiras/hubla/',
             ],
+            // Portal oficial de carreiras da Equanimus na InHire.
+            'equanimus' => [
+                'name' => 'Equanimus',
+                'tenant' => 'equanimus',
+                'url' => 'https://carreira.inhire.com.br/carreiras/equanimus/',
+            ],
             // Portal oficial de carreiras da SEK na InHire.
             'sek' => [
                 'name' => 'SEK',
@@ -654,6 +660,16 @@ return [
             'fadami' => [
                 'name' => 'Fadami',
                 'url' => 'https://fadami.gupy.io/',
+                'technology_only' => true,
+            ],
+            'sidi' => [
+                'name' => 'SiDi',
+                'url' => 'https://sidi.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fueltech' => [
+                'name' => 'FuelTech',
+                'url' => 'https://fueltech.gupy.io/',
                 'technology_only' => true,
             ],
             'ambevtech' => [
@@ -1288,6 +1304,18 @@ return [
             'fadami' => [
                 'name' => 'Fadami',
                 'url' => 'https://fadami.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'sidi' => [
+                'name' => 'SiDi',
+                'url' => 'https://sidi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'fueltech' => [
+                'name' => 'FuelTech',
+                'url' => 'https://fueltech.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
