@@ -129,6 +129,27 @@ return [
                 'tenant' => 'ecommit',
                 'url' => 'https://carreira.inhire.com.br/carreiras/ecommit/',
             ],
+            // Portais oficiais de carreiras confirmados na InHire.
+            'celcoin' => [
+                'name' => 'Celcoin',
+                'tenant' => 'celcoin',
+                'url' => 'https://carreira.inhire.com.br/carreiras/celcoin/',
+            ],
+            'luby' => [
+                'name' => 'Luby',
+                'tenant' => 'luby',
+                'url' => 'https://carreira.inhire.com.br/carreiras-luby/',
+            ],
+            'gx2' => [
+                'name' => 'GX2',
+                'tenant' => 'gx2',
+                'url' => 'https://carreira.inhire.com.br/carreiras-gx2/',
+            ],
+            'csu-digital' => [
+                'name' => 'CSU Digital',
+                'tenant' => 'csu',
+                'url' => 'https://carreira.inhire.com.br/carreiras-csu-digital/',
+            ],
             // Portal oficial de carreiras da Vinta Software na InHire.
             'vintasoftware' => [
                 'name' => 'Vinta Software',

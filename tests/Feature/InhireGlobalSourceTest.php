@@ -163,6 +163,30 @@ class InhireGlobalSourceTest extends TestCase
     }
 
 
+    public function test_celcoin_luby_gx2_and_csu_digital_are_registered_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        foreach (['celcoin', 'luby', 'gx2', 'csu'] as $tenant) {
+            $this->assertContains($tenant, $tenants);
+        }
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        foreach (['celcoin', 'luby', 'gx2', 'csu-digital'] as $company) {
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+        }
+
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/celcoin/', $companies['celcoin']['url']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras-luby/', $companies['luby']['url']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras-gx2/', $companies['gx2']['url']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras-csu-digital/', $companies['csu-digital']['url']);
+    }
+
     public function test_qive_is_registered_in_the_inhire_tenant_list_and_fragment(): void
     {
         $qive = config('vacancy_sources.inhire.companies.qive');
