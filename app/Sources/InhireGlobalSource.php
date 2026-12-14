@@ -75,6 +75,8 @@ class InhireGlobalSource implements VacancySource
         'klavi', 'digix', 'openlabs',
         // Unitech e Movecta: portais oficiais de carreiras na InHire.
         'unitech', 'movecta',
+        // Insider Store, CSP Tech e Quero Passagem: portais oficiais InHire.
+        'insiderstore', 'csptech', 'queropassagem',
         // Novos portais oficiais confirmados para AMcom, OSBR, weme e Orangefox.
         'amcom', 'osbr', 'weme', 'orangefox',
         // Novos portais oficiais confirmados para Dati, Lampp-it, Rock Encantech, Certta e Hubla.
