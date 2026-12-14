@@ -416,6 +416,32 @@ return [
                 'tenant' => 'listo',
                 'url' => 'https://carreira.inhire.com.br/carreiras-listo/',
             ],
+            // Portais oficiais de carreiras confirmados na InHire.
+            'liggatelecom' => [
+                'name' => 'Ligga Telecom',
+                'tenant' => 'liggatelecom',
+                'url' => 'https://carreira.inhire.com.br/carreiras/liggatelecom',
+            ],
+            'imagemtecnologia' => [
+                'name' => 'Imagem Tecnologia',
+                'tenant' => 'imagemtecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/imagemtecnologia/',
+            ],
+            'mazzatech' => [
+                'name' => 'Mazzatech',
+                'tenant' => 'mazzatech',
+                'url' => 'https://carreira.inhire.com.br/carreiras-mazzatech/',
+            ],
+            'atlantico' => [
+                'name' => 'Instituto Atlântico',
+                'tenant' => 'atlantico',
+                'url' => 'https://carreira.inhire.com.br/carreiras/atlantico/',
+            ],
+            'dotgroup' => [
+                'name' => 'DOT Group',
+                'tenant' => 'dotgroup',
+                'url' => 'https://dotgroup.inhire.app/vagas',
+            ],
             'venturus' => [
                 'name' => 'Venturus',
                 'tenant' => 'venturus',
