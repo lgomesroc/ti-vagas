@@ -1900,6 +1900,26 @@ return [
                 'name' => 'Infox Tecnologia',
                 'url' => 'https://jobs.quickin.io/infox/jobs',
             ],
+            'globalti' => [
+                'name' => 'Global TI',
+                'url' => 'https://jobs.quickin.io/globalti/jobs',
+            ],
+            'tec2cloud' => [
+                'name' => 'Tec2Cloud',
+                'url' => 'https://jobs.quickin.io/tec2cloud/jobs',
+            ],
+            'indt' => [
+                'name' => 'INDT INNOVATION & TECH SERVICES',
+                'url' => 'https://jobs.quickin.io/indt/jobs',
+            ],
+            'pantheon' => [
+                'name' => 'Pantheon Inc.',
+                'url' => 'https://jobs.quickin.io/pantheon/jobs/',
+            ],
+            'grupocriatto' => [
+                'name' => 'Grupo Criatto',
+                'url' => 'https://jobs.quickin.io/grupocriatto/jobs',
+            ],
             'sinqia' => [
                 'name' => 'Sinqia (Evertec Brasil)',
                 'url' => 'https://jobs.quickin.io/sinqia/jobs',
