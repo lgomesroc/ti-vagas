@@ -31,6 +31,31 @@ return [
                 'url' => 'https://ambevtech.gupy.io/',
                 'technology_only' => true,
             ],
+            'claranet' => [
+                'name' => 'Claranet',
+                'url' => 'https://claranet.gupy.io/',
+                'technology_only' => true,
+            ],
+            'software' => [
+                'name' => 'Software.com.br',
+                'url' => 'https://software.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gertec' => [
+                'name' => 'Gertec Brasil',
+                'url' => 'https://gertec.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gaudium' => [
+                'name' => 'Gaudium',
+                'url' => 'https://gaudium.gupy.io/',
+                'technology_only' => true,
+            ],
+            'vtal' => [
+                'name' => 'V.tal',
+                'url' => 'https://vtal.gupy.io/',
+                'technology_only' => true,
+            ],
 
             'capemisa' => [
                 'name' => 'CAPEMISA',
@@ -629,6 +654,37 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'claranet' => [
+                'name' => 'Claranet',
+                'url' => 'https://claranet.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'software' => [
+                'name' => 'Software.com.br',
+                'url' => 'https://software.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'gertec' => [
+                'name' => 'Gertec Brasil',
+                'url' => 'https://gertec.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'gaudium' => [
+                'name' => 'Gaudium',
+                'url' => 'https://gaudium.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vtal' => [
+                'name' => 'V.tal',
+                'url' => 'https://vtal.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
 
             'capemisa' => [
                 'name' => 'CAPEMISA',

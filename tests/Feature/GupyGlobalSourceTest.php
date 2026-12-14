@@ -394,6 +394,32 @@ class GupyGlobalSourceTest extends TestCase
     }
 
 
+    public function test_it_registers_claranet_software_gertec_gaudium_and_vtal_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $companies = [
+            'claranet' => ['Claranet', 'https://claranet.gupy.io/'],
+            'software' => ['Software.com.br', 'https://software.gupy.io/'],
+            'gertec' => ['Gertec Brasil', 'https://gertec.gupy.io/'],
+            'gaudium' => ['Gaudium', 'https://gaudium.gupy.io/'],
+            'vtal' => ['V.tal', 'https://vtal.gupy.io/'],
+        ];
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+        }
+    }
+
+
     public function test_it_registers_mtp_aliare_agriness_fadami_and_ambev_tech_in_legacy_and_targeted_gupy_sources(): void
     {
         $companies = [
@@ -418,5 +444,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertTrue($targeted['enabled']);
         }
     }
+
 
 }
