@@ -116,4 +116,15 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertContains('estapar', $tenants);
     }
 
+    public function test_it_includes_the_five_requested_companies_in_the_default_tenant_list(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        foreach (['monest', 'contabilizei', 'tempest', 'cappta', 'brivia'] as $tenant) {
+            $this->assertContains($tenant, $tenants);
+        }
+    }
+
 }
