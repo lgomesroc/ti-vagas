@@ -363,6 +363,30 @@ return [
                 'tenant' => 'lighthouseit',
                 'url' => 'https://carreira.inhire.com.br/carreiras-lighthouseit/',
             ],
+            // Portal oficial de carreiras da byx na InHire.
+            'byx' => [
+                'name' => 'byx',
+                'tenant' => 'byx',
+                'url' => 'https://byx.inhire.app',
+            ],
+            // Portal oficial de carreiras da Nomad na InHire.
+            'nomad' => [
+                'name' => 'Nomad',
+                'tenant' => 'nomad',
+                'url' => 'https://carreira.inhire.com.br/carreiras/nomad/',
+            ],
+            // Portal oficial de carreiras da SOW IT Talent na InHire.
+            'sowittalent' => [
+                'name' => 'SOW IT Talent',
+                'tenant' => 'sowittalent',
+                'url' => 'https://carreira.inhire.com.br/carreiras/sowittalent/',
+            ],
+            // Portal oficial de carreiras da PX.Center na InHire.
+            'pxcenter' => [
+                'name' => 'PX.Center',
+                'tenant' => 'pxcenter',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pxcenter/',
+            ],
         ],
     ],
 ];
