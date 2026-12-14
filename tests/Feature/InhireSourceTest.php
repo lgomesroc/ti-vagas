@@ -440,4 +440,45 @@ class InhireSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_ligga_imagem_mazzatech_atlantico_and_dot_group_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'liggatelecom' => [
+                'name' => 'Ligga Telecom',
+                'tenant' => 'liggatelecom',
+                'url' => 'https://carreira.inhire.com.br/carreiras/liggatelecom',
+            ],
+            'imagemtecnologia' => [
+                'name' => 'Imagem Tecnologia',
+                'tenant' => 'imagemtecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras/imagemtecnologia/',
+            ],
+            'mazzatech' => [
+                'name' => 'Mazzatech',
+                'tenant' => 'mazzatech',
+                'url' => 'https://carreira.inhire.com.br/carreiras-mazzatech/',
+            ],
+            'atlantico' => [
+                'name' => 'Instituto Atlântico',
+                'tenant' => 'atlantico',
+                'url' => 'https://carreira.inhire.com.br/carreiras/atlantico/',
+            ],
+            'dotgroup' => [
+                'name' => 'DOT Group',
+                'tenant' => 'dotgroup',
+                'url' => 'https://dotgroup.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
