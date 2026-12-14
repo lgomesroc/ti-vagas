@@ -240,6 +240,40 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame($companies['movecta'], $fragment['inhire']['companies']['movecta']);
     }
 
+    public function test_insider_store_csp_tech_and_quero_passagem_are_registered_in_inhire(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expected = [
+            'insiderstore' => [
+                'name' => 'Insider Store',
+                'url' => 'https://carreira.inhire.com.br/carreiras-insider-store/',
+            ],
+            'csptech' => [
+                'name' => 'CSP Tech',
+                'url' => 'https://csptech.inhire.app/vagas',
+            ],
+            'queropassagem' => [
+                'name' => 'Quero Passagem',
+                'url' => 'https://carreira.inhire.com.br/carreiras/queropassagem/',
+            ],
+        ];
+
+        foreach ($expected as $tenant => $company) {
+            $this->assertContains($tenant, $tenants);
+            $this->assertArrayHasKey($tenant, $companies);
+            $this->assertSame($company['name'], $companies[$tenant]['name']);
+            $this->assertSame($tenant, $companies[$tenant]['tenant']);
+            $this->assertSame($company['url'], $companies[$tenant]['url']);
+            $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
+        }
+    }
+
     public function test_pm3_and_unitech_are_registered_in_inhire_config_and_fragment(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
