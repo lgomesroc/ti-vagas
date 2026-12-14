@@ -298,7 +298,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_sek_elevor_meliuz_supercomm_and_vericode_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
