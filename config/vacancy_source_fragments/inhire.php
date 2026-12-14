@@ -219,6 +219,22 @@ return [
                 'tenant' => 'qive',
                 'url' => 'https://qive.inhire.app',
             ],
+            // Portais oficiais de carreiras confirmados na InHire.
+            'klavi' => [
+                'name' => 'Klavi',
+                'tenant' => 'klavi',
+                'url' => 'https://carreira.inhire.com.br/carreiras-klavi/',
+            ],
+            'digix' => [
+                'name' => 'Digix',
+                'tenant' => 'digix',
+                'url' => 'https://digix.inhire.app/vagas',
+            ],
+            'openlabs' => [
+                'name' => 'Open Labs',
+                'tenant' => 'openlabs',
+                'url' => 'https://carreira.inhire.com.br/carreiras/openlabs/',
+            ],
             'lighthouseit' => [
                 'name' => 'Lighthouse IT',
                 'tenant' => 'lighthouseit',
