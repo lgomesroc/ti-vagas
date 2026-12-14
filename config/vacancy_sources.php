@@ -386,6 +386,36 @@ return [
                 'tenant' => 'brivia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
             ],
+            // Portal oficial de carreiras da Amigo Tech na InHire.
+            'amigotech' => [
+                'name' => 'Amigo Tech',
+                'tenant' => 'amigotech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/amigotech/',
+            ],
+            // Portal oficial de carreiras da CTC Tech na InHire.
+            'ctctech' => [
+                'name' => 'CTC Tech',
+                'tenant' => 'ctctech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ctctech/',
+            ],
+            // Portal oficial de carreiras da EcommIT na InHire.
+            'ecommit' => [
+                'name' => 'EcommIT',
+                'tenant' => 'ecommit',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ecommit/',
+            ],
+            // Portal oficial de carreiras da Vinta Software na InHire.
+            'vintasoftware' => [
+                'name' => 'Vinta Software',
+                'tenant' => 'vintasoftware',
+                'url' => 'https://carreira.inhire.com.br/carreiras-vintasoftware/',
+            ],
+            // Portal oficial de carreiras da Listo na InHire.
+            'listo' => [
+                'name' => 'Listo',
+                'tenant' => 'listo',
+                'url' => 'https://carreira.inhire.com.br/carreiras-listo/',
+            ],
             'venturus' => [
                 'name' => 'Venturus',
                 'tenant' => 'venturus',

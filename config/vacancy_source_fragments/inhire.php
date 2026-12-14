@@ -55,7 +55,6 @@ return [
                 'tenant' => 'tqi',
                 'url' => 'https://tqi.inhire.app/vagas',
             ],
-
             // Portal oficial de carreiras da Zallpy Digital na InHire.
             'zallpy' => [
                 'name' => 'Zallpy Digital',
@@ -74,13 +73,13 @@ return [
                 'tenant' => 'brasoftware',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brasoftware/',
             ],
-              // Portal oficial de carreiras da Azos na InHire.
+            // Portal oficial de carreiras da Azos na InHire.
             'azos' => [
                 'name' => 'Azos',
                 'tenant' => 'azos',
                 'url' => 'https://carreira.inhire.com.br/carreiras-azos/',
             ],
-              // Portal oficial de carreiras da Outsera na InHire.
+            // Portal oficial de carreiras da Outsera na InHire.
             'outsera' => [
                 'name' => 'Outsera',
                 'tenant' => 'outsera',
@@ -112,26 +111,61 @@ return [
                 'tenant' => 'brivia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/brivia/',
             ],
+            // Portal oficial de carreiras da Amigo Tech na InHire.
+            'amigotech' => [
+                'name' => 'Amigo Tech',
+                'tenant' => 'amigotech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/amigotech/',
+            ],
+            // Portal oficial de carreiras da CTC Tech na InHire.
+            'ctctech' => [
+                'name' => 'CTC Tech',
+                'tenant' => 'ctctech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ctctech/',
+            ],
+            // Portal oficial de carreiras da EcommIT na InHire.
+            'ecommit' => [
+                'name' => 'EcommIT',
+                'tenant' => 'ecommit',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ecommit/',
+            ],
+            // Portal oficial de carreiras da Vinta Software na InHire.
+            'vintasoftware' => [
+                'name' => 'Vinta Software',
+                'tenant' => 'vintasoftware',
+                'url' => 'https://carreira.inhire.com.br/carreiras-vintasoftware/',
+            ],
+            // Portal oficial de carreiras da Listo na InHire.
+            'listo' => [
+                'name' => 'Listo',
+                'tenant' => 'listo',
+                'url' => 'https://carreira.inhire.com.br/carreiras-listo/',
+            ],
+            // Portal oficial de carreiras da Venturus na InHire.
             'venturus' => [
                 'name' => 'Venturus',
                 'tenant' => 'venturus',
                 'url' => 'https://carreira.inhire.com.br/carreira-venturus/',
             ],
+            // Portal oficial de carreiras da CCM Tecnologia na InHire.
             'ccmtecnologia' => [
                 'name' => 'CCM Tecnologia',
                 'tenant' => 'ccmtecnologia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/ccmtecnologia/',
             ],
+            // Portal oficial de carreiras da [N]umbers na InHire.
             'numbers' => [
                 'name' => '[N]umbers',
                 'tenant' => 'numbers',
                 'url' => 'https://carreira.inhire.com.br/carreiras/carreiras-numbers/',
             ],
+            // Portal oficial de carreiras da LWSA na InHire.
             'lwsa' => [
                 'name' => 'LWSA',
                 'tenant' => 'lwsa',
                 'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
             ],
+            // Portal oficial de carreiras da Lighthouse IT na InHire.
             'lighthouseit' => [
                 'name' => 'Lighthouse IT',
                 'tenant' => 'lighthouseit',

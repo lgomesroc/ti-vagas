@@ -399,4 +399,45 @@ class InhireSourceTest extends TestCase
             ),
         ]);
     }
+
+    public function test_it_registers_amigo_ctc_ecommit_vinta_and_listo_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'amigotech' => [
+                'name' => 'Amigo Tech',
+                'tenant' => 'amigotech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/amigotech/',
+            ],
+            'ctctech' => [
+                'name' => 'CTC Tech',
+                'tenant' => 'ctctech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ctctech/',
+            ],
+            'ecommit' => [
+                'name' => 'EcommIT',
+                'tenant' => 'ecommit',
+                'url' => 'https://carreira.inhire.com.br/carreiras/ecommit/',
+            ],
+            'vintasoftware' => [
+                'name' => 'Vinta Software',
+                'tenant' => 'vintasoftware',
+                'url' => 'https://carreira.inhire.com.br/carreiras-vintasoftware/',
+            ],
+            'listo' => [
+                'name' => 'Listo',
+                'tenant' => 'listo',
+                'url' => 'https://carreira.inhire.com.br/carreiras-listo/',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
