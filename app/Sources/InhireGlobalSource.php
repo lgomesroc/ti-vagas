@@ -79,6 +79,8 @@ class InhireGlobalSource implements VacancySource
         'amcom', 'osbr', 'weme', 'orangefox',
         // Novos portais oficiais confirmados para Dati, Lampp-it, Rock Encantech, Certta e Hubla.
         'dati', 'lampp-it', 'rockencantech', 'certta', 'hubla',
+        // Novos portais oficiais confirmados para SEK, Elevor, Méliuz, Supercomm e Vericode.
+        'sek', 'elevor', 'meliuz', 'supercomm', 'vericode',
     ];
 
     private const EXCLUDED_TENANTS = [
