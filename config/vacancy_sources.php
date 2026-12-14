@@ -451,6 +451,36 @@ return [
                 'tenant' => 'hubla',
                 'url' => 'https://carreira.inhire.com.br/carreiras/hubla/',
             ],
+            // Portal oficial de carreiras da SEK na InHire.
+            'sek' => [
+                'name' => 'SEK',
+                'tenant' => 'sek',
+                'url' => 'https://carreira.inhire.com.br/carreiras/sek/',
+            ],
+            // Portal oficial de carreiras da Elevor na InHire.
+            'elevor' => [
+                'name' => 'Elevor',
+                'tenant' => 'elevor',
+                'url' => 'https://carreira.inhire.com.br/carreiras/elevor/',
+            ],
+            // Portal oficial de carreiras da Méliuz na InHire.
+            'meliuz' => [
+                'name' => 'Méliuz',
+                'tenant' => 'meliuz',
+                'url' => 'https://carreira.inhire.com.br/carreiras/meliuz/',
+            ],
+            // Portal oficial de carreiras da Supercomm na InHire.
+            'supercomm' => [
+                'name' => 'Supercomm',
+                'tenant' => 'supercomm',
+                'url' => 'https://carreira.inhire.com.br/carreiras/supercomm/',
+            ],
+            // Portal oficial de carreiras da Vericode na InHire.
+            'vericode' => [
+                'name' => 'Vericode',
+                'tenant' => 'vericode',
+                'url' => 'https://carreira.inhire.com.br/carreiras/vericode/',
+            ],
             // Portal oficial de carreiras da Amigo Tech na InHire.
             'amigotech' => [
                 'name' => 'Amigo Tech',
