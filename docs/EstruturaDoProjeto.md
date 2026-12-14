@@ -76,6 +76,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │       ├── linkedin-jobs-brq.yml
 │       ├── linkedin-jobs-cast.yml
 │       ├── linkedin-jobs-gft.yml
+│       ├── linkedin-jobs-rafa.yml
 │       ├── linkedin-jobs.yml
 │       ├── linkedin-posts-ci.yml
 │       ├── linkedin-posts.yml

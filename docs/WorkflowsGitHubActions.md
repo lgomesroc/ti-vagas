@@ -16,6 +16,7 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `linkedin-jobs-mercado-eletronico.yml` | Somente manual | `main` | LinkedIn Jobs Mercado Eletrônico |
 | `linkedin-jobs-cast.yml` | Somente manual | `main` | LinkedIn Jobs CAST Group |
 | `linkedin-jobs-gft.yml` | Somente manual | `main` | LinkedIn Jobs GFT Technologies |
+| `linkedin-jobs-rafa.yml` | Somente manual; agenda futura documentada e desativada | `main` | LinkedIn Jobs Rafa, fila exclusiva |
 | `linkedin-posts-ci.yml` | Push, pull request e manual | Branch do evento | CI offline dos coletores LinkedIn |
 | `linkedin-posts.yml` | 00h, 12h; manual | `github.ref` | Coleta de publicações de recrutamento |
 | `linkedin-secondary-search.yml` | Manual | Branch padrão do evento | Pesquisa com conta secundária |
@@ -91,8 +92,9 @@ Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, ap
 - `linkedin-jobs-mercado-eletronico.yml`: filtro de empresa Mercado Eletrônico, janela de 24 horas e termos em português.
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
 - `linkedin-jobs-gft.yml`: filtro de empresa GFT.
+- `linkedin-jobs-rafa.yml`: filtro de empresa Rafa, com fila exclusiva `linkedin-rafa`; o agendamento está desativado e pode ser reativado no YAML.
 
-Os seis workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. Os seis são disparados somente manualmente; o grupo serializa as operações de banco.
+Os sete workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. Os sete são disparados somente manualmente; o grupo serializa as operações de banco.
 
 ## 6. Publicações de recrutamento
 
