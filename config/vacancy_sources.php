@@ -1345,6 +1345,21 @@ return [
                 'url' => 'https://agendaassessoria.gupy.io/',
                 'technology_only' => true,
             ],
+            'b4a' => [
+                'name' => 'B4A',
+                'url' => 'https://b4a.gupy.io/',
+                'technology_only' => true,
+            ],
+            'iplace' => [
+                'name' => 'iPlace',
+                'url' => 'https://iplace.gupy.io/',
+                'technology_only' => true,
+            ],
+            'vemprasofist' => [
+                'name' => 'Sofist',
+                'url' => 'https://vemprasofist.gupy.io/',
+                'technology_only' => true,
+            ],
 
         ],
 
@@ -1659,6 +1674,24 @@ return [
             'agendaassessoria' => [
                 'name' => 'Agenda Assessoria',
                 'url' => 'https://agendaassessoria.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'b4a' => [
+                'name' => 'B4A',
+                'url' => 'https://b4a.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'iplace' => [
+                'name' => 'iPlace',
+                'url' => 'https://iplace.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vemprasofist' => [
+                'name' => 'Sofist',
+                'url' => 'https://vemprasofist.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
