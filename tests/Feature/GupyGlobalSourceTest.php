@@ -476,4 +476,27 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+
+    public function test_it_registers_sidi_and_fueltech_in_legacy_and_targeted_gupy_sources(): void
+    {
+        $companies = [
+            'sidi' => ['SiDi', 'https://sidi.gupy.io/'],
+            'fueltech' => ['FuelTech', 'https://fueltech.gupy.io/'],
+        ];
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+        }
+    }
+
 }
