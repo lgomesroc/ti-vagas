@@ -269,4 +269,30 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+    public function test_dati_lampp_it_rock_encantech_certta_and_hubla_are_registered_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expectedUrls = [
+            'dati' => 'https://carreira.inhire.com.br/carreiras/dati/',
+            'lampp-it' => 'https://carreira.inhire.com.br/carreiras-lampp-it/',
+            'rockencantech' => 'https://carreira.inhire.com.br/carreiras/rockencantech/',
+            'certta' => 'https://carreira.inhire.com.br/carreiras/certta/',
+            'hubla' => 'https://carreira.inhire.com.br/carreiras/hubla/',
+        ];
+
+        foreach ($expectedUrls as $company => $url) {
+            $this->assertContains($company, $tenants);
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($url, $companies[$company]['url']);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+            $this->assertSame($company, $companies[$company]['tenant']);
+        }
+    }
+
 }

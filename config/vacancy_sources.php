@@ -421,6 +421,36 @@ return [
                 'tenant' => 'orangefox',
                 'url' => 'https://carreira.inhire.com.br/carreiras/orangefox/',
             ],
+            // Portal oficial de carreiras da Dati na InHire.
+            'dati' => [
+                'name' => 'Dati',
+                'tenant' => 'dati',
+                'url' => 'https://carreira.inhire.com.br/carreiras/dati/',
+            ],
+            // Portal oficial de carreiras da Lampp-it na InHire.
+            'lampp-it' => [
+                'name' => 'Lampp-it',
+                'tenant' => 'lampp-it',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lampp-it/',
+            ],
+            // Portal oficial de carreiras da Rock Encantech na InHire.
+            'rockencantech' => [
+                'name' => 'Rock Encantech',
+                'tenant' => 'rockencantech',
+                'url' => 'https://carreira.inhire.com.br/carreiras/rockencantech/',
+            ],
+            // Portal oficial de carreiras da Certta na InHire.
+            'certta' => [
+                'name' => 'Certta',
+                'tenant' => 'certta',
+                'url' => 'https://carreira.inhire.com.br/carreiras/certta/',
+            ],
+            // Portal oficial de carreiras da Hubla na InHire.
+            'hubla' => [
+                'name' => 'Hubla',
+                'tenant' => 'hubla',
+                'url' => 'https://carreira.inhire.com.br/carreiras/hubla/',
+            ],
             // Portal oficial de carreiras da Amigo Tech na InHire.
             'amigotech' => [
                 'name' => 'Amigo Tech',
