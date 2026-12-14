@@ -69,6 +69,8 @@ class InhireGlobalSource implements VacancySource
         'magazineluiza',
         // Estapar: portal oficial de carreiras na InHire.
         'estapar',
+        // Portais oficiais adicionais confirmados na InHire.
+        'celcoin', 'gx2', 'csu',
     ];
 
     private const EXCLUDED_TENANTS = [
