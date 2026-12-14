@@ -295,4 +295,31 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_sek_elevor_meliuz_supercomm_and_vericode_are_registered_in_inhire(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expectedUrls = [
+            'sek' => 'https://carreira.inhire.com.br/carreiras/sek/',
+            'elevor' => 'https://carreira.inhire.com.br/carreiras/elevor/',
+            'meliuz' => 'https://carreira.inhire.com.br/carreiras/meliuz/',
+            'supercomm' => 'https://carreira.inhire.com.br/carreiras/supercomm/',
+            'vericode' => 'https://carreira.inhire.com.br/carreiras/vericode/',
+        ];
+
+        foreach ($expectedUrls as $company => $url) {
+            $this->assertContains($company, $tenants);
+            $this->assertArrayHasKey($company, $companies);
+            $this->assertSame($url, $companies[$company]['url']);
+            $this->assertSame($companies[$company], $fragment['inhire']['companies'][$company]);
+            $this->assertSame($company, $companies[$company]['tenant']);
+        }
+    }
+
 }
