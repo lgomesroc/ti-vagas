@@ -596,4 +596,21 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
+    public function test_docket_is_registered_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.docket');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.docket');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        $this->assertSame('Docket', $legacy['name']);
+        $this->assertSame('https://docket.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+        $this->assertSame($legacy, $fragment['gupy']['companies']['docket']);
+
+        $this->assertSame('Docket', $targeted['name']);
+        $this->assertSame('https://docket.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+        $this->assertSame($targeted, $fragment['gupy']['targeted_companies']['docket']);
+    }
 }
