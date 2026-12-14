@@ -6,6 +6,12 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
+            'crownbrasil' => [
+                'name' => 'Crown Brasil',
+                'url' => 'https://crownbrasil.gupy.io/',
+                'technology_only' => true,
+            ],
             'mtpbrasil' => [
                 'name' => 'MTP Métodos e Tecnologia',
                 'url' => 'https://mtpbrasil.gupy.io/',
@@ -630,6 +636,13 @@ return [
 
 
         'targeted_companies' => [
+            // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
+            'crownbrasil' => [
+                'name' => 'Crown Brasil',
+                'url' => 'https://crownbrasil.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'mtpbrasil' => [
                 'name' => 'MTP Métodos e Tecnologia',
                 'url' => 'https://mtpbrasil.gupy.io/',
