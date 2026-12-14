@@ -543,6 +543,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'aurum' => [
+                'name' => 'Aurum Software',
+                'url' => 'https://aurum.gupy.io/',
+                'career_page_url' => 'https://www.aurum.com.br/trabalhe-conosco/',
+                'technology_only' => true,
+            ],
             'capemisa' => [
                 'name' => 'CAPEMISA',
                 'url' => 'https://capemisa.gupy.io/',
@@ -1871,6 +1877,22 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            'koin' => [
+                'name' => 'Koin',
+                'url' => 'https://jobs.quickin.io/koin/jobs',
+            ],
+            'evtit' => [
+                'name' => 'EVT',
+                'url' => 'https://jobs.quickin.io/evtit/jobs',
+            ],
+            'starta' => [
+                'name' => 'Starta',
+                'url' => 'https://jobs.quickin.io/starta/jobs',
+            ],
+            'infox' => [
+                'name' => 'Infox Tecnologia',
+                'url' => 'https://jobs.quickin.io/infox/jobs',
+            ],
             'sinqia' => [
                 'name' => 'Sinqia (Evertec Brasil)',
                 'url' => 'https://jobs.quickin.io/sinqia/jobs',
