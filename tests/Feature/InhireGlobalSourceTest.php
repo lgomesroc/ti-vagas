@@ -165,7 +165,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_celcoin_luby_gx2_and_csu_digital_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
