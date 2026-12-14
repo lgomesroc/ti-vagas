@@ -398,4 +398,19 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:dbc-company', $factory->all());
     }
 
+
+    public function test_teros_and_kcms_official_career_pages_are_registered(): void
+    {
+        $teros = config('vacancy_sources.own_career_pages.companies.teros');
+        $kcms = config('vacancy_sources.own_career_pages.companies.kcms');
+
+        $this->assertSame('Teros', $teros['name']);
+        $this->assertSame('https://teros.com.br/empresa/trabalhe-conosco', $teros['url']);
+        $this->assertSame('KCMS', $kcms['name']);
+        $this->assertSame('https://www.kcms.com.br/trabalhe-conosco/', $kcms['url']);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+        $this->assertSame($teros, $fragment['own_career_pages']['companies']['teros']);
+        $this->assertSame($kcms, $fragment['own_career_pages']['companies']['kcms']);
+    }
 }
