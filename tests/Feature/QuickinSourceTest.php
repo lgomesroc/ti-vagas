@@ -35,4 +35,21 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('https://jobs.quickin.io/ipm/jobs', $company['url']);
     }
 
+    public function test_it_registers_koin_evt_starta_and_infox_in_the_quickin_source(): void
+    {
+        $companies = [
+            'koin' => ['Koin', 'https://jobs.quickin.io/koin/jobs'],
+            'evtit' => ['EVT', 'https://jobs.quickin.io/evtit/jobs'],
+            'starta' => ['Starta', 'https://jobs.quickin.io/starta/jobs'],
+            'infox' => ['Infox Tecnologia', 'https://jobs.quickin.io/infox/jobs'],
+        ];
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $company = config("vacancy_sources.quickin.companies.{$slug}");
+
+            $this->assertSame($name, $company['name']);
+            $this->assertSame($url, $company['url']);
+        }
+    }
+
 }
