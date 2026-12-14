@@ -18,6 +18,12 @@ return [
                 'tenant' => 'unitech',
                 'url' => 'https://carreira.inhire.com.br/carreiras/unitech/',
             ],
+            // Portal oficial de carreiras da Movecta na InHire.
+            'movecta' => [
+                'name' => 'Movecta',
+                'tenant' => 'movecta',
+                'url' => 'https://carreira.inhire.com.br/carreiras-movecta/',
+            ],
             // Cadastro modular da empresa para a futura composição das fontes.
             'premiersoft' => [
                 'name' => 'Premiersoft',
