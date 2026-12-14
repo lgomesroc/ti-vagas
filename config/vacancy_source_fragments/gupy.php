@@ -57,6 +57,12 @@ return [
                 'technology_only' => true,
             ],
 
+            'aurum' => [
+                'name' => 'Aurum Software',
+                'url' => 'https://aurum.gupy.io/',
+                'career_page_url' => 'https://www.aurum.com.br/trabalhe-conosco/',
+                'technology_only' => true,
+            ],
             'capemisa' => [
                 'name' => 'CAPEMISA',
                 'url' => 'https://capemisa.gupy.io/',
@@ -686,6 +692,13 @@ return [
             ],
 
 
+            'aurum' => [
+                'name' => 'Aurum Software',
+                'url' => 'https://aurum.gupy.io/',
+                'career_page_url' => 'https://www.aurum.com.br/trabalhe-conosco/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'capemisa' => [
                 'name' => 'CAPEMISA',
                 'url' => 'https://capemisa.gupy.io/',
