@@ -394,7 +394,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_byx_nomad_sow_it_talent_and_px_center_are_registered_in_inhire(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
