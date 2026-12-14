@@ -1552,6 +1552,10 @@ return [
         'max_pages' => 100,
 
         'companies' => [
+            'capitanigroup' => [
+                'name' => 'Capitani Group',
+                'url' => 'https://capitanigroup.pandape.infojobs.com.br/',
+            ],
             'fiesc' => [
                 'name' => 'FIESC',
                 'url' => 'https://fiesc.pandape.infojobs.com.br/',
@@ -2311,6 +2315,18 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal próprio de vagas da Reavo.
+            'reavo' => [
+                'name' => 'Reavo',
+                'url' => 'https://www.reavo.com.br/vagas/',
+            ],
+
+            // Página oficial de carreiras da Algorix, com listagem e detalhes de vagas.
+            'algorix' => [
+                'name' => 'Algorix',
+                'url' => 'https://algorix.com/carreiras',
+            ],
+
             // Página institucional oficial da Atomic Solutions; o portal de candidatura fica no ATS Convenia.
             'atomic-solutions' => [
                 'name' => 'Atomic Solutions',
