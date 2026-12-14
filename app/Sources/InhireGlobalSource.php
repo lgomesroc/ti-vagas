@@ -35,6 +35,8 @@ class InhireGlobalSource implements VacancySource
         'grupodaycoval',
         // CTC Tech: portal oficial de carreiras (ctctech.inhire.app).
         'ctctech',
+        // Outros portais oficiais de carreiras InHire.
+        'amigotech', 'ecommit', 'vintasoftware', 'listo',
         // Betha Sistemas: portal oficial de vagas (betha.inhire.app).
         'betha',
         // Conta Azul: portal oficial de carreiras na InHire (contaazul.inhire.app).
