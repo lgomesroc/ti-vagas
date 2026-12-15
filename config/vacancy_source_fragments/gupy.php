@@ -6,6 +6,31 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
@@ -911,6 +936,36 @@ return [
 
 
         'targeted_companies' => [
+            'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
