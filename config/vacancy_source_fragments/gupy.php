@@ -742,6 +742,31 @@ return [
                 'url' => 'https://boavista.gupy.io/',
                 'technology_only' => true,
             ],
+            'cadastra' => [
+                'name' => 'Cadastra',
+                'url' => 'https://cadastra.gupy.io/',
+                'technology_only' => true,
+            ],
+            'cesar' => [
+                'name' => 'CESAR',
+                'url' => 'https://cesar.gupy.io/',
+                'technology_only' => true,
+            ],
+            'clearsale' => [
+                'name' => 'ClearSale',
+                'url' => 'https://clearsale.gupy.io/',
+                'technology_only' => true,
+            ],
+            'clickbus' => [
+                'name' => 'ClickBus',
+                'url' => 'https://clickbus.gupy.io/',
+                'technology_only' => true,
+            ],
+            'dock' => [
+                'name' => 'Dock',
+                'url' => 'https://dock.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1150,6 +1175,36 @@ return [
             'boavista' => [
                 'name' => 'Boa Vista Tecnologia',
                 'url' => 'https://boavista.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'cadastra' => [
+                'name' => 'Cadastra',
+                'url' => 'https://cadastra.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'cesar' => [
+                'name' => 'CESAR',
+                'url' => 'https://cesar.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'clearsale' => [
+                'name' => 'ClearSale',
+                'url' => 'https://clearsale.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'clickbus' => [
+                'name' => 'ClickBus',
+                'url' => 'https://clickbus.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'dock' => [
+                'name' => 'Dock',
+                'url' => 'https://dock.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
