@@ -12,6 +12,10 @@ return [
             'ntconsult' => [
                 'name' => 'NTConsult',
             ],
+            // Portal oficial de carreiras da Finch Soluções na Compleo.
+            'finchsolucoes' => [
+                'name' => 'Finch Soluções',
+            ],
         ],
     ],
 ];
