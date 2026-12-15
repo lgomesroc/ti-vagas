@@ -1468,6 +1468,31 @@ return [
                 'url' => 'https://dock.gupy.io/',
                 'technology_only' => true,
             ],
+            'confitec' => [
+                'name' => 'Confitec',
+                'url' => 'https://confitec.gupy.io/',
+                'technology_only' => true,
+            ],
+            'convenia' => [
+                'name' => 'Convenia',
+                'url' => 'https://convenia.gupy.io/',
+                'technology_only' => true,
+            ],
+            'corebiz' => [
+                'name' => 'Corebiz',
+                'url' => 'https://corebiz.gupy.io/',
+                'technology_only' => true,
+            ],
+            'cortex' => [
+                'name' => 'Cortex',
+                'url' => 'https://cortex.gupy.io/',
+                'technology_only' => true,
+            ],
+            'creditas' => [
+                'name' => 'Creditas',
+                'url' => 'https://creditas.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1905,6 +1930,36 @@ return [
             'dock' => [
                 'name' => 'Dock',
                 'url' => 'https://dock.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'confitec' => [
+                'name' => 'Confitec',
+                'url' => 'https://confitec.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'convenia' => [
+                'name' => 'Convenia',
+                'url' => 'https://convenia.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'corebiz' => [
+                'name' => 'Corebiz',
+                'url' => 'https://corebiz.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'cortex' => [
+                'name' => 'Cortex',
+                'url' => 'https://cortex.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'creditas' => [
+                'name' => 'Creditas',
+                'url' => 'https://creditas.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
