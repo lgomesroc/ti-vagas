@@ -241,7 +241,9 @@
             <p>
                 O portal utiliza cookies essenciais para manter a sessão,
                 registrar a confirmação dos termos, armazenar a escolha
-                feita para cookies não essenciais e medir a audiência do
+                feita para cookies não essenciais, identificar o seu
+                espaço de acompanhamento de candidaturas (cookie
+                "tv_workspace", descrito abaixo) e medir a audiência do
                 serviço por meio do Google Analytics 4. Esses recursos são
                 tratados como necessários ao funcionamento, à segurança e à
                 sustentação do serviço.
@@ -305,12 +307,73 @@
             </p>
 
             <p>
-                Neste momento, o TI Vagas não oferece cadastro de candidatos,
-                não mantém perfis de usuários e não armazena currículos nem dados
-                de candidatura. Isso não significa ausência de todo tratamento
-                técnico: dados temporários de sessão, informações de localização
-                utilizadas para disponibilizar vagas regionais e registros de
-                segurança podem ser processados para fornecer e proteger o serviço.
+                O TI Vagas não exige cadastro, login, e-mail ou senha e não
+                recebe currículos. Isso não significa ausência de todo
+                tratamento técnico: dados temporários de sessão, informações
+                de localização utilizadas para disponibilizar vagas regionais
+                e registros de segurança podem ser processados para fornecer
+                e proteger o serviço.
+            </p>
+
+            <p>
+                <strong>Acompanhamento de candidaturas (opcional).</strong>
+                Ao usar "Acompanhar esta vaga", registrar uma vaga manualmente
+                ou conectar um aplicativo externo, o TI Vagas cria um espaço
+                anônimo, identificado pelo cookie funcional "tv_workspace"
+                (segredo aleatório, HttpOnly, válido por até 2 anos). No
+                banco de dados fica apenas o resultado criptográfico (hash)
+                desse segredo, sem nome, e-mail ou outro dado de identificação.
+                Nesse espaço são gravados: os dados de cada candidatura que
+                você acompanha (empresa, cargo, link, fonte, salário e
+                observações que você digitar, status, datas), os vínculos com
+                itens e projetos de aplicativos externos, o registro das
+                operações de sincronização e, se você conectar o GitHub, o
+                identificador e o nome de usuário da sua conta GitHub e as
+                credenciais de acesso, que são armazenadas cifradas. O
+                espaço não é criado pelo simples acesso ao portal.
+            </p>
+
+            <p>
+                Como não há conta, o acesso a esse espaço depende do cookie:
+                quem tiver acesso ao seu navegador poderá ver e alterar as
+                candidaturas. Se você limpar os cookies, trocar de navegador
+                ou de aparelho, perderá o acesso e não será possível
+                recuperá-lo.
+            </p>
+
+            <p>
+                <strong>Integração com o GitHub Projects (opcional).</strong>
+                Ao conectar, você autoriza o TI Vagas, por uma aplicação
+                registrada no GitHub, a listar seus Projects (pessoais e de
+                organizações) e a criar e atualizar itens neles. As permissões
+                solicitadas são "project" e "read:org" (ou a permissão de
+                Projects da organização, no caso do GitHub App); o TI Vagas não
+                pede acesso ao código dos seus repositórios. O TI Vagas só
+                envia uma candidatura ao seu projeto quando você pede, e
+                apenas ao projeto que você escolheu. O conteúdo enviado
+                (empresa, cargo, link da vaga, fonte, datas, salário e
+                observações) passa a ser tratado pelo GitHub, conforme os
+                termos e a política de privacidade do GitHub, e fica visível
+                a quem tiver acesso ao projeto; em projetos públicos, a
+                qualquer pessoa. O TI Vagas pede confirmação antes de usar um
+                projeto público. As alterações feitas no TI Vagas atualizam os
+                itens já enviados; alterações feitas no GitHub não voltam ao
+                TI Vagas.
+            </p>
+
+            <p>
+                <strong>Seus controles.</strong> Em "Minhas candidaturas",
+                "Apagar meus dados" remove o espaço, as candidaturas, os
+                vínculos e as credenciais armazenadas e revoga a autorização
+                no GitHub. Em "Integrações", "Desconectar" revoga a autorização
+                e apaga as credenciais daquela conta. O TI Vagas não apaga
+                os itens já criados nos seus projetos do GitHub: remova-os por
+                lá. Você também pode revogar o acesso a qualquer momento em
+                github.com/settings/applications. Não usamos esses dados para
+                publicidade nem os compartilhamos, exceto com o serviço que você
+                conectar. Para exercer direitos previstos na LGPD, como
+                confirmação de tratamento, acesso, correção ou eliminação,
+                entre em contato com o responsável pelo portal.
             </p>
 
             <p>

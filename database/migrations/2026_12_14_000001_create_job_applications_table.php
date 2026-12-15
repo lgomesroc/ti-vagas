@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             // Referência pública, usada no link gravado nos quadros externos.
             $table->uuid('reference')->unique();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('workspace_id')->constrained()->cascadeOnDelete();
             // A vaga pode expirar e ser apagada; a candidatura guarda a própria cópia.
             $table->foreignId('vacancy_id')->nullable()->constrained()->nullOnDelete();
             $table->string('company');
@@ -25,8 +25,8 @@ return new class extends Migration
             $table->date('applied_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['user_id', 'vacancy_id']);
-            $table->index(['user_id', 'status']);
+            $table->unique(['workspace_id', 'vacancy_id']);
+            $table->index(['workspace_id', 'status']);
         });
     }
 

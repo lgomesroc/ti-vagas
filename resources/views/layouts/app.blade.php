@@ -801,11 +801,7 @@
                     <a href="{{ route('vacancies.index') }}" class="header-link">
                         Encontrar oportunidades
                     </a>
-                    @auth
-                        <a href="{{ route('applications.index') }}" class="header-link">Minhas candidaturas</a>
-                    @else
-                        <a href="{{ route('login') }}" class="header-link">Entrar</a>
-                    @endauth
+                    <a href="{{ route('applications.index') }}" class="header-link">Minhas candidaturas</a>
                 @endunless
 
                 <button

@@ -49,24 +49,6 @@ services:
       - key: GITHUB_APP_SLUG
         sync: false
 
-      - key: MAIL_MAILER
-        sync: false
-
-      - key: MAIL_HOST
-        sync: false
-
-      - key: MAIL_PORT
-        sync: false
-
-      - key: MAIL_USERNAME
-        sync: false
-
-      - key: MAIL_PASSWORD
-        sync: false
-
-      - key: MAIL_FROM_ADDRESS
-        sync: false
-
       - key: DB_CONNECTION
         value: pgsql
 

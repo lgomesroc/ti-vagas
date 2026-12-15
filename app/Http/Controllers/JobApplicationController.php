@@ -7,22 +7,29 @@ use App\Models\IntegrationBoard;
 use App\Models\JobApplication;
 use App\Models\Vacancy;
 use App\Services\Applications\ApplicationSyncService;
+use App\Services\Applications\CurrentWorkspace;
 use App\Services\Geo\VisitorLocationResolver;
 use App\Services\VacancyListing;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class JobApplicationController extends Controller
 {
-    public function __construct(private readonly ApplicationSyncService $sync) {}
+    public function __construct(
+        private readonly ApplicationSyncService $sync,
+        private readonly CurrentWorkspace $workspace,
+    ) {}
 
     public function index(Request $request): View
     {
-        $applications = $request->user()->jobApplications()->with('integrationItems')->latest('updated_at')->get();
+        $applications = $this->workspace->get()?->jobApplications()->with('integrationItems')->latest('updated_at')->get() ?? collect();
 
         return view('applications.index', [
+            'boards' => $this->boards(),
+            'pendingCount' => $applications->filter(fn (JobApplication $application) => $application->integrationItems->isEmpty())->count(),
             'columns' => ApplicationStatus::cases(),
             'applications' => $applications->groupBy(fn (JobApplication $application) => $application->status->value),
         ]);
@@ -35,7 +42,7 @@ class JobApplicationController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $application = $request->user()->jobApplications()->create($this->validated($request));
+        $application = $this->workspace->getOrCreate()->jobApplications()->create($this->validated($request));
 
         return redirect()->route('applications.show', $application)->with('status', 'Candidatura registrada.');
     }
@@ -44,12 +51,12 @@ class JobApplicationController extends Controller
     {
         // Mesma regra da página da vaga; quem já a acompanha pode voltar a ela.
         abort_unless(
-            $request->user()->jobApplications()->where('vacancy_id', $vacancy->id)->exists()
+            $this->workspace->get()?->jobApplications()->where('vacancy_id', $vacancy->id)->exists()
                 || collect($listing->eligible($location->scopeFromSession($request->session())))->contains(fn (Vacancy $eligible) => $eligible->is($vacancy)),
             404,
         );
 
-        $application = $request->user()->jobApplications()->firstOrCreate(['vacancy_id' => $vacancy->id], [
+        $application = $this->workspace->getOrCreate()->jobApplications()->firstOrCreate(['vacancy_id' => $vacancy->id], [
             'company' => $vacancy->company,
             'title' => $vacancy->title,
             'job_url' => $vacancy->application_url ?: $vacancy->source_url,
@@ -69,11 +76,7 @@ class JobApplicationController extends Controller
 
         return view('applications.show', [
             'application' => $application->load('integrationItems.board'),
-            'boards' => IntegrationBoard::query()
-                ->whereHas('connection', fn ($query) => $query
-                    ->where('user_id', $request->user()->id)
-                    ->where('needs_reauthorization', false))
-                ->orderBy('title')->get(),
+            'boards' => $this->boards(),
         ]);
     }
 
@@ -132,10 +135,46 @@ class JobApplicationController extends Controller
 
         $board = IntegrationBoard::query()
             ->whereKey($data['board_id'])
-            ->whereHas('connection', fn ($query) => $query->where('user_id', $request->user()->id))
+            ->whereHas('connection', fn ($query) => $query->where('workspace_id', $this->workspace->get()?->id))
             ->firstOrFail();
 
         return back()->with('status', $this->sync->export($application, $board));
+    }
+
+    /** Leva ao quadro escolhido todas as candidaturas que ainda não estão em nenhum quadro. */
+    public function exportAll(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['board_id' => ['required', 'integer']]);
+        $workspace = $this->workspace->get();
+        abort_if($workspace === null, 404);
+
+        $board = IntegrationBoard::query()
+            ->whereKey($data['board_id'])
+            ->whereHas('connection', fn ($query) => $query->where('workspace_id', $workspace->id)->where('needs_reauthorization', false))
+            ->firstOrFail();
+
+        $applications = $workspace->jobApplications()->whereDoesntHave('integrationItems')->orderBy('created_at')->limit(50)->get();
+        $sent = 0;
+        $problems = [];
+
+        foreach ($applications as $application) {
+            $message = $this->sync->export($application, $board);
+
+            if (str_starts_with($message, 'Candidatura enviada')) {
+                $sent++;
+            } else {
+                $problems[] = $message;
+
+                // Limite ou autorização: insistir só pioraria.
+                if (str_contains($message, 'Limite de requisições') || str_contains($message, 'Reconecte')) {
+                    break;
+                }
+            }
+        }
+
+        return back()
+            ->with('status', $sent === 0 && $problems === [] ? 'Não há candidaturas pendentes de envio.' : "{$sent} candidatura(s) enviada(s) para “{$board->title}”.")
+            ->with('warnings', array_slice($problems, 0, 3));
     }
 
     public function resync(Request $request, JobApplication $application): RedirectResponse
@@ -146,9 +185,23 @@ class JobApplicationController extends Controller
         return back()->with($warnings === [] ? ['status' => 'Quadros atualizados.'] : ['warnings' => $warnings]);
     }
 
+    /** @return Collection<int, IntegrationBoard> */
+    private function boards()
+    {
+        $workspace = $this->workspace->get();
+
+        if ($workspace === null) {
+            return collect();
+        }
+
+        return IntegrationBoard::query()
+            ->whereHas('connection', fn ($query) => $query->where('workspace_id', $workspace->id)->where('needs_reauthorization', false))
+            ->orderBy('title')->get();
+    }
+
     private function authorizeOwner(Request $request, JobApplication $application): void
     {
-        abort_unless($application->user_id === $request->user()->id, 404);
+        abort_unless($this->workspace->get() !== null && $application->workspace_id === $this->workspace->get()->id, 404);
     }
 
     /** @return array<string, mixed> */

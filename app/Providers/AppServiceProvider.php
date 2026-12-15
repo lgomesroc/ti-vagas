@@ -10,7 +10,6 @@ use App\Services\Network\IpListStore;
 use App\Services\Network\IpRangeSet;
 use App\Services\Network\NetworkClassifier;
 use App\Services\Network\NetworkPolicy;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -82,11 +81,6 @@ class AppServiceProvider extends ServiceProvider
                 config(['app.url' => 'https://' . substr($url, 7)]);
             }
         }
-
-        // O link enviado por e-mail usa só o domínio configurado: o Host da
-        // requisição (ou X-Forwarded-Host) pode ser escolhido por um atacante.
-        ResetPassword::createUrlUsing(fn ($user, string $token): string => rtrim((string) config('app.url'), '/')
-            .route('password.reset', ['token' => $token, 'email' => $user->getEmailForPasswordReset()], false));
 
         // Aceite dos termos e confirmação de cookies: uso humano, poucas vezes.
         RateLimiter::for('welcome', fn (Request $request): Limit => Limit::perMinute(20)

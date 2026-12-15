@@ -9,7 +9,7 @@ Envia candidaturas como **Draft Issues** para um Project v2 e mantém o campo St
 | OAuth App | Projects pessoais e de organizações | escopos `project` e `read:org` |
 | GitHub App (User Authorization Flow) | Projects de organizações onde foi instalada | organização: Projects (leitura e escrita) |
 
-Há relatos consistentes de que uma GitHub App não acessa Projects de conta pessoal (por exemplo, [este](https://dev.to/mfauveau/why-your-github-app-cant-see-your-personal-projects-4d39)); confirme na homologação. Nenhuma das opções pede o escopo `repo`. As duas são aplicações do TI Vagas: o usuário não cadastra nada. Cada uma só aparece na tela quando suas variáveis estão preenchidas.
+Há relatos consistentes de que uma GitHub App não acessa Projects de conta pessoal (por exemplo, [este](https://dev.to/mfauveau/why-your-github-app-cant-see-your-personal-projects-4d39)); confirme na homologação. Nenhuma das opções pede o escopo `repo`. As duas são aplicações do TI Vagas: a pessoa não cadastra nada nem precisa de conta no TI Vagas. Cada uma só aparece na tela quando suas variáveis estão preenchidas.
 
 ## Cadastrar a OAuth App
 
@@ -35,9 +35,9 @@ Depois: `php artisan migrate` e, se a configuração estiver em cache, `php arti
 
 ## Comportamento
 
-- **Autorização:** Authorization Code com PKCE; `state` aleatório, de uso único, preso à sessão e ao usuário, válido por 10 minutos.
+- **Autorização:** Authorization Code com PKCE; `state` aleatório, de uso único, preso à sessão e ao navegador (espaço anônimo), válido por 10 minutos.
 - **Tokens:** cifrados; renovados quando têm expiração. Token recusado marca a conexão para reconectar.
-- **Desconectar:** revoga no GitHub (a autorização inteira, ou só o token se outra conta do TI Vagas usa o mesmo usuário GitHub) e apaga os tokens.
+- **Desconectar:** revoga no GitHub (a autorização inteira, ou só o token se outro navegador usa o mesmo usuário GitHub) e apaga os tokens.
 - **Criar projeto:** só a pedido. Somente no projeto recém-criado as opções de Status são substituídas pelas etapas do Kanban.
 - **Projetos existentes:** colunas nunca são alteradas. Nomes claramente equivalentes são mapeados sozinhos; o usuário ajusta os demais.
 - **Projetos públicos:** exigem confirmação, pois salário e observações ficariam visíveis. Se um projeto privado virar público, o envio de conteúdo é bloqueado até nova confirmação.

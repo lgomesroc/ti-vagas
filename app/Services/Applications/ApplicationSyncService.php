@@ -241,6 +241,6 @@ class ApplicationSyncService
     {
         $application = $item->application;
 
-        IntegrationLog::record($application->user_id, $item->provider, $action, $successful, $message, $application->id);
+        IntegrationLog::record($application->workspace_id, $item->provider, $action, $successful, $message, $application->id);
     }
 }
