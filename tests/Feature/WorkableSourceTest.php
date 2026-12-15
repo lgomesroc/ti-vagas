@@ -84,4 +84,18 @@ class WorkableSourceTest extends TestCase
         $this->assertArrayHasKey('workable-bigdatacorp', $factory->all());
     }
 
+
+    public function test_loggi_official_workable_portal_is_registered(): void
+    {
+        $company = config('vacancy_sources.workable.companies.loggi');
+
+        $this->assertSame('Loggi', $company['name']);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/workable.php';
+        $this->assertSame($company, $fragment['workable']['companies']['loggi']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('workable-loggi', $factory->all());
+    }
+
 }
