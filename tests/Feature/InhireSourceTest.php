@@ -481,4 +481,35 @@ class InhireSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_autopass_auvo_tecnologia_and_bankme_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'autopass' => [
+                'name' => 'Autopass',
+                'tenant' => 'autopass',
+                'url' => 'https://carreira.inhire.com.br/carreiras/autopass/',
+            ],
+            'auvo-tecnologia' => [
+                'name' => 'Auvo Tecnologia',
+                'tenant' => 'auvo-tecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras-auvo-tecnologia/',
+            ],
+            'bankme' => [
+                'name' => 'Bankme',
+                'tenant' => 'bankme',
+                'url' => 'https://bankme.inhire.app/vagas/',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
