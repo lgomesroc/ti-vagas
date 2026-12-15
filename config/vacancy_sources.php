@@ -683,6 +683,27 @@ return [
                 'tenant' => 'mb',
                 'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
             ],
+            // Portais oficiais de carreiras da 2Future, Aiko, Alloyal e Appmax na InHire.
+            '2future' => [
+                'name' => '2Future',
+                'tenant' => '2future',
+                'url' => 'https://2future.inhire.app/vagas',
+            ],
+            'aiko' => [
+                'name' => 'Aiko',
+                'tenant' => 'aiko',
+                'url' => 'https://aiko.inhire.app/vagas',
+            ],
+            'alloyal' => [
+                'name' => 'Alloyal',
+                'tenant' => 'alloyal',
+                'url' => 'https://alloyal.inhire.app/vagas',
+            ],
+            'appmax' => [
+                'name' => 'Appmax',
+                'tenant' => 'appmax',
+                'url' => 'https://appmax.inhire.app/vagas',
+            ],
         ],
     ],
 
