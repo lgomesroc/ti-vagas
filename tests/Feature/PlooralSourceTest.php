@@ -44,4 +44,15 @@ class PlooralSourceTest extends TestCase
         ], $company);
     }
 
+
+    public function test_it_registers_altoqi_in_the_public_plooral_source(): void
+    {
+        $company = config('vacancy_sources.plooral.companies.altoqi');
+
+        $this->assertSame([
+            'name' => 'AltoQi',
+            'subdomain' => 'grupoaltoqi',
+        ], $company);
+    }
+
 }
