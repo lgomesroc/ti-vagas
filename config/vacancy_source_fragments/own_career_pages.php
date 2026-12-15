@@ -263,6 +263,11 @@ return [
                 'name' => 'Accerte',
                 'url' => 'https://carreiras.accerte.com.br/',
             ],
+            // Portal próprio de vagas da Cayena; a página lista oportunidades abertas por área.
+            'cayena' => [
+                'name' => 'Cayena',
+                'url' => 'https://cayena.com/vagas/',
+            ],
         ],
     ],
 ];

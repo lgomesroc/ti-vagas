@@ -722,6 +722,27 @@ return [
                 'tenant' => 'bankme',
                 'url' => 'https://bankme.inhire.app/vagas/',
             ],
+            // Portais oficiais confirmados da Carbigdata, Cielo, Cinga Tech e Cactus Gaming.
+            'carbigdata' => [
+                'name' => 'Carbigdata',
+                'tenant' => 'carbigdata',
+                'url' => 'https://carbigdata.inhire.app/vagas',
+            ],
+            'cielo' => [
+                'name' => 'Cielo',
+                'tenant' => 'cielo',
+                'url' => 'https://cielo.inhire.app/vagas',
+            ],
+            'cinga' => [
+                'name' => 'Cinga Tech',
+                'tenant' => 'cinga',
+                'url' => 'https://cinga.inhire.app/vagas',
+            ],
+            'cactus' => [
+                'name' => 'Cactus Gaming',
+                'tenant' => 'cactus',
+                'url' => 'https://cactus.inhire.app/vagas',
+            ],
         ],
     ],
 
@@ -3512,6 +3533,11 @@ return [
             'accerte' => [
                 'name' => 'Accerte',
                 'url' => 'https://carreiras.accerte.com.br/',
+            ],
+            // Portal próprio de vagas da Cayena; a página lista oportunidades abertas por área.
+            'cayena' => [
+                'name' => 'Cayena',
+                'url' => 'https://cayena.com/vagas/',
             ],
         ],
     ],

@@ -512,4 +512,40 @@ class InhireSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_carbigdata_cielo_cinga_and_cactus_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'carbigdata' => [
+                'name' => 'Carbigdata',
+                'tenant' => 'carbigdata',
+                'url' => 'https://carbigdata.inhire.app/vagas',
+            ],
+            'cielo' => [
+                'name' => 'Cielo',
+                'tenant' => 'cielo',
+                'url' => 'https://cielo.inhire.app/vagas',
+            ],
+            'cinga' => [
+                'name' => 'Cinga Tech',
+                'tenant' => 'cinga',
+                'url' => 'https://cinga.inhire.app/vagas',
+            ],
+            'cactus' => [
+                'name' => 'Cactus Gaming',
+                'tenant' => 'cactus',
+                'url' => 'https://cactus.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
