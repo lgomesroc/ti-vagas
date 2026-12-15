@@ -715,6 +715,13 @@ return [
                 'url' => 'https://docket.gupy.io/',
                 'technology_only' => true,
             ],
+
+            // Portal oficial da Nelogica na Gupy.
+            'nelogica' => [
+                'name' => 'Nelogica',
+                'url' => 'https://nelogica.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1091,6 +1098,14 @@ return [
             'docket' => [
                 'name' => 'Docket',
                 'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            // Portal oficial da Nelogica na Gupy.
+            'nelogica' => [
+                'name' => 'Nelogica',
+                'url' => 'https://nelogica.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
