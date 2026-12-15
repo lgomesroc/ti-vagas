@@ -66,4 +66,14 @@ class GreenhouseSourceTest extends TestCase
         $this->assertSame('Rocket.Chat', $companies['rocketchat']);
         $this->assertSame($companies, $fragment['greenhouse']['companies']);
     }
+
+    public function test_agilize_greenhouse_board_is_registered_in_legacy_and_modular_configs(): void
+    {
+        $companies = config('vacancy_sources.greenhouse.companies');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/greenhouse.php';
+
+        $this->assertSame('Agilize', $companies['agilize']);
+        $this->assertSame($companies, $fragment['greenhouse']['companies']);
+    }
+
 }

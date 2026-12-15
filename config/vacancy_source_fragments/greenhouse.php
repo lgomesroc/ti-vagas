@@ -27,6 +27,7 @@ return [
             'incognia' => 'Incognia',
             'zupinnovation' => 'Zup Innovation',
             'rocketchat' => 'Rocket.Chat',
+            'agilize' => 'Agilize',
         ],
     ],
 ];
