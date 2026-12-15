@@ -20,6 +20,11 @@ return [
                 'name' => 'Betha Sistemas',
                 'subdomain' => 'betha',
             ],
+            // AltoQi: portal oficial de carreiras na Plooral/Enlizt.
+            'altoqi' => [
+                'name' => 'AltoQi',
+                'subdomain' => 'grupoaltoqi',
+            ],
         ],
     ],
 ];
