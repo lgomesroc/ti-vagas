@@ -583,4 +583,45 @@ class InhireSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_facilitapay_farmtech_fintalk_foxbit_and_genyo_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'facilitapay' => [
+                'name' => 'FacilitaPay',
+                'tenant' => 'facilitapay',
+                'url' => 'https://facilitapay.inhire.app/vagas',
+            ],
+            'farmtech' => [
+                'name' => 'Farmtech',
+                'tenant' => 'farmtech',
+                'url' => 'https://farmtech.inhire.app/vagas',
+            ],
+            'fintalk' => [
+                'name' => 'Fintalk',
+                'tenant' => 'fintalk',
+                'url' => 'https://fintalk.inhire.app/vagas',
+            ],
+            'foxbit' => [
+                'name' => 'Foxbit',
+                'tenant' => 'foxbit',
+                'url' => 'https://foxbit.inhire.app/vagas',
+            ],
+            'genyo' => [
+                'name' => 'Genyo',
+                'tenant' => 'genyo',
+                'url' => 'https://genyo.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
