@@ -447,4 +447,18 @@ class OwnCareerPageSourceTest extends TestCase
         $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:accerte', $factory->all());
     }
+
+    public function test_cayena_official_vacancies_page_is_registered_as_own_career_page(): void
+    {
+        $cayena = config('vacancy_sources.own_career_pages.companies.cayena');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Cayena', $cayena['name']);
+        $this->assertSame('https://cayena.com/vagas/', $cayena['url']);
+        $this->assertSame($cayena, $fragment['own_career_pages']['companies']['cayena']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:cayena', $factory->all());
+    }
+
 }
