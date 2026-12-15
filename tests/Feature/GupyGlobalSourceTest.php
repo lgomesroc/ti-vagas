@@ -613,4 +613,22 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
         $this->assertSame($targeted, $fragment['gupy']['targeted_companies']['docket']);
     }
+    
+    public function test_nelogica_is_registered_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.nelogica');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.nelogica');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        $this->assertSame('Nelogica', $legacy['name']);
+        $this->assertSame('https://nelogica.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+        $this->assertSame($legacy, $fragment['gupy']['companies']['nelogica']);
+
+        $this->assertSame('Nelogica', $targeted['name']);
+        $this->assertSame('https://nelogica.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+        $this->assertSame($targeted, $fragment['gupy']['targeted_companies']['nelogica']);
+    }
 }
