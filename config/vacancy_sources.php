@@ -790,6 +790,27 @@ return [
                 'tenant' => 'genyo',
                 'url' => 'https://genyo.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da ICON Solutions, IPNET by Vivo, iSystems e IVENTIS.
+            'icon-solutions' => [
+                'name' => 'ICON Solutions',
+                'tenant' => 'iconit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-iconsolutions/',
+            ],
+            'ipnet' => [
+                'name' => 'IPNET by Vivo',
+                'tenant' => 'ipnet',
+                'url' => 'https://carreira.inhire.com.br/carreiras-ipnet/',
+            ],
+            'isystems' => [
+                'name' => 'iSystems',
+                'tenant' => 'isystems',
+                'url' => 'https://isystems.inhire.app/vagas',
+            ],
+            'iventis' => [
+                'name' => 'IVENTIS',
+                'tenant' => 'iventis',
+                'url' => 'https://iventis.inhire.app/vagas',
+            ],
         ],
     ],
 
