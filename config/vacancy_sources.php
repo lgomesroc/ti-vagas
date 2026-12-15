@@ -1665,11 +1665,13 @@ return [
                 'name' => 'Grupo Rezende',
                 'url' => 'https://gruporezende.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'softexpert' => [
                 'name' => 'SoftExpert',
                 'url' => 'https://softexpert.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'softplan' => [
                 'name' => 'Softplan',
@@ -1717,33 +1719,41 @@ return [
                 'name' => 'VIASOFT',
                 'url' => 'https://viasoft.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'fcamara' => [
                 'name' => 'FCamara',
                 'url' => 'https://fcamara.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'encantech' => [
                 'name' => 'Encantech (Lojas Renner S.A. - Tecnologia, Dados e Canais Digitais)',
                 'url' => 'https://encantech.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'wiz-co' => [
                 'name' => 'Wiz Co (Wiz Soluções)',
                 'url' => 'https://wiz.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'daycoval-tech' => [
                 'name' => 'Daycoval Tech',
                 'url' => 'https://daycoval-tech.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'teltec-solutions' => [
                 'name' => 'Teltec Solutions',
                 'url' => 'https://teltecsolutions.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'qualitydigital' => [
+                'technology_only' => true,
+                'enabled' => true,
                 'name' => 'Quality Digital',
                 'url' => 'https://qualitydigital.gupy.io/',
             ],
@@ -1785,11 +1795,15 @@ return [
             ],
 
             'athletico' => [
+                'technology_only' => true,
+                'enabled' => true,
                 'name' => 'Club Athletico Paranaense',
                 'url' => 'https://athletico.gupy.io/',
             ],
 
             'atletico-mineiro' => [
+                'technology_only' => true,
+                'enabled' => true,
                 'name' => 'Clube Atlético Mineiro',
                 'url' => 'https://galo.gupy.io/',
             ],
