@@ -724,6 +724,25 @@ return [
         ],
     ],
 
+            // Portal oficial de carreiras da Autopass na InHire.
+            'autopass' => [
+                'name' => 'Autopass',
+                'tenant' => 'autopass',
+                'url' => 'https://carreira.inhire.com.br/carreiras/autopass/',
+            ],
+            // Portal oficial de carreiras da Auvo Tecnologia na InHire.
+            'auvo-tecnologia' => [
+                'name' => 'Auvo Tecnologia',
+                'tenant' => 'auvo-tecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras-auvo-tecnologia/',
+            ],
+            // Portal oficial de carreiras da Bankme na InHire.
+            'bankme' => [
+                'name' => 'Bankme',
+                'tenant' => 'bankme',
+                'url' => 'https://bankme.inhire.app/vagas/',
+            ],
+
     'gupy' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'max_jobs' => 200,
