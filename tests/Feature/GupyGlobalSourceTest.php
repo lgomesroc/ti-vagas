@@ -906,6 +906,7 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
+
     public function test_it_registers_zenvia_in_legacy_targeted_and_modular_gupy_configs(): void
     {
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
@@ -926,5 +927,4 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($legacy, $modularLegacy);
         $this->assertSame($targeted, $modularTargeted);
     }
-
 }
