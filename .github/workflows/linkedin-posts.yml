@@ -71,7 +71,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Instalar Chromium do Playwright
-        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources && npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Descriptografar e restaurar perfil anterior
         run: node scripts/linkedin/profile-cache.mjs restore
