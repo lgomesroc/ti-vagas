@@ -1584,6 +1584,31 @@ return [
                 'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
+            'pagarme' => [
+                'name' => 'Pagar.me',
+                'url' => 'https://pagarme.gupy.io/',
+                'technology_only' => true,
+            ],
+            'phoebus' => [
+                'name' => 'Phoebus',
+                'url' => 'https://phoebus.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pitzi' => [
+                'name' => 'Pitzi',
+                'url' => 'https://pitzi.gupy.io/',
+                'technology_only' => true,
+            ],
+            'positivo' => [
+                'name' => 'Positivo',
+                'url' => 'https://positivo.gupy.io/',
+                'technology_only' => true,
+            ],
+            'sciensa' => [
+                'name' => 'Sciensa',
+                'url' => 'https://sciensa.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -2173,6 +2198,36 @@ return [
             'padtec' => [
                 'name' => 'Padtec',
                 'url' => 'https://padtec.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pagarme' => [
+                'name' => 'Pagar.me',
+                'url' => 'https://pagarme.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'phoebus' => [
+                'name' => 'Phoebus',
+                'url' => 'https://phoebus.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pitzi' => [
+                'name' => 'Pitzi',
+                'url' => 'https://pitzi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'positivo' => [
+                'name' => 'Positivo',
+                'url' => 'https://positivo.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'sciensa' => [
+                'name' => 'Sciensa',
+                'url' => 'https://sciensa.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
