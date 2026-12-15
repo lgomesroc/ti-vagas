@@ -699,4 +699,55 @@ class InhireSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_labware_lastlink_lemon_magazord_medway_mk_solutions_and_nuvemshop_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'labware' => [
+                'name' => 'LabWare',
+                'tenant' => 'labware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/labware/',
+            ],
+            'lastlink' => [
+                'name' => 'Lastlink',
+                'tenant' => 'lastlink',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lastlink/',
+            ],
+            'lemon-energia' => [
+                'name' => 'Lemon Energia',
+                'tenant' => 'lemon',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lemon/',
+            ],
+            'magazord' => [
+                'name' => 'Magazord',
+                'tenant' => 'magazord',
+                'url' => 'https://carreira.inhire.com.br/carreiras-magazord/',
+            ],
+            'medway' => [
+                'name' => 'Medway',
+                'tenant' => 'medway',
+                'url' => 'https://carreira.inhire.com.br/carreiras/medway/',
+            ],
+            'mksolutions' => [
+                'name' => 'MK Solutions',
+                'tenant' => 'mksolutions',
+                'url' => 'https://mksolutions.inhire.app/vagas',
+            ],
+            'nuvemshop' => [
+                'name' => 'Nuvemshop',
+                'tenant' => 'nuvemshop-tiendanube',
+                'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
