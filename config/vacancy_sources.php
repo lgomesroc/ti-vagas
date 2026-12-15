@@ -1533,6 +1533,31 @@ return [
                 'url' => 'https://looqbox.gupy.io/',
                 'technology_only' => true,
             ],
+            'm4u' => [
+                'name' => 'M4U',
+                'url' => 'https://m4u.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mandae' => [
+                'name' => 'Mandaê',
+                'url' => 'https://mandae.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mobit' => [
+                'name' => 'Mobit Tecnologia',
+                'url' => 'https://mobit.gupy.io/',
+                'technology_only' => true,
+            ],
+            'movida' => [
+                'name' => 'Movida',
+                'url' => 'https://movida.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mundiale' => [
+                'name' => 'Mundiale',
+                'url' => 'https://mundiale.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -2050,6 +2075,31 @@ return [
                 'url' => 'https://looqbox.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
+            ],
+            'm4u' => [
+                'name' => 'M4U',
+                'url' => 'https://m4u.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mandae' => [
+                'name' => 'Mandaê',
+                'url' => 'https://mandae.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mobit' => [
+                'name' => 'Mobit Tecnologia',
+                'url' => 'https://mobit.gupy.io/',
+                'technology_only' => true,
+            ],
+            'movida' => [
+                'name' => 'Movida',
+                'url' => 'https://movida.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mundiale' => [
+                'name' => 'Mundiale',
+                'url' => 'https://mundiale.gupy.io/',
+                'technology_only' => true,
             ],
         ],
 
