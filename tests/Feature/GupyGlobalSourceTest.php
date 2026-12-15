@@ -906,4 +906,25 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
+
+    public function test_it_registers_zenvia_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        $expected = [
+            'name' => 'Zenvia',
+            'url' => 'https://zenvia.gupy.io/',
+            'technology_only' => true,
+        ];
+
+        $legacy = config('vacancy_sources.gupy.companies.zenvia');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.zenvia');
+        $modularLegacy = $fragment['gupy']['companies']['zenvia'];
+        $modularTargeted = $fragment['gupy']['targeted_companies']['zenvia'];
+
+        $this->assertSame($expected, $legacy);
+        $this->assertSame($expected + ['enabled' => true], $targeted);
+        $this->assertSame($legacy, $modularLegacy);
+        $this->assertSame($targeted, $modularTargeted);
+    }
 }

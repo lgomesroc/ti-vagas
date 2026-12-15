@@ -564,6 +564,41 @@ return [
                 'tenant' => 'kstack',
                 'url' => 'https://kstack.inhire.app/vagas',
             ],
+            'labware' => [
+                'name' => 'LabWare',
+                'tenant' => 'labware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/labware/',
+            ],
+            'lastlink' => [
+                'name' => 'Lastlink',
+                'tenant' => 'lastlink',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lastlink/',
+            ],
+            'lemon-energia' => [
+                'name' => 'Lemon Energia',
+                'tenant' => 'lemon',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lemon/',
+            ],
+            'magazord' => [
+                'name' => 'Magazord',
+                'tenant' => 'magazord',
+                'url' => 'https://carreira.inhire.com.br/carreiras-magazord/',
+            ],
+            'medway' => [
+                'name' => 'Medway',
+                'tenant' => 'medway',
+                'url' => 'https://carreira.inhire.com.br/carreiras/medway/',
+            ],
+            'mksolutions' => [
+                'name' => 'MK Solutions',
+                'tenant' => 'mksolutions',
+                'url' => 'https://mksolutions.inhire.app/vagas',
+            ],
+            'nuvemshop' => [
+                'name' => 'Nuvemshop',
+                'tenant' => 'nuvemshop-tiendanube',
+                'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
+            ],
 
         ],
     ],

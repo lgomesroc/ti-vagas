@@ -276,6 +276,10 @@ return [
             'bigdatacorp' => [
                 'name' => 'BigDataCorp',
             ],
+            // Portal oficial de carreiras da Loggi no Workable.
+            'loggi' => [
+                'name' => 'Loggi',
+            ],
         ],
     ],
 
@@ -836,6 +840,41 @@ return [
                 'name' => 'Kstack',
                 'tenant' => 'kstack',
                 'url' => 'https://kstack.inhire.app/vagas',
+            ],
+            'labware' => [
+                'name' => 'LabWare',
+                'tenant' => 'labware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/labware/',
+            ],
+            'lastlink' => [
+                'name' => 'Lastlink',
+                'tenant' => 'lastlink',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lastlink/',
+            ],
+            'lemon-energia' => [
+                'name' => 'Lemon Energia',
+                'tenant' => 'lemon',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lemon/',
+            ],
+            'magazord' => [
+                'name' => 'Magazord',
+                'tenant' => 'magazord',
+                'url' => 'https://carreira.inhire.com.br/carreiras-magazord/',
+            ],
+            'medway' => [
+                'name' => 'Medway',
+                'tenant' => 'medway',
+                'url' => 'https://carreira.inhire.com.br/carreiras/medway/',
+            ],
+            'mksolutions' => [
+                'name' => 'MK Solutions',
+                'tenant' => 'mksolutions',
+                'url' => 'https://mksolutions.inhire.app/vagas',
+            ],
+            'nuvemshop' => [
+                'name' => 'Nuvemshop',
+                'tenant' => 'nuvemshop-tiendanube',
+                'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
             ],
 
         ],
@@ -1789,6 +1828,11 @@ return [
                 'url' => 'https://sciensa.gupy.io/',
                 'technology_only' => true,
             ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -2441,6 +2485,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
@@ -3083,6 +3133,11 @@ return [
             'vr-beneficios' => [
                 'name' => 'VR Benefícios',
                 'url' => 'https://app.talentbrand.com.br/c/vr-beneficios',
+            ],
+            // Portal oficial de carreiras da LiveMode na Talentbrand.
+            'livemode' => [
+                'name' => 'LiveMode',
+                'url' => 'https://people.talentbrand.com.br/livemode',
             ],
         ],
     ],
