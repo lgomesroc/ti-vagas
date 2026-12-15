@@ -20,6 +20,21 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($company['enabled']);
     }
 
+    public function test_it_registers_banco_safra_in_general_and_targeted_gupy_sources(): void
+    {
+        $general = config('vacancy_sources.gupy.companies.venhasersafra');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.venhasersafra');
+
+        $this->assertSame('Banco Safra', $general['name']);
+        $this->assertSame('https://venhasersafra.gupy.io/', $general['url']);
+        $this->assertTrue($general['technology_only']);
+
+        $this->assertSame('Banco Safra', $targeted['name']);
+        $this->assertSame('https://venhasersafra.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
