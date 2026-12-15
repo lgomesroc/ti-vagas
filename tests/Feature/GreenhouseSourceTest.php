@@ -73,6 +73,7 @@ class GreenhouseSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/greenhouse.php';
 
         $this->assertSame('Agilize', $companies['agilize']);
+        $this->assertSame('Getnet', $companies['getnet']);
         $this->assertSame($companies, $fragment['greenhouse']['companies']);
     }
 
