@@ -548,4 +548,39 @@ class InhireSourceTest extends TestCase
         }
     }
 
+    public function test_it_registers_ecore_eclipseworks_eveo_and_exati_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'ecore' => [
+                'name' => 'e-Core',
+                'tenant' => 'ecore',
+                'url' => 'https://ecore.inhire.app/vagas',
+            ],
+            'eclipseworks' => [
+                'name' => 'Eclipseworks',
+                'tenant' => 'eclipseworks',
+                'url' => 'https://eclipseworks.inhire.app/vagas',
+            ],
+            'eveo' => [
+                'name' => 'EVEO',
+                'tenant' => 'eveo',
+                'url' => 'https://eveo.inhire.app/vagas',
+            ],
+            'exati' => [
+                'name' => 'Exati',
+                'tenant' => 'exati',
+                'url' => 'https://exati.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
