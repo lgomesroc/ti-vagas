@@ -13,7 +13,7 @@ use Throwable;
 class CollectGupyCompanyVacancies extends Command
 {
     protected $signature = 'vacancies:collect-gupy-company
-        {--company= : Chave da empresa em config/vacancy_sources.php}
+        {--company= : Chave da empresa em config/vacancy_source_fragments/gupy.php}
         {--all : Todas as empresas habilitadas, uma por vez}
         {--list : Imprime em JSON as chaves habilitadas}
         {--dry-run : Consulta e diagnostica sem gravar no banco}';
