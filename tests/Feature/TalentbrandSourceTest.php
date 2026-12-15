@@ -28,7 +28,7 @@ class TalentbrandSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/talentbrand.php';
         $this->assertSame($company, $fragment['talentbrand']['companies']['livemode']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('talentbrand-talentbrand-livemode', $factory->all());
     }
 
