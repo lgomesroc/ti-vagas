@@ -8,6 +8,7 @@ use App\Integrations\GitHub\GitHubClient;
 use App\Integrations\GitHub\GitHubOAuth;
 use App\Models\IntegrationConnection;
 use App\Models\IntegrationLog;
+use App\Services\Applications\CurrentWorkspace;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -17,7 +18,7 @@ class GitHubAuthController extends Controller
 {
     private const SESSION_KEY = 'github_oauth';
 
-    public function redirect(Request $request, GitHubOAuth $oauth): RedirectResponse
+    public function redirect(Request $request, GitHubOAuth $oauth, CurrentWorkspace $workspace): RedirectResponse
     {
         $data = $request->validate(['type' => ['required', Rule::in($oauth->enabledTypes())]]);
 
@@ -25,7 +26,7 @@ class GitHubAuthController extends Controller
             'state' => Str::random(40),
             'verifier' => Str::random(64),
             'type' => $data['type'],
-            'user_id' => $request->user()->id,
+            'workspace_id' => $workspace->getOrCreate()->id,
             'expires_at' => now()->addMinutes(10)->timestamp,
         ];
         $request->session()->put(self::SESSION_KEY, $pending);
@@ -33,7 +34,7 @@ class GitHubAuthController extends Controller
         return redirect()->away($oauth->authorizationUrl($pending['type'], $pending['state'], $pending['verifier']));
     }
 
-    public function callback(Request $request, GitHubOAuth $oauth, GitHubClient $client): RedirectResponse
+    public function callback(Request $request, GitHubOAuth $oauth, GitHubClient $client, CurrentWorkspace $workspace): RedirectResponse
     {
         // O state é de uso único: retirado da sessão antes de qualquer validação.
         $pending = $request->session()->pull(self::SESSION_KEY);
@@ -43,7 +44,8 @@ class GitHubAuthController extends Controller
         if (! is_array($pending)
             || ! is_string($state)
             || ! hash_equals($pending['state'], $state)
-            || $pending['user_id'] !== $request->user()->id
+            || $workspace->get() === null
+            || $pending['workspace_id'] !== $workspace->get()->id
             || $pending['expires_at'] < now()->timestamp) {
             return $back->with('error', 'Não foi possível validar o retorno do GitHub. Inicie a conexão novamente.');
         }
@@ -70,7 +72,7 @@ class GitHubAuthController extends Controller
             return $back->with('error', $exception->getMessage());
         }
 
-        $connection = $request->user()->integrationConnections()->firstOrNew([
+        $connection = $workspace->get()->integrationConnections()->firstOrNew([
             'provider' => 'github',
             'auth_type' => $pending['type'],
         ]);
@@ -80,14 +82,14 @@ class GitHubAuthController extends Controller
             try {
                 $oauth->revoke($connection);
             } catch (IntegrationException) {
-                IntegrationLog::record($request->user()->id, 'github', 'revoke_previous', false, $connection->external_login);
+                IntegrationLog::record($workspace->get()->id, 'github', 'revoke_previous', false, $connection->external_login);
             }
 
             $connection->boards()->delete();
         }
 
         $connection->fill($tokens + ['external_user_id' => $viewer['id'], 'external_login' => $viewer['login']])->save();
-        IntegrationLog::record($request->user()->id, 'github', 'connected', true, $viewer['login']);
+        IntegrationLog::record($workspace->get()->id, 'github', 'connected', true, $viewer['login']);
 
         return $back->with('status', "GitHub conectado como {$viewer['login']}.");
     }

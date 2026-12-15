@@ -7,16 +7,10 @@
     @include('partials.account-ui')
     <main class="main">
         <div class="container">
-            @auth
-                <div class="row" style="margin-bottom:18px">
-                    <a href="{{ route('applications.index') }}" class="back-link" style="margin:0">Kanban</a>
-                    <a href="{{ route('integrations.index') }}" class="back-link" style="margin:0">Integrações</a>
-                    <form method="post" action="{{ route('logout') }}" style="margin-left:auto">
-                        @csrf
-                        <button type="submit" class="button secondary">Sair</button>
-                    </form>
-                </div>
-            @endauth
+            <div class="row" style="margin-bottom:18px">
+                <a href="{{ route('applications.index') }}" class="back-link" style="margin:0">Kanban</a>
+                <a href="{{ route('integrations.index') }}" class="back-link" style="margin:0">Integrações</a>
+            </div>
             @include('partials.flash')
             @yield('page')
         </div>

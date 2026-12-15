@@ -29,7 +29,7 @@ class BoardLinker
             ->whereNull('integration_board_id')
             ->where('provider', $connection->provider)
             ->where('external_board_id', $remote->id)
-            ->whereHas('application', fn ($query) => $query->where('user_id', $connection->user_id))
+            ->whereHas('application', fn ($query) => $query->where('workspace_id', $connection->workspace_id))
             ->update(['integration_board_id' => $board->id]);
 
         return $board;

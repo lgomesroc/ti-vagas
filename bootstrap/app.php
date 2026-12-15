@@ -5,6 +5,7 @@ use App\Http\Middleware\EnsureWelcomeAccepted;
 use App\Http\Middleware\EvaluateNetworkReputation;
 use App\Http\Middleware\ForceHttps;
 use App\Http\Middleware\RejectLocationOverrides;
+use App\Models\Workspace;
 use App\Services\Network\AbuseTracker;
 use App\Services\Network\NetworkAction;
 use App\Services\Network\NetworkAssessment;
@@ -48,6 +49,9 @@ return Application::configure(basePath: dirname(__DIR__))
             // Captura a primeira origem de campanha na sessão, sem alterar URLs internas.
             CaptureUtmParameters::class,
         ]);
+
+        // O cookie do espaço já é um segredo aleatório; só o hash fica no banco.
+        $middleware->encryptCookies(except: [Workspace::COOKIE]);
 
         $middleware->alias([
             'welcome.accepted' => EnsureWelcomeAccepted::class,

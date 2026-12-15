@@ -11,7 +11,7 @@ return new class extends Migration
         // Contas externas conectadas (GitHub hoje; Trello e Jira usarão a mesma tabela).
         Schema::create('integration_connections', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('workspace_id')->constrained()->cascadeOnDelete();
             $table->string('provider', 30);
             $table->string('auth_type', 30);
             $table->string('external_user_id');
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->boolean('needs_reauthorization')->default(false);
             $table->timestamps();
 
-            $table->unique(['user_id', 'provider', 'auth_type']);
+            $table->unique(['workspace_id', 'provider', 'auth_type']);
         });
 
         // Quadros externos que o usuário escolheu (no GitHub, um Project v2).
@@ -64,7 +64,7 @@ return new class extends Migration
 
         Schema::create('integration_logs', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('workspace_id')->constrained()->cascadeOnDelete();
             $table->foreignId('job_application_id')->nullable()->constrained()->nullOnDelete();
             $table->string('provider', 30);
             $table->string('action', 40);
@@ -72,7 +72,7 @@ return new class extends Migration
             $table->text('message')->nullable();
             $table->timestamp('created_at')->useCurrent();
 
-            $table->index(['user_id', 'created_at']);
+            $table->index(['workspace_id', 'created_at']);
         });
     }
 

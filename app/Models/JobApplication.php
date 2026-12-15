@@ -43,9 +43,9 @@ class JobApplication extends Model
         return rtrim((string) config('app.url'), '/').'/candidaturas/'.$this->reference;
     }
 
-    public function user(): BelongsTo
+    public function workspace(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Workspace::class);
     }
 
     public function vacancy(): BelongsTo

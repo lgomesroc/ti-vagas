@@ -8,17 +8,17 @@ class IntegrationLog extends Model
 {
     public const UPDATED_AT = null;
 
-    protected $fillable = ['user_id', 'job_application_id', 'provider', 'action', 'successful', 'message'];
+    protected $fillable = ['workspace_id', 'job_application_id', 'provider', 'action', 'successful', 'message'];
 
     protected function casts(): array
     {
         return ['successful' => 'boolean', 'created_at' => 'datetime'];
     }
 
-    public static function record(int $userId, string $provider, string $action, bool $successful, ?string $message = null, ?int $applicationId = null): void
+    public static function record(int $workspaceId, string $provider, string $action, bool $successful, ?string $message = null, ?int $applicationId = null): void
     {
         self::query()->create([
-            'user_id' => $userId,
+            'workspace_id' => $workspaceId,
             'job_application_id' => $applicationId,
             'provider' => $provider,
             'action' => $action,

@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\IntegrationConnection;
-use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,14 +15,12 @@ class GitHubOAuthTest extends TestCase
 {
     use FakesGitHub, RefreshDatabase;
 
-    private User $user;
-
     protected function setUp(): void
     {
         parent::setUp();
         $this->setUpGitHub();
-        $this->user = User::factory()->create();
-        $this->actingAs($this->user);
+        $this->workspace = $this->newWorkspace();
+        $this->useWorkspace($this->workspace);
     }
 
     /** @return array<string, string> parâmetros enviados ao GitHub */
@@ -33,6 +31,18 @@ class GitHubOAuthTest extends TestCase
         parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
 
         return $query;
+    }
+
+    public function test_a_first_visit_without_a_cookie_gets_an_anonymous_workspace_when_connecting(): void
+    {
+        $this->unencryptedCookies = [];
+        $response = $this->post(route('integrations.github.connect'), ['type' => 'oauth_app'])->assertRedirect();
+
+        $cookie = collect($response->headers->getCookies())->first(fn ($c) => $c->getName() === Workspace::COOKIE);
+        $this->assertNotNull($cookie);
+        $this->assertTrue($cookie->isHttpOnly());
+        $this->assertDatabaseHas('workspaces', ['token_hash' => hash('sha256', $cookie->getValue())]);
+        $this->assertDatabaseMissing('workspaces', ['token_hash' => $cookie->getValue()]);
     }
 
     public function test_authorization_request_uses_state_pkce_and_minimal_scopes(): void
@@ -79,13 +89,13 @@ class GitHubOAuthTest extends TestCase
         Http::assertNothingSent();
     }
 
-    public function test_state_cannot_be_reused_or_used_by_another_user(): void
+    public function test_state_cannot_be_reused_or_used_by_another_browser(): void
     {
         $query = $this->startConnection();
-        $this->actingAs(User::factory()->create());
+        $this->useWorkspace($this->newWorkspace());
         $this->get(route('integrations.github.callback', ['code' => 'abc', 'state' => $query['state']]))->assertSessionHas('error');
 
-        $this->actingAs($this->user);
+        $this->useWorkspace($this->workspace);
         $this->get(route('integrations.github.callback', ['code' => 'abc', 'state' => $query['state']]))->assertSessionHas('error');
         $this->assertDatabaseCount('integration_connections', 0);
     }
@@ -121,7 +131,7 @@ class GitHubOAuthTest extends TestCase
 
     public function test_invalid_token_requires_reauthorization(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->overrides['viewerProjects'] = Http::response(['message' => 'Bad credentials'], 401);
 
         $this->get(route('integrations.remote-boards', $connection))
@@ -133,7 +143,7 @@ class GitHubOAuthTest extends TestCase
 
     public function test_expiring_token_is_refreshed_and_rotated(): void
     {
-        $connection = $this->connectGitHub($this->user, [
+        $connection = $this->connectGitHub($this->workspace, [
             'auth_type' => 'github_app', 'refresh_token' => 'ghr_old',
             'expires_at' => now()->subMinute(), 'refresh_expires_at' => now()->addMonth(),
         ]);
@@ -149,7 +159,7 @@ class GitHubOAuthTest extends TestCase
 
     public function test_rejected_refresh_token_requires_reauthorization(): void
     {
-        $connection = $this->connectGitHub($this->user, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subMinute()]);
+        $connection = $this->connectGitHub($this->workspace, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subMinute()]);
         $this->overrides['token'] = Http::response(['error' => 'bad_refresh_token']);
 
         $this->get(route('integrations.remote-boards', $connection))->assertSessionHas('error');
@@ -158,7 +168,7 @@ class GitHubOAuthTest extends TestCase
 
     public function test_disconnect_revokes_and_deletes_tokens(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->board($connection);
 
         $this->delete(route('integrations.disconnect', $connection))->assertSessionHas('status');
@@ -170,8 +180,8 @@ class GitHubOAuthTest extends TestCase
 
     public function test_disconnect_keeps_the_grant_used_by_another_account_and_survives_failures(): void
     {
-        $connection = $this->connectGitHub($this->user);
-        $this->connectGitHub(User::factory()->create());
+        $connection = $this->connectGitHub($this->workspace);
+        $this->connectGitHub($this->newWorkspace());
         $this->overrides['revoke'] = Http::response([], 500);
 
         $this->delete(route('integrations.disconnect', $connection))->assertSessionHas('error');
@@ -182,7 +192,7 @@ class GitHubOAuthTest extends TestCase
 
     public function test_disconnect_refreshes_an_expired_token_before_revoking(): void
     {
-        $connection = $this->connectGitHub($this->user, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subHour()]);
+        $connection = $this->connectGitHub($this->workspace, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subHour()]);
         $this->overrides['token'] = Http::response(['access_token' => 'ghu_new', 'refresh_token' => 'ghr_new', 'expires_in' => 28800]);
 
         $this->delete(route('integrations.disconnect', $connection))->assertSessionHas('status');
@@ -192,16 +202,16 @@ class GitHubOAuthTest extends TestCase
 
     public function test_disconnect_does_not_claim_revocation_when_it_cannot_refresh(): void
     {
-        $connection = $this->connectGitHub($this->user, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subHour()]);
+        $connection = $this->connectGitHub($this->workspace, ['auth_type' => 'github_app', 'refresh_token' => 'ghr_old', 'expires_at' => now()->subHour()]);
         $this->overrides['token'] = Http::response(['error' => 'bad_refresh_token']);
 
         $this->delete(route('integrations.disconnect', $connection))->assertSessionHas('error');
         $this->assertDatabaseCount('integration_connections', 0);
     }
 
-    public function test_one_user_cannot_use_or_remove_another_users_connection(): void
+    public function test_one_browser_cannot_use_or_remove_another_browsers_connection(): void
     {
-        $other = $this->connectGitHub(User::factory()->create());
+        $other = $this->connectGitHub($this->newWorkspace());
 
         $this->delete(route('integrations.disconnect', $other))->assertNotFound();
         $this->get(route('integrations.remote-boards', $other))->assertNotFound();

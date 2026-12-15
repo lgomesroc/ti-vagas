@@ -10,6 +10,7 @@ use App\Models\IntegrationBoard;
 use App\Models\IntegrationConnection;
 use App\Models\IntegrationLog;
 use App\Services\Applications\BoardLinker;
+use App\Services\Applications\CurrentWorkspace;
 use App\Services\Applications\ProviderRegistry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,15 +21,16 @@ class IntegrationController extends Controller
     public function __construct(
         private readonly ProviderRegistry $providers,
         private readonly BoardLinker $linker,
+        private readonly CurrentWorkspace $workspace,
     ) {}
 
     public function index(Request $request, GitHubOAuth $oauth): View
     {
         return view('integrations.index', [
-            'connections' => $request->user()->integrationConnections()->with('boards')->get(),
+            'connections' => $this->workspace->get()?->integrationConnections()->with('boards')->get() ?? collect(),
             'githubTypes' => $oauth->enabledTypes(),
             'githubAppSlug' => config('integrations.github.github_app.slug'),
-            'logs' => IntegrationLog::query()->where('user_id', $request->user()->id)
+            'logs' => $this->workspace->get() === null ? collect() : IntegrationLog::query()->where('workspace_id', $this->workspace->get()->id)
                 ->latest('created_at')->latest('id')->limit(15)->get(),
         ]);
     }
@@ -46,7 +48,7 @@ class IntegrationController extends Controller
 
         // Os tokens são apagados mesmo se a revogação remota falhar.
         $connection->delete();
-        IntegrationLog::record($request->user()->id, $connection->provider, 'disconnected', $revoked);
+        IntegrationLog::record($connection->workspace_id, $connection->provider, 'disconnected', $revoked);
 
         return redirect()->route('integrations.index')->with($revoked
             ? ['status' => 'Conta desconectada e acesso revogado.']
@@ -84,7 +86,7 @@ class IntegrationController extends Controller
             }
 
             $board = $this->linker->link($connection, $remote, $provider->statusField($connection, $remote->id));
-            IntegrationLog::record($connection->user_id, $connection->provider, 'board.selected', true, $remote->title);
+            IntegrationLog::record($connection->workspace_id, $connection->provider, 'board.selected', true, $remote->title);
 
             return redirect()->route('integrations.boards.show', $board)->with('status', 'Projeto selecionado.');
         });
@@ -108,7 +110,7 @@ class IntegrationController extends Controller
             }
 
             $remote = $provider->createBoard($connection, $data['owner_id'], $data['title']);
-            IntegrationLog::record($connection->user_id, $connection->provider, 'board.created', true, $remote->title);
+            IntegrationLog::record($connection->workspace_id, $connection->provider, 'board.created', true, $remote->title);
 
             // O projeto já existe: uma falha nas colunas não pode levar a criar outro.
             try {
@@ -187,6 +189,27 @@ class IntegrationController extends Controller
         return redirect()->route('integrations.index')->with('status', 'Projeto removido do TI Vagas. Nada foi apagado no GitHub.');
     }
 
+    /** Apaga o espaço deste navegador: candidaturas, vínculos e acessos. Sem senha: quem tem o cookie é o dono. */
+    public function erase(Request $request): RedirectResponse
+    {
+        $workspace = $this->workspace->get();
+
+        if ($workspace !== null) {
+            foreach ($workspace->integrationConnections as $connection) {
+                try {
+                    $this->providers->get($connection->provider)->revoke($connection);
+                } catch (IntegrationException) {
+                    // Apagar os dados não depende do serviço externo.
+                }
+            }
+
+            $workspace->delete();
+            $this->workspace->forget();
+        }
+
+        return redirect()->route('vacancies.index');
+    }
+
     private function guard(callable $action): View|RedirectResponse
     {
         try {
@@ -198,7 +221,7 @@ class IntegrationController extends Controller
 
     private function authorizeConnection(Request $request, IntegrationConnection $connection): void
     {
-        abort_unless($connection->user_id === $request->user()->id, 404);
+        abort_unless($this->workspace->get() !== null && $connection->workspace_id === $this->workspace->get()->id, 404);
     }
 
     private function authorizeBoard(Request $request, IntegrationBoard $board): void

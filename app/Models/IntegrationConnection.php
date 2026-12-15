@@ -27,9 +27,9 @@ class IntegrationConnection extends Model
         ];
     }
 
-    public function user(): BelongsTo
+    public function workspace(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Workspace::class);
     }
 
     public function boards(): HasMany

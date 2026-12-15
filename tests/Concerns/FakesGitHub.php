@@ -6,13 +6,26 @@ use App\Http\Middleware\EnsureWelcomeAccepted;
 use App\Models\IntegrationBoard;
 use App\Models\IntegrationConnection;
 use App\Models\JobApplication;
-use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
 /** GitHub falso: nenhuma requisição sai da máquina. */
 trait FakesGitHub
 {
+    protected Workspace $workspace;
+
+    /** Navegador anônimo: um espaço novo, identificado pelo cookie. */
+    protected function newWorkspace(): Workspace
+    {
+        return Workspace::start();
+    }
+
+    protected function useWorkspace(Workspace $workspace): static
+    {
+        return $this->withUnencryptedCookie(Workspace::COOKIE, $workspace->plainToken);
+    }
+
     /** @var list<array{operation: string, variables: array, query: string}> */
     protected array $graphql = [];
 
@@ -132,9 +145,9 @@ trait FakesGitHub
         return array_values(array_filter($this->graphql, fn (array $call) => $call['operation'] === $operation));
     }
 
-    protected function connectGitHub(User $user, array $attributes = []): IntegrationConnection
+    protected function connectGitHub(Workspace $workspace, array $attributes = []): IntegrationConnection
     {
-        return $user->integrationConnections()->create($attributes + [
+        return $workspace->integrationConnections()->create($attributes + [
             'provider' => 'github', 'auth_type' => 'oauth_app', 'external_user_id' => 'U_1',
             'external_login' => 'maria', 'access_token' => 'gho_secret',
         ]);
@@ -150,8 +163,8 @@ trait FakesGitHub
         ]);
     }
 
-    protected function application(User $user, array $attributes = []): JobApplication
+    protected function application(Workspace $workspace, array $attributes = []): JobApplication
     {
-        return $user->jobApplications()->create($attributes + ['company' => 'Acme', 'title' => 'Dev Júnior', 'job_url' => 'https://acme.example/vaga/1', 'source' => 'gupy']);
+        return $workspace->jobApplications()->create($attributes + ['company' => 'Acme', 'title' => 'Dev Júnior', 'job_url' => 'https://acme.example/vaga/1', 'source' => 'gupy']);
     }
 }

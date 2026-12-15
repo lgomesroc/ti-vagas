@@ -101,14 +101,10 @@
 
                 <a href="{{ route('vacancies.index', ['company' => $vacancy->company]) }}" class="button">Ver outras vagas</a>
 
-                @auth
-                    <form method="post" action="{{ route('applications.from-vacancy', $vacancy) }}">
-                        @csrf
-                        <button type="submit" class="button">Adicionar às minhas candidaturas</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="button">Entrar para acompanhar esta vaga</a>
-                @endauth
+                <form method="post" action="{{ route('applications.from-vacancy', $vacancy) }}">
+                    @csrf
+                    <button type="submit" class="button">Acompanhar esta vaga</button>
+                </form>
             </div>
 
             <p class="vacancy-date">O TI Vagas direciona você à página da vaga ou à publicação original. A candidatura acontece diretamente com a empresa ou recrutador.</p>

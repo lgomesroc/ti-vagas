@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\IntegrationBoard;
 use App\Models\IntegrationItem;
 use App\Models\JobApplication;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\Concerns\FakesGitHub;
@@ -15,19 +14,17 @@ class GitHubProjectsTest extends TestCase
 {
     use FakesGitHub, RefreshDatabase;
 
-    private User $user;
-
     protected function setUp(): void
     {
         parent::setUp();
         $this->setUpGitHub();
-        $this->user = User::factory()->create();
-        $this->actingAs($this->user);
+        $this->workspace = $this->newWorkspace();
+        $this->useWorkspace($this->workspace);
     }
 
     public function test_lists_personal_and_organization_projects(): void
     {
-        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->user)))
+        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->workspace)))
             ->assertOk()->assertSee('Pessoal')->assertSee('Da Acme');
 
         $this->assertSame(['login' => 'acme', 'after' => null], $this->operations('organizationProjects')[0]['variables']);
@@ -40,7 +37,7 @@ class GitHubProjectsTest extends TestCase
             'nodes' => [$this->project('PVT_'.($variables['after'] ?? 'a'), $variables['after'] ? 'Segunda página' : 'Primeira página', 'maria')],
         ]]]]);
 
-        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->user)))
+        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->workspace)))
             ->assertSee('Primeira página')->assertSee('Segunda página');
     }
 
@@ -48,13 +45,13 @@ class GitHubProjectsTest extends TestCase
     {
         $this->overrides['organizationProjects'] = $this->graphqlError('FORBIDDEN');
 
-        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->user)))
+        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->workspace)))
             ->assertOk()->assertSee('Pessoal')->assertSee('Sem acesso aos projetos de acme');
     }
 
     public function test_github_app_lists_only_organizations_where_installed(): void
     {
-        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->user, ['auth_type' => 'github_app'])))
+        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->workspace, ['auth_type' => 'github_app'])))
             ->assertOk()->assertSee('Da Acme');
 
         $this->assertSame([], $this->operations('viewerProjects'));
@@ -62,7 +59,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_selects_project_reads_status_field_and_maps_only_clear_equivalents(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
 
         $this->post(route('integrations.boards.link', $connection), ['external_id' => 'PVT_1'])->assertSessionHas('status');
 
@@ -74,7 +71,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_public_project_needs_confirmation(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->overrides['project'] = Http::response(['data' => ['node' => $this->project('PVT_1', 'Aberto', 'maria', public: true)]]);
 
         $this->post(route('integrations.boards.link', $connection), ['external_id' => 'PVT_1'])->assertSessionHas('error');
@@ -86,7 +83,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_read_only_project_is_refused(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->overrides['project'] = Http::response(['data' => ['node' => $this->project('PVT_1', 'X', 'maria', canUpdate: false)]]);
 
         $this->post(route('integrations.boards.link', $connection), ['external_id' => 'PVT_1'])->assertSessionHas('error');
@@ -95,7 +92,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_connecting_never_creates_a_project_and_creation_is_explicit(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->get(route('integrations.remote-boards', $connection));
         $this->assertSame([], $this->operations('createProject'));
 
@@ -109,7 +106,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_cannot_create_project_for_an_owner_not_offered(): void
     {
-        $this->post(route('integrations.boards.create', $this->connectGitHub($this->user)), ['owner_id' => 'O_alheia', 'title' => 'X'])
+        $this->post(route('integrations.boards.create', $this->connectGitHub($this->workspace)), ['owner_id' => 'O_alheia', 'title' => 'X'])
             ->assertSessionHas('error');
 
         $this->assertSame([], $this->operations('createProject'));
@@ -119,7 +116,7 @@ class GitHubProjectsTest extends TestCase
     {
         $this->overrides['updateField'] = $this->graphqlError('FORBIDDEN');
 
-        $this->post(route('integrations.boards.create', $this->connectGitHub($this->user)), ['owner_id' => 'U_1', 'title' => 'Novo'])
+        $this->post(route('integrations.boards.create', $this->connectGitHub($this->workspace)), ['owner_id' => 'U_1', 'title' => 'Novo'])
             ->assertSessionHas('warnings');
 
         $this->assertDatabaseCount('integration_boards', 1);
@@ -130,7 +127,7 @@ class GitHubProjectsTest extends TestCase
         $this->overrides['fields'] = Http::response(['data' => ['node' => ['fields' => ['nodes' => [[]]]]]]);
         $this->overrides['createField'] = Http::response(['data' => ['createProjectV2Field' => ['projectV2Field' => $this->statusField()]]]);
 
-        $this->post(route('integrations.boards.create', $this->connectGitHub($this->user)), ['owner_id' => 'U_1', 'title' => 'Novo']);
+        $this->post(route('integrations.boards.create', $this->connectGitHub($this->workspace)), ['owner_id' => 'U_1', 'title' => 'Novo']);
 
         $input = $this->operations('createField')[0]['variables']['input'];
         $this->assertSame(['SINGLE_SELECT', 'Status'], [$input['dataType'], $input['name']]);
@@ -138,8 +135,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_export_creates_draft_issue_with_application_data_and_status(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user, ['salary' => 'R$ 4.000', 'notes' => 'Indicação da Ana', 'company' => 'Acme @everyone']);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace, ['salary' => 'R$ 4.000', 'notes' => 'Indicação da Ana', 'company' => 'Acme @everyone']);
 
         $this->post(route('applications.export', $application), ['board_id' => $board->id])->assertSessionHas('status');
 
@@ -160,8 +157,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_exporting_twice_does_not_duplicate(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
 
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
@@ -172,8 +169,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_retry_after_ambiguous_failure_reuses_the_item_already_on_github(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->overrides['createDraft'] = Http::response([], 502);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
         $this->assertSame('failed', IntegrationItem::sole()->sync_status);
@@ -191,8 +188,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_moving_a_card_updates_only_boards_it_was_sent_to(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
 
         $this->patch(route('applications.move', $application), ['status' => 'interview']);
         $this->assertSame([], $this->graphql, 'Sem envio explícito, nada vai para o GitHub.');
@@ -207,8 +204,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_unmapped_status_is_saved_locally_and_reported(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
         $this->graphql = [];
 
@@ -221,8 +218,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_marking_as_applied_records_the_date_and_updates_the_content(): void
     {
-        $board = $this->board($this->connectGitHub($this->user), ['status_map' => ['saved' => 'o_todo', 'applied' => 'o_interview']]);
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace), ['status_map' => ['saved' => 'o_todo', 'applied' => 'o_interview']]);
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
 
         $this->patch(route('applications.move', $application), ['status' => 'applied']);
@@ -233,8 +230,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_editing_updates_the_draft_issue(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
 
         $this->put(route('applications.update', $application), ['company' => 'Acme', 'title' => 'Dev Pleno']);
@@ -245,8 +242,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_content_is_not_pushed_to_a_project_that_became_public(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
         $this->overrides['project'] = Http::response(['data' => ['node' => $this->project('PVT_1', 'Pessoal', 'maria', public: true)]]);
 
@@ -257,8 +254,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_item_deleted_on_github_is_marked_and_can_be_sent_again(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
 
         $this->overrides['updateStatus'] = $this->graphqlError('NOT_FOUND');
@@ -275,8 +272,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_graphql_failure_keeps_the_application_and_allows_resync(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
 
         $this->overrides['updateStatus'] = $this->graphqlError('INTERNAL', 'detalhe interno');
@@ -335,8 +332,8 @@ class GitHubProjectsTest extends TestCase
     /** @return array{0: JobApplication, 1: IntegrationBoard} */
     private function exported(): array
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
 
         return [$application, $board];
@@ -344,8 +341,8 @@ class GitHubProjectsTest extends TestCase
 
     public function test_insufficient_permissions_are_explained(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
-        $application = $this->application($this->user);
+        $board = $this->board($this->connectGitHub($this->workspace));
+        $application = $this->application($this->workspace);
         $this->overrides['createDraft'] = $this->graphqlError('INSUFFICIENT_SCOPES');
 
         $this->post(route('applications.export', $application), ['board_id' => $board->id]);
@@ -355,7 +352,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_rate_limit_stops_further_requests_until_it_expires(): void
     {
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->overrides['viewerProjects'] = Http::response(['message' => 'You have exceeded a secondary rate limit'], 403, ['Retry-After' => '120']);
 
         $this->get(route('integrations.remote-boards', $connection))->assertSessionHas('error', fn (string $message) => str_contains($message, '2 minuto'));
@@ -372,19 +369,19 @@ class GitHubProjectsTest extends TestCase
     {
         $this->overrides['viewerProjects'] = Http::response(['errors' => [['type' => 'RATE_LIMITED', 'message' => 'API rate limit exceeded']]], 200, ['X-RateLimit-Remaining' => '0', 'X-RateLimit-Reset' => (string) (now()->timestamp + 600)]);
 
-        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->user)))
+        $this->get(route('integrations.remote-boards', $this->connectGitHub($this->workspace)))
             ->assertSessionHas('error', fn (string $message) => str_contains($message, '10 minuto'));
     }
 
     public function test_reconnecting_relinks_exported_items_without_duplicating(): void
     {
-        $connection = $this->connectGitHub($this->user);
-        $application = $this->application($this->user);
+        $connection = $this->connectGitHub($this->workspace);
+        $application = $this->application($this->workspace);
         $this->post(route('applications.export', $application), ['board_id' => $this->board($connection)->id]);
         $this->delete(route('integrations.disconnect', $connection));
         $this->assertNull(IntegrationItem::sole()->integration_board_id);
 
-        $connection = $this->connectGitHub($this->user);
+        $connection = $this->connectGitHub($this->workspace);
         $this->post(route('integrations.boards.link', $connection), ['external_id' => 'PVT_1']);
         $board = IntegrationBoard::sole();
         $this->assertSame($board->id, IntegrationItem::sole()->integration_board_id);
@@ -395,7 +392,7 @@ class GitHubProjectsTest extends TestCase
 
     public function test_mapping_accepts_only_existing_options_and_lists_items(): void
     {
-        $board = $this->board($this->connectGitHub($this->user));
+        $board = $this->board($this->connectGitHub($this->workspace));
 
         $this->put(route('integrations.boards.mapping', $board), ['map' => ['offer' => 'o_todo', 'closed' => 'inexistente']]);
         $this->assertSame(['offer' => 'o_todo'], array_filter($board->refresh()->status_map));
@@ -409,9 +406,9 @@ class GitHubProjectsTest extends TestCase
 
     public function test_cannot_export_to_another_users_board(): void
     {
-        $board = $this->board($this->connectGitHub(User::factory()->create()));
+        $board = $this->board($this->connectGitHub($this->newWorkspace()));
 
-        $this->post(route('applications.export', $this->application($this->user)), ['board_id' => $board->id])->assertNotFound();
+        $this->post(route('applications.export', $this->application($this->workspace)), ['board_id' => $board->id])->assertNotFound();
         $this->assertSame([], $this->graphql);
     }
 }
