@@ -487,7 +487,7 @@ class OwnCareerPageSourceTest extends TestCase
         );
         $this->assertSame($company, $fragment['own_career_pages']['companies']['impulso']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:impulso', $factory->all());
     }
 
