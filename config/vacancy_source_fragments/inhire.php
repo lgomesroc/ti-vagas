@@ -538,6 +538,33 @@ return [
                 'tenant' => 'iventis',
                 'url' => 'https://iventis.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras de Jeitto, Kamino, Kanastra, Kiwify e Kstack na InHire.
+            'jeitto' => [
+                'name' => 'Jeitto',
+                'tenant' => 'jeitto',
+                'url' => 'https://jeitto.inhire.app/vagas',
+            ],
+            'kamino' => [
+                'name' => 'Kamino',
+                'tenant' => 'kamino',
+                'url' => 'https://kamino.inhire.app/vagas',
+            ],
+            'kanastra' => [
+                'name' => 'Kanastra',
+                'tenant' => 'kanastra',
+                'url' => 'https://kanastra.inhire.app/vagas',
+            ],
+            'kiwify' => [
+                'name' => 'Kiwify',
+                'tenant' => 'kiwify',
+                'url' => 'https://kiwify.inhire.app/vagas',
+            ],
+            'kstack' => [
+                'name' => 'Kstack',
+                'tenant' => 'kstack',
+                'url' => 'https://kstack.inhire.app/vagas',
+            ],
+
         ],
     ],
 ];
