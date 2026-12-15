@@ -825,4 +825,38 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_it_registers_mundipagg_nexxera_nodis_orizon_and_padtec_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $companies = [
+            'mundipagg' => ['Mundipagg', 'https://mundipagg.gupy.io/'],
+            'nexxera' => ['Nexxera', 'https://nexxera.gupy.io/'],
+            'nodis' => ['Nodis', 'https://nodis.gupy.io/'],
+            'orizon' => ['Orizon Valorização de Resíduos', 'https://orizon.gupy.io/'],
+            'padtec' => ['Padtec', 'https://padtec.gupy.io/'],
+        ];
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+
+            $this->assertSame($legacy, $modularLegacy);
+            $this->assertSame($targeted, $modularTargeted);
+        }
+    }
+
+
 }
