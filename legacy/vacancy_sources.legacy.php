@@ -65,7 +65,7 @@ return [
             'zupinnovation' => 'Zup Innovation',
             'rocketchat' => 'Rocket.Chat',
             'agilize' => 'Agilize',
-
+            'getnet' => 'Getnet',
         ],
     ],
 
@@ -173,6 +173,15 @@ return [
                 'locale' => 'en-US',
                 'name' => 'Pismo',
                 'company_filter' => 'Pismo',
+            ],
+
+            // Portal oficial de carreiras da Johnson & Johnson (Workday).
+            'johnson-and-johnson' => [
+                'host' => 'jj.wd5.myworkdayjobs.com',
+                'tenant' => 'jj',
+                'site' => 'JJ',
+                'locale' => 'en-US',
+                'name' => 'Johnson & Johnson',
             ],
 
 
@@ -427,7 +436,7 @@ return [
                 'tenant' => 'azos',
                 'url' => 'https://carreira.inhire.com.br/carreiras-azos/',
             ],
-              // Portal oficial de carreiras da Outsera na InHire.
+            // Portal oficial de carreiras da Outsera na InHire.
             'outsera' => [
                 'name' => 'Outsera',
                 'tenant' => 'outsera',
@@ -632,26 +641,31 @@ return [
                 'tenant' => 'dotgroup',
                 'url' => 'https://dotgroup.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras da Venturus na InHire.
             'venturus' => [
                 'name' => 'Venturus',
                 'tenant' => 'venturus',
                 'url' => 'https://carreira.inhire.com.br/carreira-venturus/',
             ],
+            // Portal oficial de carreiras da CCM Tecnologia na InHire.
             'ccmtecnologia' => [
                 'name' => 'CCM Tecnologia',
                 'tenant' => 'ccmtecnologia',
                 'url' => 'https://carreira.inhire.com.br/carreiras/ccmtecnologia/',
             ],
+            // Portal oficial de carreiras da [N]umbers na InHire.
             'numbers' => [
                 'name' => '[N]umbers',
                 'tenant' => 'numbers',
                 'url' => 'https://carreira.inhire.com.br/carreiras/carreiras-numbers/',
             ],
+            // Portal oficial de carreiras da LWSA na InHire.
             'lwsa' => [
                 'name' => 'LWSA',
                 'tenant' => 'lwsa',
                 'url' => 'https://carreira.inhire.com.br/carreiras/lwsa/',
             ],
+            // Portal oficial de carreiras da Lighthouse IT na InHire.
             // Portal oficial de carreiras da Qive na InHire.
             'qive' => [
                 'name' => 'Qive',
@@ -720,7 +734,216 @@ return [
                 'tenant' => 'mb',
                 'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
             ],
-            // Empresas InHire adicionadas em 15/12/2026.
+            // Portais oficiais de carreiras da 2Future, Aiko, Alloyal e Appmax na InHire.
+            '2future' => [
+                'name' => '2Future',
+                'tenant' => '2future',
+                'url' => 'https://2future.inhire.app/vagas',
+            ],
+            'aiko' => [
+                'name' => 'Aiko',
+                'tenant' => 'aiko',
+                'url' => 'https://aiko.inhire.app/vagas',
+            ],
+            'alloyal' => [
+                'name' => 'Alloyal',
+                'tenant' => 'alloyal',
+                'url' => 'https://alloyal.inhire.app/vagas',
+            ],
+            'appmax' => [
+                'name' => 'Appmax',
+                'tenant' => 'appmax',
+                'url' => 'https://appmax.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras da Autopass na InHire.
+            'autopass' => [
+                'name' => 'Autopass',
+                'tenant' => 'autopass',
+                'url' => 'https://carreira.inhire.com.br/carreiras/autopass/',
+            ],
+            // Portal oficial de carreiras da Auvo Tecnologia na InHire.
+            'auvo-tecnologia' => [
+                'name' => 'Auvo Tecnologia',
+                'tenant' => 'auvo-tecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras-auvo-tecnologia/',
+            ],
+            // Portal oficial de carreiras da Bankme na InHire.
+            'bankme' => [
+                'name' => 'Bankme',
+                'tenant' => 'bankme',
+                'url' => 'https://bankme.inhire.app/vagas/',
+            ],
+            // Portais oficiais confirmados da Carbigdata, Cielo, Cinga Tech e Cactus Gaming.
+            'carbigdata' => [
+                'name' => 'Carbigdata',
+                'tenant' => 'carbigdata',
+                'url' => 'https://carbigdata.inhire.app/vagas',
+            ],
+            'cielo' => [
+                'name' => 'Cielo',
+                'tenant' => 'cielo',
+                'url' => 'https://cielo.inhire.app/vagas',
+            ],
+            'cinga' => [
+                'name' => 'Cinga Tech',
+                'tenant' => 'cinga',
+                'url' => 'https://cinga.inhire.app/vagas',
+            ],
+            'cactus' => [
+                'name' => 'Cactus Gaming',
+                'tenant' => 'cactus',
+                'url' => 'https://cactus.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras da e-Core, Eclipseworks, EVEO e Exati na InHire.
+            'ecore' => [
+                'name' => 'e-Core',
+                'tenant' => 'ecore',
+                'url' => 'https://ecore.inhire.app/vagas',
+            ],
+            'eclipseworks' => [
+                'name' => 'Eclipseworks',
+                'tenant' => 'eclipseworks',
+                'url' => 'https://eclipseworks.inhire.app/vagas',
+            ],
+            'eveo' => [
+                'name' => 'EVEO',
+                'tenant' => 'eveo',
+                'url' => 'https://eveo.inhire.app/vagas',
+            ],
+            'exati' => [
+                'name' => 'Exati',
+                'tenant' => 'exati',
+                'url' => 'https://exati.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras da Skyone na InHire.
+            'skyone' => [
+                'name' => 'Skyone',
+                'tenant' => 'skyone',
+                'url' => 'https://skyone.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras da KPMG na InHire.
+            'kpmg' => [
+                'name' => 'KPMG',
+                'tenant' => 'kpmg',
+                'url' => 'https://carreira.inhire.com.br/carreiras/kpmg/',
+            ],
+            // Portais oficiais de carreiras da FacilitaPay, Farmtech, Fintalk, Foxbit e Genyo na InHire.
+            'facilitapay' => [
+                'name' => 'FacilitaPay',
+                'tenant' => 'facilitapay',
+                'url' => 'https://facilitapay.inhire.app/vagas',
+            ],
+            'farmtech' => [
+                'name' => 'Farmtech',
+                'tenant' => 'farmtech',
+                'url' => 'https://farmtech.inhire.app/vagas',
+            ],
+            'fintalk' => [
+                'name' => 'Fintalk',
+                'tenant' => 'fintalk',
+                'url' => 'https://fintalk.inhire.app/vagas',
+            ],
+            'foxbit' => [
+                'name' => 'Foxbit',
+                'tenant' => 'foxbit',
+                'url' => 'https://foxbit.inhire.app/vagas',
+            ],
+            'genyo' => [
+                'name' => 'Genyo',
+                'tenant' => 'genyo',
+                'url' => 'https://genyo.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras da ICON Solutions, IPNET by Vivo, iSystems e IVENTIS.
+            'icon-solutions' => [
+                'name' => 'ICON Solutions',
+                'tenant' => 'iconit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-iconsolutions/',
+            ],
+            'ipnet' => [
+                'name' => 'IPNET by Vivo',
+                'tenant' => 'ipnet',
+                'url' => 'https://carreira.inhire.com.br/carreiras-ipnet/',
+            ],
+            'isystems' => [
+                'name' => 'iSystems',
+                'tenant' => 'isystems',
+                'url' => 'https://isystems.inhire.app/vagas',
+            ],
+            'iventis' => [
+                'name' => 'IVENTIS',
+                'tenant' => 'iventis',
+                'url' => 'https://iventis.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras de Jeitto, Kamino, Kanastra, Kiwify e Kstack na InHire.
+            'jeitto' => [
+                'name' => 'Jeitto',
+                'tenant' => 'jeitto',
+                'url' => 'https://jeitto.inhire.app/vagas',
+            ],
+            'kamino' => [
+                'name' => 'Kamino',
+                'tenant' => 'kamino',
+                'url' => 'https://kamino.inhire.app/vagas',
+            ],
+            'kanastra' => [
+                'name' => 'Kanastra',
+                'tenant' => 'kanastra',
+                'url' => 'https://kanastra.inhire.app/vagas',
+            ],
+            'kiwify' => [
+                'name' => 'Kiwify',
+                'tenant' => 'kiwify',
+                'url' => 'https://kiwify.inhire.app/vagas',
+            ],
+            'kstack' => [
+                'name' => 'Kstack',
+                'tenant' => 'kstack',
+                'url' => 'https://kstack.inhire.app/vagas',
+            ],
+            'labware' => [
+                'name' => 'LabWare',
+                'tenant' => 'labware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/labware/',
+            ],
+            'lastlink' => [
+                'name' => 'Lastlink',
+                'tenant' => 'lastlink',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lastlink/',
+            ],
+            'lemon-energia' => [
+                'name' => 'Lemon Energia',
+                'tenant' => 'lemon',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lemon/',
+            ],
+            'magazord' => [
+                'name' => 'Magazord',
+                'tenant' => 'magazord',
+                'url' => 'https://carreira.inhire.com.br/carreiras-magazord/',
+            ],
+            'medway' => [
+                'name' => 'Medway',
+                'tenant' => 'medway',
+                'url' => 'https://carreira.inhire.com.br/carreiras/medway/',
+            ],
+            'mksolutions' => [
+                'name' => 'MK Solutions',
+                'tenant' => 'mksolutions',
+                'url' => 'https://mksolutions.inhire.app/vagas',
+            ],
+            'nuvemshop' => [
+                'name' => 'Nuvemshop',
+                'tenant' => 'nuvemshop-tiendanube',
+                'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
+            ],
+
+            // Portal oficial de carreiras do Reclame AQUI na InHire.
+            'reclameaqui' => [
+                'name' => 'Reclame AQUI',
+                'tenant' => 'reclameaqui',
+                'url' => 'https://carreira.inhire.com.br/carreiras/reclameaqui/',
+            ],
+
+            // Portais oficiais adicionais confirmados na InHire.
             'alelo' => [
                 'name' => 'Alelo',
                 'tenant' => 'alelo',
@@ -807,6 +1030,36 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'venhasersafra' => [
+                'name' => 'Banco Safra',
+                'url' => 'https://venhasersafra.gupy.io/',
+                'technology_only' => true,
+            ],
+            'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
@@ -1410,12 +1663,12 @@ return [
                 'url' => 'https://inventsoftware.gupy.io/',
                 'technology_only' => true,
             ],
-
+          
             'softdesign' => [
                 'name' => 'SoftDesign',
                 'url' => 'https://softdesign.gupy.io/',
                 'technology_only' => true,
-             ],
+            ],  
 
             // Portal oficial do Instituto de Pesquisas ELDORADO na Gupy.
             'instituto-eldorado' => [
@@ -1683,26 +1936,36 @@ return [
                 'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
-            // Empresas Gupy adicionadas em 15/12/2026.
-            'atmis-gestao' => [
-                'name' => 'Atmis Gestão',
-                'url' => 'https://gestao.gupy.io/',
+            'pagarme' => [
+                'name' => 'Pagar.me',
+                'url' => 'https://pagarme.gupy.io/',
                 'technology_only' => true,
-                'enabled' => true,
             ],
-            'kaffa-tech' => [
-                'name' => 'Kaffa Tech',
-                'url' => 'https://kaffa.gupy.io/',
+            'phoebus' => [
+                'name' => 'Phoebus',
+                'url' => 'https://phoebus.gupy.io/',
                 'technology_only' => true,
-                'enabled' => true,
             ],
-            'vunox' => [
-                'name' => 'Vunox',
-                'url' => 'https://vunox.gupy.io/',
+            'pitzi' => [
+                'name' => 'Pitzi',
+                'url' => 'https://pitzi.gupy.io/',
                 'technology_only' => true,
-                'enabled' => true,
             ],
-
+            'positivo' => [
+                'name' => 'Positivo',
+                'url' => 'https://positivo.gupy.io/',
+                'technology_only' => true,
+            ],
+            'sciensa' => [
+                'name' => 'Sciensa',
+                'url' => 'https://sciensa.gupy.io/',
+                'technology_only' => true,
+            ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -2375,6 +2638,7 @@ return [
                 'site_name' => 'jobsearch',
                 'name' => 'Oracle',
             ],
+
             'magalu' => [
                 'base_url' => 'https://iaaywd.fa.ocs.oraclecloud.com',
                 'site_number' => 'CX_1',
@@ -2980,6 +3244,11 @@ return [
                 'name' => 'Betha Sistemas',
                 'subdomain' => 'betha',
             ],
+            // AltoQi: portal oficial de carreiras na Plooral/Enlizt.
+            'altoqi' => [
+                'name' => 'AltoQi',
+                'subdomain' => 'grupoaltoqi',
+            ],
         ],
     ],
 
@@ -3138,6 +3407,12 @@ return [
                 'domain' => 'mercadolibre.com',
                 'career_url' => 'https://mercadolibre.eightfold.ai/careers',
             ],
+            'ericsson' => [
+                'name' => 'Ericsson',
+                'tenant' => 'ericsson',
+                'domain' => 'ericsson.com',
+                'career_url' => 'https://jobs.ericsson.com/careers',
+            ],
         ],
     ],
 
@@ -3250,7 +3525,6 @@ return [
                 'name' => 'Atomic Solutions',
                 'url' => 'https://www.atomicsolutions.com.br/pt-br/trabalhe-conosco',
             ],
-
             // Portal próprio de carreiras da ilegra; vagas de tecnologia em diferentes localidades.
             'ilegra' => [
                 'name' => 'ilegra',
@@ -3403,7 +3677,6 @@ return [
                 'url' => 'https://www.gredom.com.br/vagas',
             ],
 
-            // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
             // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
             // Página oficial de carreiras da Ginga Labs; candidaturas divulgadas por formulários externos.
             'ginga-labs' => [
@@ -3416,6 +3689,13 @@ return [
                 'url' => 'https://lp.cloudwalk.io/jobs',
             ],
 
+            // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
+            'cloudwalk' => [
+                'name' => 'CloudWalk',
+                'url' => 'https://lp.cloudwalk.io/jobs',
+            ],
+
+            // Página oficial de carreiras da ITCODE Tech Systems; banco de talentos aberto, sem vagas anunciadas no momento.
             'itcode-tech-systems' => [
                 'name' => 'ITCODE Tech Systems',
                 'url' => 'https://www.itcodetech.com.br/trabalhe-conosco',
@@ -3450,8 +3730,8 @@ return [
                 'url' => 'https://remsoft.com.br/trabalhe-conosco/',
             ],
 
-            // Portal oficial de carreiras da PepsiCo Brasil. O coletor genérico só importa anúncios
-            // com JobPosting estruturado e data original verificável; o portal deve ser validado em execução.
+            // Portal oficial de carreiras da PepsiCo Brasil. A coleta depende de JobPosting estruturado
+            // e data original verificável na página pública de cada oportunidade.
             'pepsico' => [
                 'name' => 'PepsiCo',
                 'url' => 'https://www.pepsicojobs.com/brazil/jobs',
@@ -3461,6 +3741,12 @@ return [
             'incicle' => [
                 'name' => 'InCicle',
                 'url' => 'https://jobs.recrutei.com.br/incicle',
+            ],
+
+            // Portal público da DQR Tech na Recrutei; manter os filtros de data e elegibilidade do coletor.
+            'dqr-tech' => [
+                'name' => 'DQR Tech',
+                'url' => 'https://jobs.recrutei.com.br/dqr-tech',
             ],
 
             // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
@@ -3480,12 +3766,25 @@ return [
                 'name' => 'DBC Company',
                 'url' => 'https://vagas.dbccompany.com.br/',
             ],
+
             // Portal oficial de carreiras da Accerte, com listagem pública de oportunidades.
             'accerte' => [
                 'name' => 'Accerte',
                 'url' => 'https://carreiras.accerte.com.br/',
             ],
-            // Páginas próprias adicionadas em 15/12/2026.
+            // Portal oficial de oportunidades profissionais da Impulso.
+            // O coletor importa somente vagas com JobPosting e data original verificável.
+            'impulso' => [
+                'name' => 'Impulso',
+                'url' => 'https://impulso.team/para-profissionais/oportunidades/',
+            ],
+            // Portal próprio de vagas da Cayena; a página lista oportunidades abertas por área.
+            'cayena' => [
+                'name' => 'Cayena',
+                'url' => 'https://cayena.com/vagas/',
+            ],
+
+            // Portais oficiais de carreira com página pública confirmada.
             'fiap' => [
                 'name' => 'FIAP',
                 'url' => 'https://www.fiap.com.br/trabalhe-conosco/',
