@@ -681,7 +681,7 @@ return [
                 'url' => 'https://carreira.inhire.com.br/carreiras/vitru/',
             ],
             'byx' => [
-                'name' => 'Grupo Byx',
+                'name' => 'byx',
                 'tenant' => 'byx',
                 'url' => 'https://carreira.inhire.com.br/carreiras/byx/',
             ],
