@@ -658,4 +658,45 @@ class InhireSourceTest extends TestCase
             $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
         }
     }
+
+    public function test_it_registers_jeitto_kamino_kanastra_kiwify_and_kstack_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'jeitto' => [
+                'name' => 'Jeitto',
+                'tenant' => 'jeitto',
+                'url' => 'https://jeitto.inhire.app/vagas',
+            ],
+            'kamino' => [
+                'name' => 'Kamino',
+                'tenant' => 'kamino',
+                'url' => 'https://kamino.inhire.app/vagas',
+            ],
+            'kanastra' => [
+                'name' => 'Kanastra',
+                'tenant' => 'kanastra',
+                'url' => 'https://kanastra.inhire.app/vagas',
+            ],
+            'kiwify' => [
+                'name' => 'Kiwify',
+                'tenant' => 'kiwify',
+                'url' => 'https://kiwify.inhire.app/vagas',
+            ],
+            'kstack' => [
+                'name' => 'Kstack',
+                'tenant' => 'kstack',
+                'url' => 'https://kstack.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
+
 }
