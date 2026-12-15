@@ -6,6 +6,11 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'venhasersafra' => [
+                'name' => 'Banco Safra',
+                'url' => 'https://venhasersafra.gupy.io/',
+                'technology_only' => true,
+            ],
             'targetsistemas' => [
                 'name' => 'Target Sistemas',
                 'url' => 'https://targetsistemas.gupy.io/',
@@ -941,6 +946,12 @@ return [
 
 
         'targeted_companies' => [
+            'venhasersafra' => [
+                'name' => 'Banco Safra',
+                'url' => 'https://venhasersafra.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'targetsistemas' => [
                 'name' => 'Target Sistemas',
                 'url' => 'https://targetsistemas.gupy.io/',
