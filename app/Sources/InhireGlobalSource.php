@@ -89,6 +89,8 @@ class InhireGlobalSource implements VacancySource
         'equanimus',
         // Portais oficiais de byx, Nomad, SOW IT Talent e PX.Center.
         'byx', 'nomad', 'sowittalent', 'pxcenter',
+        // Involves e Mercado Bitcoin: portais oficiais de carreiras na InHire.
+        'involves', 'mb',
     ];
 
     private const EXCLUDED_TENANTS = [

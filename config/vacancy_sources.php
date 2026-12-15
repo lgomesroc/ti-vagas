@@ -670,6 +670,17 @@ return [
                 'tenant' => 'cobli',
                 'url' => 'https://cobli.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da Involves e do Mercado Bitcoin na InHire.
+            'involves' => [
+                'name' => 'Involves',
+                'tenant' => 'involves',
+                'url' => 'https://carreira.inhire.com.br/carreiras/involves/',
+            ],
+            'mb' => [
+                'name' => 'Mercado Bitcoin',
+                'tenant' => 'mb',
+                'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
+            ],
         ],
     ],
 
@@ -1404,6 +1415,13 @@ return [
                 'url' => 'https://docket.gupy.io/',
                 'technology_only' => true,
             ],
+
+            // Portal oficial da Nelogica na Gupy.
+            'nelogica' => [
+                'name' => 'Nelogica',
+                'url' => 'https://nelogica.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1779,6 +1797,14 @@ return [
             'docket' => [
                 'name' => 'Docket',
                 'url' => 'https://docket.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
+            // Portal oficial da Nelogica na Gupy.
+            'nelogica' => [
+                'name' => 'Nelogica',
+                'url' => 'https://nelogica.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

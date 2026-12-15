@@ -462,4 +462,34 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame('https://cobli.inhire.app/vagas', $company['url']);
         $this->assertSame($company, $fragment['inhire']['companies']['cobli']);
     }
+    
+    public function test_involves_and_mercado_bitcoin_are_registered_in_inhire_config_and_global_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expected = [
+            'involves' => [
+                'name' => 'Involves',
+                'url' => 'https://carreira.inhire.com.br/carreiras/involves/',
+            ],
+            'mb' => [
+                'name' => 'Mercado Bitcoin',
+                'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
+            ],
+        ];
+
+        foreach ($expected as $tenant => $company) {
+            $this->assertContains($tenant, $tenants);
+            $this->assertArrayHasKey($tenant, $companies);
+            $this->assertSame($company['name'], $companies[$tenant]['name']);
+            $this->assertSame($tenant, $companies[$tenant]['tenant']);
+            $this->assertSame($company['url'], $companies[$tenant]['url']);
+            $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
+        }
+    }
 }

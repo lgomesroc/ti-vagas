@@ -399,6 +399,17 @@ return [
                 'tenant' => 'cobli',
                 'url' => 'https://cobli.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da Involves e do Mercado Bitcoin na InHire.
+            'involves' => [
+                'name' => 'Involves',
+                'tenant' => 'involves',
+                'url' => 'https://carreira.inhire.com.br/carreiras/involves/',
+            ],
+            'mb' => [
+                'name' => 'Mercado Bitcoin',
+                'tenant' => 'mb',
+                'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
+            ],
         ],
     ],
 ];

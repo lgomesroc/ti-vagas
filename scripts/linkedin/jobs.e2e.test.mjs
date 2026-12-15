@@ -285,9 +285,9 @@ function companyServer({ typeahead, cardsFor }) {
   };
 }
 
-const companyCard = (id, title, company) => `<li>
+const companyCard = (id, title, company, publishedAt = new Date()) => `<li>
   <div data-entity-urn="urn:li:jobPosting:${id}"></div>
-  <time datetime="${new Date().toISOString()}"></time>
+  <time datetime="${publishedAt.toISOString()}"></time>
   <h3 class="base-search-card__title">${title}</h3>
   <h4 class="base-search-card__subtitle">${company}</h4>
   <span class="job-search-card__location">Brasil</span>
@@ -330,9 +330,16 @@ test('sem ID, pesquisa o nome da empresa e não consulta o typeahead', async () 
 });
 
 test('429 no meio dos detalhes entrega as vagas já lidas, em vez de perdê-las', async () => {
+  // A ordenação de produção é da publicação mais recente para a mais antiga.
+  // Fixamos as datas para garantir que a vaga 11 seja detalhada antes da 12.
+  const now = Date.now();
+  const firstPublishedAt = new Date(now + 60_000);
+  const secondPublishedAt = new Date(now);
+
   const serve = companyServer({
     typeahead: [],
-    cardsFor: () => companyCard(11, 'Desenvolvedor Júnior', 'BRQ') + companyCard(12, 'Programador Júnior', 'BRQ'),
+    cardsFor: () => companyCard(11, 'Desenvolvedor Júnior', 'BRQ', firstPublishedAt)
+      + companyCard(12, 'Programador Júnior', 'BRQ', secondPublishedAt),
   });
 
   await withServer((req, res) => {
@@ -341,9 +348,17 @@ test('429 no meio dos detalhes entrega as vagas já lidas, em vez de perdê-las'
       return res.end();
     }
     serve(req, res);
-  }, async baseUrl => {
+  }, async (baseUrl, requests) => {
     const result = await runScript(baseUrl, { LINKEDIN_JOBS_COMPANY_FILTER: 'BRQ' });
     assert.equal(result.code, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout).map(job => job.external_id), ['linkedin-jobs:11']);
+
+    const detailRequests = requests.filter(url => url.includes('/jobPosting/'));
+    assert.deepEqual(detailRequests, [
+      '/jobs-guest/jobs/api/jobPosting/11',
+      '/jobs-guest/jobs/api/jobPosting/12',
+      '/jobs-guest/jobs/api/jobPosting/12',
+      '/jobs-guest/jobs/api/jobPosting/12',
+    ]);
   });
 });
