@@ -1493,6 +1493,21 @@ return [
                 'url' => 'https://creditas.gupy.io/',
                 'technology_only' => true,
             ],
+            'digio' => [
+                'name' => 'Digio',
+                'url' => 'https://digio.gupy.io/',
+                'technology_only' => true,
+            ],
+            'dotz' => [
+                'name' => 'Dotz',
+                'url' => 'https://dotz.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gamersclub' => [
+                'name' => 'Gamers Club',
+                'url' => 'https://gamersclub.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1960,6 +1975,24 @@ return [
             'creditas' => [
                 'name' => 'Creditas',
                 'url' => 'https://creditas.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'digio' => [
+                'name' => 'Digio',
+                'url' => 'https://digio.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'dotz' => [
+                'name' => 'Dotz',
+                'url' => 'https://dotz.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'gamersclub' => [
+                'name' => 'Gamers Club',
+                'url' => 'https://gamersclub.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
