@@ -764,6 +764,32 @@ return [
                 'tenant' => 'exati',
                 'url' => 'https://exati.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da FacilitaPay, Farmtech, Fintalk, Foxbit e Genyo na InHire.
+            'facilitapay' => [
+                'name' => 'FacilitaPay',
+                'tenant' => 'facilitapay',
+                'url' => 'https://facilitapay.inhire.app/vagas',
+            ],
+            'farmtech' => [
+                'name' => 'Farmtech',
+                'tenant' => 'farmtech',
+                'url' => 'https://farmtech.inhire.app/vagas',
+            ],
+            'fintalk' => [
+                'name' => 'Fintalk',
+                'tenant' => 'fintalk',
+                'url' => 'https://fintalk.inhire.app/vagas',
+            ],
+            'foxbit' => [
+                'name' => 'Foxbit',
+                'tenant' => 'foxbit',
+                'url' => 'https://foxbit.inhire.app/vagas',
+            ],
+            'genyo' => [
+                'name' => 'Genyo',
+                'tenant' => 'genyo',
+                'url' => 'https://genyo.inhire.app/vagas',
+            ],
         ],
     ],
 
