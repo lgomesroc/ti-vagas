@@ -624,4 +624,38 @@ class InhireSourceTest extends TestCase
         }
     }
 
+    public function test_it_registers_icon_solutions_ipnet_isystems_and_iventis_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expectedCompanies = [
+            'icon-solutions' => [
+                'name' => 'ICON Solutions',
+                'tenant' => 'iconit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-iconsolutions/',
+            ],
+            'ipnet' => [
+                'name' => 'IPNET by Vivo',
+                'tenant' => 'ipnet',
+                'url' => 'https://carreira.inhire.com.br/carreiras-ipnet/',
+            ],
+            'isystems' => [
+                'name' => 'iSystems',
+                'tenant' => 'isystems',
+                'url' => 'https://isystems.inhire.app/vagas',
+            ],
+            'iventis' => [
+                'name' => 'IVENTIS',
+                'tenant' => 'iventis',
+                'url' => 'https://iventis.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expectedCompanies as $key => $expected) {
+            $this->assertSame($expected, $legacy['inhire']['companies'][$key]);
+            $this->assertSame($expected, $fragment['inhire']['companies'][$key]);
+        }
+    }
 }
