@@ -94,7 +94,7 @@ class WorkableSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/workable.php';
         $this->assertSame($company, $fragment['workable']['companies']['loggi']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('workable-loggi', $factory->all());
     }
 
