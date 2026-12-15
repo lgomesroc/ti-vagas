@@ -784,4 +784,21 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['skyone']);
     }
 
+
+    public function test_it_registers_kpmg_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'KPMG',
+            'tenant' => 'kpmg',
+            'url' => 'https://carreira.inhire.com.br/carreiras/kpmg/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['kpmg']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['kpmg']);
+    }
+
 }
