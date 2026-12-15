@@ -240,6 +240,12 @@ return [
                 'url' => 'https://jobs.recrutei.com.br/incicle',
             ],
 
+            // Portal público da DQR Tech na Recrutei; manter os filtros de data e elegibilidade do coletor.
+            'dqr-tech' => [
+                'name' => 'DQR Tech',
+                'url' => 'https://jobs.recrutei.com.br/dqr-tech',
+            ],
+
             // Portal próprio de carreiras da DBC Company; a coleta mantém a validação de data original e o limite de 60 dias.
 
             'teros' => [
