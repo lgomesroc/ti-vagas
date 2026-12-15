@@ -470,6 +470,27 @@ return [
                 'tenant' => 'cactus',
                 'url' => 'https://cactus.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da e-Core, Eclipseworks, EVEO e Exati na InHire.
+            'ecore' => [
+                'name' => 'e-Core',
+                'tenant' => 'ecore',
+                'url' => 'https://ecore.inhire.app/vagas',
+            ],
+            'eclipseworks' => [
+                'name' => 'Eclipseworks',
+                'tenant' => 'eclipseworks',
+                'url' => 'https://eclipseworks.inhire.app/vagas',
+            ],
+            'eveo' => [
+                'name' => 'EVEO',
+                'tenant' => 'eveo',
+                'url' => 'https://eveo.inhire.app/vagas',
+            ],
+            'exati' => [
+                'name' => 'Exati',
+                'tenant' => 'exati',
+                'url' => 'https://exati.inhire.app/vagas',
+            ],
         ],
     ],
 ];
