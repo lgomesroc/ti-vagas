@@ -877,6 +877,12 @@ return [
                 'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
             ],
 
+            // Portal oficial de carreiras do Reclame AQUI na InHire.
+            'reclameaqui' => [
+                'name' => 'Reclame AQUI',
+                'tenant' => 'reclameaqui',
+                'url' => 'https://carreira.inhire.com.br/carreiras/reclameaqui/',
+            ],
         ],
     ],
 

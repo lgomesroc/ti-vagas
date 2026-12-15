@@ -750,4 +750,20 @@ class InhireSourceTest extends TestCase
         }
     }
 
+    public function test_it_registers_reclame_aqui_in_the_legacy_and_modular_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Reclame AQUI',
+            'tenant' => 'reclameaqui',
+            'url' => 'https://carreira.inhire.com.br/carreiras/reclameaqui/',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['reclameaqui']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['reclameaqui']);
+    }
+
 }
