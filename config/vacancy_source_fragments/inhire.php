@@ -618,6 +618,69 @@ return [
                 'tenant' => 'reclameaqui',
                 'url' => 'https://carreira.inhire.com.br/carreiras/reclameaqui/',
             ],
+
+            // Portais oficiais adicionais confirmados na InHire.
+            'alelo' => [
+                'name' => 'Alelo',
+                'tenant' => 'alelo',
+                'url' => 'https://alelo.inhire.app/vagas',
+            ],
+            'olist' => [
+                'name' => 'Olist',
+                'tenant' => 'olist',
+                'url' => 'https://carreira.inhire.com.br/carreiras-olist/',
+            ],
+            'matera' => [
+                'name' => 'Matera',
+                'tenant' => 'matera',
+                'url' => 'https://carreira.inhire.com.br/carreiras/matera/',
+            ],
+            'alice' => [
+                'name' => 'Alice',
+                'tenant' => 'alice',
+                'url' => 'https://carreira.inhire.com.br/alice/',
+            ],
+            'livelo' => [
+                'name' => 'Livelo',
+                'tenant' => 'sejalivelo',
+                'url' => 'https://carreira.inhire.com.br/carreiras/sejalivelo/',
+            ],
+            'avenue' => [
+                'name' => 'Avenue',
+                'tenant' => 'avenue',
+                'url' => 'https://carreira.inhire.com.br/carreiras/avenue/',
+            ],
+            'zig' => [
+                'name' => 'Zig',
+                'tenant' => 'zig',
+                'url' => 'https://carreira.inhire.com.br/carreiras-zig/',
+            ],
+            'pravaler' => [
+                'name' => 'Pravaler',
+                'tenant' => 'pravaler',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pravaler/',
+            ],
+            'v4-company' => [
+                'name' => 'V4 Company',
+                'tenant' => 'v4-company',
+                'url' => 'https://carreira.inhire.com.br/carreiras-v4-company/',
+            ],
+            'global-system' => [
+                'name' => 'Global System',
+                'tenant' => 'global-system',
+                'url' => 'https://carreira.inhire.com.br/carreiras-global-system/',
+            ],
+            'banni' => [
+                'name' => 'Banni',
+                'tenant' => 'banni',
+                'url' => 'https://carreira.inhire.com.br/carreiras/banni/',
+            ],
+            'vitru' => [
+                'name' => 'Vitru Educação',
+                'tenant' => 'vitru',
+                'url' => 'https://carreira.inhire.com.br/carreiras/vitru/',
+            ],
+
         ],
     ],
 ];

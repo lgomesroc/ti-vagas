@@ -33,6 +33,14 @@ return [
                 'site_name' => 'jobsearch',
                 'name' => 'Oracle',
             ],
+
+            'magalu' => [
+                'base_url' => 'https://iaaywd.fa.ocs.oraclecloud.com',
+                'site_number' => 'CX_1',
+                'site_name' => 'CX_1',
+                'name' => 'Magalu',
+            ],
+
         ],
     ],
 ];

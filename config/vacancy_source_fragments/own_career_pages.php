@@ -280,6 +280,33 @@ return [
                 'name' => 'Cayena',
                 'url' => 'https://cayena.com/vagas/',
             ],
+
+            // Portais oficiais de carreira com página pública confirmada.
+            'fiap' => [
+                'name' => 'FIAP',
+                'url' => 'https://www.fiap.com.br/trabalhe-conosco/',
+            ],
+            'frete-com' => [
+                'name' => 'Frete.com',
+                'url' => 'https://www.frete.com/trabalhar-na-frete',
+            ],
+            'nstech' => [
+                'name' => 'NStech',
+                'url' => 'https://nstech.com.br/carreiras/',
+            ],
+            'neoway' => [
+                'name' => 'Neoway',
+                'url' => 'https://www.neoway.com.br/carreiras',
+            ],
+            'final-level' => [
+                'name' => 'Final Level',
+                'url' => 'https://www.finallevel.com.br/carreiras/',
+            ],
+            'peers' => [
+                'name' => 'Peers',
+                'url' => 'https://jobs.digai.ai/pt-BR/careers/peers',
+            ],
+
         ],
     ],
 ];

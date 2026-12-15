@@ -1607,6 +1607,27 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+
+            // Empresas do ecossistema Imagem Tecnologia com portais Gupy próprios confirmados.
+            'atmis-gestao' => [
+                'name' => 'Atmis Gestão',
+                'url' => 'https://gestao.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'kaffa-tech' => [
+                'name' => 'Kaffa Tech',
+                'url' => 'https://kaffa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vunox' => [
+                'name' => 'Vunox',
+                'url' => 'https://vunox.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
