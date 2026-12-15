@@ -1,19 +1,33 @@
-# Configurações modulares de fontes — preparação
+# Configurações das fontes de vagas (fragmentos)
 
-Este diretório contém uma separação preparatória dos blocos que hoje existem em `config/vacancy_sources.php`.
+Este diretório é a **fonte oficial** da configuração de `config('vacancy_sources')`.
+Cada arquivo descreve uma única fonte (`gupy.php`, `inhire.php`, `greenhouse.php`, ...).
 
-## Situação atual
+## Como funciona
 
-- O arquivo original `config/vacancy_sources.php` foi mantido integralmente e continua sendo a única fonte de configuração carregada pela aplicação.
-- Os arquivos deste diretório ainda **não são carregados pelo Laravel nem pela `VacancySourceFactory`**.
-- Cada arquivo PHP retorna um array associativo com uma única chave de primeiro nível, preservando o nome e os valores do bloco correspondente no arquivo original.
-- Nenhuma fonte foi habilitada, desabilitada ou alterada nesta etapa.
+- `config/vacancy_sources.php` é apenas um carregador: ele lê todos os `*.php` desta pasta
+  e compõe o array final. O nome da config não mudou, então `config('vacancy_sources.gupy.companies')`
+  e a `VacancySourceFactory` continuam funcionando sem alterações.
+- Cada fragmento retorna um array associativo com **exatamente uma chave de primeiro nível**
+  (o nome da fonte), por exemplo `return ['gupy' => [...]];`.
+- A mesma chave não pode existir em dois fragmentos. Fragmento inválido ou duplicado faz a
+  carga da configuração falhar com uma mensagem explícita.
 
-## Próximas etapas da transição
+## Rotina
 
-1. Comparar os fragmentos com o arquivo original usando `tests/Unit/VacancySourceConfigFragmentsTest.php`.
-2. Em uma etapa futura e separada, alterar o carregamento da configuração para compor os fragmentos.
-3. Executar a suíte completa e conferir a coleta de fontes antes de considerar a transição concluída.
-4. Só remover o arquivo original depois de uma decisão explícita e de uma migração validada.
+- **Alterar uma fonte:** edite o fragmento dela.
+- **Adicionar uma fonte:** crie um novo `nome_da_fonte.php` aqui, com uma única chave.
+  Não é preciso editar mais nenhum arquivo de configuração.
 
-Não mantenha os fragmentos e o arquivo original com alterações independentes: enquanto a transição não ocorrer, o arquivo original é a referência oficial.
+## Arquivo legado (plano B)
+
+O antigo `config/vacancy_sources.php` monolítico foi preservado, sem uso, em
+`legacy/vacancy_sources.legacy.php`. Ele fica fora de `config/` de propósito (o Laravel carrega
+tudo que está lá) e o cabeçalho dele explica como fazer rollback.
+
+Nenhum código nem teste lê esse arquivo. Ele é um retrato congelado do momento da migração: não o
+mantenha sincronizado com os fragmentos, e só o apague numa decisão explícita, depois de a
+transição estar validada em produção.
+
+`tests/Unit/VacancySourceConfigFragmentsTest.php` garante que cada fragmento define uma única fonte
+(com nome de arquivo igual à chave) e que o carregador expõe exatamente o que está nos fragmentos.
