@@ -44,4 +44,7 @@ Route::middleware('welcome.accepted')->group(function (): void {
     Route::post('/localizacao/desativar', [LocationRefreshController::class, 'disable'])
         ->middleware(['throttle:12,1', 'location.overrides'])
         ->name('location.disable');
+
+    // Contas, candidaturas (Kanban) e integrações externas.
+    require __DIR__.'/applications.php';
 });
