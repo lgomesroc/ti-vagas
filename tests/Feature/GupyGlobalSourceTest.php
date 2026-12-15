@@ -147,7 +147,7 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
-  
+
     public function test_it_registers_capemisa_gupy_board_for_targeted_collection(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.capemisa');
@@ -316,7 +316,6 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
-
     public function test_it_registers_invent_software_in_legacy_and_targeted_gupy_sources(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.inventsoftware');
@@ -362,7 +361,6 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
-
     public function test_it_registers_digibee_in_legacy_and_targeted_gupy_sources(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.digibee');
@@ -393,7 +391,6 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
-
     public function test_it_registers_claranet_software_gertec_gaudium_and_vtal_in_legacy_and_targeted_gupy_sources(): void
     {
         $companies = [
@@ -418,7 +415,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertTrue($targeted['enabled']);
         }
     }
-
 
     public function test_it_registers_mtp_aliare_agriness_fadami_and_ambev_tech_in_legacy_and_targeted_gupy_sources(): void
     {
@@ -445,7 +441,6 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
-
     public function test_it_registers_aurum_in_legacy_and_targeted_gupy_sources_with_its_official_career_page(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.aurum');
@@ -459,7 +454,6 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($legacy, array_diff_key($targeted, ['enabled' => true]));
         $this->assertTrue($targeted['enabled']);
     }
-
 
     public function test_it_registers_crown_brasil_in_legacy_and_targeted_gupy_sources(): void
     {
@@ -475,7 +469,6 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
-
 
     public function test_it_registers_sidi_and_fueltech_in_legacy_and_targeted_gupy_sources(): void
     {
@@ -498,7 +491,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertTrue($targeted['enabled']);
         }
     }
-
 
     public function test_it_registers_bib_grupo_itg_pes_sem_dor_and_agenda_assessoria_in_gupy(): void
     {
@@ -531,7 +523,6 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
-
     public function test_it_registers_b4a_iplace_and_sofist_in_legacy_and_targeted_gupy_sources(): void
     {
         $companies = [
@@ -561,7 +552,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
-
 
     public function test_it_registers_cpp_digital_arteris_prophix_technomar_gntech_and_just_solutions_in_legacy_and_targeted_gupy_sources(): void
     {
@@ -613,7 +603,7 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
         $this->assertSame($targeted, $fragment['gupy']['targeted_companies']['docket']);
     }
-    
+
     public function test_nelogica_is_registered_in_legacy_targeted_and_modular_gupy_configs(): void
     {
         $legacy = config('vacancy_sources.gupy.companies.nelogica');
@@ -663,7 +653,6 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
-
     public function test_it_registers_cadastra_cesar_clearsale_clickbus_and_dock_in_legacy_targeted_and_modular_gupy_configs(): void
     {
         $companies = [
@@ -695,7 +684,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
-
 
     public function test_it_registers_confitec_convenia_corebiz_cortex_and_creditas_in_legacy_targeted_and_modular_gupy_configs(): void
     {
@@ -759,7 +747,6 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
-
     public function test_it_registers_genial_invillia_ish_leega_and_looqbox_in_legacy_targeted_and_modular_gupy_configs(): void
     {
         $companies = [
@@ -791,7 +778,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
-
 
     public function test_it_registers_m4u_mandae_mobit_movida_and_mundiale_in_legacy_targeted_and_modular_gupy_configs(): void
     {
@@ -825,7 +811,6 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
-
     public function test_it_registers_mundipagg_nexxera_nodis_orizon_and_padtec_in_legacy_targeted_and_modular_gupy_configs(): void
     {
         $companies = [
@@ -857,8 +842,6 @@ class GupyGlobalSourceTest extends TestCase
             $this->assertSame($targeted, $modularTargeted);
         }
     }
-
-
 
     public function test_it_registers_target_sistemas_tecban_telemont_truckpad_and_webjump_in_legacy_targeted_and_modular_gupy_configs(): void
     {
@@ -892,4 +875,35 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
+    public function test_it_registers_pagarme_phoebus_pitzi_positivo_and_sciensa_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $companies = [
+            'pagarme' => ['Pagar.me', 'https://pagarme.gupy.io/'],
+            'phoebus' => ['Phoebus', 'https://phoebus.gupy.io/'],
+            'pitzi' => ['Pitzi', 'https://pitzi.gupy.io/'],
+            'positivo' => ['Positivo', 'https://positivo.gupy.io/'],
+            'sciensa' => ['Sciensa', 'https://sciensa.gupy.io/'],
+        ];
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+
+            $this->assertSame($legacy, $modularLegacy);
+            $this->assertSame($targeted, $modularTargeted);
+        }
+    }
 }
