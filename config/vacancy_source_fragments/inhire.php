@@ -680,11 +680,6 @@ return [
                 'tenant' => 'vitru',
                 'url' => 'https://carreira.inhire.com.br/carreiras/vitru/',
             ],
-            'byx' => [
-                'name' => 'byx',
-                'tenant' => 'byx',
-                'url' => 'https://byx.inhire.app',
-            ],
 
         ],
     ],
