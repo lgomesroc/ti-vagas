@@ -843,6 +843,12 @@ return [
                 'tenant' => 'skyone',
                 'url' => 'https://skyone.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras da KPMG na InHire.
+            'kpmg' => [
+                'name' => 'KPMG',
+                'tenant' => 'kpmg',
+                'url' => 'https://carreira.inhire.com.br/carreiras/kpmg/',
+            ],
             // Portais oficiais de carreiras da FacilitaPay, Farmtech, Fintalk, Foxbit e Genyo na InHire.
             'facilitapay' => [
                 'name' => 'FacilitaPay',
