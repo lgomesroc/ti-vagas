@@ -3702,6 +3702,12 @@ return [
                 'name' => 'Accerte',
                 'url' => 'https://carreiras.accerte.com.br/',
             ],
+            // Portal oficial de oportunidades profissionais da Impulso.
+            // O coletor importa somente vagas com JobPosting e data original verificável.
+            'impulso' => [
+                'name' => 'Impulso',
+                'url' => 'https://impulso.team/para-profissionais/oportunidades/',
+            ],
             // Portal próprio de vagas da Cayena; a página lista oportunidades abertas por área.
             'cayena' => [
                 'name' => 'Cayena',
