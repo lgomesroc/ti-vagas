@@ -29,7 +29,32 @@ return [
             'rocketchat' => 'Rocket.Chat',
             'agilize' => 'Agilize',
 
-        ],
+                    'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+            ],
+],
     ],
 
     'sensedia' => [
@@ -2176,7 +2201,37 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
-        ],
+                    'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
         // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
