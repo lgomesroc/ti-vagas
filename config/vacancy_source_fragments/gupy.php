@@ -882,7 +882,7 @@ return [
                 'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
-                    'targetsistemas' => [
+            'targetsistemas' => [
                 'name' => 'Target Sistemas',
                 'url' => 'https://targetsistemas.gupy.io/',
                 'technology_only' => true,
@@ -907,7 +907,7 @@ return [
                 'url' => 'https://webjump.gupy.io/',
                 'technology_only' => true,
             ],
-],
+        ],
 
 
         'targeted_companies' => [
@@ -1500,7 +1500,7 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
-                    'targetsistemas' => [
+            'targetsistemas' => [
                 'name' => 'Target Sistemas',
                 'url' => 'https://targetsistemas.gupy.io/',
                 'technology_only' => true,
@@ -1530,7 +1530,7 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
-],
+        ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
         // 'companies' e 'targeted_companies'. Cada uma é habilitada com 'enabled' => true.
