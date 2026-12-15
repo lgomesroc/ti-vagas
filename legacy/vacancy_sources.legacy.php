@@ -720,6 +720,68 @@ return [
                 'tenant' => 'mb',
                 'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
             ],
+            // Empresas InHire adicionadas em 15/12/2026.
+            'alelo' => [
+                'name' => 'Alelo',
+                'tenant' => 'alelo',
+                'url' => 'https://alelo.inhire.app/vagas',
+            ],
+            'olist' => [
+                'name' => 'Olist',
+                'tenant' => 'olist',
+                'url' => 'https://carreira.inhire.com.br/carreiras-olist/',
+            ],
+            'matera' => [
+                'name' => 'Matera',
+                'tenant' => 'matera',
+                'url' => 'https://carreira.inhire.com.br/carreiras/matera/',
+            ],
+            'alice' => [
+                'name' => 'Alice',
+                'tenant' => 'alice',
+                'url' => 'https://carreira.inhire.com.br/alice/',
+            ],
+            'livelo' => [
+                'name' => 'Livelo',
+                'tenant' => 'sejalivelo',
+                'url' => 'https://carreira.inhire.com.br/carreiras/sejalivelo/',
+            ],
+            'avenue' => [
+                'name' => 'Avenue',
+                'tenant' => 'avenue',
+                'url' => 'https://carreira.inhire.com.br/carreiras/avenue/',
+            ],
+            'zig' => [
+                'name' => 'Zig',
+                'tenant' => 'zig',
+                'url' => 'https://carreira.inhire.com.br/carreiras-zig/',
+            ],
+            'pravaler' => [
+                'name' => 'Pravaler',
+                'tenant' => 'pravaler',
+                'url' => 'https://carreira.inhire.com.br/carreiras/pravaler/',
+            ],
+            'v4-company' => [
+                'name' => 'V4 Company',
+                'tenant' => 'v4-company',
+                'url' => 'https://carreira.inhire.com.br/carreiras-v4-company/',
+            ],
+            'global-system' => [
+                'name' => 'Global System',
+                'tenant' => 'global-system',
+                'url' => 'https://carreira.inhire.com.br/carreiras-global-system/',
+            ],
+            'banni' => [
+                'name' => 'Banni',
+                'tenant' => 'banni',
+                'url' => 'https://carreira.inhire.com.br/carreiras/banni/',
+            ],
+            'vitru' => [
+                'name' => 'Vitru Educação',
+                'tenant' => 'vitru',
+                'url' => 'https://carreira.inhire.com.br/carreiras/vitru/',
+            ],
+
         ],
     ],
 
@@ -1621,6 +1683,26 @@ return [
                 'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
+            // Empresas Gupy adicionadas em 15/12/2026.
+            'atmis-gestao' => [
+                'name' => 'Atmis Gestão',
+                'url' => 'https://gestao.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'kaffa-tech' => [
+                'name' => 'Kaffa Tech',
+                'url' => 'https://kaffa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vunox' => [
+                'name' => 'Vunox',
+                'url' => 'https://vunox.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
         ],
 
 
@@ -2293,6 +2375,13 @@ return [
                 'site_name' => 'jobsearch',
                 'name' => 'Oracle',
             ],
+            'magalu' => [
+                'base_url' => 'https://iaaywd.fa.ocs.oraclecloud.com',
+                'site_number' => 'CX_1',
+                'site_name' => 'CX_1',
+                'name' => 'Magalu',
+            ],
+
         ],
     ],
 
@@ -3396,6 +3485,32 @@ return [
                 'name' => 'Accerte',
                 'url' => 'https://carreiras.accerte.com.br/',
             ],
+            // Páginas próprias adicionadas em 15/12/2026.
+            'fiap' => [
+                'name' => 'FIAP',
+                'url' => 'https://www.fiap.com.br/trabalhe-conosco/',
+            ],
+            'frete-com' => [
+                'name' => 'Frete.com',
+                'url' => 'https://www.frete.com/trabalhar-na-frete',
+            ],
+            'nstech' => [
+                'name' => 'NStech',
+                'url' => 'https://nstech.com.br/carreiras/',
+            ],
+            'neoway' => [
+                'name' => 'Neoway',
+                'url' => 'https://www.neoway.com.br/carreiras',
+            ],
+            'final-level' => [
+                'name' => 'Final Level',
+                'url' => 'https://www.finallevel.com.br/carreiras/',
+            ],
+            'peers' => [
+                'name' => 'Peers',
+                'url' => 'https://jobs.digai.ai/pt-BR/careers/peers',
+            ],
+
         ],
     ],
 
