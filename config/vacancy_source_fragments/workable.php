@@ -16,6 +16,10 @@ return [
             'bigdatacorp' => [
                 'name' => 'BigDataCorp',
             ],
+            // Portal oficial da Loggi no Workable.
+            'loggi' => [
+                'name' => 'Loggi',
+            ],
         ],
     ],
 ];

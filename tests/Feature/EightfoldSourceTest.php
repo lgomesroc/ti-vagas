@@ -180,4 +180,24 @@ class EightfoldSourceTest extends TestCase
         $this->assertInstanceOf(EightfoldSource::class, $source);
         $this->assertSame('eightfold-mercadolibre', $source->name());
     }
+
+    public function test_factory_registers_ericsson_eightfold_source(): void
+    {
+        $config = [
+            'name' => 'Ericsson',
+            'tenant' => 'ericsson',
+            'domain' => 'ericsson.com',
+            'career_url' => 'https://jobs.ericsson.com/careers',
+        ];
+
+        $this->assertSame($config, config('vacancy_sources.eightfold.companies.ericsson'));
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/eightfold.php';
+        $this->assertSame($config, $fragment['eightfold']['companies']['ericsson']);
+
+        $source = app(VacancySourceFactory::class)->make('eightfold-ericsson');
+        $this->assertInstanceOf(EightfoldSource::class, $source);
+        $this->assertSame('eightfold-ericsson', $source->name());
+    }
+
 }

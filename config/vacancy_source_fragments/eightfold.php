@@ -13,6 +13,12 @@ return [
                 'domain' => 'mercadolibre.com',
                 'career_url' => 'https://mercadolibre.eightfold.ai/careers',
             ],
+            'ericsson' => [
+                'name' => 'Ericsson',
+                'tenant' => 'ericsson',
+                'domain' => 'ericsson.com',
+                'career_url' => 'https://jobs.ericsson.com/careers',
+            ],
         ],
     ],
 ];

@@ -492,4 +492,43 @@ class InhireGlobalSourceTest extends TestCase
             $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
         }
     }
+
+    public function test_it_registers_2future_aiko_alloyal_and_appmax_in_inhire(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expected = [
+            '2future' => [
+                'name' => '2Future',
+                'url' => 'https://2future.inhire.app/vagas',
+            ],
+            'aiko' => [
+                'name' => 'Aiko',
+                'url' => 'https://aiko.inhire.app/vagas',
+            ],
+            'alloyal' => [
+                'name' => 'Alloyal',
+                'url' => 'https://alloyal.inhire.app/vagas',
+            ],
+            'appmax' => [
+                'name' => 'Appmax',
+                'url' => 'https://appmax.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expected as $tenant => $company) {
+            $this->assertContains($tenant, $tenants);
+            $this->assertArrayHasKey($tenant, $companies);
+            $this->assertSame($company['name'], $companies[$tenant]['name']);
+            $this->assertSame($tenant, $companies[$tenant]['tenant']);
+            $this->assertSame($company['url'], $companies[$tenant]['url']);
+            $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
+        }
+    }
+
 }

@@ -410,6 +410,208 @@ return [
                 'tenant' => 'mb',
                 'url' => 'https://carreira.inhire.com.br/carreiras/mercado-bitcoin/',
             ],
+            // Portais oficiais de carreiras da 2Future, Aiko, Alloyal e Appmax na InHire.
+            '2future' => [
+                'name' => '2Future',
+                'tenant' => '2future',
+                'url' => 'https://2future.inhire.app/vagas',
+            ],
+            'aiko' => [
+                'name' => 'Aiko',
+                'tenant' => 'aiko',
+                'url' => 'https://aiko.inhire.app/vagas',
+            ],
+            'alloyal' => [
+                'name' => 'Alloyal',
+                'tenant' => 'alloyal',
+                'url' => 'https://alloyal.inhire.app/vagas',
+            ],
+            'appmax' => [
+                'name' => 'Appmax',
+                'tenant' => 'appmax',
+                'url' => 'https://appmax.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras da Autopass na InHire.
+            'autopass' => [
+                'name' => 'Autopass',
+                'tenant' => 'autopass',
+                'url' => 'https://carreira.inhire.com.br/carreiras/autopass/',
+            ],
+            // Portal oficial de carreiras da Auvo Tecnologia na InHire.
+            'auvo-tecnologia' => [
+                'name' => 'Auvo Tecnologia',
+                'tenant' => 'auvo-tecnologia',
+                'url' => 'https://carreira.inhire.com.br/carreiras-auvo-tecnologia/',
+            ],
+            // Portal oficial de carreiras da Bankme na InHire.
+            'bankme' => [
+                'name' => 'Bankme',
+                'tenant' => 'bankme',
+                'url' => 'https://bankme.inhire.app/vagas/',
+            ],
+            // Portais oficiais confirmados da Carbigdata, Cielo, Cinga Tech e Cactus Gaming.
+            'carbigdata' => [
+                'name' => 'Carbigdata',
+                'tenant' => 'carbigdata',
+                'url' => 'https://carbigdata.inhire.app/vagas',
+            ],
+            'cielo' => [
+                'name' => 'Cielo',
+                'tenant' => 'cielo',
+                'url' => 'https://cielo.inhire.app/vagas',
+            ],
+            'cinga' => [
+                'name' => 'Cinga Tech',
+                'tenant' => 'cinga',
+                'url' => 'https://cinga.inhire.app/vagas',
+            ],
+            'cactus' => [
+                'name' => 'Cactus Gaming',
+                'tenant' => 'cactus',
+                'url' => 'https://cactus.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras da e-Core, Eclipseworks, EVEO e Exati na InHire.
+            'ecore' => [
+                'name' => 'e-Core',
+                'tenant' => 'ecore',
+                'url' => 'https://ecore.inhire.app/vagas',
+            ],
+            'eclipseworks' => [
+                'name' => 'Eclipseworks',
+                'tenant' => 'eclipseworks',
+                'url' => 'https://eclipseworks.inhire.app/vagas',
+            ],
+            'eveo' => [
+                'name' => 'EVEO',
+                'tenant' => 'eveo',
+                'url' => 'https://eveo.inhire.app/vagas',
+            ],
+            'exati' => [
+                'name' => 'Exati',
+                'tenant' => 'exati',
+                'url' => 'https://exati.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras da Skyone na InHire.
+            'skyone' => [
+                'name' => 'Skyone',
+                'tenant' => 'skyone',
+                'url' => 'https://skyone.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras da FacilitaPay, Farmtech, Fintalk, Foxbit e Genyo na InHire.
+            'facilitapay' => [
+                'name' => 'FacilitaPay',
+                'tenant' => 'facilitapay',
+                'url' => 'https://facilitapay.inhire.app/vagas',
+            ],
+            'farmtech' => [
+                'name' => 'Farmtech',
+                'tenant' => 'farmtech',
+                'url' => 'https://farmtech.inhire.app/vagas',
+            ],
+            'fintalk' => [
+                'name' => 'Fintalk',
+                'tenant' => 'fintalk',
+                'url' => 'https://fintalk.inhire.app/vagas',
+            ],
+            'foxbit' => [
+                'name' => 'Foxbit',
+                'tenant' => 'foxbit',
+                'url' => 'https://foxbit.inhire.app/vagas',
+            ],
+            'genyo' => [
+                'name' => 'Genyo',
+                'tenant' => 'genyo',
+                'url' => 'https://genyo.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras da ICON Solutions, IPNET by Vivo, iSystems e IVENTIS.
+            'icon-solutions' => [
+                'name' => 'ICON Solutions',
+                'tenant' => 'iconit',
+                'url' => 'https://carreira.inhire.com.br/carreiras-iconsolutions/',
+            ],
+            'ipnet' => [
+                'name' => 'IPNET by Vivo',
+                'tenant' => 'ipnet',
+                'url' => 'https://carreira.inhire.com.br/carreiras-ipnet/',
+            ],
+            'isystems' => [
+                'name' => 'iSystems',
+                'tenant' => 'isystems',
+                'url' => 'https://isystems.inhire.app/vagas',
+            ],
+            'iventis' => [
+                'name' => 'IVENTIS',
+                'tenant' => 'iventis',
+                'url' => 'https://iventis.inhire.app/vagas',
+            ],
+            // Portais oficiais de carreiras de Jeitto, Kamino, Kanastra, Kiwify e Kstack na InHire.
+            'jeitto' => [
+                'name' => 'Jeitto',
+                'tenant' => 'jeitto',
+                'url' => 'https://jeitto.inhire.app/vagas',
+            ],
+            'kamino' => [
+                'name' => 'Kamino',
+                'tenant' => 'kamino',
+                'url' => 'https://kamino.inhire.app/vagas',
+            ],
+            'kanastra' => [
+                'name' => 'Kanastra',
+                'tenant' => 'kanastra',
+                'url' => 'https://kanastra.inhire.app/vagas',
+            ],
+            'kiwify' => [
+                'name' => 'Kiwify',
+                'tenant' => 'kiwify',
+                'url' => 'https://kiwify.inhire.app/vagas',
+            ],
+            'kstack' => [
+                'name' => 'Kstack',
+                'tenant' => 'kstack',
+                'url' => 'https://kstack.inhire.app/vagas',
+            ],
+            'labware' => [
+                'name' => 'LabWare',
+                'tenant' => 'labware',
+                'url' => 'https://carreira.inhire.com.br/carreiras/labware/',
+            ],
+            'lastlink' => [
+                'name' => 'Lastlink',
+                'tenant' => 'lastlink',
+                'url' => 'https://carreira.inhire.com.br/carreiras/lastlink/',
+            ],
+            'lemon-energia' => [
+                'name' => 'Lemon Energia',
+                'tenant' => 'lemon',
+                'url' => 'https://carreira.inhire.com.br/carreiras-lemon/',
+            ],
+            'magazord' => [
+                'name' => 'Magazord',
+                'tenant' => 'magazord',
+                'url' => 'https://carreira.inhire.com.br/carreiras-magazord/',
+            ],
+            'medway' => [
+                'name' => 'Medway',
+                'tenant' => 'medway',
+                'url' => 'https://carreira.inhire.com.br/carreiras/medway/',
+            ],
+            'mksolutions' => [
+                'name' => 'MK Solutions',
+                'tenant' => 'mksolutions',
+                'url' => 'https://mksolutions.inhire.app/vagas',
+            ],
+            'nuvemshop' => [
+                'name' => 'Nuvemshop',
+                'tenant' => 'nuvemshop-tiendanube',
+                'url' => 'https://nuvemshop-tiendanube.inhire.app/vagas',
+            ],
+
+            // Portal oficial de carreiras do Reclame AQUI na InHire.
+            'reclameaqui' => [
+                'name' => 'Reclame AQUI',
+                'tenant' => 'reclameaqui',
+                'url' => 'https://carreira.inhire.com.br/carreiras/reclameaqui/',
+            ],
         ],
     ],
 ];

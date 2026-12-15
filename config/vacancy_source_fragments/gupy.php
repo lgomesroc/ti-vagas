@@ -6,6 +6,31 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
@@ -882,10 +907,70 @@ return [
                 'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
+            'pagarme' => [
+                'name' => 'Pagar.me',
+                'url' => 'https://pagarme.gupy.io/',
+                'technology_only' => true,
+            ],
+            'phoebus' => [
+                'name' => 'Phoebus',
+                'url' => 'https://phoebus.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pitzi' => [
+                'name' => 'Pitzi',
+                'url' => 'https://pitzi.gupy.io/',
+                'technology_only' => true,
+            ],
+            'positivo' => [
+                'name' => 'Positivo',
+                'url' => 'https://positivo.gupy.io/',
+                'technology_only' => true,
+            ],
+            'sciensa' => [
+                'name' => 'Sciensa',
+                'url' => 'https://sciensa.gupy.io/',
+                'technology_only' => true,
+            ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
         'targeted_companies' => [
+            'targetsistemas' => [
+                'name' => 'Target Sistemas',
+                'url' => 'https://targetsistemas.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'tecban' => [
+                'name' => 'Tecban',
+                'url' => 'https://tecban.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'telemont' => [
+                'name' => 'Telemont',
+                'url' => 'https://telemont.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'truckpad' => [
+                'name' => 'TruckPad',
+                'url' => 'https://truckpad.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'webjump' => [
+                'name' => 'Webjump',
+                'url' => 'https://webjump.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
@@ -1472,6 +1557,42 @@ return [
             'padtec' => [
                 'name' => 'Padtec',
                 'url' => 'https://padtec.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pagarme' => [
+                'name' => 'Pagar.me',
+                'url' => 'https://pagarme.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'phoebus' => [
+                'name' => 'Phoebus',
+                'url' => 'https://phoebus.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'pitzi' => [
+                'name' => 'Pitzi',
+                'url' => 'https://pitzi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'positivo' => [
+                'name' => 'Positivo',
+                'url' => 'https://positivo.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'sciensa' => [
+                'name' => 'Sciensa',
+                'url' => 'https://sciensa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

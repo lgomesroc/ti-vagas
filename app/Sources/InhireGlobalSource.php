@@ -91,6 +91,8 @@ class InhireGlobalSource implements VacancySource
         'byx', 'nomad', 'sowittalent', 'pxcenter',
         // Involves e Mercado Bitcoin: portais oficiais de carreiras na InHire.
         'involves', 'mb',
+        // Novos portais oficiais de carreiras confirmados na InHire.
+        '2future', 'aiko', 'alloyal', 'appmax',
     ];
 
     private const EXCLUDED_TENANTS = [

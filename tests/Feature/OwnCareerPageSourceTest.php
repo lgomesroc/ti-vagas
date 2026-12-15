@@ -386,6 +386,19 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:incicle', $factory->all());
     }
 
+    public function test_dqr_tech_public_recrutei_portal_is_registered_in_both_configurations(): void
+    {
+        $dqrTech = config('vacancy_sources.own_career_pages.companies.dqr-tech');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('DQR Tech', $dqrTech['name']);
+        $this->assertSame('https://jobs.recrutei.com.br/dqr-tech', $dqrTech['url']);
+        $this->assertSame($dqrTech, $fragment['own_career_pages']['companies']['dqr-tech']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:dqr-tech', $factory->all());
+    }
+
     public function test_dbc_company_official_career_portal_is_registered(): void
     {
         $dbc = config('vacancy_sources.own_career_pages.companies.dbc-company');
@@ -447,4 +460,35 @@ class OwnCareerPageSourceTest extends TestCase
         $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:accerte', $factory->all());
     }
+
+    public function test_cayena_official_vacancies_page_is_registered_as_own_career_page(): void
+    {
+        $cayena = config('vacancy_sources.own_career_pages.companies.cayena');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Cayena', $cayena['name']);
+        $this->assertSame('https://cayena.com/vagas/', $cayena['url']);
+        $this->assertSame($cayena, $fragment['own_career_pages']['companies']['cayena']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:cayena', $factory->all());
+    }
+
+
+    public function test_impulso_official_opportunities_page_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.impulso');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Impulso', $company['name']);
+        $this->assertSame(
+            'https://impulso.team/para-profissionais/oportunidades/',
+            $company['url']
+        );
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['impulso']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:impulso', $factory->all());
+    }
+
 }
