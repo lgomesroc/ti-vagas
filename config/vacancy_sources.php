@@ -1824,6 +1824,11 @@ return [
                 'url' => 'https://sciensa.gupy.io/',
                 'technology_only' => true,
             ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -2473,6 +2478,12 @@ return [
             'sciensa' => [
                 'name' => 'Sciensa',
                 'url' => 'https://sciensa.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'zenvia' => [
+                'name' => 'Zenvia',
+                'url' => 'https://zenvia.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
