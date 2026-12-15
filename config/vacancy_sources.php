@@ -28,31 +28,7 @@ return [
             'zupinnovation' => 'Zup Innovation',
             'rocketchat' => 'Rocket.Chat',
             'agilize' => 'Agilize',
-                    'mundipagg' => [
-                'name' => 'Mundipagg',
-                'url' => 'https://mundipagg.gupy.io/',
-                'technology_only' => true,
-            ],
-            'nexxera' => [
-                'name' => 'Nexxera',
-                'url' => 'https://nexxera.gupy.io/',
-                'technology_only' => true,
-            ],
-            'nodis' => [
-                'name' => 'Nodis',
-                'url' => 'https://nodis.gupy.io/',
-                'technology_only' => true,
-            ],
-            'orizon' => [
-                'name' => 'Orizon Valorização de Resíduos',
-                'url' => 'https://orizon.gupy.io/',
-                'technology_only' => true,
-            ],
-            'padtec' => [
-                'name' => 'Padtec',
-                'url' => 'https://padtec.gupy.io/',
-                'technology_only' => true,
-            ],
+
         ],
     ],
 
@@ -1581,6 +1557,31 @@ return [
             'mundiale' => [
                 'name' => 'Mundiale',
                 'url' => 'https://mundiale.gupy.io/',
+                'technology_only' => true,
+            ],
+                    'mundipagg' => [
+                'name' => 'Mundipagg',
+                'url' => 'https://mundipagg.gupy.io/',
+                'technology_only' => true,
+            ],
+            'nexxera' => [
+                'name' => 'Nexxera',
+                'url' => 'https://nexxera.gupy.io/',
+                'technology_only' => true,
+            ],
+            'nodis' => [
+                'name' => 'Nodis',
+                'url' => 'https://nodis.gupy.io/',
+                'technology_only' => true,
+            ],
+            'orizon' => [
+                'name' => 'Orizon Valorização de Resíduos',
+                'url' => 'https://orizon.gupy.io/',
+                'technology_only' => true,
+            ],
+            'padtec' => [
+                'name' => 'Padtec',
+                'url' => 'https://padtec.gupy.io/',
                 'technology_only' => true,
             ],
         ],
