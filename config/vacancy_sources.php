@@ -138,6 +138,15 @@ return [
                 'company_filter' => 'Pismo',
             ],
 
+            // Portal oficial de carreiras da Johnson & Johnson (Workday).
+            'johnson-and-johnson' => [
+                'host' => 'jj.wd5.myworkdayjobs.com',
+                'tenant' => 'jj',
+                'site' => 'JJ',
+                'locale' => 'en-US',
+                'name' => 'Johnson & Johnson',
+            ],
+
 
         ],
     ],

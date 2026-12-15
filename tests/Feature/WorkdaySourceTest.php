@@ -221,4 +221,15 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('Avanade', $avanade['name']);
     }
 
+    public function test_johnson_and_johnson_is_registered_with_its_verified_workday_site(): void
+    {
+        $johnsonAndJohnson = config('vacancy_sources.workday.companies.johnson-and-johnson');
+
+        $this->assertSame('jj.wd5.myworkdayjobs.com', $johnsonAndJohnson['host']);
+        $this->assertSame('jj', $johnsonAndJohnson['tenant']);
+        $this->assertSame('JJ', $johnsonAndJohnson['site']);
+        $this->assertSame('en-US', $johnsonAndJohnson['locale']);
+        $this->assertSame('Johnson & Johnson', $johnsonAndJohnson['name']);
+    }
+
 }
