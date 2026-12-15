@@ -322,6 +322,10 @@ return [
             'bigdatacorp' => [
                 'name' => 'BigDataCorp',
             ],
+            // Portal oficial da Loggi no Workable.
+            'loggi' => [
+                'name' => 'Loggi',
+            ],
         ],
     ],
 
@@ -2910,6 +2914,10 @@ return [
             'ntconsult' => [
                 'name' => 'NTConsult',
             ],
+            // Portal oficial de carreiras da Finch Soluções na Compleo.
+            'finchsolucoes' => [
+                'name' => 'Finch Soluções',
+            ],
         ],
     ],
 
@@ -3132,6 +3140,10 @@ return [
                 'name' => 'Qintess (antiga Resource IT)',
                 'url' => 'https://jobs.quickin.io/qintess/jobs',
             ],
+            'nimbi' => [
+                'name' => 'Nimbi',
+                'url' => 'https://jobs.quickin.io/nimbi/jobs',
+            ],
             'ipm' => [
                 'name' => 'IPM Sistemas',
                 'url' => 'https://jobs.quickin.io/ipm/jobs',
@@ -3208,6 +3220,11 @@ return [
             'vr-beneficios' => [
                 'name' => 'VR Benefícios',
                 'url' => 'https://app.talentbrand.com.br/c/vr-beneficios',
+            ],
+            // Portal oficial de carreiras da LiveMode na Talentbrand.
+            'livemode' => [
+                'name' => 'LiveMode',
+                'url' => 'https://people.talentbrand.com.br/livemode',
             ],
         ],
     ],
