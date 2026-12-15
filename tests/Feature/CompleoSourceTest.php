@@ -130,4 +130,16 @@ XML;
         $this->expectException(\RuntimeException::class);
         $source->fetch();
     }
+
+    public function test_it_registers_finch_solucoes_in_the_compleo_fragment(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $fragment = require $root . '/config/vacancy_source_fragments/compleo.php';
+
+        $this->assertSame(
+            ['name' => 'Finch Soluções'],
+            $fragment['compleo']['companies']['finchsolucoes']
+        );
+    }
+
 }
