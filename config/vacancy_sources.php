@@ -1508,6 +1508,31 @@ return [
                 'url' => 'https://gamersclub.gupy.io/',
                 'technology_only' => true,
             ],
+            'genial' => [
+                'name' => 'Genial Investimentos',
+                'url' => 'https://genial.gupy.io/',
+                'technology_only' => true,
+            ],
+            'invillia' => [
+                'name' => 'Invillia',
+                'url' => 'https://invillia.gupy.io/',
+                'technology_only' => true,
+            ],
+            'ishtecnologia' => [
+                'name' => 'ISH Tecnologia',
+                'url' => 'https://ishtecnologia.gupy.io/',
+                'technology_only' => true,
+            ],
+            'leega' => [
+                'name' => 'Leega',
+                'url' => 'https://leega.gupy.io/',
+                'technology_only' => true,
+            ],
+            'looqbox' => [
+                'name' => 'Looqbox',
+                'url' => 'https://looqbox.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1993,6 +2018,36 @@ return [
             'gamersclub' => [
                 'name' => 'Gamers Club',
                 'url' => 'https://gamersclub.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'genial' => [
+                'name' => 'Genial Investimentos',
+                'url' => 'https://genial.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'invillia' => [
+                'name' => 'Invillia',
+                'url' => 'https://invillia.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'ishtecnologia' => [
+                'name' => 'ISH Tecnologia',
+                'url' => 'https://ishtecnologia.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'leega' => [
+                'name' => 'Leega',
+                'url' => 'https://leega.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'looqbox' => [
+                'name' => 'Looqbox',
+                'url' => 'https://looqbox.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
