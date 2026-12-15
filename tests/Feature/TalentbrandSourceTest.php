@@ -17,4 +17,19 @@ class TalentbrandSourceTest extends TestCase
 
         $this->assertSame('talentbrand-talentbrand-example', $source->name());
     }
+
+    public function test_livemode_official_talentbrand_portal_is_registered(): void
+    {
+        $company = config('vacancy_sources.talentbrand.companies.livemode');
+
+        $this->assertSame('LiveMode', $company['name']);
+        $this->assertSame('https://people.talentbrand.com.br/livemode', $company['url']);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/talentbrand.php';
+        $this->assertSame($company, $fragment['talentbrand']['companies']['livemode']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('talentbrand-talentbrand-livemode', $factory->all());
+    }
+
 }
