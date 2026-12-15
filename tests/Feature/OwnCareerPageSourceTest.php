@@ -457,7 +457,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('https://cayena.com/vagas/', $cayena['url']);
         $this->assertSame($cayena, $fragment['own_career_pages']['companies']['cayena']);
 
-        $factory = app(\\App\Services\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('career-page:cayena', $factory->all());
     }
 
