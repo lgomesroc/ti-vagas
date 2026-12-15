@@ -474,4 +474,21 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:cayena', $factory->all());
     }
 
+
+    public function test_impulso_official_opportunities_page_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.impulso');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Impulso', $company['name']);
+        $this->assertSame(
+            'https://impulso.team/para-profissionais/oportunidades/',
+            $company['url']
+        );
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['impulso']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:impulso', $factory->all());
+    }
+
 }
