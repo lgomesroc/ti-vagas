@@ -722,6 +722,26 @@ return [
                 'url' => 'https://nelogica.gupy.io/',
                 'technology_only' => true,
             ],
+            'akross' => [
+                'name' => 'Akross',
+                'url' => 'https://akross.gupy.io/',
+                'technology_only' => true,
+            ],
+            'algar' => [
+                'name' => 'Algar Tech',
+                'url' => 'https://algar.gupy.io/',
+                'technology_only' => true,
+            ],
+            'bemobi' => [
+                'name' => 'Bemobi',
+                'url' => 'https://bemobi.gupy.io/',
+                'technology_only' => true,
+            ],
+            'boavista' => [
+                'name' => 'Boa Vista Tecnologia',
+                'url' => 'https://boavista.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
 
@@ -1106,6 +1126,30 @@ return [
             'nelogica' => [
                 'name' => 'Nelogica',
                 'url' => 'https://nelogica.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'akross' => [
+                'name' => 'Akross',
+                'url' => 'https://akross.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'algar' => [
+                'name' => 'Algar Tech',
+                'url' => 'https://algar.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'bemobi' => [
+                'name' => 'Bemobi',
+                'url' => 'https://bemobi.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'boavista' => [
+                'name' => 'Boa Vista Tecnologia',
+                'url' => 'https://boavista.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
