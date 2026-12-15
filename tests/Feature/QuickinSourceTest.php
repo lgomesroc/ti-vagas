@@ -47,6 +47,7 @@ class QuickinSourceTest extends TestCase
             'indt' => ['INDT INNOVATION & TECH SERVICES', 'https://jobs.quickin.io/indt/jobs'],
             'pantheon' => ['Pantheon Inc.', 'https://jobs.quickin.io/pantheon/jobs/'],
             'grupocriatto' => ['Grupo Criatto', 'https://jobs.quickin.io/grupocriatto/jobs'],
+            'nimbi' => ['Nimbi', 'https://jobs.quickin.io/nimbi/jobs'],
         ];
 
         foreach ($companies as $slug => [$name, $url]) {
