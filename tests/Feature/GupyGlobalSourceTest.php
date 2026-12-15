@@ -729,4 +729,34 @@ class GupyGlobalSourceTest extends TestCase
         }
     }
 
+    public function test_it_registers_digio_dotz_and_gamers_club_in_legacy_targeted_and_modular_gupy_configs(): void
+    {
+        $companies = [
+            'digio' => ['Digio', 'https://digio.gupy.io/'],
+            'dotz' => ['Dotz', 'https://dotz.gupy.io/'],
+            'gamersclub' => ['Gamers Club', 'https://gamersclub.gupy.io/'],
+        ];
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        foreach ($companies as $slug => [$name, $url]) {
+            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
+
+            $this->assertSame($name, $legacy['name']);
+            $this->assertSame($url, $legacy['url']);
+            $this->assertTrue($legacy['technology_only']);
+
+            $this->assertSame($name, $targeted['name']);
+            $this->assertSame($url, $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+
+            $this->assertSame($legacy, $modularLegacy);
+            $this->assertSame($targeted, $modularTargeted);
+        }
+    }
+
 }
