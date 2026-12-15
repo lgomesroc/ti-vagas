@@ -683,7 +683,7 @@ return [
             'byx' => [
                 'name' => 'byx',
                 'tenant' => 'byx',
-                'url' => 'https://carreira.inhire.com.br/carreiras/byx/',
+                'url' => 'https://byx.inhire.app',
             ],
 
         ],
