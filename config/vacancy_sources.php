@@ -2080,26 +2080,31 @@ return [
                 'name' => 'M4U',
                 'url' => 'https://m4u.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'mandae' => [
                 'name' => 'Mandaê',
                 'url' => 'https://mandae.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'mobit' => [
                 'name' => 'Mobit Tecnologia',
                 'url' => 'https://mobit.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'movida' => [
                 'name' => 'Movida',
                 'url' => 'https://movida.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
             'mundiale' => [
                 'name' => 'Mundiale',
                 'url' => 'https://mundiale.gupy.io/',
                 'technology_only' => true,
+                'enabled' => true,
             ],
         ],
 
