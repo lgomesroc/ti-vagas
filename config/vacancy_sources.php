@@ -87,6 +87,7 @@ return [
             'zupinnovation' => 'Zup Innovation',
             'rocketchat' => 'Rocket.Chat',
             'agilize' => 'Agilize',
+            'getnet' => 'Getnet',
 
         ],
     ],
