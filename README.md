@@ -16,6 +16,8 @@ Este README é a porta de entrada. As regras e os procedimentos detalhados estã
 | [Arquitetura e Fluxo de Dados](docs/ArquiteturaEFluxoDeDados.md) | Camadas, responsabilidades e percurso dos dados. |
 | [Atualizações Recentes](docs/AtualizacoesRecentes.md) | Registro das alterações relevantes incorporadas ao projeto. |
 | [Automação e Testes](docs/AutomacaoETestes.md) | Scheduler, filas, comandos operacionais e testes. |
+| [Candidaturas e Kanban](docs/CandidaturasEKanban.md) | Contas, Kanban, arquitetura das integrações e sincronização. |
+| [Integração GitHub Projects](docs/IntegracaoGitHubProjects.md) | Cadastro das aplicações GitHub, variáveis, permissões e homologação. |
 | [Coleta e Integração de Vagas](docs/ColetaEIntegracaoDeVagas.md) | Contrato das fontes, normalização, importação e coletores globais. |
 | [Coleta de Oportunidades no LinkedIn](docs/ColetaPublicacoesLinkedIn.md) | Publicações de recrutamento, LinkedIn Jobs, conta secundária e limites. |
 | [Consentimento e Atribuição de Campanhas](docs/ConsentimentoEAtribuicao.md) | Termos, cookies, Analytics, AdSense e parâmetros UTM. |

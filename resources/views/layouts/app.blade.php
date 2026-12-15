@@ -34,7 +34,7 @@
         @endif
     </script>
 
-    @if (config('app.google_analytics_id'))
+    @if (config('app.google_analytics_id') && ! $__env->hasSection('private-page'))
         <!-- Google Analytics 4: carregado sempre (cookie essencial de medição de audiência); publicidade segue o consentimento. -->
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('app.google_analytics_id') }}"></script>
         <script>
@@ -64,7 +64,7 @@
         </script>
     @endif
 
-    @if (\App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()))
+    @if (\App\Http\Middleware\EnsureWelcomeAccepted::optionalCookiesAllowed(request()) && ! $__env->hasSection('private-page'))
         <!-- Google AdSense: só é carregado após o aceite dos cookies não essenciais. -->
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8810922325021053"
              crossorigin="anonymous"></script>
@@ -801,6 +801,11 @@
                     <a href="{{ route('vacancies.index') }}" class="header-link">
                         Encontrar oportunidades
                     </a>
+                    @auth
+                        <a href="{{ route('applications.index') }}" class="header-link">Minhas candidaturas</a>
+                    @else
+                        <a href="{{ route('login') }}" class="header-link">Entrar</a>
+                    @endauth
                 @endunless
 
                 <button
