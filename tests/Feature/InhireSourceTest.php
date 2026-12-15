@@ -766,4 +766,22 @@ class InhireSourceTest extends TestCase
         $this->assertSame($expected, $fragment['inhire']['companies']['reclameaqui']);
     }
 
+
+
+    public function test_it_registers_skyone_in_both_inhire_configurations(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $legacy = require $root . '/config/vacancy_sources.php';
+        $fragment = require $root . '/config/vacancy_source_fragments/inhire.php';
+
+        $expected = [
+            'name' => 'Skyone',
+            'tenant' => 'skyone',
+            'url' => 'https://skyone.inhire.app/vagas',
+        ];
+
+        $this->assertSame($expected, $legacy['inhire']['companies']['skyone']);
+        $this->assertSame($expected, $fragment['inhire']['companies']['skyone']);
+    }
+
 }

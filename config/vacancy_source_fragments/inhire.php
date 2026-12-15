@@ -491,6 +491,12 @@ return [
                 'tenant' => 'exati',
                 'url' => 'https://exati.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras da Skyone na InHire.
+            'skyone' => [
+                'name' => 'Skyone',
+                'tenant' => 'skyone',
+                'url' => 'https://skyone.inhire.app/vagas',
+            ],
             // Portais oficiais de carreiras da FacilitaPay, Farmtech, Fintalk, Foxbit e Genyo na InHire.
             'facilitapay' => [
                 'name' => 'FacilitaPay',
