@@ -822,6 +822,24 @@ return [
                 'url' => 'https://creditas.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal dedicado à área de tecnologia do Grupo Autoglass.
+            'autoglass-tech' => [
+                'name' => 'Grupo Autoglass Tech',
+                'url' => 'https://autoglasstech.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal oficial de carreiras do Inatel.
+            'inatel' => [
+                'name' => 'Instituto Nacional de Telecomunicações - Inatel',
+                'url' => 'https://inatel.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal corporativo da Americanas na Gupy.
+            'americanas' => [
+                'name' => 'Americanas',
+                'url' => 'https://americanas.gupy.io/',
+                'technology_only' => true,
+            ],
             'digio' => [
                 'name' => 'Digio',
                 'url' => 'https://digio.gupy.io/',
