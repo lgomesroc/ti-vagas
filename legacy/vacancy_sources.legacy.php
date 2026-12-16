@@ -4039,6 +4039,15 @@ return [
                 'url' => 'https://jobs.digai.ai/pt-BR/careers/peers',
             ],
 
+            'dotkom' => [
+                'name' => 'Dotkom',
+                'url' => 'https://www.dotkom.com.br/trabalhe-conosco/',
+            ],
+            'iclouds-sistemas-web' => [
+                'name' => 'iClouds Sistemas Web',
+                'url' => 'https://www.iclouds.com.br/quem-somos',
+            ],
+
         ],
     ],
 
