@@ -1751,6 +1751,19 @@ return [
                 'enabled' => true,
             ],
 
+            // Portais oficiais da Fast Shop e HDI Seguros confirmados na Gupy.
+            'fastshop' => [
+                'name' => 'Fast Shop',
+                'url' => 'https://fastshop.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'hdiseguros' => [
+                'name' => 'HDI Seguros',
+                'url' => 'https://hdiseguros.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
