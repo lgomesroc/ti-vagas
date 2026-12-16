@@ -93,6 +93,8 @@ class InhireGlobalSource implements VacancySource
         'involves', 'mb',
         // Novos portais oficiais de carreiras confirmados na InHire.
         '2future', 'aiko', 'alloyal', 'appmax',
+        // EloGroup: portal oficial de vagas vinculado no site institucional.
+        'elogroup',
     ];
 
     private const EXCLUDED_TENANTS = [
