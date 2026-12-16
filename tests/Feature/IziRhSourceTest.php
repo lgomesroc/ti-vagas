@@ -91,6 +91,13 @@ class IziRhSourceTest extends TestCase
         $this->assertSame('tech-1', $vacancies[0]['external_id']);
     }
 
+    public function test_factory_registers_the_embraer_izirh_source(): void
+    {
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+
+        $this->assertArrayHasKey('izirh-embraer', $factory->all());
+    }
+
     private function makeSource(int $maxJobs = 1000): IziRhSource
     {
         return new IziRhSource(
