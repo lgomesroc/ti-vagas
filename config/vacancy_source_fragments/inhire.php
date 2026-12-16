@@ -722,6 +722,12 @@ return [
                 'tenant' => 'radix',
                 'url' => 'https://radix.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras do Banco Pine na InHire.
+            'bancopine' => [
+                'name' => 'Banco Pine',
+                'tenant' => 'bancopine',
+                'url' => 'https://carreira.inhire.com.br/carreiras/bancopine/',
+            ],
             // Grupo GCB: portal oficial InHire confirmado em anúncios da empresa.
             'grupogcb' => [
                 'name' => 'Grupo GCB',
