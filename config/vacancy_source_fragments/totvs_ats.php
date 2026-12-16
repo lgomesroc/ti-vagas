@@ -50,6 +50,11 @@ return [
                 'name' => 'Santos Futebol Clube',
                 'url' => 'https://atracaodetalentos.totvs.app/santosfc',
             ],
+            // Portal oficial de carreiras da Adaptive Tecnologia no TOTVS ATS.
+            'vemseradaptive' => [
+                'name' => 'Adaptive Tecnologia',
+                'url' => 'https://atracaodetalentos.totvs.app/vemseradaptive',
+            ],
         ],
     ],
 ];
