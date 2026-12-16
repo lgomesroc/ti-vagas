@@ -93,7 +93,7 @@ class IziRhSourceTest extends TestCase
 
     public function test_factory_registers_the_embraer_izirh_source(): void
     {
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
 
         $this->assertArrayHasKey('izirh-embraer', $factory->all());
     }
