@@ -699,6 +699,29 @@ return [
                 'tenant' => 'elogroup',
                 'url' => 'https://elogroup.inhire.app/vagas',
             ],
-],
+
+
+            // Portais oficiais de carreiras confirmados para monitoramento na InHire.
+            'brq' => [
+                'name' => 'BRQ Digital Solutions',
+                'tenant' => 'brq',
+                'url' => 'https://brq.inhire.app/vagas',
+            ],
+            'contaazul' => [
+                'name' => 'Conta Azul',
+                'tenant' => 'contaazul',
+                'url' => 'https://contaazul.inhire.app/vagas',
+            ],
+            'objective' => [
+                'name' => 'Objective',
+                'tenant' => 'objective',
+                'url' => 'https://objective.inhire.app/vagas',
+            ],
+            'radix' => [
+                'name' => 'Radix Engenharia e Software',
+                'tenant' => 'radix',
+                'url' => 'https://radix.inhire.app/vagas',
+            ],
+        ],
     ],
 ];
