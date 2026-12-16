@@ -89,7 +89,72 @@ return [
             'ilia' => 'ília',
             'trinks' => 'Trinks',
             'gitlab' => 'GitLab',
-        ],
+                    'unicredbr' => [
+                'name' => 'Unicred',
+                'url' => 'https://unicredbr.gupy.io/',
+                'technology_only' => true,
+            ],
+            'cresolcarreiras' => [
+                'name' => 'Cresol',
+                'url' => 'https://cresolcarreiras.gupy.io/',
+                'technology_only' => true,
+            ],
+            'trescon' => [
+                'name' => '3CON',
+                'url' => 'https://trescon.gupy.io/',
+                'technology_only' => true,
+            ],
+            'contasimples' => [
+                'name' => 'Conta Simples',
+                'url' => 'https://contasimples.gupy.io/',
+                'technology_only' => true,
+            ],
+            'clinicorp' => [
+                'name' => 'Clinicorp',
+                'url' => 'https://clinicorp.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pagaleve' => [
+                'name' => 'Pagaleve',
+                'url' => 'https://pagaleve.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecnofit' => [
+                'name' => 'Tecnofit',
+                'url' => 'https://tecnofit.gupy.io/',
+                'technology_only' => true,
+            ],
+            'viaflow' => [
+                'name' => 'Viaflow',
+                'url' => 'https://viaflow.gupy.io/',
+                'technology_only' => true,
+            ],
+            'time-now' => [
+                'name' => 'Timenow',
+                'url' => 'https://time-now.gupy.io/',
+                'technology_only' => true,
+            ],
+            'randoncorp' => [
+                'name' => 'Randoncorp',
+                'url' => 'https://randoncorp.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gruposeb' => [
+                'name' => 'Grupo SEB',
+                'url' => 'https://gruposeb.gupy.io/',
+                'technology_only' => true,
+            ],
+            'ccee' => [
+                'name' => 'CCEE',
+                'url' => 'https://ccee.gupy.io/',
+                'technology_only' => true,
+            ],
+            'corporativogrupocasasbahia' => [
+                'name' => 'Grupo Casas Bahia — Corporativo',
+                'url' => 'https://corporativogrupocasasbahia.gupy.io/',
+                'technology_only' => true,
+            ],
+],
     ],
 
     'sensedia' => [
