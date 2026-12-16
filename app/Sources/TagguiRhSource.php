@@ -71,7 +71,7 @@ class TagguiRhSource implements VacancySource
                 $seen[$vacancy['external_id']] = true;
                 $vacancies[] = $vacancy;
                 $this->diagnostics['vacancies_normalized']++;
-            } catch (\\Throwable $exception) {
+            } catch (\Throwable $exception) {
                 Log::warning('Falha ao consultar vaga no portal TagguiRH.', [
                     'company' => $this->companyName,
                     'url' => $url,
@@ -234,7 +234,7 @@ class TagguiRhSource implements VacancySource
     {
         try {
             return CarbonImmutable::parse($value, 'UTC')->toIso8601String();
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -287,7 +287,7 @@ class TagguiRhSource implements VacancySource
         }
 
         $offset = $match[0][1] + strlen($match[0][0]);
-        return mb_substr($bodyText, $offset, 350);
+        return substr($bodyText, $offset, 350);
     }
 
     private function extractWorkModel(string $summary, string $title, string $description): ?string
