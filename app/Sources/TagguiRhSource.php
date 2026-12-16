@@ -310,7 +310,7 @@ class TagguiRhSource implements VacancySource
             return 'Remoto, Brasil';
         }
 
-        if (preg_match('/([\\p{L}][\\p{L} .\\'-]{1,55}\\s*-\\s*[A-Z]{2})\\s+(?:Presencial|H[ií]brido)/u', $summary, $match)) {
+        if (preg_match('/([\\p{L}][\\p{L} .\\x27-]{1,55}\\s*-\\s*[A-Z]{2})\\s+(?:Presencial|H[ií]brido)/u', $summary, $match)) {
             return trim($match[1]) . ', Brasil';
         }
 
