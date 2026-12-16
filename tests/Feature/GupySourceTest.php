@@ -182,4 +182,21 @@ class GupySourceTest extends TestCase
         $this->assertSame('https://talentoslight.gupy.io/', $light['url']);
         $this->assertTrue($light['technology_only']);
     }
+    public function test_fast_shop_and_hdi_seguros_are_registered_as_technology_only_gupy_sources(): void
+    {
+        $companies = [
+            'fastshop' => ['Fast Shop', 'https://fastshop.gupy.io/'],
+            'hdiseguros' => ['HDI Seguros', 'https://hdiseguros.gupy.io/'],
+        ];
+
+        foreach ($companies as $key => [$name, $url]) {
+            $company = config("vacancy_sources.gupy.companies.{$key}");
+
+            $this->assertSame($name, $company['name']);
+            $this->assertSame($url, $company['url']);
+            $this->assertTrue($company['technology_only']);
+            $this->assertTrue($company['enabled']);
+        }
+    }
+
 }
