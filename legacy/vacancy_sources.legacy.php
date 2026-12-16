@@ -2881,7 +2881,11 @@ return [
                 'name' => 'Datum',
                 'domain' => 'datum.jobs.recrut.ai',
             ],
-        ],
+                    'petlove' => [
+                'name' => 'Petlove',
+                'domain' => 'petlove.jobs.recrut.ai',
+            ],
+],
     ],
 
     'pandape' => [
