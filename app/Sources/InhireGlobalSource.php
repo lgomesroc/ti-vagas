@@ -94,7 +94,7 @@ class InhireGlobalSource implements VacancySource
         // Novos portais oficiais de carreiras confirmados na InHire.
         '2future', 'aiko', 'alloyal', 'appmax',
         // Grupo GCB: portal oficial de carreiras na InHire.
-        'grupogcb',
+        'grupogcb', 'neoway',
         // EloGroup: portal oficial de vagas vinculado no site institucional.
         'elogroup',
     ];
