@@ -2,6 +2,7 @@
 
 return [
     'izirh' => [
+        'ca_bundle' => env('VACANCY_CA_BUNDLE'),
         'embraer' => [
             'name' => 'Embraer',
             'company_id' => '3LOuTjakpf9YrBW1iRb9',
