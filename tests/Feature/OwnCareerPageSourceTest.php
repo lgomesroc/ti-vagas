@@ -512,4 +512,15 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:iclouds-sistemas-web', $sources);
     }
 
+    public function test_asc_brazil_official_career_page_is_registered(): void
+    {
+        $ascBrazil = config('vacancy_sources.own_career_pages.companies.asc-brazil');
+
+        $this->assertSame('ASC Brazil', $ascBrazil['name']);
+        $this->assertSame('https://vagas.ascbrazil.com.br/jobs', $ascBrazil['url']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('career-page:asc-brazil', $factory->all());
+    }
+
 }
