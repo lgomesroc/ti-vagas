@@ -5,7 +5,7 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
-            // Portal próprio de vagas da Reavo.
+// Portal próprio de vagas da Reavo.
             'reavo' => [
                 'name' => 'Reavo',
                 'url' => 'https://www.reavo.com.br/vagas/',

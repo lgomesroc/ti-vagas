@@ -511,5 +511,4 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:dotkom', $sources);
         $this->assertArrayHasKey('career-page:iclouds-sistemas-web', $sources);
     }
-
 }
