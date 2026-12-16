@@ -50,6 +50,7 @@ use App\Sources\BambooHrGlobalSource;
 use App\Sources\BreezyHrGlobalSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
+use App\Sources\TagguiRhSource;
 use App\Sources\TeamtailorSource;
 use App\Sources\TrakstarHireGlobalSource;
 use App\Sources\PersonioGlobalSource;
