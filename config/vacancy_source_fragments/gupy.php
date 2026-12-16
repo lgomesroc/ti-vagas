@@ -1065,7 +1065,19 @@ return [
                 'url' => 'https://gruponexxees.gupy.io/',
                 'technology_only' => true,
             ],
-],
+            'fastshop' => [
+                'name' => 'Fast Shop',
+                'url' => 'https://fastshop.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'hdiseguros' => [
+                'name' => 'HDI Seguros',
+                'url' => 'https://hdiseguros.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+        ],
 
 
         'targeted_companies' => [
