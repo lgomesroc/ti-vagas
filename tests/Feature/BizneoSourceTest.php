@@ -17,4 +17,15 @@ class BizneoSourceTest extends TestCase
 
         $this->assertSame('bizneo-bizneo-example', $source->name());
     }
+    public function test_asc_brazil_is_registered_in_bizneo_and_factory(): void
+    {
+        $ascBrazil = config('vacancy_sources.bizneo.companies.asc-brazil');
+
+        $this->assertSame('ASC Brazil', $ascBrazil['name']);
+        $this->assertSame('https://vagas.ascbrazil.com.br/jobs', $ascBrazil['url']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('bizneo-bizneo-asc-brazil', $factory->all());
+    }
+
 }
