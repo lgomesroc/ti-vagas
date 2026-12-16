@@ -565,7 +565,7 @@ class InhireGlobalSourceTest extends TestCase
     }
     public function test_banco_pine_is_registered_in_inhire_config_and_fragment(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
