@@ -104,11 +104,26 @@ return [
                 'name' => 'Sport Club Internacional',
                 'url' => 'https://internacional.pandape.infojobs.com.br/',
             ],
+            // Portal de vagas da Americanas para lojas e centros de distribuição.
+            'americanas-sa' => [
+                'name' => 'Americanas - Lojas e Centros de Distribuição',
+                'url' => 'https://americanas-sa.pandape.infojobs.com.br/',
+            ],
             // Portal oficial da Ewave do Brasil no Pandapé.
             'ewave' => [
                 'name' => 'Ewave do Brasil',
                 'url' => 'https://ewavedobrasil.pandape.infojobs.com.br/',
             ],
-        ],
+                    'tembici' => [
+                'name' => 'Tembici',
+                'url' => 'https://tembici.pandape.infojobs.com.br/',
+                'technology_only' => true,
+            ],
+            'mobly' => [
+                'name' => 'Mobly',
+                'url' => 'https://mobly.pandape.infojobs.com.br/',
+                'technology_only' => true,
+            ],
+],
     ],
 ];

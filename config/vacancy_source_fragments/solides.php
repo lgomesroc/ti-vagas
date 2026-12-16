@@ -120,6 +120,12 @@ return [
                 'url' => 'https://botafogofr.vagas.solides.com.br',
             ],
 
+            // Portal oficial de vagas da Robbu na Sólides.
+            'robbu' => [
+                'name' => 'Robbu',
+                'slug' => 'robbu',
+                'url' => 'https://robbu.vagas.solides.com.br',
+            ],
             // Sólides Tecnologia: portal oficial de carreiras na Sólides Vagas.
             'solides-tecnologia' => [
                 'name' => 'Sólides Tecnologia',

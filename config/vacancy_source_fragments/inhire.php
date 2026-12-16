@@ -681,6 +681,18 @@ return [
                 'url' => 'https://carreira.inhire.com.br/carreiras/vitru/',
             ],
 
-        ],
+                    // Portal oficial de carreiras da Solutis na InHire.
+            'solutis' => [
+                'name' => 'Solutis',
+                'tenant' => 'solutis',
+                'url' => 'https://solutis.inhire.app/vagas',
+            ],
+            // Portal oficial de carreiras do Rank (antigo RankMyApp) na InHire.
+            'rankmyapp' => [
+                'name' => 'Rank (RankMyApp)',
+                'tenant' => 'rankmyapp',
+                'url' => 'https://rankmyapp.inhire.app/vagas',
+            ],
+],
     ],
 ];

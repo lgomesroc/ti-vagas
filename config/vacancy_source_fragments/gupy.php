@@ -822,6 +822,24 @@ return [
                 'url' => 'https://creditas.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal dedicado à área de tecnologia do Grupo Autoglass.
+            'autoglass-tech' => [
+                'name' => 'Grupo Autoglass Tech',
+                'url' => 'https://autoglasstech.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal oficial de carreiras do Inatel.
+            'inatel' => [
+                'name' => 'Instituto Nacional de Telecomunicações - Inatel',
+                'url' => 'https://inatel.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal corporativo da Americanas na Gupy.
+            'americanas' => [
+                'name' => 'Americanas',
+                'url' => 'https://americanas.gupy.io/',
+                'technology_only' => true,
+            ],
             'digio' => [
                 'name' => 'Digio',
                 'url' => 'https://digio.gupy.io/',
@@ -942,7 +960,112 @@ return [
                 'url' => 'https://zenvia.gupy.io/',
                 'technology_only' => true,
             ],
-        ],
+                    'unicredbr' => [
+                'name' => 'Unicred',
+                'url' => 'https://unicredbr.gupy.io/',
+                'technology_only' => true,
+            ],
+            'cresolcarreiras' => [
+                'name' => 'Cresol',
+                'url' => 'https://cresolcarreiras.gupy.io/',
+                'technology_only' => true,
+            ],
+            'trescon' => [
+                'name' => '3CON',
+                'url' => 'https://trescon.gupy.io/',
+                'technology_only' => true,
+            ],
+            'contasimples' => [
+                'name' => 'Conta Simples',
+                'url' => 'https://contasimples.gupy.io/',
+                'technology_only' => true,
+            ],
+            'clinicorp' => [
+                'name' => 'Clinicorp',
+                'url' => 'https://clinicorp.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pagaleve' => [
+                'name' => 'Pagaleve',
+                'url' => 'https://pagaleve.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tecnofit' => [
+                'name' => 'Tecnofit',
+                'url' => 'https://tecnofit.gupy.io/',
+                'technology_only' => true,
+            ],
+            'viaflow' => [
+                'name' => 'Viaflow',
+                'url' => 'https://viaflow.gupy.io/',
+                'technology_only' => true,
+            ],
+            'time-now' => [
+                'name' => 'Timenow',
+                'url' => 'https://time-now.gupy.io/',
+                'technology_only' => true,
+            ],
+            'randoncorp' => [
+                'name' => 'Randoncorp',
+                'url' => 'https://randoncorp.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gruposeb' => [
+                'name' => 'Grupo SEB',
+                'url' => 'https://gruposeb.gupy.io/',
+                'technology_only' => true,
+            ],
+            'ccee' => [
+                'name' => 'CCEE',
+                'url' => 'https://ccee.gupy.io/',
+                'technology_only' => true,
+            ],
+            'corporativogrupocasasbahia' => [
+                'name' => 'Grupo Casas Bahia — Corporativo',
+                'url' => 'https://corporativogrupocasasbahia.gupy.io/',
+                'technology_only' => true,
+            ],
+            'smarthis' => [
+                'name' => 'Smarthis',
+                'url' => 'https://smarthis.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mignow' => [
+                'name' => 'MIGNOW',
+                'url' => 'https://mignow.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tradetechnology' => [
+                'name' => 'Grupo Trade Technology',
+                'url' => 'https://tradetechnology.gupy.io/',
+                'technology_only' => true,
+            ],
+            'wine' => [
+                'name' => 'Wine',
+                'url' => 'https://wine.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pmweb' => [
+                'name' => 'Pmweb',
+                'url' => 'https://pmweb.gupy.io/',
+                'technology_only' => true,
+            ],
+            'kenlo' => [
+                'name' => 'Kenlo',
+                'url' => 'https://kenlo.gupy.io/',
+                'technology_only' => true,
+            ],
+            'vereda' => [
+                'name' => 'Vereda Educação',
+                'url' => 'https://vereda.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gruponexxees' => [
+                'name' => 'Grupo Nexxees',
+                'url' => 'https://gruponexxees.gupy.io/',
+                'technology_only' => true,
+            ],
+],
 
 
         'targeted_companies' => [
