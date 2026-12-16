@@ -722,6 +722,18 @@ return [
                 'tenant' => 'radix',
                 'url' => 'https://radix.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras do Banco Pine na InHire.
+            'bancopine' => [
+                'name' => 'Banco Pine',
+                'tenant' => 'bancopine',
+                'url' => 'https://carreira.inhire.com.br/carreiras/bancopine/',
+            ],
+            // Trillia (antiga operação de carreiras Neoway): portal público InHire.
+            'trillia' => [
+                'name' => 'Trillia',
+                'tenant' => 'neoway',
+                'url' => 'https://neoway.inhire.app/vagas',
+            ],
             // Grupo GCB: portal oficial InHire confirmado em anúncios da empresa.
             'grupogcb' => [
                 'name' => 'Grupo GCB',
