@@ -1025,6 +1025,46 @@ return [
                 'url' => 'https://corporativogrupocasasbahia.gupy.io/',
                 'technology_only' => true,
             ],
+            'smarthis' => [
+                'name' => 'Smarthis',
+                'url' => 'https://smarthis.gupy.io/',
+                'technology_only' => true,
+            ],
+            'mignow' => [
+                'name' => 'MIGNOW',
+                'url' => 'https://mignow.gupy.io/',
+                'technology_only' => true,
+            ],
+            'tradetechnology' => [
+                'name' => 'Grupo Trade Technology',
+                'url' => 'https://tradetechnology.gupy.io/',
+                'technology_only' => true,
+            ],
+            'wine' => [
+                'name' => 'Wine',
+                'url' => 'https://wine.gupy.io/',
+                'technology_only' => true,
+            ],
+            'pmweb' => [
+                'name' => 'Pmweb',
+                'url' => 'https://pmweb.gupy.io/',
+                'technology_only' => true,
+            ],
+            'kenlo' => [
+                'name' => 'Kenlo',
+                'url' => 'https://kenlo.gupy.io/',
+                'technology_only' => true,
+            ],
+            'vereda' => [
+                'name' => 'Vereda Educação',
+                'url' => 'https://vereda.gupy.io/',
+                'technology_only' => true,
+            ],
+            'gruponexxees' => [
+                'name' => 'Grupo Nexxees',
+                'url' => 'https://gruponexxees.gupy.io/',
+                'technology_only' => true,
+            ],
 ],
 
 
