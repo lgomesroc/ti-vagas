@@ -16,6 +16,7 @@ use App\Sources\GoogleCareersSource;
 use App\Sources\GupyGlobalSource;
 use App\Sources\InhireGlobalSource;
 use App\Sources\InfoJobsSource;
+use App\Sources\IziRhSource;
 use App\Sources\IbmSource;
 use App\Sources\MicrosoftSource;
 use App\Sources\EightfoldSource;
@@ -331,6 +332,24 @@ class VacancySourceFactory
 
             $sources[$source->name()] = $source;
         }
+
+        // A Embraer publica vagas no portal IziRH, cuja API pública
+        // fornece os cartões de vagas sem exigir autenticação.
+        $embraer = config('vacancy_sources.izirh.embraer', []);
+
+        $embraerSource = new IziRhSource(
+            companyId: $embraer['company_id'] ?? '3LOuTjakpf9YrBW1iRb9',
+            subdomain: $embraer['subdomain'] ?? 'embraer.izirh.io',
+            companyName: $embraer['name'] ?? 'Embraer',
+            apiUrl: $embraer['api_url'] ?? 'https://izi-api.izirh.io/api/sertec-ms-candidates',
+            careerUrl: $embraer['career_url'] ?? 'https://embraer.izirh.io/',
+            caBundle: config('vacancy_sources.izirh.ca_bundle'),
+            maxJobs: (int) ($embraer['max_jobs'] ?? 1000),
+            pageSize: (int) ($embraer['page_size'] ?? 20),
+            locationFilter: $this->locationFilter,
+        );
+
+        $sources[$embraerSource->name()] = $embraerSource;
 
         $radartec = config('vacancy_sources.radartec', []);
 
