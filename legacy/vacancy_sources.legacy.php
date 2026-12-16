@@ -3000,7 +3000,17 @@ return [
                 'name' => 'Ewave do Brasil',
                 'url' => 'https://ewavedobrasil.pandape.infojobs.com.br/',
             ],
-        ],
+                    'tembici' => [
+                'name' => 'Tembici',
+                'url' => 'https://tembici.pandape.infojobs.com.br/',
+                'technology_only' => true,
+            ],
+            'mobly' => [
+                'name' => 'Mobly',
+                'url' => 'https://mobly.pandape.infojobs.com.br/',
+                'technology_only' => true,
+            ],
+],
     ],
 
     'zoho_recruit' => [
