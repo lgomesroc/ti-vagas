@@ -531,4 +531,20 @@ class InhireGlobalSourceTest extends TestCase
         }
     }
 
+
+    public function test_elogroup_is_registered_in_inhire_config_and_global_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.elogroup');
+
+        $this->assertContains('elogroup', $tenants);
+        $this->assertSame('EloGroup', $company['name']);
+        $this->assertSame('elogroup', $company['tenant']);
+        $this->assertSame('https://elogroup.inhire.app/vagas', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['elogroup']);
+    }
 }

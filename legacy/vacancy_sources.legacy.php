@@ -3718,6 +3718,21 @@ return [
         ],
     ],
 
+    // ATS TagguiRH: páginas públicas de vagas da Inlog e da Nexxera (Grupo Nexxees).
+    'tagguirh' => [
+        'max_jobs' => 200,
+        'companies' => [
+            'grupoinlog' => [
+                'name' => 'Inlog',
+                'url' => 'https://vagas.tagguirh.com.br/grupoinlog',
+            ],
+            'nexxera' => [
+                'name' => 'Nexxera (Grupo Nexxees)',
+                'url' => 'https://vagas.tagguirh.com.br/nexxera',
+            ],
+        ],
+    ],
+
     'own_career_pages' => [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 

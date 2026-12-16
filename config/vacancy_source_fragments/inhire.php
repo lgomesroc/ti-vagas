@@ -693,6 +693,13 @@ return [
                 'tenant' => 'rankmyapp',
                 'url' => 'https://rankmyapp.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras da EloGroup, vinculado no site institucional.
+            'elogroup' => [
+                'name' => 'EloGroup',
+                'tenant' => 'elogroup',
+                'url' => 'https://elogroup.inhire.app/vagas',
+            ],
+
 
             // Portais oficiais de carreiras confirmados para monitoramento na InHire.
             'brq' => [

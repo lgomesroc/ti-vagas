@@ -50,6 +50,7 @@ use App\Sources\BambooHrGlobalSource;
 use App\Sources\BreezyHrGlobalSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
+use App\Sources\TagguiRhSource;
 use App\Sources\TeamtailorSource;
 use App\Sources\TrakstarHireGlobalSource;
 use App\Sources\PersonioGlobalSource;
@@ -667,6 +668,20 @@ class VacancySourceFactory
                 listingUrl: $company['url'],
                 caBundle: $jobii['ca_bundle'] ?? null,
                 maxJobs: (int) ($jobii['max_jobs'] ?? 300),
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $tagguiRh = config('vacancy_sources.tagguirh', []);
+
+        foreach ($tagguiRh['companies'] ?? [] as $companyKey => $company) {
+            $source = new TagguiRhSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                listingUrl: $company['url'],
+                maxJobs: (int) ($tagguiRh['max_jobs'] ?? 200),
                 locationFilter: $this->locationFilter,
             );
 
