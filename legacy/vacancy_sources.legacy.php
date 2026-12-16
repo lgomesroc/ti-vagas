@@ -160,6 +160,12 @@ return [
                 'tenant' => 'solutis',
                 'url' => 'https://solutis.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras do Rank (antigo RankMyApp) na InHire.
+            'rankmyapp' => [
+                'name' => 'Rank (RankMyApp)',
+                'tenant' => 'rankmyapp',
+                'url' => 'https://rankmyapp.inhire.app/vagas',
+            ],
 ],
     ],
 
