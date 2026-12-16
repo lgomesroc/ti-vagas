@@ -2810,7 +2810,13 @@ return [
                 'name' => 'Magalu',
             ],
 
-        ],
+                    'cyncly' => [
+                'base_url' => 'https://fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com',
+                'site_number' => 'CynclyJobs',
+                'site_name' => 'CynclyJobs',
+                'name' => 'Cyncly (Promob)',
+            ],
+],
     ],
 
     'radartec' => [
