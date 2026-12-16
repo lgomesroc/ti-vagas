@@ -307,6 +307,29 @@ return [
                 'url' => 'https://jobs.digai.ai/pt-BR/careers/peers',
             ],
 
+            // Portal público de oportunidades do CITS (publicações de vagas no site oficial).
+            'cits' => [
+                'name' => 'CITS',
+                'url' => 'https://www.cits.br/category/vaga/',
+            ],
+
+            // Portal de vagas da Visionnaire hospedado no ATS Abler.
+            'visionnaire' => [
+                'name' => 'Visionnaire',
+                'url' => 'https://visionnaire.abler.com.br/',
+            ],
+
+            // Página oficial de oportunidades da FITec Labs.
+            'fitec' => [
+                'name' => 'FITec Labs',
+                'url' => 'https://www.fiteclabs.org.br/',
+            ],
+
+            // Página oficial de recrutamento e banco de talentos da SGBr Sistemas.
+            'sgbr' => [
+                'name' => 'SGBr Sistemas',
+                'url' => 'https://trabalhe-conosco.sgbr.com.br/',
+            ],
         ],
     ],
 ];
