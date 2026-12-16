@@ -52,6 +52,7 @@ return [
             'ilia' => 'ília',
             'trinks' => 'Trinks',
             'gitlab' => 'GitLab',
+            'clara' => 'Clara',
         ],
     ],
 ];

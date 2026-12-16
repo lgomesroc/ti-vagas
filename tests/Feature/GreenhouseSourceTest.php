@@ -46,6 +46,15 @@ class GreenhouseSourceTest extends TestCase
         $this->assertSame('Zup Innovation', $companies['zupinnovation']);
     }
 
+    public function test_clara_greenhouse_board_is_registered(): void
+    {
+        $companies = config('vacancy_sources.greenhouse.companies');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/greenhouse.php';
+
+        $this->assertSame('Clara', $companies['clara']);
+        $this->assertSame($companies, $fragment['greenhouse']['companies']);
+    }
+
     public function test_it_ignores_incomplete_job_records(): void
     {
         Http::fake([

@@ -722,6 +722,12 @@ return [
                 'tenant' => 'radix',
                 'url' => 'https://radix.inhire.app/vagas',
             ],
+            // Grupo GCB: portal oficial InHire confirmado em anúncios da empresa.
+            'grupogcb' => [
+                'name' => 'Grupo GCB',
+                'tenant' => 'grupogcb',
+                'url' => 'https://grupogcb.inhire.app/vagas',
+            ],
         ],
     ],
 ];
