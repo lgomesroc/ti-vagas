@@ -96,6 +96,14 @@ return [
                 'company_filter' => 'Pismo',
             ],
 
+            // Portal oficial de carreiras da Topcon Positioning (Workday).
+            'topcon' => [
+                'host' => 'topcon.wd1.myworkdayjobs.com',
+                'tenant' => 'topcon',
+                'site' => 'TopconPositioningCareers',
+                'locale' => 'pt-BR',
+                'name' => 'Topcon',
+            ],
             // Portal oficial de carreiras da Johnson & Johnson (Workday).
             'johnson-and-johnson' => [
                 'host' => 'jj.wd5.myworkdayjobs.com',
