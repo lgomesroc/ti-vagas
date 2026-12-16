@@ -491,4 +491,25 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:impulso', $factory->all());
     }
 
+
+    public function test_dotkom_and_iclouds_official_career_pages_are_registered(): void
+    {
+        $dotkom = config('vacancy_sources.own_career_pages.companies.dotkom');
+        $iclouds = config('vacancy_sources.own_career_pages.companies.iclouds-sistemas-web');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Dotkom', $dotkom['name']);
+        $this->assertSame('https://www.dotkom.com.br/trabalhe-conosco/', $dotkom['url']);
+        $this->assertSame('iClouds Sistemas Web', $iclouds['name']);
+        $this->assertSame('https://www.iclouds.com.br/quem-somos', $iclouds['url']);
+        $this->assertSame($dotkom, $fragment['own_career_pages']['companies']['dotkom']);
+        $this->assertSame($iclouds, $fragment['own_career_pages']['companies']['iclouds-sistemas-web']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $sources = $factory->all();
+
+        $this->assertArrayHasKey('career-page:dotkom', $sources);
+        $this->assertArrayHasKey('career-page:iclouds-sistemas-web', $sources);
+    }
+
 }

@@ -330,6 +330,18 @@ return [
                 'name' => 'SGBr Sistemas',
                 'url' => 'https://trabalhe-conosco.sgbr.com.br/',
             ],
+
+            // Página oficial de carreiras da Dotkom; vagas e banco de talentos no próprio site.
+            'dotkom' => [
+                'name' => 'Dotkom',
+                'url' => 'https://www.dotkom.com.br/trabalhe-conosco/',
+            ],
+
+            // Página institucional da iClouds com seção de carreiras e banco de talentos.
+            'iclouds-sistemas-web' => [
+                'name' => 'iClouds Sistemas Web',
+                'url' => 'https://www.iclouds.com.br/quem-somos',
+            ],
         ],
     ],
 ];
