@@ -210,7 +210,6 @@ class TagguiRhSource implements VacancySource
             '//meta[@itemprop="datePosted"]/@content',
             '//meta[@name="datePosted"]/@content',
             '//time[@itemprop="datePosted"]/@datetime',
-            '//time/@datetime',
         ] as $query) {
             $nodes = $xpath->query($query);
             if ($nodes !== false) {
