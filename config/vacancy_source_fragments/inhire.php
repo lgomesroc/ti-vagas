@@ -715,6 +715,6 @@ return [
                 'tenant' => 'radix',
                 'url' => 'https://radix.inhire.app/vagas',
             ],
-            ],
         ],
+    ],
 ];
