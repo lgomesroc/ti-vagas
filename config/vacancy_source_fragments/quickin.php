@@ -69,6 +69,11 @@ return [
                 'name' => 'IPM Sistemas',
                 'url' => 'https://jobs.quickin.io/ipm/jobs',
             ],
+            // Portal oficial de vagas do Grupo Bari na Quickin.
+            'bancobari' => [
+                'name' => 'Banco Bari',
+                'url' => 'https://jobs.quickin.io/bancobari/jobs',
+            ],
         ],
     ],
 ];
