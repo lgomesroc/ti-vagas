@@ -154,6 +154,12 @@ return [
                 'url' => 'https://corporativogrupocasasbahia.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da Solutis na InHire.
+            'solutis' => [
+                'name' => 'Solutis',
+                'tenant' => 'solutis',
+                'url' => 'https://solutis.inhire.app/vagas',
+            ],
 ],
     ],
 
