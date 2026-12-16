@@ -41,7 +41,15 @@ return [
                 'name' => 'Magalu',
             ],
 
-                    'cyncly' => [
+                    // Portal oficial de carreiras da Nokia (Oracle Cloud HCM).
+            'nokia' => [
+                'base_url' => 'https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com',
+                'site_number' => 'CX_1',
+                'site_name' => 'CX_1',
+                'name' => 'Nokia',
+            ],
+
+            'cyncly' => [
                 'base_url' => 'https://fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com',
                 'site_number' => 'CynclyJobs',
                 'site_name' => 'CynclyJobs',

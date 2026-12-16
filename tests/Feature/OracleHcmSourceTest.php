@@ -84,6 +84,19 @@ class OracleHcmSourceTest extends TestCase
         $this->assertNull($vacancies[0]['state']);
     }
 
+    public function test_it_registers_nokia_oracle_hcm_portal(): void
+    {
+        $company = config('vacancy_sources.oracle_hcm.companies.nokia');
+
+        $this->assertSame('Nokia', $company['name']);
+        $this->assertSame('CX_1', $company['site_number']);
+        $this->assertSame('CX_1', $company['site_name']);
+        $this->assertSame(
+            'https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com',
+            $company['base_url']
+        );
+    }
+
     private function makeSource(): OracleHcmSource
     {
         return new OracleHcmSource(
