@@ -505,7 +505,7 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame($dotkom, $fragment['own_career_pages']['companies']['dotkom']);
         $this->assertSame($iclouds, $fragment['own_career_pages']['companies']['iclouds-sistemas-web']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(\App\Services\VacancySourceFactory::class);
         $sources = $factory->all();
 
         $this->assertArrayHasKey('career-page:dotkom', $sources);
