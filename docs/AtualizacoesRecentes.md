@@ -83,7 +83,7 @@ O fixture do teste de coleta Sólides passou a construir a data de publicação 
 - **Abler:** coleta global por navegação com Playwright e workflow próprio.
 - **ProgramaThor:** adaptador próprio, com janela inicial de 60 dias e limites de consulta.
 - **NortJobs:** adaptador próprio, com diagnóstico das etapas de catálogo, detalhes, filtros editoriais e localização.
-- **LinkedIn Jobs:** fluxo independente com fila, histórico de IDs consultados, limites de requisição e workflows geral e dedicados a BRQ, CAST e GFT.
+- **LinkedIn Jobs:** fluxo independente com fila, histórico de IDs consultados, limites de requisição e workflows geral e dedicados por empresa (BRQ e GFT são coletadas apenas pelos ATS InHire e SuccessFactors).
 - **Publicações de recrutamento do LinkedIn:** descoberta pública, enriquecimento, validação editorial e publicação automática dos candidatos aprovados; conta secundária em workflow separado.
 
 A lista efetivamente habilitada e os parâmetros de cada integração devem ser consultados em `config/vacancy_sources.php`, `config/linkedin.php` e nos workflows. A existência de uma classe não significa, por si só, que esteja habilitada na coleta geral.

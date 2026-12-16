@@ -12,13 +12,11 @@ Inventário conferido diretamente nos arquivos versionados em `.github/workflows
 | `inhire.yml` | 02h, 08h, 14h, 20h; manual | `main` | Coleta global InHire isolada |
 | `linkedin-jobs.yml` | Somente manual | `main` | LinkedIn Jobs geral |
 | `linkedin-jobs-basis.yml` | Somente manual | `main` | LinkedIn Jobs BASIS |
-| `linkedin-jobs-brq.yml` | Somente manual | `main` | LinkedIn Jobs BRQ |
 | `linkedin-jobs-mercado-eletronico.yml` | Somente manual | `main` | LinkedIn Jobs Mercado Eletrônico |
 | `linkedin-jobs-cast.yml` | Somente manual | `main` | LinkedIn Jobs CAST Group |
-| `linkedin-jobs-gft.yml` | Somente manual | `main` | LinkedIn Jobs GFT Technologies |
 | `linkedin-jobs-rafa.yml` | Somente manual; agenda futura documentada e desativada | `main` | LinkedIn Jobs Rafa, fila exclusiva |
 | `linkedin-posts-ci.yml` | Push, pull request e manual | Branch do evento | CI offline dos coletores LinkedIn |
-| `linkedin-posts.yml` | 00h, 12h; manual | `github.ref` | Coleta de publicações de recrutamento |
+| `linkedin-posts.yml` | Somente manual | `github.ref` | Coleta de publicações de recrutamento |
 | `linkedin-secondary-search.yml` | Manual | Branch padrão do evento | Pesquisa com conta secundária |
 | `linkedin-session-monitor.yml` | 09h15 UTC diariamente; manual | `main` | Verificação da sessão secundária |
 | `vacancies.yml` | 00h, 06h, 12h, 18h; segunda 03h; manual | `main` | Scheduler, coleta geral e fila de vagas |
@@ -88,10 +86,8 @@ Executa exclusivamente `php artisan vacancies:collect-source abler-global`. Inst
 Os workflows gerais e dedicados executam `php artisan linkedin:collect-jobs`, aplicam as migrações pendentes, despacham o job e mantêm um worker da fila `linkedin` para processar a coleta e reagendamentos por HTTP 429.
 
 - `linkedin-jobs.yml`: busca geral.
-- `linkedin-jobs-brq.yml`: filtro de empresa BRQ.
 - `linkedin-jobs-mercado-eletronico.yml`: filtro de empresa Mercado Eletrônico, janela de 24 horas e termos em português.
 - `linkedin-jobs-cast.yml`: filtro de empresa CAST.
-- `linkedin-jobs-gft.yml`: filtro de empresa GFT.
 - `linkedin-jobs-rafa.yml`: filtro de empresa Rafa, com fila exclusiva `linkedin-rafa`; o agendamento está desativado e pode ser reativado no YAML.
 
 Os sete workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartilham `ti-vagas-database-operations`. Os sete são disparados somente manualmente; o grupo serializa as operações de banco.
@@ -100,7 +96,7 @@ Os sete workflows fazem checkout de `main`, usam `NEON_DATABASE_URL` e compartil
 
 ### `linkedin-posts.yml`
 
-Coleta regular, com agenda às 00h e 12h de Brasília e disparo manual. Usa `LINKEDIN_POSTS_ENABLED=true`, janela de 24 horas e restaura o estado de sessão fornecido por `LINKEDIN_STORAGE_STATE_B64`. A busca pela conta secundária está habilitada nesse fluxo.
+Coleta somente por disparo manual. Usa `LINKEDIN_POSTS_ENABLED=true`, janela de 24 horas e restaura o estado de sessão fornecido por `LINKEDIN_STORAGE_STATE_B64`. A busca pela conta secundária está habilitada nesse fluxo.
 
 O workflow faz checkout da referência do evento (`github.ref`), usa `NEON_DATABASE_URL` e executa `php artisan linkedin:collect-posts`.
 

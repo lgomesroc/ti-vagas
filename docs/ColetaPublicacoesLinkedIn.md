@@ -64,12 +64,12 @@ Depois que um post é reservado e submetido ao enriquecimento, o registro perman
 
 | Workflow | Gatilho | Comportamento |
 |---|---|---|
-| `linkedin-posts.yml` | 00h e 12h, mais manual | Coleta regular; janela de 168 horas; conta secundária desabilitada no YAML |
+| `linkedin-posts.yml` | Somente manual | Coleta; janela de 168 horas; conta secundária desabilitada no YAML |
 | `linkedin-secondary-search.yml` | Manual | Restaura e valida sessão secundária e pesquisa publicações no modo bot |
 | `linkedin-session-monitor.yml` | Diário às 06h15 de Brasília e manual | Verifica a sessão secundária; cron definido em UTC |
 | `linkedin-posts-ci.yml` | Push, pull request e manual | Testes Node e PHP offline; não coleta publicações reais |
 
-O workflow regular `linkedin-posts.yml` está ativo em `main`, com `LINKEDIN_POSTS_ENABLED=true`, e restaura o estado de sessão fornecido pelo secret. A variável `LINKEDIN_SECONDARY_ACCOUNT_ENABLED=false` mantém desabilitada a pesquisa adicional pela conta secundária nesse workflow. O modo bot é executado separadamente.
+O workflow `linkedin-posts.yml` não tem agendamento. Ele usa `LINKEDIN_POSTS_ENABLED=true` e restaura o estado de sessão fornecido pelo secret. A variável `LINKEDIN_SECONDARY_ACCOUNT_ENABLED=false` mantém desabilitada a pesquisa adicional pela conta secundária nesse workflow. O modo bot é executado separadamente.
 
 ## 2. LinkedIn Jobs — anúncios de vagas
 
@@ -91,9 +91,7 @@ O coletor pesquisa termos de desenvolvimento, suporte e infraestrutura, com jane
 | Workflow | Empresa/filtro | Agenda em Brasília |
 |---|---|---|
 | `linkedin-jobs.yml` | Busca geral | Somente manual |
-| `linkedin-jobs-brq.yml` | BRQ | Somente manual |
 | `linkedin-jobs-cast.yml` | CAST Group | Somente manual |
-| `linkedin-jobs-gft.yml` | GFT Technologies | Somente manual |
 | `linkedin-jobs-rafa.yml` | Rafa (nome exibido pela página oficial no LinkedIn) | Somente manual; cron futuro documentado e desativado |
 | `linkedin-jobs-mercado-eletronico.yml` | Mercado Eletrônico | Somente manual |
 

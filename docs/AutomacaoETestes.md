@@ -37,10 +37,8 @@ O workflow `vacancies.yml` processa a fila `vacancies` em ciclos e consulta `vac
 | `inhire.yml` | 02h, 08h, 14h e 20h | Coleta global InHire isolada |
 | `abler.yml` | 01h, 07h, 13h e 19h | Coleta global Abler |
 | `linkedin-jobs.yml` | Somente manual | Busca geral LinkedIn Jobs |
-| `linkedin-jobs-brq.yml` | Somente manual | Busca LinkedIn Jobs dedicada à BRQ |
 | `linkedin-jobs-cast.yml` | Somente manual | Busca LinkedIn Jobs dedicada à CAST Group |
-| `linkedin-jobs-gft.yml` | Somente manual | Busca LinkedIn Jobs dedicada à GFT Technologies |
-| `linkedin-posts.yml` | 00h e 12h | Publicações públicas de recrutamento no LinkedIn |
+| `linkedin-posts.yml` | Somente manual | Publicações públicas de recrutamento no LinkedIn |
 | `linkedin-session-monitor.yml` | 06h15 | Verifica a validade da sessão secundária; cron configurado em UTC |
 
 Os horários com fuso explícito utilizam `America/Sao_Paulo`. O monitor de sessão usa cron sem campo `timezone`, portanto o GitHub interpreta esse horário em UTC. Workflows agendados podem iniciar com atraso; o cron não garante execução exatamente no minuto programado.
