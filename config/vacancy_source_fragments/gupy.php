@@ -1077,6 +1077,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'anotaai' => [
+                'name' => 'Anota AI',
+                'url' => 'https://anotaai.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
 
@@ -1773,6 +1779,12 @@ return [
             'hdiseguros' => [
                 'name' => 'HDI Seguros',
                 'url' => 'https://hdiseguros.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'anotaai' => [
+                'name' => 'Anota AI',
+                'url' => 'https://anotaai.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
