@@ -563,4 +563,20 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame('https://elogroup.inhire.app/vagas', $company['url']);
         $this->assertSame($company, $fragment['inhire']['companies']['elogroup']);
     }
+    public function test_banco_pine_is_registered_in_inhire_config_and_fragment(): void
+    {
+        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.bancopine');
+
+        $this->assertContains('bancopine', $tenants);
+        $this->assertSame('Banco Pine', $company['name']);
+        $this->assertSame('bancopine', $company['tenant']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/bancopine/', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['bancopine']);
+    }
+
 }
