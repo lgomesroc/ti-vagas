@@ -343,7 +343,7 @@ class VacancySourceFactory
             companyName: $embraer['name'] ?? 'Embraer',
             apiUrl: $embraer['api_url'] ?? 'https://izi-api.izirh.io/api/sertec-ms-candidates',
             careerUrl: $embraer['career_url'] ?? 'https://embraer.izirh.io/',
-            caBundle: config('vacancy_sources.oracle_hcm.ca_bundle'),
+            caBundle: config('vacancy_sources.izirh.ca_bundle'),
             maxJobs: (int) ($embraer['max_jobs'] ?? 1000),
             pageSize: (int) ($embraer['page_size'] ?? 20),
             locationFilter: $this->locationFilter,
