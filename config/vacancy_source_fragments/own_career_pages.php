@@ -5,6 +5,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal próprio de carreiras da ASC Brazil, publicado no domínio da empresa.
+            'asc-brazil' => [
+                'name' => 'ASC Brazil',
+                'url' => 'https://vagas.ascbrazil.com.br/jobs',
+            ],
+
             // Portal próprio de vagas da Reavo.
             'reavo' => [
                 'name' => 'Reavo',
