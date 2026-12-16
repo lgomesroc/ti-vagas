@@ -58,4 +58,12 @@ class QuickinSourceTest extends TestCase
         }
     }
 
+    public function test_banco_bari_is_registered_in_quickin(): void
+    {
+        $company = config('vacancy_sources.quickin.companies.bancobari');
+
+        $this->assertSame('Banco Bari', $company['name']);
+        $this->assertSame('https://jobs.quickin.io/bancobari/jobs', $company['url']);
+    }
+
 }
