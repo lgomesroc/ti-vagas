@@ -673,6 +673,20 @@ class VacancySourceFactory
             $sources[$source->name()] = $source;
         }
 
+        $tagguiRh = config('vacancy_sources.tagguirh', []);
+
+        foreach ($tagguiRh['companies'] ?? [] as $companyKey => $company) {
+            $source = new TagguiRhSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                listingUrl: $company['url'],
+                maxJobs: (int) ($tagguiRh['max_jobs'] ?? 200),
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
         $ownCareerPages = config('vacancy_sources.own_career_pages', []);
 
         foreach ($ownCareerPages['companies'] ?? [] as $companyKey => $company) {
