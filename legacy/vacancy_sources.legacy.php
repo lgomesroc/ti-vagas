@@ -198,6 +198,14 @@ return [
                 'company_filter' => 'Pismo',
             ],
 
+            // Portal oficial de carreiras da Topcon Positioning (Workday).
+            'topcon' => [
+                'host' => 'topcon.wd1.myworkdayjobs.com',
+                'tenant' => 'topcon',
+                'site' => 'TopconPositioningCareers',
+                'locale' => 'pt-BR',
+                'name' => 'Topcon',
+            ],
             // Portal oficial de carreiras da Johnson & Johnson (Workday).
             'johnson-and-johnson' => [
                 'host' => 'jj.wd5.myworkdayjobs.com',
@@ -1873,6 +1881,24 @@ return [
                 'url' => 'https://creditas.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal dedicado à área de tecnologia do Grupo Autoglass.
+            'autoglass-tech' => [
+                'name' => 'Grupo Autoglass Tech',
+                'url' => 'https://autoglasstech.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal oficial de carreiras do Inatel.
+            'inatel' => [
+                'name' => 'Instituto Nacional de Telecomunicações - Inatel',
+                'url' => 'https://inatel.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal corporativo da Americanas na Gupy.
+            'americanas' => [
+                'name' => 'Americanas',
+                'url' => 'https://americanas.gupy.io/',
+                'technology_only' => true,
+            ],
             'digio' => [
                 'name' => 'Digio',
                 'url' => 'https://digio.gupy.io/',
@@ -2853,6 +2879,11 @@ return [
 
 
 
+            // Portal de vagas da Americanas para lojas e centros de distribuição.
+            'americanas-sa' => [
+                'name' => 'Americanas - Lojas e Centros de Distribuição',
+                'url' => 'https://americanas-sa.pandape.infojobs.com.br/',
+            ],
             // Portal oficial da Ewave do Brasil no Pandapé.
             'ewave' => [
                 'name' => 'Ewave do Brasil',
@@ -3076,6 +3107,12 @@ return [
                 'url' => 'https://botafogofr.vagas.solides.com.br',
             ],
 
+            // Portal oficial de vagas da Robbu na Sólides.
+            'robbu' => [
+                'name' => 'Robbu',
+                'slug' => 'robbu',
+                'url' => 'https://robbu.vagas.solides.com.br',
+            ],
             // Sólides Tecnologia: portal oficial de carreiras na Sólides Vagas.
             'solides-tecnologia' => [
                 'name' => 'Sólides Tecnologia',
