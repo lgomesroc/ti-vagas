@@ -37,6 +37,7 @@ class EmpregareSource implements VacancySource
         private readonly int $maxPages = 20,
         private readonly int $pageSize = 50,
         private readonly int $maxJobs = 500,
+        private readonly int $initialLookbackDays = 60,
         ?VacancyLocationFilter $locationFilter = null,
     ) {
         $this->locationFilter = $locationFilter ?? new VacancyLocationFilter();
@@ -96,8 +97,15 @@ class EmpregareSource implements VacancySource
                     continue;
                 }
 
+                $publishedAt = $this->normalizeDate($job['dataCadastro'] ?? $job['data'] ?? null);
+                if ($publishedAt === null || CarbonImmutable::parse($publishedAt)->lt(
+                    CarbonImmutable::now()->subDays($this->initialLookbackDays)
+                )) {
+                    continue;
+                }
+
                 try {
-                    $vacancy = $this->fetchJobDetails($client, $job, $id, $title);
+                    $vacancy = $this->fetchJobDetails($client, $job, $id, $title, $publishedAt);
                     if ($vacancy !== null) {
                         $vacancies[] = $vacancy;
                     }
@@ -123,13 +131,8 @@ class EmpregareSource implements VacancySource
         return $vacancies;
     }
 
-    private function fetchJobDetails($client, array $job, string $id, string $listingTitle): ?array
+    private function fetchJobDetails($client, array $job, string $id, string $listingTitle, string $publishedAt): ?array
     {
-        $publishedAt = $this->normalizeDate($job['dataCadastro'] ?? $job['data'] ?? null);
-        if ($publishedAt === null) {
-            return null;
-        }
-
         $url = $this->resolveJobUrl($job['url'] ?? null, $id);
         $response = $client->get($url);
         $response->throw();
