@@ -298,4 +298,19 @@ class SolidesSourceTest extends TestCase
         $this->assertArrayHasKey('solides:gsoft', $factory->all());
     }
 
+
+    public function test_t2m_test_to_market_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.t2m');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/solides.php';
+
+        $this->assertSame('T2M – Test to Market', $company['name']);
+        $this->assertSame('t2mlab', $company['slug']);
+        $this->assertSame('https://t2mlab.vagas.solides.com.br', $company['url']);
+        $this->assertSame($company, $fragment['solides']['companies']['t2m']);
+
+        $factory = app(VacancySourceFactory::class);
+        $this->assertArrayHasKey('solides:t2m', $factory->all());
+    }
+
 }
