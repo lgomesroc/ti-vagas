@@ -52,6 +52,14 @@ class SuccessFactorsSourceTest extends TestCase
         $this->assertSame('Capgemini', $companies['capgemini-br']['name']);
         $this->assertSame('https://jobs.capgemini.com/viewalljobs/', $companies['capgemini-br']['url']);
     }
+    public function test_volvo_group_official_career_page_is_registered(): void
+    {
+        $volvo = config('vacancy_sources.successfactors.companies.volvo-group');
+
+        $this->assertSame('Volvo Group', $volvo['name']);
+        $this->assertSame('https://jobs.volvogroup.com/?locale=pt_BR', $volvo['url']);
+    }
+
     public function test_fujitsu_official_career_page_is_registered(): void
     {
         $fujitsu = config('vacancy_sources.successfactors.companies.fujitsu');
