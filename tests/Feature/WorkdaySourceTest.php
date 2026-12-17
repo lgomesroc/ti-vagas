@@ -270,7 +270,7 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('pt-BR', $toyota['locale']);
         $this->assertSame('Toyota do Brasil', $toyota['name']);
 
-        $sources = app(\\App\\Services\\VacancySourceFactory::class)->all();
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-toyota', $sources);
     }
 
