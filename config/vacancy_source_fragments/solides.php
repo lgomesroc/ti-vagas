@@ -144,6 +144,12 @@ return [
                 'slug' => 'logcomex',
                 'url' => 'https://logcomex.vagas.solides.com.br',
             ],
+            // Portal oficial de vagas da T2M – Test to Market na Sólides.
+            't2m' => [
+                'name' => 'T2M – Test to Market',
+                'slug' => 't2mlab',
+                'url' => 'https://t2mlab.vagas.solides.com.br',
+            ],
         ],
     ],
 
