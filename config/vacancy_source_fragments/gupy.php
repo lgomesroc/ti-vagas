@@ -613,6 +613,12 @@ return [
                 'url' => 'https://sejasbt.gupy.io/',
                 'technology_only' => true,
             ],
+            'tokiomarine' => [
+                'name' => 'Tokio Marine',
+                'url' => 'https://tokiomarine.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
 
             'melhorenvio' => [
                 'name' => 'Melhor Envio',
@@ -1806,6 +1812,12 @@ return [
             'maisaedu-tech' => [
                 'name' => '+A Educação Tech',
                 'url' => 'https://maisaedu-tech.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'tokiomarine' => [
+                'name' => 'Tokio Marine',
+                'url' => 'https://tokiomarine.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
