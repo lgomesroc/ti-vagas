@@ -1803,6 +1803,12 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'maisaedu-tech' => [
+                'name' => '+A Educação Tech',
+                'url' => 'https://maisaedu-tech.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
         ],
 
         // Coleta individual (vacancies:collect-gupy-company). Vale para as empresas de
