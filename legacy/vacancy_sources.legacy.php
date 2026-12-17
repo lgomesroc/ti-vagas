@@ -3261,6 +3261,12 @@ return [
                 'slug' => 'solides',
                 'url' => 'https://solides.vagas.solides.com.br',
             ],
+            // Portal oficial de vagas da Gsoft do Brasil na Sólides.
+            'gsoft' => [
+                'name' => 'Gsoft do Brasil',
+                'slug' => 'gsoft',
+                'url' => 'https://gsoft.vagas.solides.com.br',
+            ],
             // Portal oficial de vagas da Logcomex na Sólides.
             'logcomex' => [
                 'name' => 'Logcomex',
