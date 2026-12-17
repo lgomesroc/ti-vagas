@@ -199,4 +199,16 @@ class GupySourceTest extends TestCase
         }
     }
 
+    public function test_tokio_marine_is_registered_as_an_enabled_technology_gupy_source(): void
+    {
+        $tokioMarine = config('vacancy_sources.gupy.companies.tokiomarine');
+        $targetedTokioMarine = config('vacancy_sources.gupy.targeted_companies.tokiomarine');
+
+        $this->assertSame('Tokio Marine', $tokioMarine['name']);
+        $this->assertSame('https://tokiomarine.gupy.io/', $tokioMarine['url']);
+        $this->assertTrue($tokioMarine['technology_only']);
+        $this->assertTrue($tokioMarine['enabled']);
+        $this->assertSame($tokioMarine, $targetedTokioMarine);
+    }
+
 }
