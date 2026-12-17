@@ -7,6 +7,7 @@ use App\Sources\OwnCareerPageSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
 use App\Services\VacancyLocationFilter;
+use App\Services\VacancySourceFactory;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -107,13 +108,18 @@ class OwnCareerPageSourceTest extends TestCase
             ),
         ]);
 
-        $source = new OwnCareerPageSource(
-            companyKey: 'ratto',
-            companyName: 'Ratto Software',
-            url: 'https://ratto.co/vagas',
-        );
+        $company = config('vacancy_sources.own_career_pages.companies.ratto');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
 
-        $vacancies = collect($source->fetch());
+        $this->assertSame('Ratto Software', $company['name']);
+        $this->assertSame('https://ratto.co/vagas', $company['url']);
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['ratto']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:ratto', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:ratto']);
+
+        $vacancies = collect($sources['career-page:ratto']->fetch());
 
         $this->assertCount(1, $vacancies);
         $this->assertSame('Senior Software Engineer (.Net + Angular) – Remoto', $vacancies->first()['title']);
