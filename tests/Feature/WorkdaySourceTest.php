@@ -232,4 +232,18 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('Johnson & Johnson', $johnsonAndJohnson['name']);
     }
 
+
+    public function test_edenred_is_registered_with_its_workday_career_site(): void
+    {
+        $edenred = config('vacancy_sources.workday.companies.edenred');
+
+        $this->assertSame('wd3.myworkdaysite.com', $edenred['host']);
+        $this->assertSame('edenpeople', $edenred['tenant']);
+        $this->assertSame('Edenred_Careers', $edenred['site']);
+        $this->assertSame('pt-BR', $edenred['locale']);
+        $this->assertSame('Edenred', $edenred['name']);
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('workday-edenpeople', $sources);
+    }
 }
