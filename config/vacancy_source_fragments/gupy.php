@@ -1082,6 +1082,11 @@ return [
                 'url' => 'https://asaplog.gupy.io/',
                 'technology_only' => true,
             ],
+            'maisaedu-tech' => [
+                'name' => '+A Educação Tech',
+                'url' => 'https://maisaedu-tech.gupy.io/',
+                'technology_only' => true,
+            ],
             'anotaai' => [
                 'name' => 'Anota AI',
                 'url' => 'https://anotaai.gupy.io/',
