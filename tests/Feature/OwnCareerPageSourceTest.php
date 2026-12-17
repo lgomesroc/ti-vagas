@@ -121,6 +121,7 @@ class OwnCareerPageSourceTest extends TestCase
 
         $vacancies = collect($sources['career-page:ratto']->fetch());
 
+        Http::assertSent(fn ($request) => $request->url() === 'https://ratto.co/vagas/software-engineer');
         $this->assertCount(1, $vacancies);
         $this->assertSame('Senior Software Engineer (.Net + Angular) – Remoto', $vacancies->first()['title']);
         $this->assertSame('Ratto Software', $vacancies->first()['company']);
