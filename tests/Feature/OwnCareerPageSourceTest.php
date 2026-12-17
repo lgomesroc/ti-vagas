@@ -569,4 +569,18 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:bueno-maestri', $sources);
     }
 
+    public function test_soluti_digital_official_career_page_is_registered(): void
+    {
+        $soluti = config('vacancy_sources.own_career_pages.companies.soluti-digital');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Soluti Digital', $soluti['name']);
+        $this->assertSame('https://euquerosersoluti.com.br/', $soluti['url']);
+        $this->assertSame($soluti, $fragment['own_career_pages']['companies']['soluti-digital']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:soluti-digital', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:soluti-digital']);
+    }
+
 }
