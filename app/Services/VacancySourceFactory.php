@@ -21,6 +21,7 @@ use App\Sources\IbmSource;
 use App\Sources\MicrosoftSource;
 use App\Sources\EightfoldSource;
 use App\Sources\EmpregosComBrSource;
+use App\Sources\EluminiEnterSource;
 use App\Sources\NortJobsSource;
 use App\Sources\NerdinSource;
 use App\Sources\NetVagasSource;
@@ -219,6 +220,16 @@ class VacancySourceFactory
             locationFilter: $this->locationFilter,
         );
         $sources[$novadataSource->name()] = $novadataSource;
+
+        $elumini = config('vacancy_sources.elumini', []);
+        $eluminiSource = new EluminiEnterSource(
+            apiBaseUrl: $elumini['api_base_url'] ?? 'https://enter-backend-elumini.herokuapp.com/api',
+            portalBaseUrl: $elumini['portal_base_url'] ?? 'https://enter.elumini-it.com',
+            caBundle: $elumini['ca_bundle'] ?? null,
+            maxJobs: (int) ($elumini['max_jobs'] ?? 200),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$eluminiSource->name()] = $eluminiSource;
 
         $teamtailor = config('vacancy_sources.teamtailor', []);
 
