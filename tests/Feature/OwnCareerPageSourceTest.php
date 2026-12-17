@@ -547,4 +547,26 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertArrayHasKey('career-page:dotkom', $sources);
         $this->assertArrayHasKey('career-page:iclouds-sistemas-web', $sources);
     }
+
+    public function test_sgbr_and_bueno_maestri_official_career_pages_are_registered(): void
+    {
+        $sgbr = config('vacancy_sources.own_career_pages.companies.sgbr');
+        $buenoMaestri = config('vacancy_sources.own_career_pages.companies.bueno-maestri');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('SGBr Sistemas', $sgbr['name']);
+        $this->assertSame('https://trabalhe-conosco.sgbr.com.br/', $sgbr['url']);
+        $this->assertSame($sgbr, $fragment['own_career_pages']['companies']['sgbr']);
+
+        $this->assertSame('Bueno & Maestri', $buenoMaestri['name']);
+        $this->assertSame('https://buenomaestri.com/carreiras', $buenoMaestri['url']);
+        $this->assertSame($buenoMaestri, $fragment['own_career_pages']['companies']['bueno-maestri']);
+
+        $factory = app(VacancySourceFactory::class);
+        $sources = $factory->all();
+
+        $this->assertArrayHasKey('career-page:sgbr', $sources);
+        $this->assertArrayHasKey('career-page:bueno-maestri', $sources);
+    }
+
 }

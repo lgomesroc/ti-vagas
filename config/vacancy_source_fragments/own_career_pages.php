@@ -337,6 +337,12 @@ return [
                 'url' => 'https://trabalhe-conosco.sgbr.com.br/',
             ],
 
+            // Página oficial de carreiras da Bueno & Maestri.
+            'bueno-maestri' => [
+                'name' => 'Bueno & Maestri',
+                'url' => 'https://buenomaestri.com/carreiras',
+            ],
+
             // Página oficial de carreiras da Dotkom; vagas e banco de talentos no próprio site.
             'dotkom' => [
                 'name' => 'Dotkom',
