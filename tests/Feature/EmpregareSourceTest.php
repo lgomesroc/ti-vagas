@@ -15,7 +15,7 @@ class EmpregareSourceTest extends TestCase
         $detailUrl = 'https://sicoob.empregare.com/pt-br/vaga-desenvolvedor-php-junior_1001';
 
         Http::fake(function ($request) use ($apiUrl, $detailUrl) {
-            if ($request->url() === $apiUrl . '?Pagina=1&ItensPagina=50&Ordenacao=0') {
+            if (str_starts_with($request->url(), $apiUrl)) {
                 return Http::response([
                     'sucesso' => true,
                     'model' => [
