@@ -1090,9 +1090,6 @@ return [
             ],
         ],
 
-
-
-
         'targeted_companies' => [
             'venhasersafra' => [
                 'name' => 'Banco Safra',
@@ -1800,7 +1797,6 @@ return [
                 'url' => 'https://asaplog.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
-
             ],
         ],
 
