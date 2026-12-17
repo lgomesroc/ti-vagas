@@ -25,21 +25,29 @@ jobs:
             const html = await response.text();
             console.log('ROOT_STATUS', response.status, 'FINAL_URL', response.url, 'HTML_BYTES', html.length);
             console.log('HTML_START', html.slice(0, 12000));
-            const assets = [...new Set([...html.matchAll(/<(?:script|link)\\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]))];
-            for (const asset of assets) {
+            const assets = [];
+            for (const part of html.split('<script').slice(1)) {
+              const tag = part.split('>')[0];
+              const index = tag.indexOf('src=');
+              if (index < 0) continue;
+              const quote = tag[index + 4];
+              const end = tag.indexOf(quote, index + 5);
+              if (end > index) assets.push(tag.slice(index + 5, end));
+            }
+            for (const asset of [...new Set(assets)]) {
               const url = new URL(asset, response.url).href;
-              if (!/\\.js(?:\\?|$)/i.test(url)) continue;
+              if (!url.split('?')[0].endsWith('.js')) continue;
               const bundleResponse = await fetch(url, { headers, redirect: 'follow' });
               const bundle = await bundleResponse.text();
               console.log('BUNDLE', bundleResponse.status, url, 'BYTES', bundle.length);
-              const patterns = [
-                /https?:\\/\\/[^"'\\s`]+/g,
-                /(?:["'`])[^"'`]{0,120}(?:api|graphql|opportunit|vacanc|career|job|search|filter)[^"'`]{0,180}(?:["'`])/gi,
-                /(?:fetch|axios|graphql|baseURL)[^;]{0,220}/gi,
-              ];
-              for (const pattern of patterns) {
-                for (const match of bundle.matchAll(pattern)) {
-                  console.log('BUNDLE_MATCH', String(match[0]).slice(0, 500));
+              const lower = bundle.toLowerCase();
+              for (const term of ['api', 'graphql', 'opportunit', 'vacanc', 'career', 'job', 'search', 'filter', 'mongodb']) {
+                let position = 0;
+                let shown = 0;
+                while ((position = lower.indexOf(term, position)) >= 0 && shown < 30) {
+                  console.log('BUNDLE_MATCH', term, bundle.slice(Math.max(0, position - 100), Math.min(bundle.length, position + 220)));
+                  position += term.length;
+                  shown++;
                 }
               }
             }
