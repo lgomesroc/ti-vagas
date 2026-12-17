@@ -131,6 +131,15 @@ return [
                 'name' => 'Edenred',
             ],
 
+            // Portal oficial de carreiras da Toyota do Brasil (Workday).
+            'toyota' => [
+                'host' => 'toyota.wd503.myworkdayjobs.com',
+                'tenant' => 'toyota',
+                'site' => 'TLAC',
+                'locale' => 'pt-BR',
+                'name' => 'Toyota do Brasil',
+            ],
+
 
         ],
     ],

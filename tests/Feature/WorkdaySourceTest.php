@@ -260,4 +260,18 @@ class WorkdaySourceTest extends TestCase
         $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-geaerospace', $sources);
     }
+    public function test_toyota_do_brasil_is_registered_with_its_verified_workday_site(): void
+    {
+        $toyota = config('vacancy_sources.workday.companies.toyota');
+
+        $this->assertSame('toyota.wd503.myworkdayjobs.com', $toyota['host']);
+        $this->assertSame('toyota', $toyota['tenant']);
+        $this->assertSame('TLAC', $toyota['site']);
+        $this->assertSame('pt-BR', $toyota['locale']);
+        $this->assertSame('Toyota do Brasil', $toyota['name']);
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('workday-toyota', $sources);
+    }
+
 }
