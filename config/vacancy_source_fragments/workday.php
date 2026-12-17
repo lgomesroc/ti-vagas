@@ -113,6 +113,15 @@ return [
                 'name' => 'Johnson & Johnson',
             ],
 
+            // Portal oficial de carreiras da GE Aerospace no Workday.
+            'ge-aerospace' => [
+                'host' => 'geaerospace.wd5.myworkdayjobs.com',
+                'tenant' => 'geaerospace',
+                'site' => 'GE_ExternalSite',
+                'locale' => 'pt-BR',
+                'name' => 'GE Aerospace',
+            ],
+
             // Portal oficial de carreiras da Edenred Brasil (Workday).
             'edenred' => [
                 'host' => 'wd3.myworkdaysite.com',

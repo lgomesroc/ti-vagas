@@ -246,4 +246,18 @@ class WorkdaySourceTest extends TestCase
         $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-edenpeople', $sources);
     }
+
+    public function test_ge_aerospace_is_registered_with_its_verified_workday_site(): void
+    {
+        $geAerospace = config('vacancy_sources.workday.companies.ge-aerospace');
+
+        $this->assertSame('geaerospace.wd5.myworkdayjobs.com', $geAerospace['host']);
+        $this->assertSame('geaerospace', $geAerospace['tenant']);
+        $this->assertSame('GE_ExternalSite', $geAerospace['site']);
+        $this->assertSame('pt-BR', $geAerospace['locale']);
+        $this->assertSame('GE Aerospace', $geAerospace['name']);
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('workday-geaerospace', $sources);
+    }
 }
