@@ -85,6 +85,19 @@ class SmartRecruitersSourceTest extends TestCase
         $this->assertSame('Bosch Group', $companies['BoschGroup']['name']);
     }
 
+    public function test_it_registers_macher_technology_in_smartrecruiters_configuration_and_factory(): void
+    {
+        $company = config('vacancy_sources.smartrecruiters.companies.MacherServiosEmTecnologiaEIRELI');
+
+        $this->assertSame('Macher Tecnologia', $company['name']);
+
+        $factory = app(\App\Services\VacancySourceFactory::class);
+        $this->assertArrayHasKey(
+            'smartrecruiters-MacherServiosEmTecnologiaEIRELI',
+            $factory->all()
+        );
+    }
+
     private function details(array $overrides = []): array
     {
         return array_replace_recursive([
