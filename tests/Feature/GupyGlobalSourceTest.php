@@ -942,4 +942,19 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($legacy, $modularLegacy);
         $this->assertSame($targeted, $modularTargeted);
     }
+    public function test_it_registers_asap_log_in_general_and_targeted_gupy_sources(): void
+    {
+        $legacy = config('vacancy_sources.gupy.companies.asaplog');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.asaplog');
+
+        $this->assertSame('ASAP Log', $legacy['name']);
+        $this->assertSame('https://asaplog.gupy.io/', $legacy['url']);
+        $this->assertTrue($legacy['technology_only']);
+
+        $this->assertSame('ASAP Log', $targeted['name']);
+        $this->assertSame('https://asaplog.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
 }
