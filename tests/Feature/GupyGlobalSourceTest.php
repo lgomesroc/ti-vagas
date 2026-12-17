@@ -957,4 +957,19 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['enabled']);
     }
 
+
+    public function test_it_registers_mais_a_educacao_tech_in_general_and_targeted_gupy_sources(): void
+    {
+        $general = config('vacancy_sources.gupy.companies.maisaedu-tech');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.maisaedu-tech');
+
+        $this->assertSame('+A Educação Tech', $general['name']);
+        $this->assertSame('https://maisaedu-tech.gupy.io/', $general['url']);
+        $this->assertTrue($general['technology_only']);
+
+        $this->assertSame('+A Educação Tech', $targeted['name']);
+        $this->assertSame('https://maisaedu-tech.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
 }

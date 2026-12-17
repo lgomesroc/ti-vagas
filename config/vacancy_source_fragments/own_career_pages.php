@@ -360,6 +360,16 @@ return [
                 'name' => 'Soluti Digital',
                 'url' => 'https://euquerosersoluti.com.br/',
             ],
+
+            // Portais públicos de vagas da Recrutei; a coleta depende de conteúdo estruturado acessível sem token.
+            'bomtrato' => [
+                'name' => 'Bomtrato',
+                'url' => 'https://jobs.recrutei.com.br/bomtrato/vacancies',
+            ],
+            'lello' => [
+                'name' => 'Lello',
+                'url' => 'https://jobs.recrutei.com.br/lello',
+            ],
         ],
     ],
 ];
