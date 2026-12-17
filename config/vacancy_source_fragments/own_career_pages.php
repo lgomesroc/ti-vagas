@@ -5,6 +5,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Página oficial de vagas da Ratto; os detalhes incluem data original e não usam JSON-LD.
+            'ratto' => [
+                'name' => 'Ratto Software',
+                'url' => 'https://ratto.co/vagas',
+            ],
+
 // Portal próprio de vagas da Reavo.
             'reavo' => [
                 'name' => 'Reavo',
