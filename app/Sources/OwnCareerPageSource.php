@@ -447,7 +447,7 @@ class OwnCareerPageSource implements VacancySource
         $publishedAt = $this->extractPublicationDate(
             $pageUrl,
             [],
-            '<div>Publicada em ' . $dateMatch[1] . '</div>'
+            $html
         );
 
         if ($publishedAt === null) {
