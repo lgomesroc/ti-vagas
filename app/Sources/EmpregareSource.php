@@ -103,7 +103,7 @@ class EmpregareSource implements VacancySource
                     }
                 } catch (Throwable $exception) {
                     Log::warning('Falha ao consultar vaga Empregare.', [
-                        'company' => $this->companyName,
+                        'company' => $this->cleanText($job['empresa'] ?? '') ?: $this->companyName,
                         'job_id' => $id,
                         'error' => $exception->getMessage(),
                     ]);
@@ -233,7 +233,8 @@ class EmpregareSource implements VacancySource
 
         $expectedHost = parse_url($this->baseUrl, PHP_URL_HOST);
         $actualHost = parse_url($url, PHP_URL_HOST);
-        if (!$expectedHost || $actualHost !== $expectedHost) {
+        $allowedHosts = array_filter([$expectedHost, 'www.empregare.com']);
+        if (!$expectedHost || !in_array($actualHost, $allowedHosts, true)) {
             throw new RuntimeException('A API Empregare retornou um link de candidatura fora do portal configurado.');
         }
 
