@@ -57,6 +57,25 @@ jobs:
               const body = await apiResponse.text();
               console.log('API_RESULT', endpoint, apiResponse.status, apiResponse.headers.get('content-type'), 'BYTES', body.length);
               console.log('API_BODY', endpoint, body.slice(0, 30000));
+              if (endpoint === 'opportunity/search/opp?keywords=' && apiResponse.ok) {
+                const records = JSON.parse(body);
+                console.log('API_SUMMARY', JSON.stringify({
+                  count: records.length,
+                  keys: records[0] ? Object.keys(records[0]) : [],
+                  sample: records.slice(0, 40).map(record => ({
+                    id: record.id,
+                    title: record.title,
+                    date_from_object_id: /^[a-f0-9]{24}$/i.test(record.id || '') ? new Date(parseInt(record.id.slice(0, 8), 16) * 1000).toISOString() : null,
+                    work: record.opportunityType || { homeOffice: record.homeOffice, hybrid: record.hybrid },
+                    locations: (record.geolocation || []).map(place => ({
+                      city: place.city || place.address_components?.find(part => part.types?.includes('locality'))?.long_name,
+                      state: place.state || place.address_components?.find(part => part.types?.includes('administrative_area_level_1'))?.short_name,
+                      country: place.country || place.address_components?.find(part => part.types?.includes('country'))?.long_name,
+                      formatted: place.formatted_address
+                    }))
+                  }))
+                }));
+              }
             }
           })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
