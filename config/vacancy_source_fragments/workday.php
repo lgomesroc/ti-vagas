@@ -113,6 +113,15 @@ return [
                 'name' => 'Johnson & Johnson',
             ],
 
+            // Portal oficial de carreiras da Edenred Brasil (Workday).
+            'edenred' => [
+                'host' => 'wd3.myworkdaysite.com',
+                'tenant' => 'edenpeople',
+                'site' => 'Edenred_Careers',
+                'locale' => 'pt-BR',
+                'name' => 'Edenred',
+            ],
+
 
         ],
     ],
