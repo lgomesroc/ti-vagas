@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Sources\AblerSource;
+use App\Sources\AvatureSource;
+use App\Sources\EmpregareSource;
 use App\Sources\AshbySource;
 use App\Sources\CompleoSource;
 use App\Sources\ConveniaSource;
@@ -180,6 +182,41 @@ class VacancySourceFactory
                 caBundle: $workday['ca_bundle'] ?? null,
                 maxJobs: (int) ($workday['max_jobs'] ?? 200),
                 companyFilter: $company['company_filter'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $avature = config('vacancy_sources.avature', []);
+
+        foreach ($avature['companies'] ?? [] as $companyKey => $company) {
+            $source = new AvatureSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                baseUrl: $company['base_url'],
+                portal: $company['portal'],
+                caBundle: $avature['ca_bundle'] ?? null,
+                maxPages: (int) ($avature['max_pages'] ?? 50),
+                maxJobs: (int) ($avature['max_jobs'] ?? 300),
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $empregare = config('vacancy_sources.empregare', []);
+
+        foreach ($empregare['companies'] ?? [] as $companyKey => $company) {
+            $source = new EmpregareSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                baseUrl: $company['url'],
+                culture: $company['culture'] ?? 'pt-br',
+                caBundle: $empregare['ca_bundle'] ?? null,
+                maxPages: (int) ($empregare['max_pages'] ?? 20),
+                pageSize: (int) ($empregare['page_size'] ?? 50),
+                maxJobs: (int) ($empregare['max_jobs'] ?? 500),
                 locationFilter: $this->locationFilter,
             );
 
