@@ -45,6 +45,11 @@ return [
                 'name' => 'EY',
                 'url' => 'https://careers.ey.com/viewalljobs/?locale=pt_BR',
             ],
+            // Portal oficial de carreiras do Grupo Volvo, operado em SAP SuccessFactors.
+            'volvo-group' => [
+                'name' => 'Volvo Group',
+                'url' => 'https://jobs.volvogroup.com/?locale=pt_BR',
+            ],
             'fujitsu' => [
                 'name' => 'Fujitsu',
                 'url' => 'https://www.jobs.global.fujitsu.com/viewalljobs/?locale=en_US',
