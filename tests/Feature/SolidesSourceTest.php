@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\VacancySourceFactory;
 use App\Sources\SolidesSource;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -293,7 +294,7 @@ class SolidesSourceTest extends TestCase
         );
         $this->assertSame($company, $fragment['solides']['companies']['gsoft']);
 
-        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $factory = app(VacancySourceFactory::class);
         $this->assertArrayHasKey('solides:gsoft', $factory->all());
     }
 
