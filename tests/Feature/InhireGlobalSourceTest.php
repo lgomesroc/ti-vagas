@@ -597,7 +597,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_alelo_is_registered_in_inhire_config_and_default_tenants(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
         $company = config('vacancy_sources.inhire.companies.alelo');
