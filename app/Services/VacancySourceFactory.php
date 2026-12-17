@@ -34,6 +34,7 @@ use App\Sources\LevtySource;
 use App\Sources\MindsightSource;
 use App\Sources\OracleHcmSource;
 use App\Sources\OzySource;
+use App\Sources\NovadataSource;
 use App\Sources\OwnCareerPageSource;
 use App\Sources\RadancySource;
 use App\Sources\PandapeSource;
@@ -208,6 +209,16 @@ class VacancySourceFactory
         );
 
         $sources[$source->name()] = $source;
+
+        $novadata = config('vacancy_sources.novadata', []);
+        $novadataSource = new NovadataSource(
+            listingUrl: $novadata['listing_url'] ?? 'https://conecta.novadata.com.br/',
+            baseUrl: $novadata['base_url'] ?? 'https://conecta.novadata.com.br',
+            caBundle: $novadata['ca_bundle'] ?? null,
+            maxJobs: (int) ($novadata['max_jobs'] ?? 200),
+            locationFilter: $this->locationFilter,
+        );
+        $sources[$novadataSource->name()] = $novadataSource;
 
         $teamtailor = config('vacancy_sources.teamtailor', []);
 
