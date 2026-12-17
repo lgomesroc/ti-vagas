@@ -1077,6 +1077,17 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'asaplog' => [
+                'name' => 'ASAP Log',
+                'url' => 'https://asaplog.gupy.io/',
+                'technology_only' => true,
+            ],
+            'asaplog' => [
+                'name' => 'ASAP Log',
+                'url' => 'https://asaplog.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'anotaai' => [
                 'name' => 'Anota AI',
                 'url' => 'https://anotaai.gupy.io/',
