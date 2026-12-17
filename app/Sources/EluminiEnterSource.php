@@ -49,7 +49,7 @@ class EluminiEnterSource implements VacancySource
         }
 
         $vacancies = [];
-        $processed = 0;
+        $detailRequests = 0;
         $seen = [];
 
         foreach ($records as $record) {
@@ -88,9 +88,11 @@ class EluminiEnterSource implements VacancySource
                 continue;
             }
 
-            if ($processed >= $this->maxJobs) {
+            if ($detailRequests >= $this->maxJobs) {
                 break;
             }
+
+            $detailRequests++;
 
             $detailResponse = $this->http()->get(
                 rtrim($this->apiBaseUrl, '/') . '/opportunity/' . rawurlencode($id)
@@ -115,7 +117,6 @@ class EluminiEnterSource implements VacancySource
 
             if ($vacancy !== null) {
                 $vacancies[] = $vacancy;
-                $processed++;
             }
         }
 
