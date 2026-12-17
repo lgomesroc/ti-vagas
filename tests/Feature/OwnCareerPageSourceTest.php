@@ -7,6 +7,7 @@ use App\Sources\OwnCareerPageSource;
 use App\Sources\SuccessFactorsSource;
 use App\Sources\TalentbrandSource;
 use App\Services\VacancyLocationFilter;
+use App\Services\VacancySourceFactory;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -92,6 +93,41 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertSame('Técnico de Suporte (Presencial em São Paulo- Liberdade)', $vacancies->first()['title']);
         $this->assertSame('https://www.3corp.com.br/vaga-de-emprego/tecnico-de-suporte-presencial-em-sao-paulo-liberdade-/105', $vacancies->first()['application_url']);
         $this->assertSame('2026-09-01T00:00:00+00:00', $vacancies->first()['original_published_at']);
+    }
+
+    public function test_it_collects_ratto_vacancies_from_individual_pages_without_json_ld(): void
+    {
+        Http::fake([
+            'https://ratto.co/vagas' => Http::response(
+                '<html><body><a href="/vagas/software-engineer">Senior Software Engineer (.Net + Angular) – Remoto</a></body></html>',
+                200
+            ),
+            'https://ratto.co/vagas/software-engineer' => Http::response(
+                '<html><body><main><h1>Senior Software Engineer (.Net + Angular) – Remoto</h1><p>Remoto PJ Senior. Publicada em 02/12/2026.</p><p>Desenvolvimento e evolução de soluções de software com C#, .NET Framework, APIs e Angular. Responsabilidades incluem testes automatizados, CI/CD, bancos relacionais, arquitetura e sustentação de aplicações.</p></main></body></html>',
+                200
+            ),
+        ]);
+
+        $company = config('vacancy_sources.own_career_pages.companies.ratto');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Ratto Software', $company['name']);
+        $this->assertSame('https://ratto.co/vagas', $company['url']);
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['ratto']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:ratto', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:ratto']);
+
+        $vacancies = collect($sources['career-page:ratto']->fetch());
+
+        Http::assertSent(fn ($request) => $request->url() === 'https://ratto.co/vagas/software-engineer');
+        $this->assertCount(1, $vacancies);
+        $this->assertSame('Senior Software Engineer (.Net + Angular) – Remoto', $vacancies->first()['title']);
+        $this->assertSame('Ratto Software', $vacancies->first()['company']);
+        $this->assertSame('Remoto, Brasil', $vacancies->first()['location']);
+        $this->assertSame('PJ', $vacancies->first()['employment_type']);
+        $this->assertSame('2026-12-02T00:00:00+00:00', $vacancies->first()['original_published_at']);
     }
 
     public function test_bizneo_successfactors_and_talentbrand_wrappers_keep_their_source_names(): void
