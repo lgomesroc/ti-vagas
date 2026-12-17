@@ -74,6 +74,11 @@ return [
                 'name' => 'Banco Bari',
                 'url' => 'https://jobs.quickin.io/bancobari/jobs',
             ],
+            // Portal oficial de vagas da Elaw na Quickin.
+            'elaw' => [
+                'name' => 'Elaw',
+                'url' => 'https://jobs.quickin.io/elaw/jobs',
+            ],
         ],
     ],
 ];
