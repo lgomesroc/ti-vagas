@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - probe/enter-elumini-endpoints
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
