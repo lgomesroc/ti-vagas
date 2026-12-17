@@ -27,6 +27,7 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('quickin-example', $source->name());
         $this->assertSame([], collect($source->fetch())->all());
     }
+
     public function test_it_registers_ipm_sistemas_in_the_quickin_source(): void
     {
         $company = config('vacancy_sources.quickin.companies.ipm');
@@ -48,6 +49,7 @@ class QuickinSourceTest extends TestCase
             'pantheon' => ['Pantheon Inc.', 'https://jobs.quickin.io/pantheon/jobs/'],
             'grupocriatto' => ['Grupo Criatto', 'https://jobs.quickin.io/grupocriatto/jobs'],
             'nimbi' => ['Nimbi', 'https://jobs.quickin.io/nimbi/jobs'],
+            'elaw' => ['Elaw', 'https://jobs.quickin.io/elaw/jobs'],
         ];
 
         foreach ($companies as $slug => [$name, $url]) {
@@ -65,5 +67,4 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('Banco Bari', $company['name']);
         $this->assertSame('https://jobs.quickin.io/bancobari/jobs', $company['url']);
     }
-
 }
