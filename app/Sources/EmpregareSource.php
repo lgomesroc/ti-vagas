@@ -37,6 +37,7 @@ class EmpregareSource implements VacancySource
         private readonly int $maxPages = 20,
         private readonly int $pageSize = 50,
         private readonly int $maxJobs = 500,
+        private readonly int $initialLookbackDays = 60,
         ?VacancyLocationFilter $locationFilter = null,
     ) {
         $this->locationFilter = $locationFilter ?? new VacancyLocationFilter();
@@ -96,14 +97,21 @@ class EmpregareSource implements VacancySource
                     continue;
                 }
 
+                $publishedAt = $this->normalizeDate($job['dataCadastro'] ?? $job['data'] ?? null);
+                if ($publishedAt === null || CarbonImmutable::parse($publishedAt)->lt(
+                    CarbonImmutable::now()->subDays($this->initialLookbackDays)
+                )) {
+                    continue;
+                }
+
                 try {
-                    $vacancy = $this->fetchJobDetails($client, $job, $id, $title);
+                    $vacancy = $this->fetchJobDetails($client, $job, $id, $title, $publishedAt);
                     if ($vacancy !== null) {
                         $vacancies[] = $vacancy;
                     }
                 } catch (Throwable $exception) {
                     Log::warning('Falha ao consultar vaga Empregare.', [
-                        'company' => $this->companyName,
+                        'company' => $this->cleanText($job['empresa'] ?? '') ?: $this->companyName,
                         'job_id' => $id,
                         'error' => $exception->getMessage(),
                     ]);
@@ -123,13 +131,8 @@ class EmpregareSource implements VacancySource
         return $vacancies;
     }
 
-    private function fetchJobDetails($client, array $job, string $id, string $listingTitle): ?array
+    private function fetchJobDetails($client, array $job, string $id, string $listingTitle, string $publishedAt): ?array
     {
-        $publishedAt = $this->normalizeDate($job['dataCadastro'] ?? $job['data'] ?? null);
-        if ($publishedAt === null) {
-            return null;
-        }
-
         $url = $this->resolveJobUrl($job['url'] ?? null, $id);
         $response = $client->get($url);
         $response->throw();
@@ -233,7 +236,8 @@ class EmpregareSource implements VacancySource
 
         $expectedHost = parse_url($this->baseUrl, PHP_URL_HOST);
         $actualHost = parse_url($url, PHP_URL_HOST);
-        if (!$expectedHost || $actualHost !== $expectedHost) {
+        $allowedHosts = array_filter([$expectedHost, 'www.empregare.com']);
+        if (!$expectedHost || !in_array($actualHost, $allowedHosts, true)) {
             throw new RuntimeException('A API Empregare retornou um link de candidatura fora do portal configurado.');
         }
 

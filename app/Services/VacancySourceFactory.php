@@ -217,6 +217,7 @@ class VacancySourceFactory
                 maxPages: (int) ($empregare['max_pages'] ?? 20),
                 pageSize: (int) ($empregare['page_size'] ?? 50),
                 maxJobs: (int) ($empregare['max_jobs'] ?? 500),
+                initialLookbackDays: (int) ($empregare['initial_lookback_days'] ?? 60),
                 locationFilter: $this->locationFilter,
             );
 

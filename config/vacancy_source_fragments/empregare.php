@@ -6,6 +6,7 @@ return [
         'max_pages' => 20,
         'page_size' => 50,
         'max_jobs' => 500,
+        'initial_lookback_days' => 60,
         'companies' => [
             'sicoob' => [
                 'name' => 'Centro Cooperativo Sicoob',
