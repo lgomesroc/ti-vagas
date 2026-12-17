@@ -280,4 +280,21 @@ class SolidesSourceTest extends TestCase
         $factory = app(\App\Services\VacancySourceFactory::class);
         $this->assertArrayHasKey('solides:logcomex', $factory->all());
     }
+    public function test_gsoft_do_brasil_is_registered_with_its_verified_solides_portal(): void
+    {
+        $company = config('vacancy_sources.solides.companies.gsoft');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/solides.php';
+
+        $this->assertSame('Gsoft do Brasil', $company['name']);
+        $this->assertSame('gsoft', $company['slug']);
+        $this->assertSame(
+            'https://gsoft.vagas.solides.com.br',
+            $company['url']
+        );
+        $this->assertSame($company, $fragment['solides']['companies']['gsoft']);
+
+        $factory = app(\\App\\Services\\VacancySourceFactory::class);
+        $this->assertArrayHasKey('solides:gsoft', $factory->all());
+    }
+
 }
