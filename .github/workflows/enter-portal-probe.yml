@@ -15,28 +15,30 @@ jobs:
       - name: Inspect public Enter HTML and application bundles
         run: |
           node <<'NODE'
-          const root = 'https://enter.elumini-it.com/';
-          const headers = { 'user-agent': 'Mozilla/5.0 (compatible; TI-Vagas/1.0)' };
-          const response = await fetch(root, { headers, redirect: 'follow' });
-          const html = await response.text();
-          console.log('ROOT_STATUS', response.status, 'FINAL_URL', response.url, 'HTML_BYTES', html.length);
-          console.log('HTML_START', html.slice(0, 12000));
-          const assets = [...new Set([...html.matchAll(/<(?:script|link)\\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]))];
-          for (const asset of assets) {
-            const url = new URL(asset, response.url).href;
-            if (!/\\.js(?:\\?|$)/i.test(url)) continue;
-            const bundleResponse = await fetch(url, { headers, redirect: 'follow' });
-            const bundle = await bundleResponse.text();
-            console.log('BUNDLE', bundleResponse.status, url, 'BYTES', bundle.length);
-            const patterns = [
-              /https?:\\/\\/[^"'\\s`]+/g,
-              /(?:["'`])[^"'`]{0,120}(?:api|graphql|opportunit|vacanc|career|job|search|filter)[^"'`]{0,180}(?:["'`])/gi,
-              /(?:fetch|axios|graphql|baseURL)[^;]{0,220}/gi,
-            ];
-            for (const pattern of patterns) {
-              for (const match of bundle.matchAll(pattern)) {
-                console.log('BUNDLE_MATCH', String(match[0]).slice(0, 500));
+          (async () => {
+            const root = 'https://enter.elumini-it.com/';
+            const headers = { 'user-agent': 'Mozilla/5.0 (compatible; TI-Vagas/1.0)' };
+            const response = await fetch(root, { headers, redirect: 'follow' });
+            const html = await response.text();
+            console.log('ROOT_STATUS', response.status, 'FINAL_URL', response.url, 'HTML_BYTES', html.length);
+            console.log('HTML_START', html.slice(0, 12000));
+            const assets = [...new Set([...html.matchAll(/<(?:script|link)\\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]))];
+            for (const asset of assets) {
+              const url = new URL(asset, response.url).href;
+              if (!/\\.js(?:\\?|$)/i.test(url)) continue;
+              const bundleResponse = await fetch(url, { headers, redirect: 'follow' });
+              const bundle = await bundleResponse.text();
+              console.log('BUNDLE', bundleResponse.status, url, 'BYTES', bundle.length);
+              const patterns = [
+                /https?:\\/\\/[^"'\\s`]+/g,
+                /(?:["'`])[^"'`]{0,120}(?:api|graphql|opportunit|vacanc|career|job|search|filter)[^"'`]{0,180}(?:["'`])/gi,
+                /(?:fetch|axios|graphql|baseURL)[^;]{0,220}/gi,
+              ];
+              for (const pattern of patterns) {
+                for (const match of bundle.matchAll(pattern)) {
+                  console.log('BUNDLE_MATCH', String(match[0]).slice(0, 500));
+                }
               }
             }
-          }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
