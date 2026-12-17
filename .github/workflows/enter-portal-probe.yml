@@ -52,8 +52,8 @@ jobs:
               }
             }
             const apiBase = 'https://enter-backend-elumini.herokuapp.com/api/';
-            for (const endpoint of ['opportunity/filter/active', 'opportunity/list/home']) {
-              const apiResponse = await fetch(new URL(endpoint, apiBase), { headers: { ...headers, accept: 'application/json' } });
+            for (const endpoint of ['opportunity/filter/active', 'opportunity/list/home', 'opportunity/6b1feea60c0f198390952639']) {
+              const apiResponse = await fetch(new URL(endpoint, apiBase), { headers: { ...headers, accept: 'application/json', referer: root, origin: 'https://enter.elumini-it.com' } });
               const body = await apiResponse.text();
               console.log('API_RESULT', endpoint, apiResponse.status, apiResponse.headers.get('content-type'), 'BYTES', body.length);
               console.log('API_BODY', endpoint, body.slice(0, 30000));
