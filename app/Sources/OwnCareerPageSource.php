@@ -113,6 +113,21 @@ class OwnCareerPageSource implements VacancySource
             }
         }
 
+        // A Ratto publica vagas em páginas individuais, sem JSON-LD JobPosting.
+        if ($this->companyKey === 'ratto') {
+            foreach ($pages as $pageUrl => $pageHtml) {
+                if (!preg_match('~/vagas/[^/]+/?$~', parse_url($pageUrl, PHP_URL_PATH) ?? '')) {
+                    continue;
+                }
+
+                $vacancy = $this->extractRattoVacancy($pageHtml, $pageUrl);
+                if ($vacancy !== null && !isset($seen[$vacancy['external_id']])) {
+                    $seen[$vacancy['external_id']] = true;
+                    $vacancies[] = $vacancy;
+                }
+            }
+        }
+
         // Talklink publica a oportunidade diretamente na página /vagas,
         // sem necessariamente fornecer uma URL individual ou JSON-LD.
         if ($this->companyKey === 'talklink') {
@@ -397,6 +412,62 @@ class OwnCareerPageSource implements VacancySource
             'location' => $location !== '' ? $location : null,
             'work_model' => $workModel,
             'employment_type' => null,
+            'salary' => null,
+            'application_url' => $pageUrl,
+            'external_id' => $this->name() . ':' . Str::slug(basename(rtrim($pageUrl, '/'))),
+            'original_published_at' => $publishedAt,
+        ];
+    }
+
+    private function extractRattoVacancy(string $html, string $pageUrl): ?array
+    {
+        $xpath = $this->xpath($html);
+        $heading = $xpath->query('//main//h1 | //h1')?->item(0);
+        $title = $heading instanceof DOMElement
+            ? $this->cleanText($heading->textContent)
+            : '';
+
+        $main = $xpath->query('//main')?->item(0) ?? $xpath->query('//body')?->item(0);
+        $description = $main instanceof DOMElement
+            ? $this->cleanText($main->textContent)
+            : '';
+
+        if ($title === '' || mb_strlen($description) < 150) {
+            return null;
+        }
+
+        if (!preg_match('/\bPublicada\s+em\s+(\d{1,2}\/\d{1,2}\/\d{4})/iu', $description, $dateMatch)) {
+            Log::warning('Ratto: vaga encontrada sem data original de publicação verificável.', [
+                'url' => $pageUrl,
+                'title' => $title,
+            ]);
+            return null;
+        }
+
+        $publishedAt = $this->extractPublicationDate(
+            $pageUrl,
+            [],
+            '<div>Publicada em ' . $dateMatch[1] . '</div>'
+        );
+
+        if ($publishedAt === null) {
+            return null;
+        }
+
+        $location = 'Remoto, Brasil';
+        $workModel = $this->locationFilter->classifyWorkModel($title, $location, $description);
+
+        if (!$this->locationFilter->isEligibleForCollection($location, $title, $description, $workModel)) {
+            return null;
+        }
+
+        return [
+            'title' => $title,
+            'company' => $this->companyName,
+            'description' => $description,
+            'location' => $location,
+            'work_model' => $workModel,
+            'employment_type' => stripos($description, 'PJ') !== false ? 'PJ' : null,
             'salary' => null,
             'application_url' => $pageUrl,
             'external_id' => $this->name() . ':' . Str::slug(basename(rtrim($pageUrl, '/'))),
