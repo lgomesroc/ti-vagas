@@ -583,4 +583,23 @@ class OwnCareerPageSourceTest extends TestCase
         $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:soluti-digital']);
     }
 
+
+    public function test_bomtrato_and_lello_public_recrutei_pages_are_registered(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+        $bomtrato = config('vacancy_sources.own_career_pages.companies.bomtrato');
+        $lello = config('vacancy_sources.own_career_pages.companies.lello');
+
+        $this->assertSame('Bomtrato', $bomtrato['name']);
+        $this->assertSame('https://jobs.recrutei.com.br/bomtrato/vacancies', $bomtrato['url']);
+        $this->assertSame($bomtrato, $fragment['own_career_pages']['companies']['bomtrato']);
+
+        $this->assertSame('Lello', $lello['name']);
+        $this->assertSame('https://jobs.recrutei.com.br/lello', $lello['url']);
+        $this->assertSame($lello, $fragment['own_career_pages']['companies']['lello']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:bomtrato', $sources);
+        $this->assertArrayHasKey('career-page:lello', $sources);
+    }
 }
