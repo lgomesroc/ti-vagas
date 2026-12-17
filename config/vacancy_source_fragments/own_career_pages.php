@@ -354,6 +354,12 @@ return [
                 'name' => 'iClouds Sistemas Web',
                 'url' => 'https://www.iclouds.com.br/quem-somos',
             ],
+
+            // Portal oficial de carreiras da Soluti Digital.
+            'soluti-digital' => [
+                'name' => 'Soluti Digital',
+                'url' => 'https://euquerosersoluti.com.br/',
+            ],
         ],
     ],
 ];

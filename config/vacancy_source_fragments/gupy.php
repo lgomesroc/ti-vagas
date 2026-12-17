@@ -1077,6 +1077,11 @@ return [
                 'technology_only' => true,
                 'enabled' => true,
             ],
+            'asaplog' => [
+                'name' => 'ASAP Log',
+                'url' => 'https://asaplog.gupy.io/',
+                'technology_only' => true,
+            ],
             'anotaai' => [
                 'name' => 'Anota AI',
                 'url' => 'https://anotaai.gupy.io/',
@@ -1084,7 +1089,6 @@ return [
                 'enabled' => true,
             ],
         ],
-
 
         'targeted_companies' => [
             'venhasersafra' => [
@@ -1785,6 +1789,12 @@ return [
             'anotaai' => [
                 'name' => 'Anota AI',
                 'url' => 'https://anotaai.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'asaplog' => [
+                'name' => 'ASAP Log',
+                'url' => 'https://asaplog.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
