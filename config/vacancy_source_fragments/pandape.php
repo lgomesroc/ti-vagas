@@ -124,6 +124,14 @@ return [
                 'url' => 'https://mobly.pandape.infojobs.com.br/',
                 'technology_only' => true,
             ],
+
+            // Canal oficial do Grupo Limber. Após a aquisição da Cybersul,
+            // acompanhar oportunidades pelo painel do grupo para evitar duplicar a mesma fonte.
+            'grupo-limber' => [
+                'name' => 'Grupo Limber Software',
+                'url' => 'https://grupolimber.pandape.infojobs.com.br/',
+                'technology_only' => true,
+            ],
 ],
     ],
 ];
