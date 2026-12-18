@@ -2,7 +2,7 @@
 
 Portal independente que reúne oportunidades efetivas de nível júnior na área de tecnologia. O projeto consulta plataformas de recrutamento, páginas de carreiras e publicações públicas, normaliza os anúncios e aplica critérios editoriais, geográficos e de disponibilidade.
 
-O visitante pesquisa oportunidades, consulta os detalhes disponíveis e segue diretamente para o canal original de candidatura. O TI Vagas não recebe currículos, não intermedeia contratações e não garante que um anúncio permaneça ativo.
+O visitante pesquisa oportunidades, consulta os detalhes disponíveis e segue diretamente para o canal original de candidatura. Também pode acompanhar oportunidades em um quadro privado, sem cadastro tradicional, e opcionalmente enviar registros ao GitHub Projects. O TI Vagas não recebe currículos, não intermedeia contratações e não garante que um anúncio permaneça ativo.
 
 **Menos tempo procurando. Mais tempo se preparando para a próxima oportunidade.**
 
@@ -59,6 +59,10 @@ Não são o público-alvo estágios, trainee, programas de formação corporativ
 - A candidatura acontece diretamente no endereço original da empresa ou plataforma de recrutamento.
 
 Os filtros automatizados reduzem anúncios incompatíveis, mas não garantem a exatidão de todos os dados nem a disponibilidade em tempo real. Consulte [Responsabilidade, Limitações e Uso das Informações](docs/ResponsabilidadeELimitacoes.md).
+
+## Acompanhamento de candidaturas
+
+O portal oferece o quadro **Minhas candidaturas**, associado a um espaço anônimo no navegador. É possível acompanhar vagas do próprio portal ou registrar oportunidades externas. A integração atualmente implementada permite enviar candidaturas ao GitHub Projects por ação explícita; Trello e Jira ainda não estão disponíveis. Consulte [Candidaturas e Kanban](docs/CandidaturasEKanban.md).
 
 ## Aplicativo instalável (PWA)
 
