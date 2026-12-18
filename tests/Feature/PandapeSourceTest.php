@@ -71,6 +71,18 @@ class PandapeSourceTest extends TestCase
         );
     }
 
+    public function test_grupo_limber_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.grupo-limber');
+
+        $this->assertSame('Grupo Limber Software', $company['name']);
+        $this->assertSame(
+            'https://grupolimber.pandape.infojobs.com.br/',
+            $company['url']
+        );
+        $this->assertTrue($company['technology_only']);
+    }
+
     private const BASE_URL = 'https://fiesc.pandape.infojobs.com.br/';
 
     private function makeSource(
