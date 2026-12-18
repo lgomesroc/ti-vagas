@@ -9,7 +9,7 @@ A ordenação ignora diferenças entre maiúsculas e minúsculas. A árvore incl
 
 - Branch de referência: `main`
 - Commit de referência: `9a73c5f3d3e9afe8bd33adb54f1e4a60cbf7c566`
-- Diretórios: **1232**
+- Diretórios: **79**
 - Arquivos: **602**
 
 ## Convenções importantes
