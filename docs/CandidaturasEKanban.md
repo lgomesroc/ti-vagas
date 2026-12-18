@@ -1,56 +1,59 @@
-# Candidaturas e Kanban (sem login)
+# Candidaturas e Kanban
 
-## O que é
+## Visão geral
 
-O TI Vagas **não tem contas, e-mail nem senha**. Quem quer acompanhar uma vaga clica em "Acompanhar esta vaga" e ela vira um card no Kanban em "Minhas candidaturas". Dali, o card pode ser levado a um quadro externo (hoje, GitHub Projects) para continuar o acompanhamento no aplicativo que a pessoa já usa.
+O TI Vagas oferece acompanhamento privado de candidaturas sem exigir cadastro tradicional, e-mail ou senha. Ao acompanhar uma oportunidade, o sistema cria sob demanda um espaço anônimo vinculado ao navegador. A pessoa pode acompanhar vagas do portal e registrar candidaturas externas.
 
-Etapas: Salva, Candidatura enviada, Teste técnico, Entrevista, Proposta e Encerrada. Também é possível registrar uma vaga de fora do portal.
+O quadro local utiliza as etapas: **Salva**, **Candidatura enviada**, **Teste técnico**, **Entrevista**, **Proposta** e **Encerrada**.
 
-## Como o navegador é identificado
+## Identificação e privacidade do espaço
 
-- Na primeira ação que precisa guardar algo (acompanhar uma vaga ou conectar o GitHub), o servidor cria um **espaço anônimo** e grava no navegador o cookie `tv_workspace`: segredo aleatório de 48 caracteres, `HttpOnly`, `SameSite=Lax`, 2 anos. No banco fica apenas o hash SHA-256 do segredo.
-- Quem tem o cookie acessa o espaço. Não há recuperação: **limpar os cookies, trocar de navegador ou de aparelho perde o acesso** às candidaturas e às conexões. O que já foi enviado ao GitHub continua lá.
-- Nada é criado só por abrir as páginas. Sem nome, e-mail ou outro dado pessoal.
-- "Apagar meus dados" (no Kanban) remove o espaço, as candidaturas e os vínculos, e revoga o acesso ao GitHub.
+- O espaço é identificado pelo cookie funcional `tv_workspace`, criado quando a pessoa realiza uma ação que precisa persistir dados.
+- O cookie é `HttpOnly`, `SameSite=Lax` e tem validade de dois anos. O banco armazena o hash SHA-256 do segredo, não o valor em texto puro.
+- Não há recuperação de acesso por e-mail ou senha. Limpar os cookies, trocar de navegador ou aparelho pode tornar o espaço inacessível.
+- O recurso **Apagar meus dados** remove o espaço e os dados locais associados, além de revogar conexões externas vinculadas.
+- O quadro e as páginas de integração não devem carregar Analytics nem publicidade.
 
-## Arquitetura
+## Componentes principais
 
-O banco do TI Vagas é a fonte principal. Cada candidatura é registrada uma vez e pode ser enviada a um ou mais quadros, sempre por ação explícita.
-
-| Peça | Papel |
+| Componente | Responsabilidade |
 |---|---|
-| `workspaces` | Espaço anônimo do navegador. |
-| `job_applications` | Candidatura. |
-| `integration_connections` | Conta externa e tokens cifrados. |
-| `integration_boards` | Quadro escolhido e mapeamento de status. |
-| `integration_items` | Vínculo candidatura ↔ item externo. |
-| `integration_logs` | Registro das operações. |
-| `CurrentWorkspace` | Localiza (ou cria, sob demanda) o espaço da requisição. |
-| `TaskBoardProvider` | Contrato de cada serviço externo. |
-| `ApplicationSyncService` | Envio, atualização, prevenção de duplicação e falhas. |
+| `Workspace` e `CurrentWorkspace` | Persistência e resolução do espaço anônimo da requisição. |
+| `JobApplication` | Registro local da candidatura e seu estágio. |
+| `ApplicationCard` | Objeto de dados enviado aos provedores externos. |
+| `IntegrationConnection` | Conexão autorizada e credenciais externas cifradas. |
+| `IntegrationBoard` | Quadro remoto selecionado e configuração de status. |
+| `IntegrationItem` | Vínculo entre candidatura local e item remoto. |
+| `IntegrationLog` | Histórico operacional das integrações. |
+| `TaskBoardProvider` | Contrato comum para provedores de quadros. |
+| `ProviderRegistry` | Registro e resolução dos provedores disponíveis. |
+| `ApplicationSyncService` | Envio e atualização explícitos, prevenção de duplicidade e tratamento de falhas. |
 
-Para adicionar Trello ou Jira: implementar `TaskBoardProvider`, registrar em `config/integrations.php` e criar o fluxo de autorização do serviço. **Trello e Jira ainda não estão implementados**, e as telas de integração têm textos específicos do GitHub que precisarão ser generalizados.
+As rotas de candidaturas ficam organizadas em `routes/applications.php`; os controladores e serviços relacionados estão em `app/Http/Controllers`, `app/Integrations` e `app/Services/Applications`.
 
-## Levar as vagas para o quadro
+## Integrações externas
 
-- Pela página da candidatura: "Enviar ao GitHub Projects".
-- Pelo Kanban: "Enviar todas" leva ao quadro escolhido as candidaturas que ainda não estão em nenhum quadro (até 50 por vez). Só acontece quando a pessoa clica.
+O provedor implementado é **GitHub Projects**, com autorização OAuth e seleção de quadros. O contrato foi desenhado para permitir outros provedores, mas isso não significa que eles já estejam disponíveis: Trello e Jira ainda não estão implementados.
 
-## Sincronização
+A autorização e a sincronização são iniciadas pela pessoa usuária. O TI Vagas não envia candidaturas automaticamente a empregadores.
 
-- Vai somente do TI Vagas para o serviço externo; mudanças feitas lá não voltam.
-- Mover ou editar um card atualiza apenas os quadros para os quais ele já foi enviado.
-- A alteração local é salva mesmo se o serviço externo falhar; a falha aparece na candidatura, com "Sincronizar novamente". Não há repetição automática.
-- A sincronização roda dentro da própria requisição.
-- Excluir uma candidatura não apaga itens externos.
+## Envio e sincronização
+
+- Uma candidatura pode ser enviada individualmente ao quadro selecionado.
+- A ação **Enviar todas** envia, mediante clique explícito, até 50 candidaturas ainda não vinculadas ao quadro escolhido.
+- A sincronização é unidirecional: TI Vagas → provedor externo. Alterações feitas no quadro externo não são importadas de volta.
+- Atualizações locais podem ser propagadas aos itens remotos já vinculados.
+- Se o provedor falhar, o registro local é preservado e a interface permite tentar novamente; não se deve presumir repetição automática.
+- Excluir uma candidatura local não apaga automaticamente o item remoto.
 
 ## Segurança
 
-- Tokens cifrados com `APP_KEY`. Trocar a chave sem `APP_PREVIOUS_KEYS` obriga todos a reconectar.
-- Cada recurso é conferido contra o espaço do cookie; candidaturas usam UUID na URL.
-- Páginas do Kanban e das integrações não carregam Analytics nem anúncios.
-- Quem copiar o cookie de outra pessoa (por exemplo, com acesso ao aparelho) acessa o espaço dela. Não há senha para impedir isso.
+- Tokens de integração são cifrados com `APP_KEY`.
+- A autorização dos recursos é validada contra o espaço anônimo da requisição.
+- URLs de candidaturas utilizam identificadores UUID.
+- A perda do cookie implica perda de acesso ao espaço, pois não existe fluxo de recuperação por senha.
+- Quem obtiver o cookie poderá acessar o espaço correspondente; por isso, não compartilhe cookies nem sessões do navegador.
 
-## Antes de publicar
+## Privacidade e publicação
 
-- Atualizar a política de privacidade: o portal passa a guardar um cookie funcional e as candidaturas e observações que a pessoa registrar (LGPD).
+A política de privacidade deve explicar o cookie funcional, os dados de candidaturas e observações informadas pela pessoa, a conexão com serviços externos e os mecanismos para apagar os dados. Consulte também os documentos de consentimento e responsabilidade do portal.
