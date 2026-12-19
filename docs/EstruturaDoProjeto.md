@@ -1,67 +1,29 @@
 # Estrutura do Projeto
 
-Árvore gerada a partir dos caminhos versionados pelo Git. A listagem é recursiva e segue a mesma regra em todas as pastas:
+Árvore gerada a partir dos caminhos versionados pelo Git na branch `main`. A listagem é recursiva e segue a mesma regra em todas as pastas:
 
-1. Diretórios primeiro, em ordem alfabética;
-2. Arquivos depois, em ordem alfabética.
+1. **Diretórios primeiro**, em ordem alfabética;
+2. **Arquivos depois**, em ordem alfabética.
 
-A comparação alfabética não diferencia maiúsculas de minúsculas. A árvore não inclui dependências instaladas, caches, arquivos temporários ou conteúdo ignorado pelo Git.
+A ordenação ignora diferenças entre maiúsculas e minúsculas. A árvore inclui somente arquivos versionados pelo Git; dependências instaladas, caches, arquivos temporários e conteúdo ignorado não aparecem.
 
-- Branch de referência: `refactor/vacancy-sources-modular`
-- Commit-base da branch: `2d47f2d0dd97b534314a6df3b789425ce8540a66`
-- Diretórios versionados na árvore desta branch: **68**
-- Arquivos versionados na árvore desta branch: **504**
+- Branch de referência: `main`
+- Commit de referência: `9a73c5f3d3e9afe8bd33adb54f1e4a60cbf7c566`
+- Diretórios: **79**
+- Arquivos: **602**
 
-## Inclusões e exclusões desde a estrutura documentada anteriormente
+## Convenções importantes
 
-Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa2`) e a versão de `main` usada como base desta branch (`2d47f2d0dd97b534314a6df3b789425ce8540a66`).
+- `config/vacancy_sources.php` permanece como configuração efetivamente consumida pela aplicação.
+- `config/vacancy_source_fragments/` contém fragmentos de configuração organizados por plataforma; não presumir que a aplicação os carrega diretamente.
+- `legacy/vacancy_sources.legacy.php` é uma cópia histórica de referência, não a fonte ativa de configuração.
+- `app/Sources/` concentra adaptadores de plataformas e páginas públicas de carreira.
+- `app/Integrations/` contém contratos, objetos de dados e integração com quadros externos.
+- `app/Services/Applications/` concentra a coordenação do acompanhamento de candidaturas e sincronização.
+- `scripts/linkedin/` reúne automações auxiliares e testes de navegador do fluxo LinkedIn.
+- `tests/` contém testes PHPUnit e testes de ponta a ponta do PWA.
 
-### Pastas
-
-- Incluídas: nenhuma.
-- Excluídas: nenhuma.
-
-### Arquivos incluídos (18)
-
-- `app/Sources/BambooHrGlobalSource.php`
-- `app/Sources/BreezyHrGlobalSource.php`
-- `app/Sources/EmpregosComBrSource.php`
-- `app/Sources/InfoJobsSource.php`
-- `app/Sources/PersonioGlobalSource.php`
-- `app/Sources/RipplingGlobalSource.php`
-- `app/Sources/SeniorHcmSource.php`
-- `app/Sources/TrakstarHireGlobalSource.php`
-- `LICENSE`
-- `tests/Feature/BambooHrGlobalSourceTest.php`
-- `tests/Feature/BreezyHrGlobalSourceTest.php`
-- `tests/Feature/EmpregosComBrSourceTest.php`
-- `tests/Feature/InfoJobsSourceTest.php`
-- `tests/Feature/InhireGlobalSourceTest.php`
-- `tests/Feature/PersonioGlobalSourceTest.php`
-- `tests/Feature/RipplingGlobalSourceTest.php`
-- `tests/Feature/SeniorHcmSourceTest.php`
-- `tests/Feature/TrakstarHireGlobalSourceTest.php`
-
-### Arquivos excluídos (3)
-
-- `.github/workflows/linkedin-session-monitor.yml`
-- `.github/workflows/run-neon-migrations-once.yml`
-- `.github/workflows/run-production-migrations.yml`
-
-## Alterações introduzidas nesta branch
-
-- Nova pasta: `config/vacancy_source_fragments/`.
-- 58 fragmentos PHP, um para cada chave de primeiro nível de `config/vacancy_sources.php`.
-- Novo `config/vacancy_source_fragments/README.md`, explicando que os fragmentos são preparatórios e ainda não são carregados pela aplicação.
-- Novo teste `tests/Unit/VacancySourceConfigFragmentsTest.php`, que compara os fragmentos com o arquivo original.
-- Este documento foi atualizado para refletir a árvore real e registrar inclusões/exclusões.
-- Arquivos novos nesta branch: **59**.
-- Arquivos excluídos nesta branch: **nenhum**.
-- Pastas excluídas nesta branch: **nenhuma**.
-- O arquivo `config/vacancy_sources.php` continua sendo a configuração efetivamente utilizada pelo projeto; os fragmentos permanecem preparatórios.
-- A integração Convenia adiciona um adaptador de páginas públicas baseado em `JobPosting` JSON-LD e registra a Atomic Solutions como primeiro tenant.
-
-## Árvore atual
+## Árvore versionada
 
 ```text
 ├── .github/
@@ -74,6 +36,8 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │       ├── inhire.yml
 │       ├── linkedin-jobs-basis.yml
 │       ├── linkedin-jobs-cast.yml
+│       ├── linkedin-jobs-fitec.yml
+│       ├── linkedin-jobs-mercado-eletronico.yml
 │       ├── linkedin-jobs-rafa.yml
 │       ├── linkedin-jobs.yml
 │       ├── linkedin-posts-ci.yml
@@ -98,20 +62,29 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │       ├── GenerateVapidKeys.php
 │   │       ├── ImportIbgeGeography.php
 │   │       ├── PruneExpiredVacancies.php
+│   │       ├── PruneVacancyQueue.php
 │   │       ├── ResolveVacancyMunicipalities.php
 │   │       ├── ReviewLinkedInPosts.php
 │   │       ├── SendPushNotifications.php
 │   │       ├── UpdateLinkedInPostCandidate.php
 │   │       ├── UpdateNetworkLists.php
+│   │       ├── VacanciesQueueReport.php
+│   │       ├── VacanciesVisibilityReport.php
 │   │       └── VacancyQueueSize.php
 │   ├── Contracts/
 │   │   ├── NetworkDetector.php
 │   │   └── VacancySource.php
+│   ├── Enums/
+│   │   └── ApplicationStatus.php
 │   ├── Exceptions/
 │   │   └── SourceRateLimitedException.php
 │   ├── Http/
 │   │   ├── Controllers/
+│   │   │   ├── Integrations/
+│   │   │   │   ├── GitHubAuthController.php
+│   │   │   │   └── IntegrationController.php
 │   │   │   ├── Controller.php
+│   │   │   ├── JobApplicationController.php
 │   │   │   ├── LocationRefreshController.php
 │   │   │   ├── PushSubscriptionController.php
 │   │   │   ├── VacancyController.php
@@ -122,21 +95,51 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │       ├── EvaluateNetworkReputation.php
 │   │       ├── ForceHttps.php
 │   │       └── RejectLocationOverrides.php
+│   ├── Integrations/
+│   │   ├── Contracts/
+│   │   │   └── TaskBoardProvider.php
+│   │   ├── Data/
+│   │   │   ├── ApplicationCard.php
+│   │   │   ├── RemoteBoard.php
+│   │   │   ├── RemoteItem.php
+│   │   │   ├── RemoteOwner.php
+│   │   │   └── RemoteStatusField.php
+│   │   ├── Exceptions/
+│   │   │   ├── IntegrationException.php
+│   │   │   ├── PermissionDeniedException.php
+│   │   │   ├── RateLimitException.php
+│   │   │   ├── ReauthorizationRequiredException.php
+│   │   │   └── ResourceNotFoundException.php
+│   │   └── GitHub/
+│   │       ├── GitHubClient.php
+│   │       ├── GitHubOAuth.php
+│   │       └── GitHubProjectsProvider.php
 │   ├── Jobs/
 │   │   ├── FetchLinkedInJobsJob.php
 │   │   └── FetchVacancySourceJob.php
 │   ├── Models/
+│   │   ├── IntegrationBoard.php
+│   │   ├── IntegrationConnection.php
+│   │   ├── IntegrationItem.php
+│   │   ├── IntegrationLog.php
 │   │   ├── Job.php
+│   │   ├── JobApplication.php
 │   │   ├── LinkedInJobScan.php
 │   │   ├── LinkedInPostCandidate.php
 │   │   ├── Municipality.php
 │   │   ├── PushSubscription.php
 │   │   ├── User.php
 │   │   ├── Vacancy.php
-│   │   └── VacancyAvailabilityCheck.php
+│   │   ├── VacancyAvailabilityCheck.php
+│   │   └── Workspace.php
 │   ├── Providers/
 │   │   └── AppServiceProvider.php
 │   ├── Services/
+│   │   ├── Applications/
+│   │   │   ├── ApplicationSyncService.php
+│   │   │   ├── BoardLinker.php
+│   │   │   ├── CurrentWorkspace.php
+│   │   │   └── ProviderRegistry.php
 │   │   ├── Geo/
 │   │   │   ├── Security/
 │   │   │   │   ├── LocationAssessment.php
@@ -176,6 +179,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   │   ├── Vapid.php
 │   │   │   └── WebPushClient.php
 │   │   ├── GeoLocationNormalizer.php
+│   │   ├── IgnoredJobRegistry.php
 │   │   ├── LinkedInPostAutoPublisher.php
 │   │   ├── LinkedInPostCandidateProcessor.php
 │   │   ├── LinkedInPostSearchClient.php
@@ -188,10 +192,12 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── VacancyLinkChecker.php
 │   │   ├── VacancyListing.php
 │   │   ├── VacancyLocationFilter.php
-│   │   └── VacancySourceFactory.php
+│   │   ├── VacancySourceFactory.php
+│   │   └── VacancyVisibilityReport.php
 │   ├── Sources/
 │   │   ├── AblerSource.php
 │   │   ├── AshbySource.php
+│   │   ├── AvatureSource.php
 │   │   ├── BambooHrGlobalSource.php
 │   │   ├── BizneoSource.php
 │   │   ├── BneSource.php
@@ -199,10 +205,13 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── BreezyHrGlobalSource.php
 │   │   ├── BtgPactualSource.php
 │   │   ├── CompleoSource.php
+│   │   ├── ConveniaSource.php
 │   │   ├── CwiSource.php
 │   │   ├── DerevoSource.php
 │   │   ├── DigitroSource.php
 │   │   ├── EightfoldSource.php
+│   │   ├── EluminiEnterSource.php
+│   │   ├── EmpregareSource.php
 │   │   ├── EmpregosComBrSource.php
 │   │   ├── FactorialSource.php
 │   │   ├── GeekHunterSource.php
@@ -215,20 +224,23 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── InfoJobsSource.php
 │   │   ├── InhireGlobalSource.php
 │   │   ├── InhireSource.php
+│   │   ├── IziRhSource.php
 │   │   ├── JobConvoSource.php
+│   │   ├── JobiiSource.php
 │   │   ├── JobylonSource.php
 │   │   ├── JournySource.php
 │   │   ├── LeverSource.php
 │   │   ├── LevtySource.php
+│   │   ├── LgPortalCandidatoSource.php
 │   │   ├── LinkedInJobsSource.php
 │   │   ├── MicrosoftSource.php
 │   │   ├── MindsightSource.php
 │   │   ├── NerdinSource.php
 │   │   ├── NetVagasSource.php
 │   │   ├── NortJobsSource.php
+│   │   ├── NovadataSource.php
 │   │   ├── OracleHcmSource.php
 │   │   ├── OwnCareerPageSource.php
-│   │   ├── ConveniaSource.php
 │   │   ├── OzySource.php
 │   │   ├── PandapeSource.php
 │   │   ├── PersonioGlobalSource.php
@@ -246,6 +258,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── SmartRecruitersSource.php
 │   │   ├── SolidesSource.php
 │   │   ├── SuccessFactorsSource.php
+│   │   ├── TagguiRhSource.php
 │   │   ├── TalentbrandSource.php
 │   │   ├── TeamtailorSource.php
 │   │   ├── TotvsAtsSource.php
@@ -255,26 +268,31 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── WorkdaySource.php
 │   │   └── ZohoRecruitSource.php
 │   └── Support/
-│       └── OutboundLink.php
+│       ├── OutboundLink.php
+│       └── SkipReasonCounter.php
 ├── bootstrap/
 │   ├── cache/
 │   │   └── .gitignore
 │   ├── app.php
 │   └── providers.php
 ├── config/
-│   ├── vacancy_sources/
+│   ├── vacancy_source_fragments/
 │   │   ├── abler.php
 │   │   ├── ashby.php
+│   │   ├── avature.php
 │   │   ├── bamboohr.php
 │   │   ├── bizneo.php
 │   │   ├── bne.php
 │   │   ├── bradesco_csod.php
 │   │   ├── breezy_hr.php
 │   │   ├── compleo.php
+│   │   ├── convenia.php
 │   │   ├── cwi.php
 │   │   ├── derevo.php
 │   │   ├── digitro.php
 │   │   ├── eightfold.php
+│   │   ├── elumini.php
+│   │   ├── empregare.php
 │   │   ├── empregos_com_br.php
 │   │   ├── factorial.php
 │   │   ├── geekhunter.php
@@ -284,16 +302,19 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── ibm.php
 │   │   ├── infojobs.php
 │   │   ├── inhire.php
+│   │   ├── izirh.php
 │   │   ├── jobconvo.php
+│   │   ├── jobii.php
 │   │   ├── jobylon.php
 │   │   ├── journy.php
 │   │   ├── lever.php
 │   │   ├── levty.php
+│   │   ├── lg_portal_candidato.php
 │   │   ├── microsoft.php
 │   │   ├── mindsight.php
-│   │   ├── convenia.php
 │   │   ├── nerdin.php
 │   │   ├── netvagas.php
+│   │   ├── novadata.php
 │   │   ├── oracle_hcm.php
 │   │   ├── own_career_pages.php
 │   │   ├── ozy.php
@@ -314,6 +335,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── smartrecruiters.php
 │   │   ├── solides.php
 │   │   ├── successfactors.php
+│   │   ├── tagguirh.php
 │   │   ├── talentbrand.php
 │   │   ├── teamtailor.php
 │   │   ├── totvs_ats.php
@@ -328,6 +350,8 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   ├── database.php
 │   ├── filesystems.php
 │   ├── geo_regions.php
+│   ├── hidden_vacancies.php
+│   ├── integrations.php
 │   ├── linkedin.php
 │   ├── location_guard.php
 │   ├── logging.php
@@ -359,7 +383,12 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── 2026_11_22_110000_create_linkedin_job_scans_table.php
 │   │   ├── 2026_11_24_160000_add_email_application_channels_to_vacancies.php
 │   │   ├── 2026_11_27_120000_add_source_classification_to_vacancies_table.php
-│   │   └── 2026_12_04_000001_create_push_notification_tables.php
+│   │   ├── 2026_12_04_000001_create_push_notification_tables.php
+│   │   ├── 2026_12_09_120000_create_ignored_source_jobs_table.php
+│   │   ├── 2026_12_13_000000_create_workspaces_table.php
+│   │   ├── 2026_12_14_000001_create_job_applications_table.php
+│   │   ├── 2026_12_14_000002_create_integration_tables.php
+│   │   └── 2026_12_15_000001_convert_application_tables_to_workspaces.php
 │   ├── seeders/
 │   │   ├── DatabaseSeeder.php
 │   │   └── VacancySeeder.php
@@ -369,6 +398,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   ├── ArquiteturaEFluxoDeDados.md
 │   ├── AtualizacoesRecentes.md
 │   ├── AutomacaoETestes.md
+│   ├── CandidaturasEKanban.md
 │   ├── ColetaEIntegracaoDeVagas.md
 │   ├── ColetaPublicacoesLinkedIn.md
 │   ├── ConsentimentoEAtribuicao.md
@@ -380,6 +410,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   ├── FuncionalidadesDoPortal.md
 │   ├── InstalacaoEConfiguracao.md
 │   ├── IntegracaoAbler.md
+│   ├── IntegracaoGitHubProjects.md
 │   ├── LocalizacaoERegionalizacao.md
 │   ├── NotificacoesEAnalytics.md
 │   ├── PaginasDeErroPadronizadas.md
@@ -401,6 +432,8 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── RELATORIO_DTB_BRASIL_2025_SUBDISTRITOS.ods
 │   │   └── RELATORIO_DTB_BRASIL_2025_SUBDISTRITOS.xls
 │   └── DTB_2025.zip
+├── legacy/
+│   └── vacancy_sources.legacy.php
 ├── public/
 │   ├── icons/
 │   │   ├── apple-touch-icon.png
@@ -429,6 +462,11 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   ├── js/
 │   │   └── app.js
 │   └── views/
+│       ├── applications/
+│       │   ├── create.blade.php
+│       │   ├── fields.blade.php
+│       │   ├── index.blade.php
+│       │   └── show.blade.php
 │       ├── errors/
 │       │   ├── 400.blade.php
 │       │   ├── 404.blade.php
@@ -440,11 +478,18 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │       │   ├── 503.blade.php
 │       │   ├── 5xx.blade.php
 │       │   └── layout.blade.php
+│       ├── integrations/
+│       │   ├── board.blade.php
+│       │   ├── index.blade.php
+│       │   └── remote-boards.blade.php
 │       ├── layouts/
+│       │   ├── account.blade.php
 │       │   └── app.blade.php
 │       ├── network/
 │       │   └── denied.blade.php
 │       ├── partials/
+│       │   ├── account-ui.blade.php
+│       │   ├── flash.blade.php
 │       │   ├── location-refresh.blade.php
 │       │   ├── pwa-head.blade.php
 │       │   └── pwa-register.blade.php
@@ -453,6 +498,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │       │   └── show.blade.php
 │       └── welcome.blade.php
 ├── routes/
+│   ├── applications.php
 │   ├── console.php
 │   └── web.php
 ├── scripts/
@@ -510,39 +556,54 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   ├── Concerns/
 │   │   ├── BuildsVerifiedLocationSession.php
 │   │   ├── ConfiguresNetworkSecurity.php
+│   │   ├── FakesGitHub.php
 │   │   └── SeedsGeography.php
 │   ├── Feature/
 │   │   ├── AblerSourceTest.php
 │   │   ├── AbuseIpDbDetectorTest.php
 │   │   ├── AshbySourceTest.php
+│   │   ├── AvatureSourceTest.php
 │   │   ├── BambooHrGlobalSourceTest.php
 │   │   ├── BizneoSourceTest.php
 │   │   ├── BradescoCsodSourceTest.php
 │   │   ├── BreezyHrGlobalSourceTest.php
 │   │   ├── BtgPactualSourceTest.php
+│   │   ├── CheckVacancyLinksCommandTest.php
 │   │   ├── CollectLinkedInPostsTest.php
 │   │   ├── CompleoSourceTest.php
+│   │   ├── ConveniaSourceTest.php
 │   │   ├── CwiSourceTest.php
+│   │   ├── DatabasePoolerConfigTest.php
 │   │   ├── DerevoSourceTest.php
 │   │   ├── DigitroSourceTest.php
 │   │   ├── EightfoldSourceTest.php
+│   │   ├── EluminiEnterSourceTest.php
+│   │   ├── EmpregareSourceTest.php
 │   │   ├── EmpregosComBrSourceTest.php
 │   │   ├── ErrorPagesTest.php
 │   │   ├── ExampleTest.php
 │   │   ├── FactorialSourceTest.php
 │   │   ├── ForceHttpsTest.php
 │   │   ├── GeekHunterSourceTest.php
+│   │   ├── GitHubOAuthTest.php
+│   │   ├── GitHubProjectsTest.php
 │   │   ├── GoogleCareersSourceTest.php
 │   │   ├── GreenhouseSourceTest.php
 │   │   ├── GupyCompanyCollectionTest.php
 │   │   ├── GupyGlobalSourceTest.php
 │   │   ├── GupySourceTest.php
+│   │   ├── HandsOnCareerPageTest.php
 │   │   ├── IbmSourceTest.php
+│   │   ├── IgnoredJobRegistryTest.php
 │   │   ├── InfoJobsSourceTest.php
 │   │   ├── InhireGlobalSourceTest.php
+│   │   ├── InhireKnownJobIdsTest.php
 │   │   ├── InhireSourceTest.php
 │   │   ├── IpListStoreTest.php
+│   │   ├── IziRhSourceTest.php
+│   │   ├── JobApplicationTest.php
 │   │   ├── JobConvoSourceTest.php
+│   │   ├── JobiiSourceTest.php
 │   │   ├── JobylonSourceTest.php
 │   │   ├── JournySourceTest.php
 │   │   ├── LeverSourceTest.php
@@ -562,15 +623,16 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── NetworkListsCommandTest.php
 │   │   ├── NetworkReputationMiddlewareTest.php
 │   │   ├── NortJobsSourceTest.php
+│   │   ├── NovadataSourceTest.php
 │   │   ├── OracleHcmSourceTest.php
 │   │   ├── OutboundLinkTest.php
 │   │   ├── OwnCareerPageSourceTest.php
-│   │   ├── ConveniaSourceTest.php
 │   │   ├── OzySourceTest.php
 │   │   ├── PandapeSourceTest.php
 │   │   ├── PersonioGlobalSourceTest.php
 │   │   ├── PlooralSourceTest.php
 │   │   ├── ProgramathorSourceTest.php
+│   │   ├── PruneVacancyQueueTest.php
 │   │   ├── PushNotificationTest.php
 │   │   ├── PwaTest.php
 │   │   ├── QuickinSourceTest.php
@@ -586,19 +648,23 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── SmartRecruitersSourceTest.php
 │   │   ├── SolidesSourceTest.php
 │   │   ├── SuccessFactorsSourceTest.php
+│   │   ├── TagguiRhSourceTest.php
 │   │   ├── TalentbrandSourceTest.php
 │   │   ├── TeamtailorSourceTest.php
 │   │   ├── TotvsAtsSourceTest.php
 │   │   ├── TrakstarHireGlobalSourceTest.php
 │   │   ├── UtmAttributionTest.php
+│   │   ├── VacanciesQueueReportTest.php
 │   │   ├── VacancyControllerTest.php
 │   │   ├── VacancyEmailApplicationTest.php
 │   │   ├── VacancyImporterTest.php
 │   │   ├── VacancyLinkCheckerTest.php
+│   │   ├── VacancyVisibilityReportTest.php
 │   │   ├── VagasSourceTest.php
 │   │   ├── WelcomeAcceptanceTest.php
 │   │   ├── WorkableSourceTest.php
 │   │   ├── WorkdaySourceTest.php
+│   │   ├── WorkspaceMigrationTest.php
 │   │   └── ZohoRecruitSourceTest.php
 │   ├── pwa/
 │   │   ├── push-analytics.e2e.test.mjs
@@ -612,6 +678,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 │   │   ├── LocationSpoofingDetectorTest.php
 │   │   ├── NetworkPolicyTest.php
 │   │   ├── PandapeSourceFilterTest.php
+│   │   ├── SkipReasonCounterTest.php
 │   │   ├── VacancyAvailabilityDetectorCoverageTest.php
 │   │   ├── VacancyAvailabilityDetectorTest.php
 │   │   ├── VacancyDuplicateDetectorTest.php
@@ -628,6 +695,7 @@ Comparação entre o snapshot anterior (`7b8ed01b5e5af50865491bab1d5436b6f129daa
 ├── .npmrc
 ├── AGENTS.md
 ├── artisan
+├── catalogo-empresas-carreiras.xlsx
 ├── CLAUDE.md
 ├── composer.json
 ├── composer.lock
