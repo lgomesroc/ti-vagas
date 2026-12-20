@@ -242,4 +242,22 @@ class GupySourceTest extends TestCase
     }
 
 
+    public function test_tray_is_registered_as_a_technology_only_gupy_source(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.tray');
+
+        $this->assertSame('Tray Plataforma de E-commerce', $company['name']);
+        $this->assertSame('https://tray.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
+    public function test_tempo_assist_is_registered_as_a_technology_only_gupy_source(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.tempo-assist');
+
+        $this->assertSame('Tempo Assist', $company['name']);
+        $this->assertSame('https://tempo.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
 }

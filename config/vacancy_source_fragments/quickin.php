@@ -79,6 +79,11 @@ return [
                 'name' => 'Elaw',
                 'url' => 'https://jobs.quickin.io/elaw/jobs',
             ],
+            // Portal oficial de carreiras da Reply do Brasil na Quickin.
+            'reply' => [
+                'name' => 'Reply',
+                'url' => 'https://jobs.quickin.io/reply/jobs',
+            ],
         ],
     ],
 ];

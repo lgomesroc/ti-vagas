@@ -68,4 +68,11 @@ class SuccessFactorsSourceTest extends TestCase
         $this->assertSame('https://www.jobs.global.fujitsu.com/viewalljobs/?locale=en_US', $fujitsu['url']);
     }
 
+    public function test_iss_brasil_is_registered_in_successfactors(): void
+    {
+        $company = config('vacancy_sources.successfactors.companies.iss-brasil');
+
+        $this->assertSame('ISS Brasil', $company['name']);
+        $this->assertSame('https://jobs.issworld.com/', $company['url']);
+    }
 }
