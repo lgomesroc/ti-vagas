@@ -97,6 +97,8 @@ class InhireGlobalSource implements VacancySource
         'grupogcb', 'neoway', 'grupoprotege',
         // EloGroup: portal oficial de vagas vinculado no site institucional.
         'elogroup',
+        // Opentech: portal oficial de carreiras vinculado na página institucional.
+        'opentech',
     ];
 
     private const EXCLUDED_TENANTS = [
