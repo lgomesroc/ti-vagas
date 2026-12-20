@@ -793,6 +793,12 @@ return [
                 'url' => 'https://akross.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal do Grupo Yamaha Brasil, que também divulga vagas do Banco Yamaha.
+            'banco-yamaha' => [
+                'name' => 'Banco Yamaha Motor do Brasil',
+                'url' => 'https://yamaha.gupy.io/',
+                'technology_only' => true,
+            ],
             'algar' => [
                 'name' => 'Algar Tech',
                 'url' => 'https://algar.gupy.io/',
@@ -1568,6 +1574,12 @@ return [
             'akross' => [
                 'name' => 'Akross',
                 'url' => 'https://akross.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'banco-yamaha' => [
+                'name' => 'Banco Yamaha Motor do Brasil',
+                'url' => 'https://yamaha.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
