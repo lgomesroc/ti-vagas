@@ -124,6 +124,12 @@ return [
                 'url' => 'https://mobly.pandape.infojobs.com.br/',
                 'technology_only' => true,
             ],
+            // Portal ativo da Prosegur no Pandapé; a empresa também mantém
+            // um portal corporativo de carreiras em SelectMinds.
+            'prosegur' => [
+                'name' => 'Prosegur',
+                'url' => 'https://prosegur.pandape.infojobs.com.br/',
+            ],
 
             // Canal oficial do Grupo Limber. Após a aquisição da Cybersul,
             // acompanhar oportunidades pelo painel do grupo para evitar duplicar a mesma fonte.
