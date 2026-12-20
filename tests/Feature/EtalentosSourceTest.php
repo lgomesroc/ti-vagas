@@ -77,7 +77,7 @@ class EtalentosSourceTest extends TestCase
             $vacancies->first()['application_url']
         );
         $this->assertStringStartsWith('etalentos-carsystem:', $vacancies->first()['external_id']);
-        $this->assertSame('2026-12-18T13:00:00+00:00', $vacancies->first()['original_published_at']);
+        $this->assertSame('2026-12-18T10:00:00-03:00', $vacancies->first()['original_published_at']);
     }
 
     public function test_it_does_not_collect_the_global_etalentos_aggregator(): void
