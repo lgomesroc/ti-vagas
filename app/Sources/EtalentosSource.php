@@ -15,14 +15,14 @@ use App\Services\VacancyLocationFilter;
 class EtalentosSource extends OwnCareerPageSource
 {
     public function __construct(
-        string $companyKey,
+        private readonly string $sourceCompanyKey,
         string $companyName,
         string $url,
         ?string $caBundle = null,
         ?VacancyLocationFilter $locationFilter = null,
     ) {
         parent::__construct(
-            companyKey: $companyKey,
+            companyKey: $sourceCompanyKey,
             companyName: $companyName,
             url: $url,
             caBundle: $caBundle,
@@ -32,6 +32,6 @@ class EtalentosSource extends OwnCareerPageSource
 
     public function name(): string
     {
-        return 'etalentos-' . $this->companyKey;
+        return 'etalentos-' . $this->sourceCompanyKey;
     }
 }
