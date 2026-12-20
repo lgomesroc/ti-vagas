@@ -187,10 +187,11 @@ return [
                 'url' => 'https://www.gingalabs.com.br/trabalhe-conosco',
             ],
 
-            'cloudwalk' => [
-                'name' => 'CloudWalk',
-                'url' => 'https://lp.cloudwalk.io/jobs',
-            ],
+            // DUPLICADA (comentada, não excluída): 'cloudwalk' continua ativa em [own_career_pages > companies].
+            // 'cloudwalk' => [
+                // 'name' => 'CloudWalk',
+                // 'url' => 'https://lp.cloudwalk.io/jobs',
+            // ],
 
             // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
             'cloudwalk' => [

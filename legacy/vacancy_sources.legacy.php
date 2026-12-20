@@ -1173,83 +1173,98 @@ return [
                 'technology_only' => true,
             ],
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
-            'crownbrasil' => [
-                'name' => 'Crown Brasil',
-                'url' => 'https://crownbrasil.gupy.io/',
-                'technology_only' => true,
-            ],
-            'mtpbrasil' => [
-                'name' => 'MTP Métodos e Tecnologia',
-                'url' => 'https://mtpbrasil.gupy.io/',
-                'technology_only' => true,
-            ],
-            'aliare' => [
-                'name' => 'Aliare',
-                'url' => 'https://aliare.gupy.io/',
-                'technology_only' => true,
-            ],
-            'agriness' => [
-                'name' => 'Agriness',
-                'url' => 'https://agriness.gupy.io/',
-                'technology_only' => true,
-            ],
-            'fadami' => [
-                'name' => 'Fadami',
-                'url' => 'https://fadami.gupy.io/',
-                'technology_only' => true,
-            ],
-            'sidi' => [
-                'name' => 'SiDi',
-                'url' => 'https://sidi.gupy.io/',
-                'technology_only' => true,
-            ],
-            'fueltech' => [
-                'name' => 'FuelTech',
-                'url' => 'https://fueltech.gupy.io/',
-                'technology_only' => true,
-            ],
-            'ambevtech' => [
-                'name' => 'Ambev Tech',
-                'url' => 'https://ambevtech.gupy.io/',
-                'technology_only' => true,
-            ],
-            'claranet' => [
-                'name' => 'Claranet',
-                'url' => 'https://claranet.gupy.io/',
-                'technology_only' => true,
-            ],
-            'software' => [
-                'name' => 'Software.com.br',
-                'url' => 'https://software.gupy.io/',
-                'technology_only' => true,
-            ],
-            'gertec' => [
-                'name' => 'Gertec Brasil',
-                'url' => 'https://gertec.gupy.io/',
-                'technology_only' => true,
-            ],
-            'gaudium' => [
-                'name' => 'Gaudium',
-                'url' => 'https://gaudium.gupy.io/',
-                'technology_only' => true,
-            ],
-            'vtal' => [
-                'name' => 'V.tal',
-                'url' => 'https://vtal.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'crownbrasil' continua ativa em [gupy > targeted_companies].
+            // 'crownbrasil' => [
+                // 'name' => 'Crown Brasil',
+                // 'url' => 'https://crownbrasil.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'mtpbrasil' continua ativa em [gupy > targeted_companies].
+            // 'mtpbrasil' => [
+                // 'name' => 'MTP Métodos e Tecnologia',
+                // 'url' => 'https://mtpbrasil.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'aliare' continua ativa em [gupy > targeted_companies].
+            // 'aliare' => [
+                // 'name' => 'Aliare',
+                // 'url' => 'https://aliare.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'agriness' continua ativa em [gupy > targeted_companies].
+            // 'agriness' => [
+                // 'name' => 'Agriness',
+                // 'url' => 'https://agriness.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'fadami' continua ativa em [gupy > targeted_companies].
+            // 'fadami' => [
+                // 'name' => 'Fadami',
+                // 'url' => 'https://fadami.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'sidi' continua ativa em [gupy > targeted_companies].
+            // 'sidi' => [
+                // 'name' => 'SiDi',
+                // 'url' => 'https://sidi.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'fueltech' continua ativa em [gupy > targeted_companies].
+            // 'fueltech' => [
+                // 'name' => 'FuelTech',
+                // 'url' => 'https://fueltech.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'ambevtech' continua ativa em [gupy > targeted_companies].
+            // 'ambevtech' => [
+                // 'name' => 'Ambev Tech',
+                // 'url' => 'https://ambevtech.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'claranet' continua ativa em [gupy > targeted_companies].
+            // 'claranet' => [
+                // 'name' => 'Claranet',
+                // 'url' => 'https://claranet.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'software' continua ativa em [gupy > targeted_companies].
+            // 'software' => [
+                // 'name' => 'Software.com.br',
+                // 'url' => 'https://software.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'gertec' continua ativa em [gupy > targeted_companies].
+            // 'gertec' => [
+                // 'name' => 'Gertec Brasil',
+                // 'url' => 'https://gertec.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'gaudium' continua ativa em [gupy > targeted_companies].
+            // 'gaudium' => [
+                // 'name' => 'Gaudium',
+                // 'url' => 'https://gaudium.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'vtal' continua ativa em [gupy > targeted_companies].
+            // 'vtal' => [
+                // 'name' => 'V.tal',
+                // 'url' => 'https://vtal.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
-            'aurum' => [
-                'name' => 'Aurum Software',
-                'url' => 'https://aurum.gupy.io/',
-                'career_page_url' => 'https://www.aurum.com.br/trabalhe-conosco/',
-                'technology_only' => true,
-            ],
-            'capemisa' => [
-                'name' => 'CAPEMISA',
-                'url' => 'https://capemisa.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'aurum' continua ativa em [gupy > targeted_companies].
+            // 'aurum' => [
+                // 'name' => 'Aurum Software',
+                // 'url' => 'https://aurum.gupy.io/',
+                // 'career_page_url' => 'https://www.aurum.com.br/trabalhe-conosco/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'capemisa' continua ativa em [gupy > targeted_companies].
+            // 'capemisa' => [
+                // 'name' => 'CAPEMISA',
+                // 'url' => 'https://capemisa.gupy.io/',
+                // 'technology_only' => true,
+            // ],
             'agrotis' => [
                 'name' => 'AGROTIS',
                 'url' => 'https://agrotis.gupy.io/',
@@ -1609,10 +1624,11 @@ return [
                 'technology_only' => true,
             ],
 
-            'qualitydigital' => [
-                'name' => 'Quality Digital',
-                'url' => 'https://qualitydigital.gupy.io/',
-            ],
+            // DUPLICADA (comentada, não excluída): 'qualitydigital' continua ativa em [gupy > targeted_companies].
+            // 'qualitydigital' => [
+                // 'name' => 'Quality Digital',
+                // 'url' => 'https://qualitydigital.gupy.io/',
+            // ],
             'evoluservices' => [
                 'name' => 'Evoluservices',
                 'url' => 'https://evoluservices.gupy.io/',
@@ -1730,234 +1746,276 @@ return [
                 'technology_only' => true,
             ],
 
-            'senaicetiqt' => [
-                'name' => 'SENAI CETIQT',
-                'url' => 'https://senaicetiqt.gupy.io/',
-            ],
-            'tim-brasil' => [
-                'name' => 'TIM Brasil',
-                'url' => 'https://vemprotime.gupy.io/',
-                'technology_only' => true,
-            ],
-            'saipos' => [
-                'name' => 'Saipos',
-                'url' => 'https://saipos.gupy.io/',
-                'technology_only' => true,
-            ],
-            'sbt' => [
-                'name' => 'SBT',
-                'url' => 'https://sejasbt.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'senaicetiqt' continua ativa em [gupy > targeted_companies].
+            // 'senaicetiqt' => [
+                // 'name' => 'SENAI CETIQT',
+                // 'url' => 'https://senaicetiqt.gupy.io/',
+            // ],
+            // DUPLICADA (comentada, não excluída): 'tim-brasil' continua ativa em [gupy > targeted_companies].
+            // 'tim-brasil' => [
+                // 'name' => 'TIM Brasil',
+                // 'url' => 'https://vemprotime.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'saipos' continua ativa em [gupy > targeted_companies].
+            // 'saipos' => [
+                // 'name' => 'Saipos',
+                // 'url' => 'https://saipos.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'sbt' continua ativa em [gupy > targeted_companies].
+            // 'sbt' => [
+                // 'name' => 'SBT',
+                // 'url' => 'https://sejasbt.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
-            'melhorenvio' => [
-                'name' => 'Melhor Envio',
-                'url' => 'https://melhorenvio.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'melhorenvio' continua ativa em [gupy > targeted_companies].
+            // 'melhorenvio' => [
+                // 'name' => 'Melhor Envio',
+                // 'url' => 'https://melhorenvio.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
 
 
-            'gran' => [
-                'name' => 'GRAN',
-                'url' => 'https://vemsergran.gupy.io/',
-                'technology_only' => true,
-            ],
-            'recordtv' => [
-                'name' => 'Record TV (Grupo Record)',
-                'url' => 'https://recordtv.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'gran' continua ativa em [gupy > targeted_companies].
+            // 'gran' => [
+                // 'name' => 'GRAN',
+                // 'url' => 'https://vemsergran.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'recordtv' continua ativa em [gupy > targeted_companies].
+            // 'recordtv' => [
+                // 'name' => 'Record TV (Grupo Record)',
+                // 'url' => 'https://recordtv.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
             // Portal oficial da Invent Software na Gupy; monitoramento restrito a vagas de tecnologia.
-            'inventsoftware' => [
-                'name' => 'Invent Software',
-                'url' => 'https://inventsoftware.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'inventsoftware' continua ativa em [gupy > targeted_companies].
+            // 'inventsoftware' => [
+                // 'name' => 'Invent Software',
+                // 'url' => 'https://inventsoftware.gupy.io/',
+                // 'technology_only' => true,
+            // ],
           
-            'softdesign' => [
-                'name' => 'SoftDesign',
-                'url' => 'https://softdesign.gupy.io/',
-                'technology_only' => true,
-            ],  
+            // DUPLICADA (comentada, não excluída): 'softdesign' continua ativa em [gupy > targeted_companies].
+            // 'softdesign' => [
+                // 'name' => 'SoftDesign',
+                // 'url' => 'https://softdesign.gupy.io/',
+                // 'technology_only' => true,
+            // ],  
 
             // Portal oficial do Instituto de Pesquisas ELDORADO na Gupy.
-            'instituto-eldorado' => [
-                'name' => 'Instituto de Pesquisas ELDORADO',
-                'url' => 'https://institutoeldorado.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'instituto-eldorado' continua ativa em [gupy > targeted_companies].
+            // 'instituto-eldorado' => [
+                // 'name' => 'Instituto de Pesquisas ELDORADO',
+                // 'url' => 'https://institutoeldorado.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
             // Portal oficial da Spread Tecnologia na Gupy.
-            'spread' => [
-                'name' => 'Spread Tecnologia',
-                'url' => 'https://spread.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'spread' continua ativa em [gupy > targeted_companies].
+            // 'spread' => [
+                // 'name' => 'Spread Tecnologia',
+                // 'url' => 'https://spread.gupy.io/',
+                // 'technology_only' => true,
+            // ],
             // Portal oficial da Digibee na Gupy; monitoramento restrito a vagas de tecnologia.
-            'digibee' => [
-                'name' => 'Digibee',
-                'url' => 'https://digibee.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'digibee' continua ativa em [gupy > targeted_companies].
+            // 'digibee' => [
+                // 'name' => 'Digibee',
+                // 'url' => 'https://digibee.gupy.io/',
+                // 'technology_only' => true,
+            // ],
             // Portal oficial de carreiras da Mercos na Gupy.
-            'mercos' => [
-                'name' => 'Mercos',
-                'url' => 'https://mercos.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'mercos' continua ativa em [gupy > targeted_companies].
+            // 'mercos' => [
+                // 'name' => 'Mercos',
+                // 'url' => 'https://mercos.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
             // Portais oficiais adicionados para monitoramento direcionado na Gupy.
-            'bib' => [
-                'name' => 'Banco Industrial do Brasil (BIB)',
-                'url' => 'https://bib.gupy.io/',
-                'technology_only' => true,
-            ],
-            'ncs' => [
-                'name' => 'Grupo ITG',
-                'url' => 'https://ncs.gupy.io/',
-                'technology_only' => true,
-            ],
-            'pessemdor' => [
-                'name' => 'Pés Sem Dor',
-                'url' => 'https://pessemdor.gupy.io/',
-                'technology_only' => true,
-            ],
-            'agendaassessoria' => [
-                'name' => 'Agenda Assessoria',
-                'url' => 'https://agendaassessoria.gupy.io/',
-                'technology_only' => true,
-            ],
-            'cloudplusplus' => [
-                'name' => 'CPP Digital',
-                'url' => 'https://cloudplusplus.gupy.io/',
-                'technology_only' => true,
-            ],
-            'arteristecnologia' => [
-                'name' => 'Arteris Tecnologia e Inovação',
-                'url' => 'https://arteristecnologia.gupy.io/',
-                'technology_only' => true,
-            ],
-            'prophixlatam' => [
-                'name' => 'Prophix Latam',
-                'url' => 'https://prophixlatam.gupy.io/',
-                'technology_only' => true,
-            ],
-            'technomar' => [
-                'name' => 'Technomar Engenharia',
-                'url' => 'https://technomar.gupy.io/',
-                'technology_only' => true,
-            ],
-            'gntech' => [
-                'name' => 'GnTech Exames',
-                'url' => 'https://gntech.gupy.io/',
-                'technology_only' => true,
-            ],
-            'justsolutions' => [
-                'name' => 'Just Solutions',
-                'url' => 'https://justsolutions.gupy.io/',
-                'technology_only' => true,
-            ],
-            'b4a' => [
-                'name' => 'B4A',
-                'url' => 'https://b4a.gupy.io/',
-                'technology_only' => true,
-            ],
-            'iplace' => [
-                'name' => 'iPlace',
-                'url' => 'https://iplace.gupy.io/',
-                'technology_only' => true,
-            ],
-            'vemprasofist' => [
-                'name' => 'Sofist',
-                'url' => 'https://vemprasofist.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'bib' continua ativa em [gupy > targeted_companies].
+            // 'bib' => [
+                // 'name' => 'Banco Industrial do Brasil (BIB)',
+                // 'url' => 'https://bib.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'ncs' continua ativa em [gupy > targeted_companies].
+            // 'ncs' => [
+                // 'name' => 'Grupo ITG',
+                // 'url' => 'https://ncs.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'pessemdor' continua ativa em [gupy > targeted_companies].
+            // 'pessemdor' => [
+                // 'name' => 'Pés Sem Dor',
+                // 'url' => 'https://pessemdor.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'agendaassessoria' continua ativa em [gupy > targeted_companies].
+            // 'agendaassessoria' => [
+                // 'name' => 'Agenda Assessoria',
+                // 'url' => 'https://agendaassessoria.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'cloudplusplus' continua ativa em [gupy > targeted_companies].
+            // 'cloudplusplus' => [
+                // 'name' => 'CPP Digital',
+                // 'url' => 'https://cloudplusplus.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'arteristecnologia' continua ativa em [gupy > targeted_companies].
+            // 'arteristecnologia' => [
+                // 'name' => 'Arteris Tecnologia e Inovação',
+                // 'url' => 'https://arteristecnologia.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'prophixlatam' continua ativa em [gupy > targeted_companies].
+            // 'prophixlatam' => [
+                // 'name' => 'Prophix Latam',
+                // 'url' => 'https://prophixlatam.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'technomar' continua ativa em [gupy > targeted_companies].
+            // 'technomar' => [
+                // 'name' => 'Technomar Engenharia',
+                // 'url' => 'https://technomar.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'gntech' continua ativa em [gupy > targeted_companies].
+            // 'gntech' => [
+                // 'name' => 'GnTech Exames',
+                // 'url' => 'https://gntech.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'justsolutions' continua ativa em [gupy > targeted_companies].
+            // 'justsolutions' => [
+                // 'name' => 'Just Solutions',
+                // 'url' => 'https://justsolutions.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'b4a' continua ativa em [gupy > targeted_companies].
+            // 'b4a' => [
+                // 'name' => 'B4A',
+                // 'url' => 'https://b4a.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'iplace' continua ativa em [gupy > targeted_companies].
+            // 'iplace' => [
+                // 'name' => 'iPlace',
+                // 'url' => 'https://iplace.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'vemprasofist' continua ativa em [gupy > targeted_companies].
+            // 'vemprasofist' => [
+                // 'name' => 'Sofist',
+                // 'url' => 'https://vemprasofist.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
             // Portal oficial da Docket na Gupy.
-            'docket' => [
-                'name' => 'Docket',
-                'url' => 'https://docket.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'docket' continua ativa em [gupy > targeted_companies].
+            // 'docket' => [
+                // 'name' => 'Docket',
+                // 'url' => 'https://docket.gupy.io/',
+                // 'technology_only' => true,
+            // ],
 
             // Portal oficial da Nelogica na Gupy.
-            'nelogica' => [
-                'name' => 'Nelogica',
-                'url' => 'https://nelogica.gupy.io/',
-                'technology_only' => true,
-            ],
-            'akross' => [
-                'name' => 'Akross',
-                'url' => 'https://akross.gupy.io/',
-                'technology_only' => true,
-            ],
-            'algar' => [
-                'name' => 'Algar Tech',
-                'url' => 'https://algar.gupy.io/',
-                'technology_only' => true,
-            ],
-            'bemobi' => [
-                'name' => 'Bemobi',
-                'url' => 'https://bemobi.gupy.io/',
-                'technology_only' => true,
-            ],
-            'boavista' => [
-                'name' => 'Boa Vista Tecnologia',
-                'url' => 'https://boavista.gupy.io/',
-                'technology_only' => true,
-            ],
-            'cadastra' => [
-                'name' => 'Cadastra',
-                'url' => 'https://cadastra.gupy.io/',
-                'technology_only' => true,
-            ],
-            'cesar' => [
-                'name' => 'CESAR',
-                'url' => 'https://cesar.gupy.io/',
-                'technology_only' => true,
-            ],
-            'clearsale' => [
-                'name' => 'ClearSale',
-                'url' => 'https://clearsale.gupy.io/',
-                'technology_only' => true,
-            ],
-            'clickbus' => [
-                'name' => 'ClickBus',
-                'url' => 'https://clickbus.gupy.io/',
-                'technology_only' => true,
-            ],
-            'dock' => [
-                'name' => 'Dock',
-                'url' => 'https://dock.gupy.io/',
-                'technology_only' => true,
-            ],
-            'confitec' => [
-                'name' => 'Confitec',
-                'url' => 'https://confitec.gupy.io/',
-                'technology_only' => true,
-            ],
-            'convenia' => [
-                'name' => 'Convenia',
-                'url' => 'https://convenia.gupy.io/',
-                'technology_only' => true,
-            ],
-            'corebiz' => [
-                'name' => 'Corebiz',
-                'url' => 'https://corebiz.gupy.io/',
-                'technology_only' => true,
-            ],
-            'cortex' => [
-                'name' => 'Cortex',
-                'url' => 'https://cortex.gupy.io/',
-                'technology_only' => true,
-            ],
-            'creditas' => [
-                'name' => 'Creditas',
-                'url' => 'https://creditas.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'nelogica' continua ativa em [gupy > targeted_companies].
+            // 'nelogica' => [
+                // 'name' => 'Nelogica',
+                // 'url' => 'https://nelogica.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'akross' continua ativa em [gupy > targeted_companies].
+            // 'akross' => [
+                // 'name' => 'Akross',
+                // 'url' => 'https://akross.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'algar' continua ativa em [gupy > targeted_companies].
+            // 'algar' => [
+                // 'name' => 'Algar Tech',
+                // 'url' => 'https://algar.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'bemobi' continua ativa em [gupy > targeted_companies].
+            // 'bemobi' => [
+                // 'name' => 'Bemobi',
+                // 'url' => 'https://bemobi.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'boavista' continua ativa em [gupy > targeted_companies].
+            // 'boavista' => [
+                // 'name' => 'Boa Vista Tecnologia',
+                // 'url' => 'https://boavista.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'cadastra' continua ativa em [gupy > targeted_companies].
+            // 'cadastra' => [
+                // 'name' => 'Cadastra',
+                // 'url' => 'https://cadastra.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'cesar' continua ativa em [gupy > targeted_companies].
+            // 'cesar' => [
+                // 'name' => 'CESAR',
+                // 'url' => 'https://cesar.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'clearsale' continua ativa em [gupy > targeted_companies].
+            // 'clearsale' => [
+                // 'name' => 'ClearSale',
+                // 'url' => 'https://clearsale.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'clickbus' continua ativa em [gupy > targeted_companies].
+            // 'clickbus' => [
+                // 'name' => 'ClickBus',
+                // 'url' => 'https://clickbus.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'dock' continua ativa em [gupy > targeted_companies].
+            // 'dock' => [
+                // 'name' => 'Dock',
+                // 'url' => 'https://dock.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'confitec' continua ativa em [gupy > targeted_companies].
+            // 'confitec' => [
+                // 'name' => 'Confitec',
+                // 'url' => 'https://confitec.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'convenia' continua ativa em [gupy > targeted_companies].
+            // 'convenia' => [
+                // 'name' => 'Convenia',
+                // 'url' => 'https://convenia.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'corebiz' continua ativa em [gupy > targeted_companies].
+            // 'corebiz' => [
+                // 'name' => 'Corebiz',
+                // 'url' => 'https://corebiz.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'cortex' continua ativa em [gupy > targeted_companies].
+            // 'cortex' => [
+                // 'name' => 'Cortex',
+                // 'url' => 'https://cortex.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'creditas' continua ativa em [gupy > targeted_companies].
+            // 'creditas' => [
+                // 'name' => 'Creditas',
+                // 'url' => 'https://creditas.gupy.io/',
+                // 'technology_only' => true,
+            // ],
             // Portal dedicado à área de tecnologia do Grupo Autoglass.
             'autoglass-tech' => [
                 'name' => 'Grupo Autoglass Tech',
@@ -1976,96 +2034,114 @@ return [
                 'url' => 'https://americanas.gupy.io/',
                 'technology_only' => true,
             ],
-            'digio' => [
-                'name' => 'Digio',
-                'url' => 'https://digio.gupy.io/',
-                'technology_only' => true,
-            ],
-            'dotz' => [
-                'name' => 'Dotz',
-                'url' => 'https://dotz.gupy.io/',
-                'technology_only' => true,
-            ],
-            'gamersclub' => [
-                'name' => 'Gamers Club',
-                'url' => 'https://gamersclub.gupy.io/',
-                'technology_only' => true,
-            ],
-            'genial' => [
-                'name' => 'Genial Investimentos',
-                'url' => 'https://genial.gupy.io/',
-                'technology_only' => true,
-            ],
-            'invillia' => [
-                'name' => 'Invillia',
-                'url' => 'https://invillia.gupy.io/',
-                'technology_only' => true,
-            ],
-            'ishtecnologia' => [
-                'name' => 'ISH Tecnologia',
-                'url' => 'https://ishtecnologia.gupy.io/',
-                'technology_only' => true,
-            ],
-            'leega' => [
-                'name' => 'Leega',
-                'url' => 'https://leega.gupy.io/',
-                'technology_only' => true,
-            ],
-            'looqbox' => [
-                'name' => 'Looqbox',
-                'url' => 'https://looqbox.gupy.io/',
-                'technology_only' => true,
-            ],
-            'm4u' => [
-                'name' => 'M4U',
-                'url' => 'https://m4u.gupy.io/',
-                'technology_only' => true,
-            ],
-            'mandae' => [
-                'name' => 'Mandaê',
-                'url' => 'https://mandae.gupy.io/',
-                'technology_only' => true,
-            ],
-            'mobit' => [
-                'name' => 'Mobit Tecnologia',
-                'url' => 'https://mobit.gupy.io/',
-                'technology_only' => true,
-            ],
-            'movida' => [
-                'name' => 'Movida',
-                'url' => 'https://movida.gupy.io/',
-                'technology_only' => true,
-            ],
-            'mundiale' => [
-                'name' => 'Mundiale',
-                'url' => 'https://mundiale.gupy.io/',
-                'technology_only' => true,
-            ],
-                    'mundipagg' => [
-                'name' => 'Mundipagg',
-                'url' => 'https://mundipagg.gupy.io/',
-                'technology_only' => true,
-            ],
-            'nexxera' => [
-                'name' => 'Nexxera',
-                'url' => 'https://nexxera.gupy.io/',
-                'technology_only' => true,
-            ],
-            'nodis' => [
-                'name' => 'Nodis',
-                'url' => 'https://nodis.gupy.io/',
-                'technology_only' => true,
-            ],
-            'orizon' => [
-                'name' => 'Orizon Valorização de Resíduos',
-                'url' => 'https://orizon.gupy.io/',
-                'technology_only' => true,
-            ],
-            'padtec' => [
-                'name' => 'Padtec',
-                'url' => 'https://padtec.gupy.io/',
-                'technology_only' => true,
-            ],
+            // DUPLICADA (comentada, não excluída): 'digio' continua ativa em [gupy > targeted_companies].
+            // 'digio' => [
+                // 'name' => 'Digio',
+                // 'url' => 'https://digio.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'dotz' continua ativa em [gupy > targeted_companies].
+            // 'dotz' => [
+                // 'name' => 'Dotz',
+                // 'url' => 'https://dotz.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'gamersclub' continua ativa em [gupy > targeted_companies].
+            // 'gamersclub' => [
+                // 'name' => 'Gamers Club',
+                // 'url' => 'https://gamersclub.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'genial' continua ativa em [gupy > targeted_companies].
+            // 'genial' => [
+                // 'name' => 'Genial Investimentos',
+                // 'url' => 'https://genial.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'invillia' continua ativa em [gupy > targeted_companies].
+            // 'invillia' => [
+                // 'name' => 'Invillia',
+                // 'url' => 'https://invillia.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'ishtecnologia' continua ativa em [gupy > targeted_companies].
+            // 'ishtecnologia' => [
+                // 'name' => 'ISH Tecnologia',
+                // 'url' => 'https://ishtecnologia.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'leega' continua ativa em [gupy > targeted_companies].
+            // 'leega' => [
+                // 'name' => 'Leega',
+                // 'url' => 'https://leega.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'looqbox' continua ativa em [gupy > targeted_companies].
+            // 'looqbox' => [
+                // 'name' => 'Looqbox',
+                // 'url' => 'https://looqbox.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'm4u' continua ativa em [gupy > targeted_companies].
+            // 'm4u' => [
+                // 'name' => 'M4U',
+                // 'url' => 'https://m4u.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'mandae' continua ativa em [gupy > targeted_companies].
+            // 'mandae' => [
+                // 'name' => 'Mandaê',
+                // 'url' => 'https://mandae.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'mobit' continua ativa em [gupy > targeted_companies].
+            // 'mobit' => [
+                // 'name' => 'Mobit Tecnologia',
+                // 'url' => 'https://mobit.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'movida' continua ativa em [gupy > targeted_companies].
+            // 'movida' => [
+                // 'name' => 'Movida',
+                // 'url' => 'https://movida.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'mundiale' continua ativa em [gupy > targeted_companies].
+            // 'mundiale' => [
+                // 'name' => 'Mundiale',
+                // 'url' => 'https://mundiale.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+                    // DUPLICADA (comentada, não excluída): 'mundipagg' continua ativa em [gupy > targeted_companies].
+                    // 'mundipagg' => [
+                // 'name' => 'Mundipagg',
+                // 'url' => 'https://mundipagg.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'nexxera' continua ativa em [gupy > targeted_companies].
+            // 'nexxera' => [
+                // 'name' => 'Nexxera',
+                // 'url' => 'https://nexxera.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'nodis' continua ativa em [gupy > targeted_companies].
+            // 'nodis' => [
+                // 'name' => 'Nodis',
+                // 'url' => 'https://nodis.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'orizon' continua ativa em [gupy > targeted_companies].
+            // 'orizon' => [
+                // 'name' => 'Orizon Valorização de Resíduos',
+                // 'url' => 'https://orizon.gupy.io/',
+                // 'technology_only' => true,
+            // ],
+            // DUPLICADA (comentada, não excluída): 'padtec' continua ativa em [gupy > targeted_companies].
+            // 'padtec' => [
+                // 'name' => 'Padtec',
+                // 'url' => 'https://padtec.gupy.io/',
+                // 'technology_only' => true,
+            // ],
             'pagarme' => [
                 'name' => 'Pagar.me',
                 'url' => 'https://pagarme.gupy.io/',
@@ -3924,10 +4000,11 @@ return [
                 'url' => 'https://www.gingalabs.com.br/trabalhe-conosco',
             ],
 
-            'cloudwalk' => [
-                'name' => 'CloudWalk',
-                'url' => 'https://lp.cloudwalk.io/jobs',
-            ],
+            // DUPLICADA (comentada, não excluída): 'cloudwalk' continua ativa em [own_career_pages > companies].
+            // 'cloudwalk' => [
+                // 'name' => 'CloudWalk',
+                // 'url' => 'https://lp.cloudwalk.io/jobs',
+            // ],
 
             // Portal oficial de carreiras da CloudWalk; listagem própria de oportunidades.
             'cloudwalk' => [
