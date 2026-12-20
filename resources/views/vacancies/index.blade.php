@@ -170,6 +170,18 @@
                     <p>Plataforma de recrutamento utilizada por empresas para publicar oportunidades e administrar processos seletivos. Não é um mural independente de vagas.</p>
                     <a href="https://eleven.99jobs.com/" target="_blank" rel="noopener noreferrer" class="button">Conhecer a Eleven</a>
                 </article>
+
+                <article class="vacancy-card">
+                    <h3>Foursys — Fourtalent</h3>
+                    <p>Portal oficial de carreiras da Foursys. Consulte as vagas disponíveis e os processos seletivos diretamente na empresa.</p>
+                    <a href="https://foursys.com.br/carreiras" target="_blank" rel="noopener noreferrer" class="button">Ver carreiras na Foursys</a>
+                </article>
+
+                <article class="vacancy-card">
+                    <h3>Curriculum.com.br</h3>
+                    <p>Agregador de oportunidades de diferentes fontes, com filtros por cargo e localização. Confira a vaga original antes de se candidatar.</p>
+                    <a href="https://www.curriculum.com.br/vagas" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na Curriculum</a>
+                </article>
             </div>
         </section>
 
