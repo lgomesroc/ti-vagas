@@ -152,45 +152,6 @@
         @endif
 
 
-        <section class="external-sources" aria-labelledby="external-sources-title">
-            <div class="section-heading">
-                <h2 id="external-sources-title">Mais lugares para encontrar vagas</h2>
-                <p>Consulte também plataformas externas. A candidatura e a disponibilidade são verificadas diretamente no site de origem.</p>
-            </div>
-
-            <div class="external-source-list">
-                <article class="vacancy-card">
-                    <h3>99jobs</h3>
-                    <p>Portal de oportunidades de diferentes empresas. Pesquise vagas de tecnologia e confira os requisitos no anúncio original.</p>
-                    <a href="https://www.99jobs.com/opportunities/search" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na 99jobs</a>
-                </article>
-
-                <article class="vacancy-card">
-                    <h3>Eleven — ATS da 99jobs</h3>
-                    <p>Plataforma de recrutamento utilizada por empresas para publicar oportunidades e administrar processos seletivos. Não é um mural independente de vagas.</p>
-                    <a href="https://eleven.99jobs.com/" target="_blank" rel="noopener noreferrer" class="button">Conhecer a Eleven</a>
-                </article>
-
-                <article class="vacancy-card">
-                    <h3>Curriculum.com.br</h3>
-                    <p>Agregador de oportunidades que reúne vagas próprias e de outras fontes. Aplique os filtros e confira a origem de cada anúncio antes de se candidatar.</p>
-                    <a href="https://www.curriculum.com.br/vagas" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na Curriculum</a>
-                </article>
-            </div>
-        </section>                </article>
-                    <h3>Foursys — Fourtalent</h3>
-                    <p>Portal oficial de carreiras da Foursys. Consulte as vagas disponíveis e os processos seletivos diretamente na empresa.</p>
-                    <a href="https://foursys.com.br/carreiras" target="_blank" rel="noopener noreferrer" class="button">Ver carreiras na Foursys</a>
-                </article>
-
-                <article class="vacancy-card">
-                    <h3>Curriculum.com.br</h3>
-                    <p>Agregador de oportunidades de diferentes fontes, com filtros por cargo e localização. Confira a vaga original antes de se candidatar.</p>
-                    <a href="https://www.curriculum.com.br/vagas" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na Curriculum</a>
-                </article>
-            </div>
-        </section>
-
     </div>
 </main>
 
