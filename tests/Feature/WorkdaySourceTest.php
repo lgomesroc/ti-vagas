@@ -270,7 +270,7 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('pt-BR', $geVernova['locale']);
         $this->assertSame('GE Vernova', $geVernova['name']);
 
-        $sources = app(\\App\\Services\\VacancySourceFactory::class)->all();
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-gevernova', $sources);
     }
 
