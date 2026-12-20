@@ -170,6 +170,14 @@
                     <p>Plataforma de recrutamento utilizada por empresas para publicar oportunidades e administrar processos seletivos. Não é um mural independente de vagas.</p>
                     <a href="https://eleven.99jobs.com/" target="_blank" rel="noopener noreferrer" class="button">Conhecer a Eleven</a>
                 </article>
+
+                <article class="vacancy-card">
+                    <h3>Curriculum.com.br</h3>
+                    <p>Agregador de oportunidades que reúne vagas próprias e de outras fontes. Aplique os filtros e confira a origem de cada anúncio antes de se candidatar.</p>
+                    <a href="https://www.curriculum.com.br/vagas" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na Curriculum</a>
+                </article>
+            </div>
+        </section>                </article>
             </div>
         </section>
 
