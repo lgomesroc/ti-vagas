@@ -251,4 +251,13 @@ class GupySourceTest extends TestCase
         $this->assertTrue($company['technology_only']);
     }
 
+    public function test_tempo_assist_is_registered_as_a_technology_only_gupy_source(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.tempo-assist');
+
+        $this->assertSame('Tempo Assist', $company['name']);
+        $this->assertSame('https://tempo.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
 }
