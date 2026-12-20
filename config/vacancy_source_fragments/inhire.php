@@ -740,6 +740,12 @@ return [
                 'tenant' => 'grupogcb',
                 'url' => 'https://grupogcb.inhire.app/vagas',
             ],
+            // Portal oficial de carreiras da Opentech; página institucional aponta para este tenant InHire.
+            'opentech' => [
+                'name' => 'Opentech',
+                'tenant' => 'opentech',
+                'url' => 'https://nstech.inhire.app/opentech/vagas',
+            ],
             // Grupo Protege: portal público de carreiras confirmado na InHire.
             'grupo-protege' => [
                 'name' => 'Grupo Protege',
