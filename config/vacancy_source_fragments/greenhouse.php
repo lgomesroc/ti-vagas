@@ -29,6 +29,8 @@ return [
             'rocketchat' => 'Rocket.Chat',
             'agilize' => 'Agilize',
             'getnet' => 'Getnet',
+            // Portal oficial de carreiras da GoDaddy, hospedado no Greenhouse.
+            'godaddy' => 'GoDaddy',
             'caylent' => 'Caylent',
             'inflect' => 'Inflect',
             'atoms' => 'Atoms',
