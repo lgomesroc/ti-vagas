@@ -337,6 +337,12 @@ return [
                 'url' => 'https://trabalhe-conosco.sgbr.com.br/',
             ],
 
+            // Portal oficial de carreiras da Foursys; as oportunidades são publicadas no LinkedIn.
+            'foursys' => [
+                'name' => 'Foursys',
+                'url' => 'https://foursys.com.br/carreiras',
+            ],
+
             // Página oficial de carreiras da Bueno & Maestri.
             'bueno-maestri' => [
                 'name' => 'Bueno & Maestri',

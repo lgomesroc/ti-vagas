@@ -584,6 +584,20 @@ class OwnCareerPageSourceTest extends TestCase
     }
 
 
+    public function test_foursys_official_career_page_is_registered(): void
+    {
+        $foursys = config('vacancy_sources.own_career_pages.companies.foursys');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Foursys', $foursys['name']);
+        $this->assertSame('https://foursys.com.br/carreiras', $foursys['url']);
+        $this->assertSame($foursys, $fragment['own_career_pages']['companies']['foursys']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:foursys', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:foursys']);
+    }
+
     public function test_bomtrato_and_lello_public_recrutei_pages_are_registered(): void
     {
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';

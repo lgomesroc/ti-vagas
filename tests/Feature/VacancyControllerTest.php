@@ -528,6 +528,8 @@ class VacancyControllerTest extends TestCase
         $response->assertSee('https://www.99jobs.com/opportunities/search');
         $response->assertSee('https://eleven.99jobs.com/');
         $response->assertSee('Eleven — ATS da 99jobs');
+        $response->assertSee('https://www.curriculum.com.br/vagas');
+        $response->assertSee('Curriculum.com.br');        $response->assertSee('Eleven — ATS da 99jobs');
         $response->assertSee('https://foursys.com.br/carreiras');
         $response->assertSee('Fourtalent');
         $response->assertSee('https://www.curriculum.com.br/vagas');
