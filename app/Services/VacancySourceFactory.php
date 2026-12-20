@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Sources\AblerSource;
 use App\Sources\AvatureSource;
 use App\Sources\EmpregareSource;
+use App\Sources\EtalentosSource;
 use App\Sources\AshbySource;
 use App\Sources\CompleoSource;
 use App\Sources\ConveniaSource;
@@ -775,6 +776,20 @@ class VacancySourceFactory
                 companyName: $company['name'] ?? $companyKey,
                 url: $company['url'],
                 caBundle: $ownCareerPages['ca_bundle'] ?? null,
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $etalentos = config('vacancy_sources.etalentos', []);
+
+        foreach ($etalentos['companies'] ?? [] as $companyKey => $company) {
+            $source = new EtalentosSource(
+                sourceCompanyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                url: $company['url'],
+                caBundle: $etalentos['ca_bundle'] ?? null,
                 locationFilter: $this->locationFilter,
             );
 
