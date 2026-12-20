@@ -260,6 +260,20 @@ class WorkdaySourceTest extends TestCase
         $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-geaerospace', $sources);
     }
+    public function test_ge_vernova_is_registered_with_its_verified_workday_site(): void
+    {
+        $geVernova = config('vacancy_sources.workday.companies.ge-vernova');
+
+        $this->assertSame('gevernova.wd5.myworkdayjobs.com', $geVernova['host']);
+        $this->assertSame('gevernova', $geVernova['tenant']);
+        $this->assertSame('Vernova_ExternalSite', $geVernova['site']);
+        $this->assertSame('pt-BR', $geVernova['locale']);
+        $this->assertSame('GE Vernova', $geVernova['name']);
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('workday-gevernova', $sources);
+    }
+
     public function test_toyota_do_brasil_is_registered_with_its_verified_workday_site(): void
     {
         $toyota = config('vacancy_sources.workday.companies.toyota');
