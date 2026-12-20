@@ -517,4 +517,17 @@ class VacancyControllerTest extends TestCase
         $secondPage->assertSee('page=1');
     }
 
+
+    public function test_listing_displays_external_99jobs_and_eleven_links(): void
+    {
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.index'));
+
+        $response->assertOk();
+        $response->assertSee('Mais lugares para encontrar vagas');
+        $response->assertSee('https://www.99jobs.com/opportunities/search');
+        $response->assertSee('https://eleven.99jobs.com/');
+        $response->assertSee('Eleven — ATS da 99jobs');
+    }
+
 }
