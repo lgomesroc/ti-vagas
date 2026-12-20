@@ -54,6 +54,11 @@ return [
                 'name' => 'Fujitsu',
                 'url' => 'https://www.jobs.global.fujitsu.com/viewalljobs/?locale=en_US',
             ],
+            // Portal global da ISS usa infraestrutura de carreiras SAP SuccessFactors.
+            'iss-brasil' => [
+                'name' => 'ISS Brasil',
+                'url' => 'https://jobs.issworld.com/',
+            ],
         ],
     ],
 ];
