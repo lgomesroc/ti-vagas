@@ -151,6 +151,28 @@
 
         @endif
 
+
+        <section class="external-sources" aria-labelledby="external-sources-title">
+            <div class="section-heading">
+                <h2 id="external-sources-title">Mais lugares para encontrar vagas</h2>
+                <p>Consulte também plataformas externas. A candidatura e a disponibilidade são verificadas diretamente no site de origem.</p>
+            </div>
+
+            <div class="external-source-list">
+                <article class="vacancy-card">
+                    <h3>99jobs</h3>
+                    <p>Portal de oportunidades de diferentes empresas. Pesquise vagas de tecnologia e confira os requisitos no anúncio original.</p>
+                    <a href="https://www.99jobs.com/opportunities/search" target="_blank" rel="noopener noreferrer" class="button">Buscar vagas na 99jobs</a>
+                </article>
+
+                <article class="vacancy-card">
+                    <h3>Eleven — ATS da 99jobs</h3>
+                    <p>Plataforma de recrutamento utilizada por empresas para publicar oportunidades e administrar processos seletivos. Não é um mural independente de vagas.</p>
+                    <a href="https://eleven.99jobs.com/" target="_blank" rel="noopener noreferrer" class="button">Conhecer a Eleven</a>
+                </article>
+            </div>
+        </section>
+
     </div>
 </main>
 
