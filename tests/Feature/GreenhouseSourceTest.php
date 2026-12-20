@@ -55,6 +55,15 @@ class GreenhouseSourceTest extends TestCase
         $this->assertSame($companies, $fragment['greenhouse']['companies']);
     }
 
+    public function test_godaddy_greenhouse_board_is_registered(): void
+    {
+        $companies = config('vacancy_sources.greenhouse.companies');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/greenhouse.php';
+
+        $this->assertSame('GoDaddy', $companies['godaddy']);
+        $this->assertSame($companies, $fragment['greenhouse']['companies']);
+    }
+
     public function test_it_ignores_incomplete_job_records(): void
     {
         Http::fake([
