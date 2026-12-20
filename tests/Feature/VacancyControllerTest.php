@@ -518,7 +518,7 @@ class VacancyControllerTest extends TestCase
     }
 
 
-    public function test_listing_displays_external_99jobs_and_eleven_links(): void
+    public function test_listing_displays_external_job_search_sources(): void
     {
         $response = $this->getAcceptedTerms()
             ->get(route('vacancies.index'));
@@ -530,6 +530,10 @@ class VacancyControllerTest extends TestCase
         $response->assertSee('Eleven — ATS da 99jobs');
         $response->assertSee('https://www.curriculum.com.br/vagas');
         $response->assertSee('Curriculum.com.br');        $response->assertSee('Eleven — ATS da 99jobs');
+        $response->assertSee('https://foursys.com.br/carreiras');
+        $response->assertSee('Fourtalent');
+        $response->assertSee('https://www.curriculum.com.br/vagas');
+        $response->assertSee('Curriculum.com.br');
     }
 
 }
