@@ -740,6 +740,12 @@ return [
                 'tenant' => 'grupogcb',
                 'url' => 'https://grupogcb.inhire.app/vagas',
             ],
+            // Grupo Protege: portal público de carreiras confirmado na InHire.
+            'grupo-protege' => [
+                'name' => 'Grupo Protege',
+                'tenant' => 'grupoprotege',
+                'url' => 'https://grupoprotege.inhire.app/vagas',
+            ],
         ],
     ],
 ];
