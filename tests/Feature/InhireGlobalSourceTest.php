@@ -611,6 +611,22 @@ class InhireGlobalSourceTest extends TestCase
     }
 
 
+    public function test_opentech_is_registered_in_the_official_inhire_portal(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.opentech');
+
+        $this->assertContains('opentech', $tenants);
+        $this->assertSame('Opentech', $company['name']);
+        $this->assertSame('opentech', $company['tenant']);
+        $this->assertSame('https://nstech.inhire.app/opentech/vagas', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['opentech']);
+    }
+
     public function test_grupo_protege_is_registered_in_inhire_configuration_and_global_tenants(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
