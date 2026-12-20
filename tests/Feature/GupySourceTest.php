@@ -211,4 +211,14 @@ class GupySourceTest extends TestCase
         $this->assertSame($tokioMarine, $targetedTokioMarine);
     }
 
+
+    public function test_tbforte_is_registered_with_its_verified_gupy_board(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.tbforte');
+
+        $this->assertSame('TBForte', $company['name']);
+        $this->assertSame('https://tbforte.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
 }
