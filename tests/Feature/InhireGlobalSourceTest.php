@@ -613,7 +613,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_opentech_is_registered_in_the_official_inhire_portal(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
