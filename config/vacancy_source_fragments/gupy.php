@@ -6,6 +6,12 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial de carreiras da Tray na Gupy.
+            'tray' => [
+                'name' => 'Tray Plataforma de E-commerce',
+                'url' => 'https://tray.gupy.io/',
+                'technology_only' => true,
+            ],
             'venhasersafra' => [
                 'name' => 'Banco Safra',
                 'url' => 'https://venhasersafra.gupy.io/',
