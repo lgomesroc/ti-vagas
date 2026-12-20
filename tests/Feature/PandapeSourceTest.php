@@ -590,4 +590,16 @@ class PandapeSourceTest extends TestCase
             $vacancies[0]['location']
         );
     }
+
+    public function test_prosegur_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.prosegur');
+
+        $this->assertSame('Prosegur', $company['name']);
+        $this->assertSame(
+            'https://prosegur.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
 }

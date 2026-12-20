@@ -21,6 +21,12 @@ return [
                 'url' => 'https://tecban.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da TBForte na Gupy.
+            'tbforte' => [
+                'name' => 'TBForte',
+                'url' => 'https://tbforte.gupy.io/',
+                'technology_only' => true,
+            ],
             'telemont' => [
                 'name' => 'Telemont',
                 'url' => 'https://telemont.gupy.io/',
