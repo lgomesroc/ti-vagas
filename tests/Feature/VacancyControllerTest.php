@@ -518,22 +518,18 @@ class VacancyControllerTest extends TestCase
     }
 
 
-    public function test_listing_displays_external_job_search_sources(): void
+    public function test_listing_does_not_display_external_job_source_platforms(): void
     {
         $response = $this->getAcceptedTerms()
             ->get(route('vacancies.index'));
 
         $response->assertOk();
-        $response->assertSee('Mais lugares para encontrar vagas');
-        $response->assertSee('https://www.99jobs.com/opportunities/search');
-        $response->assertSee('https://eleven.99jobs.com/');
-        $response->assertSee('Eleven — ATS da 99jobs');
-        $response->assertSee('https://www.curriculum.com.br/vagas');
-        $response->assertSee('Curriculum.com.br');        $response->assertSee('Eleven — ATS da 99jobs');
-        $response->assertSee('https://foursys.com.br/carreiras');
-        $response->assertSee('Fourtalent');
-        $response->assertSee('https://www.curriculum.com.br/vagas');
-        $response->assertSee('Curriculum.com.br');
+        $response->assertDontSee('Mais lugares para encontrar vagas');
+        $response->assertDontSee('99jobs');
+        $response->assertDontSee('Eleven');
+        $response->assertDontSee('Curriculum.com.br');
+        $response->assertDontSee('Fourtalent');
+        $response->assertDontSee('foursys.com.br/carreiras');
     }
 
 }
