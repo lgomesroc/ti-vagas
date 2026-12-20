@@ -232,4 +232,14 @@ class GupySourceTest extends TestCase
     }
 
 
+    public function test_omni_tech_is_registered_as_a_technology_only_gupy_source(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.omnitech');
+
+        $this->assertSame('Omni&co Tech', $company['name']);
+        $this->assertSame('https://omnitech.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
+
 }
