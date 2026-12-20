@@ -33,6 +33,12 @@ return [
                 'url' => 'https://visioncybersecurity.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da Omni&co Tech na Gupy.
+            'omnitech' => [
+                'name' => 'Omni&co Tech',
+                'url' => 'https://omnitech.gupy.io/',
+                'technology_only' => true,
+            ],
             'telemont' => [
                 'name' => 'Telemont',
                 'url' => 'https://telemont.gupy.io/',
