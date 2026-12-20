@@ -122,6 +122,15 @@ return [
                 'name' => 'GE Aerospace',
             ],
 
+            // Portal oficial de carreiras da GE Vernova no Workday.
+            'ge-vernova' => [
+                'host' => 'gevernova.wd5.myworkdayjobs.com',
+                'tenant' => 'gevernova',
+                'site' => 'Vernova_ExternalSite',
+                'locale' => 'pt-BR',
+                'name' => 'GE Vernova',
+            ],
+
             // Portal oficial de carreiras da Edenred Brasil (Workday).
             'edenred' => [
                 'host' => 'wd3.myworkdaysite.com',
