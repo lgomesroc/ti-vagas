@@ -67,4 +67,11 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('Banco Bari', $company['name']);
         $this->assertSame('https://jobs.quickin.io/bancobari/jobs', $company['url']);
     }
+    public function test_reply_is_registered_in_quickin(): void
+    {
+        $company = config('vacancy_sources.quickin.companies.reply');
+
+        $this->assertSame('Reply', $company['name']);
+        $this->assertSame('https://jobs.quickin.io/reply/jobs', $company['url']);
+    }
 }
