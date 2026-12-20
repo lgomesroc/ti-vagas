@@ -27,6 +27,12 @@ return [
                 'url' => 'https://tbforte.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da Vision Cybersecurity na Gupy.
+            'vision-cybersecurity' => [
+                'name' => 'Vision Cybersecurity',
+                'url' => 'https://visioncybersecurity.gupy.io/',
+                'technology_only' => true,
+            ],
             'telemont' => [
                 'name' => 'Telemont',
                 'url' => 'https://telemont.gupy.io/',

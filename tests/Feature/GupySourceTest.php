@@ -221,4 +221,15 @@ class GupySourceTest extends TestCase
         $this->assertTrue($company['technology_only']);
     }
 
+
+    public function test_vision_cybersecurity_is_registered_as_a_technology_only_gupy_source(): void
+    {
+        $company = config('vacancy_sources.gupy.companies.vision-cybersecurity');
+
+        $this->assertSame('Vision Cybersecurity', $company['name']);
+        $this->assertSame('https://visioncybersecurity.gupy.io/', $company['url']);
+        $this->assertTrue($company['technology_only']);
+    }
+
+
 }
