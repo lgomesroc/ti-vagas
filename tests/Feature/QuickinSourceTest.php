@@ -95,4 +95,12 @@ class QuickinSourceTest extends TestCase
         }
     }
 
+    public function test_pontaltech_is_registered_in_quickin(): void
+    {
+        $company = config('vacancy_sources.quickin.companies.pontaltech');
+
+        $this->assertSame('Pontaltech', $company['name']);
+        $this->assertSame('https://jobs.quickin.io/pontaltech/jobs', $company['url']);
+    }
+
 }
