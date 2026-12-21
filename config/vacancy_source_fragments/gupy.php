@@ -1230,6 +1230,18 @@ return [
                 // 'technology_only' => true,
                 // 'enabled' => true,
             // ],
+            // Portal oficial da S.I.N. Sistema de Implante na Gupy.
+            'vemprasin' => [
+                'name' => 'S.I.N. Sistema de Implante S.A.',
+                'url' => 'https://vemprasin.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal oficial da Fortlev na Gupy.
+            'fortlev' => [
+                'name' => 'FORTLEV',
+                'url' => 'https://fortlev.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial da Âmbar Energia na Gupy.
             'ambarenergia' => [
                 'name' => 'Âmbar Energia',
@@ -1239,6 +1251,18 @@ return [
         ],
 
         'targeted_companies' => [
+            'vemprasin' => [
+                'name' => 'S.I.N. Sistema de Implante S.A.',
+                'url' => 'https://vemprasin.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'fortlev' => [
+                'name' => 'FORTLEV',
+                'url' => 'https://fortlev.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'venhasersafra' => [
                 'name' => 'Banco Safra',
                 'url' => 'https://venhasersafra.gupy.io/',
