@@ -284,7 +284,7 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('pt-BR', $brinks['locale']);
         $this->assertSame("Brink's Brasil", $brinks['name']);
 
-        $sources = app(\\App\\Services\\VacancySourceFactory::class)->all();
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
         $this->assertArrayHasKey('workday-brinks', $sources);
     }
 
