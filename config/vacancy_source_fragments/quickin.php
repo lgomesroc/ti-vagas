@@ -84,6 +84,15 @@ return [
                 'name' => 'Reply',
                 'url' => 'https://jobs.quickin.io/reply/jobs',
             ],
+            // Portais oficiais de carreiras da Computécnica e da Igma.
+            'computecnica' => [
+                'name' => 'Computécnica Tecnologia',
+                'url' => 'https://jobs.quickin.io/computecnica/jobs',
+            ],
+            'igma' => [
+                'name' => 'Igma',
+                'url' => 'https://jobs.quickin.io/igma/jobs',
+            ],
         ],
     ],
 ];
