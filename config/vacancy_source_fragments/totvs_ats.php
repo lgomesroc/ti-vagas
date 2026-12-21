@@ -6,6 +6,12 @@ return [
         'max_jobs' => 500,
 
         'companies' => [
+            // Portal oficial de carreiras da Sesatech no TOTVS ATS.
+            'sesatech' => [
+                'name' => 'Sesatech',
+                'url' => 'https://atracaodetalentos.totvs.app/sesatechcarreiras',
+            ],
+
             'vempratotvs' => [
                 'name' => 'TOTVS',
                 'url' => 'https://atracaodetalentos.totvs.app/vempratotvs/extended',
