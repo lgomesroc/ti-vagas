@@ -93,6 +93,11 @@ return [
                 'name' => 'Igma',
                 'url' => 'https://jobs.quickin.io/igma/jobs',
             ],
+            // Portal oficial de vagas da Pontaltech na Quickin.
+            'pontaltech' => [
+                'name' => 'Pontaltech',
+                'url' => 'https://jobs.quickin.io/pontaltech/jobs',
+            ],
         ],
     ],
 ];
