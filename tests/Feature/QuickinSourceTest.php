@@ -74,4 +74,25 @@ class QuickinSourceTest extends TestCase
         $this->assertSame('Reply', $company['name']);
         $this->assertSame('https://jobs.quickin.io/reply/jobs', $company['url']);
     }
+
+    public function test_computecnica_and_igma_are_registered_in_quickin(): void
+    {
+        $expected = [
+            'computecnica' => [
+                'name' => 'Computécnica Tecnologia',
+                'url' => 'https://jobs.quickin.io/computecnica/jobs',
+            ],
+            'igma' => [
+                'name' => 'Igma',
+                'url' => 'https://jobs.quickin.io/igma/jobs',
+            ],
+        ];
+
+        foreach ($expected as $slug => $company) {
+            $configured = config("vacancy_sources.quickin.companies.{$slug}");
+            $this->assertSame($company['name'], $configured['name']);
+            $this->assertSame($company['url'], $configured['url']);
+        }
+    }
+
 }
