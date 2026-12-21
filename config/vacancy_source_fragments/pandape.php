@@ -126,6 +126,11 @@ return [
             ],
             // Portal ativo da Prosegur no Pandapé; a empresa também mantém
             // um portal corporativo de carreiras em SelectMinds.
+            // Portal oficial de carreiras da Lojas Marisa no Pandapé.
+            'lojasmarisa' => [
+                'name' => 'Lojas Marisa',
+                'url' => 'https://lojasmarisa.pandape.infojobs.com.br/',
+            ],
             'prosegur' => [
                 'name' => 'Prosegur',
                 'url' => 'https://prosegur.pandape.infojobs.com.br/',
