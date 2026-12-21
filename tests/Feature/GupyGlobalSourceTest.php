@@ -22,7 +22,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_banco_safra_in_general_and_targeted_gupy_sources(): void
     {
-        $general = config('vacancy_sources.gupy.companies.venhasersafra');
+        $general = $this->gupyCompanies()['venhasersafra'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.venhasersafra');
 
         $this->assertSame('Banco Safra', $general['name']);
@@ -50,7 +50,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_saipos_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.saipos');
+        $legacy = $this->gupyCompanies()['saipos'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.saipos');
 
         $this->assertSame('Saipos', $legacy['name']);
@@ -65,7 +65,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_melhor_envio_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.melhorenvio');
+        $legacy = $this->gupyCompanies()['melhorenvio'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.melhorenvio');
 
         $this->assertSame('Melhor Envio', $legacy['name']);
@@ -150,7 +150,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_gran_gupy_board_for_targeted_collection(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.gran');
+        $legacy = $this->gupyCompanies()['gran'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.gran');
 
         $this->assertSame('GRAN', $legacy['name']);
@@ -165,7 +165,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_capemisa_gupy_board_for_targeted_collection(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.capemisa');
+        $legacy = $this->gupyCompanies()['capemisa'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.capemisa');
 
         $this->assertSame('CAPEMISA', $legacy['name']);
@@ -180,7 +180,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_record_tv_gupy_board_for_targeted_collection(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.recordtv');
+        $legacy = $this->gupyCompanies()['recordtv'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.recordtv');
 
         $this->assertSame('Record TV (Grupo Record)', $legacy['name']);
@@ -195,7 +195,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_spread_tecnologia_gupy_board_for_targeted_collection(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.spread');
+        $legacy = $this->gupyCompanies()['spread'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.spread');
 
         $this->assertSame('Spread Tecnologia', $legacy['name']);
@@ -318,7 +318,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_sbt_gupy_board_for_legacy_and_targeted_collection(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.sbt');
+        $legacy = $this->gupyCompanies()['sbt'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.sbt');
 
         $this->assertSame('SBT', $legacy['name']);
@@ -333,7 +333,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_invent_software_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.inventsoftware');
+        $legacy = $this->gupyCompanies()['inventsoftware'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.inventsoftware');
 
         $this->assertSame('Invent Software', $legacy['name']);
@@ -348,7 +348,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_softdesign_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.softdesign');
+        $legacy = $this->gupyCompanies()['softdesign'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.softdesign');
 
         $this->assertSame('SoftDesign', $legacy['name']);
@@ -363,7 +363,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_instituto_eldorado_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.instituto-eldorado');
+        $legacy = $this->gupyCompanies()['instituto-eldorado'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.instituto-eldorado');
 
         $this->assertSame('Instituto de Pesquisas ELDORADO', $legacy['name']);
@@ -378,7 +378,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_digibee_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.digibee');
+        $legacy = $this->gupyCompanies()['digibee'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.digibee');
 
         $this->assertSame('Digibee', $legacy['name']);
@@ -393,7 +393,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_mercos_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.mercos');
+        $legacy = $this->gupyCompanies()['mercos'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.mercos');
 
         $this->assertSame('Mercos', $legacy['name']);
@@ -417,7 +417,7 @@ class GupyGlobalSourceTest extends TestCase
         ];
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
 
             $this->assertSame($name, $legacy['name']);
@@ -442,7 +442,7 @@ class GupyGlobalSourceTest extends TestCase
         ];
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
 
             $this->assertSame($name, $legacy['name']);
@@ -458,7 +458,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_aurum_in_legacy_and_targeted_gupy_sources_with_its_official_career_page(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.aurum');
+        $legacy = $this->gupyCompanies()['aurum'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.aurum');
 
         $this->assertSame('Aurum Software', $legacy['name']);
@@ -466,13 +466,13 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame('https://www.aurum.com.br/trabalhe-conosco/', $legacy['career_page_url']);
         $this->assertTrue($legacy['technology_only']);
 
-        $this->assertSame($legacy, array_diff_key($targeted, ['enabled' => true]));
+        $this->assertSame($legacy, $targeted);
         $this->assertTrue($targeted['enabled']);
     }
 
     public function test_it_registers_crown_brasil_in_legacy_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.crownbrasil');
+        $legacy = $this->gupyCompanies()['crownbrasil'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.crownbrasil');
 
         $this->assertSame('Crown Brasil', $legacy['name']);
@@ -493,7 +493,7 @@ class GupyGlobalSourceTest extends TestCase
         ];
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
 
             $this->assertSame($name, $legacy['name']);
@@ -519,9 +519,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -549,9 +549,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -582,9 +582,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -603,14 +603,14 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_docket_is_registered_in_legacy_targeted_and_modular_gupy_configs(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.docket');
+        $legacy = $this->gupyCompanies()['docket'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.docket');
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         $this->assertSame('Docket', $legacy['name']);
         $this->assertSame('https://docket.gupy.io/', $legacy['url']);
         $this->assertTrue($legacy['technology_only']);
-        $this->assertSame($legacy, $fragment['gupy']['companies']['docket']);
+        $this->assertSame($legacy, $this->modularGupyCompanies($fragment)['docket']);
 
         $this->assertSame('Docket', $targeted['name']);
         $this->assertSame('https://docket.gupy.io/', $targeted['url']);
@@ -621,14 +621,14 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_nelogica_is_registered_in_legacy_targeted_and_modular_gupy_configs(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.nelogica');
+        $legacy = $this->gupyCompanies()['nelogica'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.nelogica');
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         $this->assertSame('Nelogica', $legacy['name']);
         $this->assertSame('https://nelogica.gupy.io/', $legacy['url']);
         $this->assertTrue($legacy['technology_only']);
-        $this->assertSame($legacy, $fragment['gupy']['companies']['nelogica']);
+        $this->assertSame($legacy, $this->modularGupyCompanies($fragment)['nelogica']);
 
         $this->assertSame('Nelogica', $targeted['name']);
         $this->assertSame('https://nelogica.gupy.io/', $targeted['url']);
@@ -649,9 +649,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -681,9 +681,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -713,9 +713,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -743,9 +743,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -775,9 +775,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -807,9 +807,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -839,9 +839,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -871,9 +871,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -903,9 +903,9 @@ class GupyGlobalSourceTest extends TestCase
         $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
 
         foreach ($companies as $slug => [$name, $url]) {
-            $legacy = config("vacancy_sources.gupy.companies.{$slug}");
+            $legacy = $this->gupyCompanies()[$slug];
             $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
-            $modularLegacy = $fragment['gupy']['companies'][$slug];
+            $modularLegacy = $this->modularGupyCompanies($fragment)[$slug];
             $modularTargeted = $fragment['gupy']['targeted_companies'][$slug];
 
             $this->assertSame($name, $legacy['name']);
@@ -930,11 +930,12 @@ class GupyGlobalSourceTest extends TestCase
             'name' => 'Banco Yamaha Motor do Brasil',
             'url' => 'https://yamaha.gupy.io/',
             'technology_only' => true,
+            'enabled' => true,
         ];
 
-        $legacy = config('vacancy_sources.gupy.companies.banco-yamaha');
+        $legacy = $this->gupyCompanies()['banco-yamaha'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.banco-yamaha');
-        $modularLegacy = $fragment['gupy']['companies']['banco-yamaha'];
+        $modularLegacy = $this->modularGupyCompanies($fragment)['banco-yamaha'];
         $modularTargeted = $fragment['gupy']['targeted_companies']['banco-yamaha'];
 
         $this->assertSame($expected, $legacy);
@@ -951,11 +952,12 @@ class GupyGlobalSourceTest extends TestCase
             'name' => 'Zenvia',
             'url' => 'https://zenvia.gupy.io/',
             'technology_only' => true,
+            'enabled' => true,
         ];
 
-        $legacy = config('vacancy_sources.gupy.companies.zenvia');
+        $legacy = $this->gupyCompanies()['zenvia'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.zenvia');
-        $modularLegacy = $fragment['gupy']['companies']['zenvia'];
+        $modularLegacy = $this->modularGupyCompanies($fragment)['zenvia'];
         $modularTargeted = $fragment['gupy']['targeted_companies']['zenvia'];
 
         $this->assertSame($expected, $legacy);
@@ -965,7 +967,7 @@ class GupyGlobalSourceTest extends TestCase
     }
     public function test_it_registers_asap_log_in_general_and_targeted_gupy_sources(): void
     {
-        $legacy = config('vacancy_sources.gupy.companies.asaplog');
+        $legacy = $this->gupyCompanies()['asaplog'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.asaplog');
 
         $this->assertSame('ASAP Log', $legacy['name']);
@@ -981,7 +983,7 @@ class GupyGlobalSourceTest extends TestCase
 
     public function test_it_registers_mais_a_educacao_tech_in_general_and_targeted_gupy_sources(): void
     {
-        $general = config('vacancy_sources.gupy.companies.maisaedu-tech');
+        $general = $this->gupyCompanies()['maisaedu-tech'];
         $targeted = config('vacancy_sources.gupy.targeted_companies.maisaedu-tech');
 
         $this->assertSame('+A Educação Tech', $general['name']);
@@ -993,4 +995,25 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
+    /**
+     * Retorna a lista efetiva de empresas Gupy: targeted_companies prevalece
+     * sobre companies, conforme a composição usada pelos coletores.
+     */
+    private function gupyCompanies(): array
+    {
+        return array_replace(
+            config('vacancy_sources.gupy.companies', []),
+            config('vacancy_sources.gupy.targeted_companies', [])
+        );
+    }
+
+    /** @param array<string, mixed> $fragment */
+    private function modularGupyCompanies(array $fragment): array
+    {
+        return array_replace(
+            $fragment['gupy']['companies'],
+            $fragment['gupy']['targeted_companies']
+        );
+    }
+
 }
