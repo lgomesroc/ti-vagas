@@ -98,6 +98,8 @@ class InhireGlobalSource implements VacancySource
         'grupogcb', 'neoway', 'grupoprotege',
         // EloGroup: portal oficial de vagas vinculado no site institucional.
         'elogroup',
+        // Mesha e Ponce Tech: portais oficiais de carreiras na InHire.
+        'mesha', 'poncetech',
         // Opentech: portal oficial de carreiras vinculado na página institucional.
         'opentech',
     ];

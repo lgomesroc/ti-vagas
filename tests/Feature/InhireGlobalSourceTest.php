@@ -660,4 +660,35 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame($company, $fragment['inhire']['companies']['grupo-protege']);
     }
 
+
+    public function test_mesha_and_ponce_tech_are_registered_in_inhire_configuration_and_global_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $companies = config('vacancy_sources.inhire.companies');
+
+        $expected = [
+            'mesha' => [
+                'name' => 'Mesha',
+                'url' => 'https://carreira.inhire.com.br/carreiras/mesha/',
+            ],
+            'poncetech' => [
+                'name' => 'Ponce Tech',
+                'url' => 'https://poncetech.inhire.app/vagas',
+            ],
+        ];
+
+        foreach ($expected as $tenant => $company) {
+            $this->assertContains($tenant, $tenants);
+            $this->assertArrayHasKey($tenant, $companies);
+            $this->assertSame($company['name'], $companies[$tenant]['name']);
+            $this->assertSame($tenant, $companies[$tenant]['tenant']);
+            $this->assertSame($company['url'], $companies[$tenant]['url']);
+            $this->assertSame($companies[$tenant], $fragment['inhire']['companies'][$tenant]);
+        }
+    }
+
 }

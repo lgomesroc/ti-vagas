@@ -758,6 +758,17 @@ return [
                 'tenant' => 'grupoprotege',
                 'url' => 'https://grupoprotege.inhire.app/vagas',
             ],
+            // Portais oficiais de carreiras da Mesha e da Ponce Tech.
+            'mesha' => [
+                'name' => 'Mesha',
+                'tenant' => 'mesha',
+                'url' => 'https://carreira.inhire.com.br/carreiras/mesha/',
+            ],
+            'poncetech' => [
+                'name' => 'Ponce Tech',
+                'tenant' => 'poncetech',
+                'url' => 'https://poncetech.inhire.app/vagas',
+            ],
         ],
     ],
 ];
