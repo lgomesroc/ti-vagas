@@ -602,4 +602,16 @@ class PandapeSourceTest extends TestCase
         );
     }
 
+    public function test_lojas_marisa_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.lojasmarisa');
+
+        $this->assertSame('Lojas Marisa', $company['name']);
+        $this->assertSame(
+            'https://lojasmarisa.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
+
 }
