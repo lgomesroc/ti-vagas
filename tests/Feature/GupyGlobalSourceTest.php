@@ -466,7 +466,7 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame('https://www.aurum.com.br/trabalhe-conosco/', $legacy['career_page_url']);
         $this->assertTrue($legacy['technology_only']);
 
-        $this->assertSame($legacy, array_diff_key($targeted, ['enabled' => true]));
+        $this->assertSame($legacy, $targeted);
         $this->assertTrue($targeted['enabled']);
     }
 
@@ -610,7 +610,7 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame('Docket', $legacy['name']);
         $this->assertSame('https://docket.gupy.io/', $legacy['url']);
         $this->assertTrue($legacy['technology_only']);
-        $this->assertSame($legacy, $fragment['gupy']['companies']['docket']);
+        $this->assertSame($legacy, $this->modularGupyCompanies($fragment)['docket']);
 
         $this->assertSame('Docket', $targeted['name']);
         $this->assertSame('https://docket.gupy.io/', $targeted['url']);
@@ -628,7 +628,7 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame('Nelogica', $legacy['name']);
         $this->assertSame('https://nelogica.gupy.io/', $legacy['url']);
         $this->assertTrue($legacy['technology_only']);
-        $this->assertSame($legacy, $fragment['gupy']['companies']['nelogica']);
+        $this->assertSame($legacy, $this->modularGupyCompanies($fragment)['nelogica']);
 
         $this->assertSame('Nelogica', $targeted['name']);
         $this->assertSame('https://nelogica.gupy.io/', $targeted['url']);
