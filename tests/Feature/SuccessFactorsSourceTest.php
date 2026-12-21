@@ -75,4 +75,12 @@ class SuccessFactorsSourceTest extends TestCase
         $this->assertSame('ISS Brasil', $company['name']);
         $this->assertSame('https://jobs.issworld.com/', $company['url']);
     }
+
+    public function test_wipro_official_career_page_is_registered_in_successfactors(): void
+    {
+        $wipro = config('vacancy_sources.successfactors.companies.wipro');
+
+        $this->assertSame('Wipro', $wipro['name']);
+        $this->assertSame('https://careers.wipro.com/viewalljobs/?locale=pt_BR', $wipro['url']);
+    }
 }
