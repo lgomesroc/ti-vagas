@@ -274,6 +274,20 @@ class WorkdaySourceTest extends TestCase
         $this->assertArrayHasKey('workday-gevernova', $sources);
     }
 
+    public function test_brinks_brasil_is_registered_with_its_verified_workday_site(): void
+    {
+        $brinks = config('vacancy_sources.workday.companies.brinks');
+
+        $this->assertSame('brinks.wd5.myworkdayjobs.com', $brinks['host']);
+        $this->assertSame('brinks', $brinks['tenant']);
+        $this->assertSame('BrinksGlobalCareers', $brinks['site']);
+        $this->assertSame('pt-BR', $brinks['locale']);
+        $this->assertSame("Brink's Brasil", $brinks['name']);
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('workday-brinks', $sources);
+    }
+
     public function test_toyota_do_brasil_is_registered_with_its_verified_workday_site(): void
     {
         $toyota = config('vacancy_sources.workday.companies.toyota');

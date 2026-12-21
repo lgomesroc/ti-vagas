@@ -1230,12 +1230,24 @@ return [
                 // 'technology_only' => true,
                 // 'enabled' => true,
             // ],
+            // Portal oficial da Âmbar Energia na Gupy.
+            'ambarenergia' => [
+                'name' => 'Âmbar Energia',
+                'url' => 'https://ambarenergia.gupy.io/',
+                'technology_only' => true,
+            ],
         ],
 
         'targeted_companies' => [
             'venhasersafra' => [
                 'name' => 'Banco Safra',
                 'url' => 'https://venhasersafra.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'ambarenergia' => [
+                'name' => 'Âmbar Energia',
+                'url' => 'https://ambarenergia.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],

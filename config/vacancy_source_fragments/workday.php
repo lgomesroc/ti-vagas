@@ -149,6 +149,15 @@ return [
                 'name' => 'Toyota do Brasil',
             ],
 
+            // Portal global de carreiras da Brink's, com oportunidades brasileiras recentes.
+            'brinks' => [
+                'host' => 'brinks.wd5.myworkdayjobs.com',
+                'tenant' => 'brinks',
+                'site' => 'BrinksGlobalCareers',
+                'locale' => 'pt-BR',
+                'name' => "Brink's Brasil",
+            ],
+
 
         ],
     ],
