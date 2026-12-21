@@ -995,6 +995,27 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertTrue($targeted['technology_only']);
         $this->assertTrue($targeted['enabled']);
     }
+    public function test_it_registers_ambar_energia_in_general_and_targeted_gupy_sources(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        $expected = [
+            'name' => 'Âmbar Energia',
+            'url' => 'https://ambarenergia.gupy.io/',
+            'technology_only' => true,
+        ];
+
+        $general = config('vacancy_sources.gupy.companies.ambarenergia');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.ambarenergia');
+        $modularGeneral = $fragment['gupy']['companies']['ambarenergia'];
+        $modularTargeted = $fragment['gupy']['targeted_companies']['ambarenergia'];
+
+        $this->assertSame($expected, $general);
+        $this->assertSame($expected + ['enabled' => true], $targeted);
+        $this->assertSame($general, $modularGeneral);
+        $this->assertSame($targeted, $modularTargeted);
+    }
+
     /**
      * Retorna a lista efetiva de empresas Gupy: targeted_companies prevalece
      * sobre companies, conforme a composição usada pelos coletores.
