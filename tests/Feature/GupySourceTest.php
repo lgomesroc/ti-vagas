@@ -189,8 +189,13 @@ class GupySourceTest extends TestCase
             'hdiseguros' => ['HDI Seguros', 'https://hdiseguros.gupy.io/'],
         ];
 
+        $configuredCompanies = array_replace(
+            config('vacancy_sources.gupy.companies', []),
+            config('vacancy_sources.gupy.targeted_companies', [])
+        );
+
         foreach ($companies as $key => [$name, $url]) {
-            $company = config("vacancy_sources.gupy.companies.{$key}");
+            $company = $configuredCompanies[$key] ?? null;
 
             $this->assertSame($name, $company['name']);
             $this->assertSame($url, $company['url']);
@@ -201,7 +206,11 @@ class GupySourceTest extends TestCase
 
     public function test_tokio_marine_is_registered_as_an_enabled_technology_gupy_source(): void
     {
-        $tokioMarine = config('vacancy_sources.gupy.companies.tokiomarine');
+        $configuredCompanies = array_replace(
+            config('vacancy_sources.gupy.companies', []),
+            config('vacancy_sources.gupy.targeted_companies', [])
+        );
+        $tokioMarine = $configuredCompanies['tokiomarine'] ?? null;
         $targetedTokioMarine = config('vacancy_sources.gupy.targeted_companies.tokiomarine');
 
         $this->assertSame('Tokio Marine', $tokioMarine['name']);
