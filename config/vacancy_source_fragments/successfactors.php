@@ -59,6 +59,11 @@ return [
                 'name' => 'ISS Brasil',
                 'url' => 'https://jobs.issworld.com/',
             ],
+            // Portal oficial de carreiras da Wipro no SAP SuccessFactors.
+            'wipro' => [
+                'name' => 'Wipro',
+                'url' => 'https://careers.wipro.com/viewalljobs/?locale=pt_BR',
+            ],
         ],
     ],
 ];
