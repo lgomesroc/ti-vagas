@@ -1016,6 +1016,33 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($targeted, $modularTargeted);
     }
 
+
+    public function test_it_registers_sin_and_fortlev_in_general_and_targeted_gupy_sources(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+
+        foreach ([
+            'vemprasin' => [
+                'name' => 'S.I.N. Sistema de Implante S.A.',
+                'url' => 'https://vemprasin.gupy.io/',
+                'technology_only' => true,
+            ],
+            'fortlev' => [
+                'name' => 'FORTLEV',
+                'url' => 'https://fortlev.gupy.io/',
+                'technology_only' => true,
+            ],
+        ] as $slug => $expected) {
+            $general = config("vacancy_sources.gupy.companies.{$slug}");
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$slug}");
+
+            $this->assertSame($expected, $general);
+            $this->assertSame($expected + ['enabled' => true], $targeted);
+            $this->assertSame($general, $fragment['gupy']['companies'][$slug]);
+            $this->assertSame($targeted, $fragment['gupy']['targeted_companies'][$slug]);
+        }
+    }
+
     /**
      * Retorna a lista efetiva de empresas Gupy: targeted_companies prevalece
      * sobre companies, conforme a composição usada pelos coletores.
