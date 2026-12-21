@@ -8,6 +8,12 @@ return [
         'request_delay_ms' => 150,
         'companies' => [
             // Portais oficiais confirmados da PM3 e da Unitech.
+            // Portal oficial de carreiras da Paipe na InHire.
+            'paipe' => [
+                'name' => 'Paipe',
+                'tenant' => 'paipe',
+                'url' => 'https://carreira.inhire.com.br/carreiras/paipe/',
+            ],
             'pm3' => [
                 'name' => 'PM3',
                 'tenant' => 'pm3',

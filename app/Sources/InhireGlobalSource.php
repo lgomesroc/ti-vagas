@@ -50,6 +50,7 @@ class InhireGlobalSource implements VacancySource
         // Gabriel: portal oficial de carreiras (carreira.inhire.com.br/carreiras/gabriel).
         'gabriel',
         // Pitang: portal oficial de carreiras na InHire (carreira.inhire.com.br/pitang).
+        'paipe',
         'pitang',
         // Zallpy: portal oficial de carreiras (zallpy.inhire.app).
         'zallpy',

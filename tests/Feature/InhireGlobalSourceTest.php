@@ -32,6 +32,23 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertContains('gabriel', $tenants);
     }
 
+    public function test_paipe_is_registered_in_inhire_fragment_and_default_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $this->assertContains('paipe', $tenants);
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.paipe');
+
+        $this->assertSame('Paipe', $company['name']);
+        $this->assertSame('paipe', $company['tenant']);
+        $this->assertSame('https://carreira.inhire.com.br/carreiras/paipe/', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['paipe']);
+    }
+
     public function test_it_includes_luby_in_the_default_tenant_list(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))
