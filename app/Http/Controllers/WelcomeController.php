@@ -78,8 +78,14 @@ class WelcomeController extends Controller
                 ->header('Vary', 'Cookie');
         }
 
-        return redirect()
-            ->route('vacancies.index')
+        // Aceite feito no aviso de uma vaga volta para ela. Só um id numérico é
+        // lido, então o destino é sempre uma rota interna.
+        $vacancyId = $request->input('return_vacancy');
+        $destination = is_string($vacancyId) && ctype_digit($vacancyId)
+            ? redirect()->route('vacancies.show', $vacancyId)
+            : redirect()->route('vacancies.index');
+
+        return $destination
             ->with('welcome_notice', 'Termos aceitos. Você já pode consultar as vagas.')
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private')
             ->header('Pragma', 'no-cache')

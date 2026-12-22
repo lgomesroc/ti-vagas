@@ -9,11 +9,11 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_the_application_redirects_to_welcome_without_terms_acceptance(): void
+    public function test_the_home_page_is_readable_without_terms_acceptance(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('welcome'));
+        $response->assertOk();
     }
 
     public function test_the_application_returns_a_successful_response_after_terms_acceptance(): void

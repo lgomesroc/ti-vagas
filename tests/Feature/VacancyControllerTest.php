@@ -36,20 +36,20 @@ class VacancyControllerTest extends TestCase
         );
     }
 
-    public function test_vacancy_listing_redirects_to_welcome_without_terms_acceptance(): void
+    public function test_vacancy_listing_is_readable_without_terms_acceptance(): void
     {
         $response = $this->get(route('vacancies.index'));
 
-        $response->assertRedirect(route('welcome'));
+        $response->assertOk()->assertSee('id="aviso-termos"', false);
     }
 
-    public function test_vacancy_details_redirect_to_welcome_without_terms_acceptance(): void
+    public function test_vacancy_details_are_readable_without_terms_acceptance(): void
     {
         $vacancy = $this->createVacancy();
 
         $response = $this->get(route('vacancies.show', $vacancy));
 
-        $response->assertRedirect(route('welcome'));
+        $response->assertOk()->assertSee($vacancy->title);
     }
 
     public function test_manually_hidden_vacancy_is_removed_without_affecting_others(): void

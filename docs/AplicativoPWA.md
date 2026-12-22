@@ -180,7 +180,7 @@ Principais campos de `public/manifest.webmanifest`:
 | `background_color` | `#f5f7fa` (mesma cor de fundo do layout) |
 | `shortcuts` | "Encontrar oportunidades" → `/` |
 
-O `start_url` aponta para `/`. Se o visitante ainda não aceitou os termos, o middleware `welcome.accepted` o redireciona para `/boas-vindas`, como em qualquer acesso pelo navegador. Não foram adicionados parâmetros UTM ao `start_url`, para não alterar a atribuição de campanhas registrada por `CaptureUtmParameters`.
+O `start_url` aponta para `/`. Se o visitante ainda não aceitou os termos, a listagem abre com o aviso de termos, como em qualquer acesso pelo navegador. Não foram adicionados parâmetros UTM ao `start_url`, para não alterar a atribuição de campanhas registrada por `CaptureUtmParameters`.
 
 ## 7. Servidor (Apache)
 

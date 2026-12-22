@@ -14,7 +14,7 @@ Não são o foco estágios, trainee, programas de formação corporativa, consul
 
 ## Jornada do visitante
 
-1. O visitante acessa a página de boas-vindas, consulta os termos e registra o aceite.
+1. A listagem e as páginas de vaga são de leitura pública e exibem o aviso de termos. Para usar os demais recursos, o visitante consulta os termos e registra o aceite, no próprio aviso ou na página de boas-vindas.
 2. O aceite da versão vigente dos termos é mantido na sessão e em cookie persistente, evitando solicitar nova confirmação a cada visita enquanto a versão não mudar.
 3. O visitante escolhe aceitar ou rejeitar cookies não essenciais. O Analytics é carregado sempre (cookie essencial de audiência); a publicidade depende desse consentimento e só é carregada após autorização.
 4. Na página de vagas, o navegador pode solicitar autorização para obter a localização. Até que uma posição válida seja confirmada pelo servidor, a sessão permanece limitada às vagas remotas nacionais.

@@ -75,9 +75,9 @@ class WelcomeAcceptanceTest extends TestCase
         )->get(route('vacancies.index'))->assertOk();
     }
 
-    public function test_visitor_without_acceptance_is_sent_to_welcome(): void
+    public function test_visitor_without_acceptance_is_sent_to_welcome_from_protected_pages(): void
     {
-        $this->get(route('vacancies.index'))
+        $this->get(route('applications.index'))
             ->assertRedirect(route('welcome'));
     }
 
@@ -330,7 +330,7 @@ class WelcomeAcceptanceTest extends TestCase
             $mock->shouldNotReceive('resolve');
         });
 
-        $redirect = $this->get(route('vacancies.index'));
+        $redirect = $this->get(route('applications.index'));
         $redirect->assertRedirect(route('welcome'));
         $this->assertNoStore($redirect);
 

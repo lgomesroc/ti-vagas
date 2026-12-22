@@ -2,7 +2,7 @@
 
 ## Aceite dos termos
 
-O acesso ao portal depende do aceite dos termos apresentados na página de boas-vindas. O aceite é mantido na sessão e em cookie persistente; uma nova versão dos termos pode exigir novo aceite. O portal não recebe candidaturas nem atua como intermediário entre candidato e empresa.
+A leitura da listagem (`/`) e das páginas de vaga (`/vagas/{id}`) é pública, para visitantes e buscadores; essas páginas exibem o aviso de termos sem bloquear o conteúdo. Candidatura (link externo, e-mail de contato e acompanhamento), notificações, localização, candidaturas e integrações dependem do aceite dos termos, feito na página de boas-vindas ou no próprio aviso. O aceite é mantido na sessão e em cookie persistente; uma nova versão dos termos pode exigir novo aceite. O portal não recebe candidaturas nem atua como intermediário entre candidato e empresa.
 
 ## Google Analytics essencial e cookies não essenciais (Consent Mode v2)
 

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\EnsureWelcomeAccepted;
 use App\Models\Vacancy;
 use App\Support\OutboundLink;
 use Tests\TestCase;
@@ -71,6 +72,9 @@ class OutboundLinkTest extends TestCase
             'original_published_at' => now()->subDay(),
         ]);
         $vacancy->id = 1;
+
+        // Os links de candidatura só aparecem para quem aceitou os termos.
+        request()->cookies->set(EnsureWelcomeAccepted::TERMS_COOKIE, EnsureWelcomeAccepted::TERMS_VERSION);
 
         $html = view('vacancies.show', ['vacancy' => $vacancy])->render();
 

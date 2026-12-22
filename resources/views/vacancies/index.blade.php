@@ -38,11 +38,14 @@
 <main class="main">
     <div class="container">
 
+        @include('partials.terms-notice')
+
         @if ($search !== '' || $companyFilter !== '')
             <span hidden data-ti-view="search_filter" data-has-search="{{ $search !== '' ? 'sim' : 'nao' }}" data-has-company="{{ $companyFilter !== '' ? 'sim' : 'nao' }}"></span>
         @endif
 
-        @if (($locationMode ?? 'limited') !== 'available')
+        {{-- O script de localização só existe depois do aceite. --}}
+        @if (($locationMode ?? 'limited') !== 'available' && \App\Http\Middleware\EnsureWelcomeAccepted::isAccepted(request()))
             <div class="welcome-information" role="status">
                 <h3>Localização não ativada</h3>
                 <p>

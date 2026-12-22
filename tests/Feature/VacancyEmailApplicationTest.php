@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\EnsureWelcomeAccepted;
 use App\Models\Vacancy;
 use App\Services\VacancyImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -79,6 +80,9 @@ class VacancyEmailApplicationTest extends TestCase
             'original_published_at' => now()->subDays(6),
             'collected_at' => now(),
         ]);
+
+        // Os links de candidatura só aparecem para quem aceitou os termos.
+        request()->cookies->set(EnsureWelcomeAccepted::TERMS_COOKIE, EnsureWelcomeAccepted::TERMS_VERSION);
 
         $html = view('vacancies.show', ['vacancy' => $vacancy])->render();
 
