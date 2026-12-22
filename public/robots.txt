@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://ti-vagas.lucianorocha.dev.br/sitemap.xml
