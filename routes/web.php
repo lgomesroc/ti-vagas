@@ -2,9 +2,14 @@
 
 use App\Http\Controllers\LocationRefreshController;
 use App\Http\Controllers\PushSubscriptionController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\VacancyController;
 use App\Http\Controllers\WelcomeController;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/boas-vindas', [WelcomeController::class, 'show'])
     ->name('welcome');
@@ -16,6 +21,20 @@ Route::post('/boas-vindas/aceitar', [WelcomeController::class, 'accept'])
 Route::post('/cookies/aceitar', [WelcomeController::class, 'acknowledgeCookies'])
     ->middleware('throttle:welcome')
     ->name('cookies.acknowledge');
+
+// Sitemap para os buscadores: sem aceite de termos e sem sessão nem cookies.
+Route::controller(SitemapController::class)
+    ->middleware('throttle:60,1,sitemap')
+    ->withoutMiddleware([
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        PreventRequestForgery::class,
+        AddQueuedCookiesToResponse::class,
+    ])
+    ->group(function (): void {
+        Route::get('/sitemap.xml', 'index')->name('sitemap.index');
+        Route::get('/sitemaps/{page}.xml', 'page')->where('page', '[1-9][0-9]{0,4}')->name('sitemap.page');
+    });
 
 Route::middleware('welcome.accepted')->group(function (): void {
     // A região vem só da sessão: parâmetros de localização na URL, no corpo
