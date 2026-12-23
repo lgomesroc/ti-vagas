@@ -20,6 +20,12 @@ return [
                 'url' => 'https://trabalheconosco.vagas.com.br/vagas',
             ],
 
+            // Portal oficial de oportunidades da RSI Informática na plataforma VAGAS.com.
+            'rsi-informatica' => [
+                'name' => 'RSI Informática',
+                'url' => 'https://trabalheconosco.vagas.com.br/rsi-informatica/oportunidades',
+            ],
+
         ],
     ],
 ];
