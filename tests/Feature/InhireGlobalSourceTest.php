@@ -25,7 +25,7 @@ class InhireGlobalSourceTest extends TestCase
 
     public function test_sidia_is_registered_in_inhire_configuration_and_global_tenants(): void
     {
-        $tenants = (new \\ReflectionClass(InhireGlobalSource::class))
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
             ->getReflectionConstant('DEFAULT_TENANTS')
             ->getValue();
 
