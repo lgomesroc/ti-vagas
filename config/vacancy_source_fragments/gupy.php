@@ -6,6 +6,13 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial da ISA ENERGIA BRASIL na Gupy.
+            'isaenergiabrasil' => [
+                'name' => 'ISA ENERGIA BRASIL',
+                'url' => 'https://isaenergiabrasil.gupy.io/',
+                'technology_only' => true,
+            ],
+
             // Portal oficial do Grupo Bancorbrás na Gupy.
             'bancorbras' => [
                 'name' => 'Grupo Bancorbrás',
@@ -1275,6 +1282,14 @@ return [
         ],
 
         'targeted_companies' => [
+            // Portal oficial da ISA ENERGIA BRASIL na Gupy.
+            'isaenergiabrasil' => [
+                'name' => 'ISA ENERGIA BRASIL',
+                'url' => 'https://isaenergiabrasil.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
             // Portal oficial do Grupo Bancorbrás na Gupy.
             'bancorbras' => [
                 'name' => 'Grupo Bancorbrás',
