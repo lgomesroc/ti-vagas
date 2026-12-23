@@ -1131,4 +1131,27 @@ class GupyGlobalSourceTest extends TestCase
         );
     }
 
+
+    public function test_it_registers_isa_energia_brasil_in_general_and_targeted_gupy_sources(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+        $legacyConfig = require dirname(__DIR__, 2) . '/legacy/vacancy_sources.legacy.php';
+
+        $expected = [
+            'name' => 'ISA ENERGIA BRASIL',
+            'url' => 'https://isaenergiabrasil.gupy.io/',
+            'technology_only' => true,
+        ];
+
+        $general = config('vacancy_sources.gupy.companies.isaenergiabrasil');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.isaenergiabrasil');
+
+        $this->assertSame($expected, $general);
+        $this->assertSame($expected + ['enabled' => true], $targeted);
+        $this->assertSame($expected, $fragment['gupy']['companies']['isaenergiabrasil']);
+        $this->assertSame($expected + ['enabled' => true], $fragment['gupy']['targeted_companies']['isaenergiabrasil']);
+        $this->assertSame($expected, $legacyConfig['gupy']['companies']['isaenergiabrasil']);
+        $this->assertSame($expected + ['enabled' => true], $legacyConfig['gupy']['targeted_companies']['isaenergiabrasil']);
+    }
+
 }
