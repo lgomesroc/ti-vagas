@@ -61,6 +61,11 @@ return [
                 'name' => 'Adaptive Tecnologia',
                 'url' => 'https://atracaodetalentos.totvs.app/vemseradaptive',
             ],
+            // Portal oficial de carreiras da eCOMEX (New Soft Intelligence).
+            'nsi-ecomex' => [
+                'name' => 'eCOMEX (New Soft Intelligence)',
+                'url' => 'https://atracaodetalentos.totvs.app/vagasecomex',
+            ],
         ],
     ],
 ];
