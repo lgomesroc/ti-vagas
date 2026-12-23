@@ -83,6 +83,17 @@ class PandapeSourceTest extends TestCase
         $this->assertTrue($company['technology_only']);
     }
 
+    public function test_mundivox_communications_is_registered_with_its_verified_pandape_portal(): void
+    {
+        $company = config('vacancy_sources.pandape.companies.mundivox');
+
+        $this->assertSame('Mundivox Communications', $company['name']);
+        $this->assertSame(
+            'https://mundivoxcommunications.pandape.infojobs.com.br/',
+            $company['url']
+        );
+    }
+
     private const BASE_URL = 'https://fiesc.pandape.infojobs.com.br/';
 
     private function makeSource(
