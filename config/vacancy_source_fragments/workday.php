@@ -158,6 +158,15 @@ return [
                 'name' => "Brink's Brasil",
             ],
 
+            // Portal oficial de carreiras da Kantar Insights no Workday.
+            'kantar-insights' => [
+                'host' => 'kantar.wd3.myworkdayjobs.com',
+                'tenant' => 'kantar',
+                'site' => 'KANTAR',
+                'locale' => 'pt-BR',
+                'name' => 'Insights by Kantar',
+            ],
+
 
         ],
     ],

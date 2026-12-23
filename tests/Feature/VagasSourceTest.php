@@ -8,6 +8,17 @@ use Tests\TestCase;
 
 class VagasSourceTest extends TestCase
 {
+    public function test_it_registers_rsi_informatica_on_its_official_vagas_com_board(): void
+    {
+        $company = config('vacancy_sources.vagas.companies.rsi-informatica');
+
+        $this->assertSame('RSI Informática', $company['name']);
+        $this->assertSame(
+            'https://trabalheconosco.vagas.com.br/rsi-informatica/oportunidades',
+            $company['url']
+        );
+    }
+
     public function test_it_returns_an_empty_result_when_the_company_page_has_no_opportunity_links(): void
     {
         Http::fake([
