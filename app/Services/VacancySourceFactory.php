@@ -46,6 +46,7 @@ use App\Sources\ProgramathorSource;
 use App\Sources\PlooralSource;
 use App\Sources\RadarTecSource;
 use App\Sources\RecrutAiSource;
+use App\Sources\RecruiteeSource;
 use App\Sources\SensediaSource;
 use App\Sources\SeniorHcmSource;
 use App\Sources\QuickinSource;
@@ -762,6 +763,22 @@ class VacancySourceFactory
                 companyName: $company['name'] ?? $companyKey,
                 listingUrl: $company['url'],
                 maxJobs: (int) ($tagguiRh['max_jobs'] ?? 200),
+                locationFilter: $this->locationFilter,
+            );
+
+            $sources[$source->name()] = $source;
+        }
+
+        $recruitee = config('vacancy_sources.recruitee', []);
+
+        foreach ($recruitee['companies'] ?? [] as $companyKey => $company) {
+            $source = new RecruiteeSource(
+                companyKey: $companyKey,
+                companyName: $company['name'] ?? $companyKey,
+                baseUrl: $company['url'],
+                caBundle: $recruitee['ca_bundle'] ?? null,
+                apiToken: $company['api_token'] ?? null,
+                maxJobs: (int) ($recruitee['max_jobs'] ?? 200),
                 locationFilter: $this->locationFilter,
             );
 
