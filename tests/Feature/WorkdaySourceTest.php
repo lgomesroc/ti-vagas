@@ -8,6 +8,17 @@ use Tests\TestCase;
 
 class WorkdaySourceTest extends TestCase
 {
+    public function test_it_registers_insights_by_kantar_on_its_official_workday_tenant(): void
+    {
+        $company = config('vacancy_sources.workday.companies.kantar-insights');
+
+        $this->assertSame('kantar.wd3.myworkdayjobs.com', $company['host']);
+        $this->assertSame('kantar', $company['tenant']);
+        $this->assertSame('KANTAR', $company['site']);
+        $this->assertSame('pt-BR', $company['locale']);
+        $this->assertSame('Insights by Kantar', $company['name']);
+    }
+
     private const ENDPOINT =
         'https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/Global_Experienced_Careers/jobs';
 
