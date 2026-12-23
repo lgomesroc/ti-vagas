@@ -135,4 +135,22 @@ class RecruiteeSourceTest extends TestCase
         $this->assertArrayHasKey('recruitee:example', $sources);
         $this->assertInstanceOf(RecruiteeSource::class, $sources['recruitee:example']);
     }
+    public function test_cpqd_is_registered_on_its_official_recruitee_careers_site(): void
+    {
+        $company = config('vacancy_sources.recruitee.companies.cpqd');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/recruitee.php';
+
+        $this->assertSame('CPQD', $company['name']);
+        $this->assertSame('https://cpqd.recruitee.com', $company['url']);
+        $this->assertSame(
+            $company,
+            $fragment['recruitee']['companies']['cpqd']
+        );
+
+        $sources = app(VacancySourceFactory::class)->all();
+
+        $this->assertArrayHasKey('recruitee:cpqd', $sources);
+        $this->assertInstanceOf(RecruiteeSource::class, $sources['recruitee:cpqd']);
+    }
+
 }
