@@ -19,7 +19,20 @@ return [
                 'url' => 'https://bancorbras.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial da DB (antiga DBServer) na Gupy.
+            'db' => [
+                'name' => 'DB',
+                'url' => 'https://db.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial do Grupo OLX na Gupy.
+            // Portal oficial da DB (antiga DBServer) na Gupy.
+            'db' => [
+                'name' => 'DB',
+                'url' => 'https://db.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'grupo-olx' => [
                 'name' => 'Grupo OLX',
                 'url' => 'https://vemsergrupoolx.gupy.io/',
