@@ -11,6 +11,11 @@ return [
                 'url' => 'https://careers.ingrammicro.com/en/locations/latam/brazil/',
             ],
             // Página oficial de vagas da Ratto; os detalhes incluem data original e não usam JSON-LD.
+            // Portal oficial de vagas da Squadra Digital; detalhes individuais são validados pelo parser de JobPosting.
+            'squadra-digital' => [
+                'name' => 'Squadra Digital',
+                'url' => 'https://www.squadra.com.br/vagas',
+            ],
             // Portal próprio de carreiras da Mirante Tecnologia; manter apenas datas originais verificáveis.
             'mirante-tecnologia' => [
                 'name' => 'Mirante Tecnologia',
