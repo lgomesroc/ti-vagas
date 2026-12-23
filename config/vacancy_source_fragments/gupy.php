@@ -6,6 +6,12 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial da Econet Editora Empresarial na Gupy.
+            'econet' => [
+                'name' => 'Econet Editora Empresarial',
+                'url' => 'https://econet.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial de carreiras da Tray na Gupy.
             'tray' => [
                 'name' => 'Tray Plataforma de E-commerce',
@@ -1251,6 +1257,12 @@ return [
         ],
 
         'targeted_companies' => [
+            'econet' => [
+                'name' => 'Econet Editora Empresarial',
+                'url' => 'https://econet.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'vemprasin' => [
                 'name' => 'S.I.N. Sistema de Implante S.A.',
                 'url' => 'https://vemprasin.gupy.io/',

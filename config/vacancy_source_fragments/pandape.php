@@ -143,6 +143,11 @@ return [
                 'url' => 'https://grupolimber.pandape.infojobs.com.br/',
                 'technology_only' => true,
             ],
+            // Portal oficial de carreiras da Mundivox Communications no Pandapé.
+            'mundivox' => [
+                'name' => 'Mundivox Communications',
+                'url' => 'https://mundivoxcommunications.pandape.infojobs.com.br/',
+            ],
 ],
     ],
 ];

@@ -5,6 +5,11 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal corporativo da Ingram Micro; a BRLink é sua unidade de negócios de Cloud no Brasil.
+            'brlink-ingram-micro' => [
+                'name' => 'BRLink (Ingram Micro)',
+                'url' => 'https://careers.ingrammicro.com/en/locations/latam/brazil/',
+            ],
             // Página oficial de vagas da Ratto; os detalhes incluem data original e não usam JSON-LD.
             // Portal próprio de carreiras da Mirante Tecnologia; manter apenas datas originais verificáveis.
             'mirante-tecnologia' => [
