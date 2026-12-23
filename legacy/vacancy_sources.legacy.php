@@ -1142,6 +1142,13 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial da ISA ENERGIA BRASIL na Gupy.
+            'isaenergiabrasil' => [
+                'name' => 'ISA ENERGIA BRASIL',
+                'url' => 'https://isaenergiabrasil.gupy.io/',
+                'technology_only' => true,
+            ],
+
             'venhasersafra' => [
                 'name' => 'Banco Safra',
                 'url' => 'https://venhasersafra.gupy.io/',
@@ -2216,6 +2223,14 @@ return [
 
 
         'targeted_companies' => [
+            // Portal oficial da ISA ENERGIA BRASIL na Gupy.
+            'isaenergiabrasil' => [
+                'name' => 'ISA ENERGIA BRASIL',
+                'url' => 'https://isaenergiabrasil.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+
             // Portal oficial da Crown Brasil (Crown Lift Trucks) na Gupy.
             'crownbrasil' => [
                 'name' => 'Crown Brasil',
