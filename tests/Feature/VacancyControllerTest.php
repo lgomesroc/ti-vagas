@@ -518,14 +518,16 @@ class VacancyControllerTest extends TestCase
     }
 
 
-    public function test_listing_does_not_display_external_job_source_platforms(): void
+    public function test_listing_displays_travelex_as_a_manual_company_source_without_automated_platform_links(): void
     {
         $response = $this->getAcceptedTerms()
             ->get(route('vacancies.index'));
 
         $response->assertOk();
         $response->assertDontSee('Mais lugares para encontrar vagas');
-        $response->assertDontSee('99jobs');
+        $response->assertSee('Grupo Travelex Confidence');
+        $response->assertSee('https://www.99jobs.com/grupo-travelex-confidence/jobs');
+        $response->assertSee('Consulta manual; as vagas não são importadas automaticamente.');
         $response->assertDontSee('Eleven');
         $response->assertDontSee('Curriculum.com.br');
         $response->assertDontSee('Fourtalent');

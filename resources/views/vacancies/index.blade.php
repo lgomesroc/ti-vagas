@@ -158,4 +158,20 @@
     </div>
 </main>
 
+
+<section class="container external-sources" aria-labelledby="manual-company-sources-title">
+    <div class="section-heading">
+        <h2 id="manual-company-sources-title">Outras empresas para acompanhar</h2>
+        <p>Links diretos para oportunidades que ainda não possuem coleta automática no TI Vagas. Confira a vaga e candidate-se no portal de origem.</p>
+    </div>
+
+    <div class="external-source-list">
+        <article class="vacancy-card">
+            <h3>Grupo Travelex Confidence</h3>
+            <p>Oportunidades publicadas no portal de recrutamento do Grupo, vinculado à 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
+            <a href="https://www.99jobs.com/grupo-travelex-confidence/jobs" target="_blank" rel="noopener noreferrer" class="button">Ver vagas no Grupo Travelex Confidence</a>
+        </article>
+    </div>
+</section>
+
 @endsection

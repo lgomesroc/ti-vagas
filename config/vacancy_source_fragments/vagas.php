@@ -20,6 +20,12 @@ return [
                 'url' => 'https://trabalheconosco.vagas.com.br/vagas',
             ],
 
+            // Portal oficial da Synchro na plataforma VAGAS.com.
+            'synchro' => [
+                'name' => 'Synchro',
+                'url' => 'https://trabalheconosco.vagas.com.br/synchro/oportunidades',
+            ],
+
             // Portal oficial de oportunidades da RSI Informática na plataforma VAGAS.com.
             'rsi-informatica' => [
                 'name' => 'RSI Informática',
