@@ -23,6 +23,22 @@ class InhireGlobalSourceTest extends TestCase
         $this->assertSame($company, $fragment['inhire']['companies']['grupogcb']);
     }
 
+    public function test_sidia_is_registered_in_inhire_configuration_and_global_tenants(): void
+    {
+        $tenants = (new \ReflectionClass(InhireGlobalSource::class))
+            ->getReflectionConstant('DEFAULT_TENANTS')
+            ->getValue();
+
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/inhire.php';
+        $company = config('vacancy_sources.inhire.companies.sidia');
+
+        $this->assertContains('sidia', $tenants);
+        $this->assertSame('SIDIA Instituto de Ciência e Tecnologia', $company['name']);
+        $this->assertSame('sidia', $company['tenant']);
+        $this->assertSame('https://sidia.inhire.app/sidia/vagas', $company['url']);
+        $this->assertSame($company, $fragment['inhire']['companies']['sidia']);
+    }
+
     public function test_it_includes_gabriel_in_the_default_tenant_list(): void
     {
         $tenants = (new \ReflectionClass(InhireGlobalSource::class))

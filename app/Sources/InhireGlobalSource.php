@@ -102,6 +102,8 @@ class InhireGlobalSource implements VacancySource
         'mesha', 'poncetech',
         // Opentech: portal oficial de carreiras vinculado na página institucional.
         'opentech',
+        // SIDIA Instituto de Ciência e Tecnologia: portal oficial InHire.
+        'sidia',
     ];
 
     private const EXCLUDED_TENANTS = [
