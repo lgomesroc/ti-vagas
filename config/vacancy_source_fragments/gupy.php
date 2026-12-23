@@ -6,6 +6,12 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial do Grupo Bancorbrás na Gupy.
+            'bancorbras' => [
+                'name' => 'Grupo Bancorbrás',
+                'url' => 'https://bancorbras.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial do Grupo OLX na Gupy.
             'grupo-olx' => [
                 'name' => 'Grupo OLX',
@@ -1269,6 +1275,13 @@ return [
         ],
 
         'targeted_companies' => [
+            // Portal oficial do Grupo Bancorbrás na Gupy.
+            'bancorbras' => [
+                'name' => 'Grupo Bancorbrás',
+                'url' => 'https://bancorbras.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'grupo-olx' => [
                 'name' => 'Grupo OLX',
                 'url' => 'https://vemsergrupoolx.gupy.io/',

@@ -64,6 +64,12 @@ return [
         'ca_bundle' => env('VACANCY_CA_BUNDLE'),
 
         'companies' => [
+            // Portal oficial do Grupo Bancorbrás na Gupy.
+            'bancorbras' => [
+                'name' => 'Grupo Bancorbrás',
+                'url' => 'https://bancorbras.gupy.io/',
+                'technology_only' => true,
+            ],
             'vtex' => 'VTEX',
             'hotmartcareersbr' => 'Hotmart',
             'capco' => 'Capco',
@@ -2011,6 +2017,13 @@ return [
 
 
         'targeted_companies' => [
+            // Portal oficial do Grupo Bancorbrás na Gupy.
+            'bancorbras' => [
+                'name' => 'Grupo Bancorbrás',
+                'url' => 'https://bancorbras.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'targetsistemas' => [
                 'name' => 'Target Sistemas',
                 'url' => 'https://targetsistemas.gupy.io/',
