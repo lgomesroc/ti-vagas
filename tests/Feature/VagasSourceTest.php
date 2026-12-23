@@ -19,6 +19,21 @@ class VagasSourceTest extends TestCase
         );
     }
 
+    public function test_it_registers_synchro_on_its_official_vagas_com_board(): void
+    {
+        $company = config('vacancy_sources.vagas.companies.synchro');
+
+        $this->assertSame('Synchro', $company['name']);
+        $this->assertSame(
+            'https://trabalheconosco.vagas.com.br/synchro/oportunidades',
+            $company['url']
+        );
+
+        $sources = app(\App\Services\VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('vagas:synchro', $sources);
+        $this->assertInstanceOf(VagasSource::class, $sources['vagas:synchro']);
+    }
+
     public function test_it_returns_an_empty_result_when_the_company_page_has_no_opportunity_links(): void
     {
         Http::fake([
