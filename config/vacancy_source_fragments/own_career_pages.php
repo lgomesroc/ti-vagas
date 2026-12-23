@@ -6,6 +6,12 @@ return [
 
         'companies' => [
             // Página oficial de vagas da Ratto; os detalhes incluem data original e não usam JSON-LD.
+            // Portal próprio de carreiras da Mirante Tecnologia; manter apenas datas originais verificáveis.
+            'mirante-tecnologia' => [
+                'name' => 'Mirante Tecnologia',
+                'url' => 'https://www.mirante.net.br/oportunidades/',
+            ],
+
             'ratto' => [
                 'name' => 'Ratto Software',
                 'url' => 'https://ratto.co/vagas',
