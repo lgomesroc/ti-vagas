@@ -10,6 +10,36 @@ use Tests\TestCase;
 
 class GupyGlobalSourceTest extends TestCase
 {
+    public function test_it_registers_grupo_olx_and_vector_unitech_in_general_and_targeted_gupy_sources(): void
+    {
+        $companies = $this->gupyCompanies();
+
+        $expected = [
+            'grupo-olx' => [
+                'name' => 'Grupo OLX',
+                'url' => 'https://vemsergrupoolx.gupy.io/',
+            ],
+            'vector-unitech' => [
+                'name' => 'Vector Business Services',
+                'url' => 'https://vector-unitech.gupy.io/',
+            ],
+        ];
+
+        foreach ($expected as $key => $company) {
+            $general = $companies[$key];
+            $targeted = config("vacancy_sources.gupy.targeted_companies.{$key}");
+
+            $this->assertSame($company['name'], $general['name']);
+            $this->assertSame($company['url'], $general['url']);
+            $this->assertTrue($general['technology_only']);
+
+            $this->assertSame($company['name'], $targeted['name']);
+            $this->assertSame($company['url'], $targeted['url']);
+            $this->assertTrue($targeted['technology_only']);
+            $this->assertTrue($targeted['enabled']);
+        }
+    }
+
     public function test_it_registers_econet_in_general_and_targeted_gupy_sources(): void
     {
         $general = $this->gupyCompanies()['econet'];
