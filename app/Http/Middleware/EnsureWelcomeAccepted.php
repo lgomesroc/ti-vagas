@@ -18,9 +18,18 @@ class EnsureWelcomeAccepted
 
     public const COOKIE_NOTICE_SESSION_KEY = 'optional_cookies_choice';
 
-    public function handle(Request $request, Closure $next): Response
+    /**
+     * `welcome.accepted` exige o aceite. `welcome.accepted:optional` libera a
+     * leitura sem aceite (páginas públicas de vagas); quem já aceitou continua
+     * recebendo o mesmo preparo de sessão.
+     */
+    public function handle(Request $request, Closure $next, ?string $mode = null): Response
     {
         if (!self::isAccepted($request)) {
+            if ($mode === 'optional') {
+                return $next($request);
+            }
+
             return self::withoutCaching(
                 redirect()->route('welcome')
             );

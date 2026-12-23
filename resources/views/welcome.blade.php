@@ -173,8 +173,10 @@
             </p>
 
             <p>
-                O acesso ao conteúdo de vagas depende da concordância
-                com estes Termos de Uso.
+                A leitura das vagas publicadas é livre. Os demais recursos,
+                como candidatura, acompanhamento de vagas, localização e
+                notificações, dependem da concordância com estes Termos
+                de Uso.
             </p>
         </section>
 

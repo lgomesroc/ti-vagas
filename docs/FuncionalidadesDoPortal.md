@@ -53,7 +53,7 @@ As vagas não ficam salvas no aparelho. Sem conexão, é exibida uma página inf
 
 ## Fluxo de uso
 
-1. O visitante consulta e aceita os termos.
+1. O visitante lê as vagas sem precisar aceitar os termos; o aceite (na página de boas-vindas ou no aviso da própria página) libera candidatura, acompanhamento, localização e notificações.
 2. Escolhe sua preferência de cookies não essenciais.
 3. Autoriza ou não a localização no navegador.
 4. Consulta oportunidades compatíveis com os critérios editoriais e regionais.

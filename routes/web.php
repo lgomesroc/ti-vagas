@@ -36,7 +36,9 @@ Route::controller(SitemapController::class)
         Route::get('/sitemaps/{page}.xml', 'page')->where('page', '[1-9][0-9]{0,4}')->name('sitemap.page');
     });
 
-Route::middleware('welcome.accepted')->group(function (): void {
+// Leitura pública das vagas (visitantes e buscadores): não exige aceite. O
+// aviso de termos aparece na própria página e as ações continuam protegidas.
+Route::middleware('welcome.accepted:optional')->group(function (): void {
     // A região vem só da sessão: parâmetros de localização na URL, no corpo
     // ou em cookies são removidos e registrados (location.overrides).
     Route::get('/', [VacancyController::class, 'index'])
@@ -46,7 +48,9 @@ Route::middleware('welcome.accepted')->group(function (): void {
     Route::get('/vagas/{vacancy}', [VacancyController::class, 'show'])
         ->middleware('location.overrides')
         ->name('vacancies.show');
+});
 
+Route::middleware('welcome.accepted')->group(function (): void {
     Route::post('/notificacoes/inscricao', [PushSubscriptionController::class, 'store'])
         ->middleware(['throttle:push', 'location.overrides'])
         ->name('push.subscribe');
