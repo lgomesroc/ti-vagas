@@ -7,6 +7,12 @@ return [
         'max_jobs_total' => 3000,
         'request_delay_ms' => 150,
         'companies' => [
+            // Portal oficial de carreiras do SIDIA Instituto de Ciência e Tecnologia na InHire.
+            'sidia' => [
+                'name' => 'SIDIA Instituto de Ciência e Tecnologia',
+                'tenant' => 'sidia',
+                'url' => 'https://sidia.inhire.app/sidia/vagas',
+            ],
             // Portais oficiais confirmados da PM3 e da Unitech.
             // Portal oficial de carreiras da Paipe na InHire.
             'paipe' => [
