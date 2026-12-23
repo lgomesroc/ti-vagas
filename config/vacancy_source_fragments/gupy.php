@@ -1285,14 +1285,13 @@ return [
                 'url' => 'https://ambarenergia.gupy.io/',
                 'technology_only' => true,
             ],
-        ],
-
             // Portal oficial do Grupo Cruzeiro do Sul Educacional na Gupy.
             'cruzeiro-sul-educacional' => [
                 'name' => 'Cruzeiro do Sul Educacional',
                 'url' => 'https://cruzeirodosuleducacional.gupy.io/',
                 'technology_only' => true,
             ],
+        ],
 
         'targeted_companies' => [
             // Portal oficial da DB (antiga DBServer) na Gupy.
