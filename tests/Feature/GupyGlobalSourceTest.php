@@ -10,6 +10,21 @@ use Tests\TestCase;
 
 class GupyGlobalSourceTest extends TestCase
 {
+    public function test_it_registers_db_formerly_dbserver_in_general_and_targeted_gupy_sources(): void
+    {
+        $general = $this->gupyCompanies()['db'];
+        $targeted = config('vacancy_sources.gupy.targeted_companies.db');
+
+        $this->assertSame('DB', $general['name']);
+        $this->assertSame('https://db.gupy.io/', $general['url']);
+        $this->assertTrue($general['technology_only']);
+
+        $this->assertSame('DB', $targeted['name']);
+        $this->assertSame('https://db.gupy.io/', $targeted['url']);
+        $this->assertTrue($targeted['technology_only']);
+        $this->assertTrue($targeted['enabled']);
+    }
+
     public function test_it_registers_grupo_olx_and_vector_unitech_in_general_and_targeted_gupy_sources(): void
     {
         $companies = $this->gupyCompanies();
