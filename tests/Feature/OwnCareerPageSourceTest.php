@@ -13,6 +13,20 @@ use Tests\TestCase;
 
 class OwnCareerPageSourceTest extends TestCase
 {
+    public function test_mirante_tecnologia_official_career_page_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.mirante-tecnologia');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Mirante Tecnologia', $company['name']);
+        $this->assertSame('https://www.mirante.net.br/oportunidades/', $company['url']);
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['mirante-tecnologia']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:mirante-tecnologia', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:mirante-tecnologia']);
+    }
+
     public function test_it_ignores_a_career_page_without_job_postings(): void
     {
         Http::fake([
