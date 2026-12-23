@@ -19,6 +19,12 @@ return [
                 'url' => 'https://bancorbras.gupy.io/',
                 'technology_only' => true,
             ],
+            // Portal oficial da DB (antiga DBServer) na Gupy.
+            'db' => [
+                'name' => 'DB',
+                'url' => 'https://db.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial do Grupo OLX na Gupy.
             'grupo-olx' => [
                 'name' => 'Grupo OLX',
@@ -1282,6 +1288,13 @@ return [
         ],
 
         'targeted_companies' => [
+            // Portal oficial da DB (antiga DBServer) na Gupy.
+            'db' => [
+                'name' => 'DB',
+                'url' => 'https://db.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             // Portal oficial da ISA ENERGIA BRASIL na Gupy.
             'isaenergiabrasil' => [
                 'name' => 'ISA ENERGIA BRASIL',
