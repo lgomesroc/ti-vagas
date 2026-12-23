@@ -168,7 +168,7 @@
     <div class="external-source-list">
         <article class="vacancy-card">
             <h3>Grupo Travelex Confidence</h3>
-            <p>Oportunidades publicadas no portal de recrutamento da empresa, operado pela plataforma 99jobs/Eleven. Consulta manual; as vagas não são importadas automaticamente.</p>
+            <p>Oportunidades publicadas no portal de recrutamento do Grupo, vinculado à 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
             <a href="https://www.99jobs.com/grupo-travelex-confidence/jobs" target="_blank" rel="noopener noreferrer" class="button">Ver vagas no Grupo Travelex Confidence</a>
         </article>
     </div>
