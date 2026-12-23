@@ -6,6 +6,18 @@ return [
         'max_jobs' => 200,
 
         'companies' => [
+            // Portal oficial do Grupo OLX na Gupy.
+            'grupo-olx' => [
+                'name' => 'Grupo OLX',
+                'url' => 'https://vemsergrupoolx.gupy.io/',
+                'technology_only' => true,
+            ],
+            // Portal oficial da VECTOR (Vector Business Services) na Gupy.
+            'vector-unitech' => [
+                'name' => 'Vector Business Services',
+                'url' => 'https://vector-unitech.gupy.io/',
+                'technology_only' => true,
+            ],
             // Portal oficial da Econet Editora Empresarial na Gupy.
             'econet' => [
                 'name' => 'Econet Editora Empresarial',
@@ -1257,6 +1269,18 @@ return [
         ],
 
         'targeted_companies' => [
+            'grupo-olx' => [
+                'name' => 'Grupo OLX',
+                'url' => 'https://vemsergrupoolx.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            'vector-unitech' => [
+                'name' => 'Vector Business Services',
+                'url' => 'https://vector-unitech.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             'econet' => [
                 'name' => 'Econet Editora Empresarial',
                 'url' => 'https://econet.gupy.io/',
