@@ -1169,4 +1169,27 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($expected + ['enabled' => true], $legacyConfig['gupy']['targeted_companies']['isaenergiabrasil']);
     }
 
+
+    public function test_it_registers_cruzeiro_do_sul_educacional_in_general_and_targeted_gupy_sources(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+        $legacyConfig = require dirname(__DIR__, 2) . '/legacy/vacancy_sources.legacy.php';
+
+        $expected = [
+            'name' => 'Cruzeiro do Sul Educacional',
+            'url' => 'https://cruzeirodosuleducacional.gupy.io/',
+            'technology_only' => true,
+        ];
+
+        $general = config('vacancy_sources.gupy.companies.cruzeiro-sul-educacional');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.cruzeiro-sul-educacional');
+
+        $this->assertSame($expected, $general);
+        $this->assertSame($expected + ['enabled' => true], $targeted);
+        $this->assertSame($expected, $fragment['gupy']['companies']['cruzeiro-sul-educacional']);
+        $this->assertSame($expected + ['enabled' => true], $fragment['gupy']['targeted_companies']['cruzeiro-sul-educacional']);
+        $this->assertSame($expected, $legacyConfig['gupy']['companies']['cruzeiro-sul-educacional']);
+        $this->assertSame($expected + ['enabled' => true], $legacyConfig['gupy']['targeted_companies']['cruzeiro-sul-educacional']);
+    }
+
 }
