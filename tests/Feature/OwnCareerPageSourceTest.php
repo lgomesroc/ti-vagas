@@ -24,6 +24,20 @@ class OwnCareerPageSourceTest extends TestCase
         );
     }
 
+    public function test_squadra_digital_official_vacancies_page_is_registered(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.squadra-digital');
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/own_career_pages.php';
+
+        $this->assertSame('Squadra Digital', $company['name']);
+        $this->assertSame('https://www.squadra.com.br/vagas', $company['url']);
+        $this->assertSame($company, $fragment['own_career_pages']['companies']['squadra-digital']);
+
+        $sources = app(VacancySourceFactory::class)->all();
+        $this->assertArrayHasKey('career-page:squadra-digital', $sources);
+        $this->assertInstanceOf(OwnCareerPageSource::class, $sources['career-page:squadra-digital']);
+    }
+
     public function test_mirante_tecnologia_official_career_page_is_registered(): void
     {
         $company = config('vacancy_sources.own_career_pages.companies.mirante-tecnologia');
