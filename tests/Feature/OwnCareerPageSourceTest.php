@@ -13,6 +13,17 @@ use Tests\TestCase;
 
 class OwnCareerPageSourceTest extends TestCase
 {
+    public function test_brlink_is_registered_through_ingram_micro_brazil_careers_portal(): void
+    {
+        $company = config('vacancy_sources.own_career_pages.companies.brlink-ingram-micro');
+
+        $this->assertSame('BRLink (Ingram Micro)', $company['name']);
+        $this->assertSame(
+            'https://careers.ingrammicro.com/en/locations/latam/brazil/',
+            $company['url']
+        );
+    }
+
     public function test_mirante_tecnologia_official_career_page_is_registered(): void
     {
         $company = config('vacancy_sources.own_career_pages.companies.mirante-tecnologia');
