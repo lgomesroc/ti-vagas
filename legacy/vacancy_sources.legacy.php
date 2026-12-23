@@ -2222,6 +2222,13 @@ return [
 ],
 
 
+            // Portal oficial do Grupo Cruzeiro do Sul Educacional na Gupy.
+            'cruzeiro-sul-educacional' => [
+                'name' => 'Cruzeiro do Sul Educacional',
+                'url' => 'https://cruzeirodosuleducacional.gupy.io/',
+                'technology_only' => true,
+            ],
+
         'targeted_companies' => [
             // Portal oficial da ISA ENERGIA BRASIL na Gupy.
             'isaenergiabrasil' => [
@@ -2816,6 +2823,13 @@ return [
             'padtec' => [
                 'name' => 'Padtec',
                 'url' => 'https://padtec.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
+            // Portal oficial do Grupo Cruzeiro do Sul Educacional na Gupy.
+            'cruzeiro-sul-educacional' => [
+                'name' => 'Cruzeiro do Sul Educacional',
+                'url' => 'https://cruzeirodosuleducacional.gupy.io/',
                 'technology_only' => true,
                 'enabled' => true,
             ],
