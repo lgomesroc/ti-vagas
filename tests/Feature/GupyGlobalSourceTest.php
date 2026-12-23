@@ -1099,7 +1099,7 @@ class GupyGlobalSourceTest extends TestCase
             'technology_only' => true,
         ];
 
-        $legacy = $this->gupyCompanies()['bancorbras'];
+        $legacy = config('vacancy_sources.gupy.companies.bancorbras');
         $targeted = config('vacancy_sources.gupy.targeted_companies.bancorbras');
         $modularGeneral = $fragment['gupy']['companies']['bancorbras'];
         $modularTargeted = $fragment['gupy']['targeted_companies']['bancorbras'];
