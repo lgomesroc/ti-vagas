@@ -518,6 +518,17 @@ class VacancyControllerTest extends TestCase
     }
 
 
+    public function test_listing_displays_kabum_as_a_manual_company_source_on_99jobs(): void
+    {
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.index'));
+
+        $response->assertOk();
+        $response->assertSee('KaBuM!');
+        $response->assertSee('https://99jobs.com/kabum/jobs');
+        $response->assertSee('Consulta manual; as vagas não são importadas automaticamente.');
+    }
+
     public function test_listing_displays_travelex_as_a_manual_company_source_without_automated_platform_links(): void
     {
         $response = $this->getAcceptedTerms()
