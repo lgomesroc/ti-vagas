@@ -1149,14 +1149,6 @@ return [
                 'technology_only' => true,
             ],
 
-            // Portal oficial da VLI Logística na Gupy.
-            'vli-vagas-externas' => [
-                'name' => 'VLI Logística',
-                'url' => 'https://vli-vagas-externas.gupy.io/',
-                'technology_only' => true,
-                'enabled' => true,
-            ],
-
             // Portal oficial da ISA ENERGIA BRASIL na Gupy.
             'isaenergiabrasil' => [
                 'name' => 'ISA ENERGIA BRASIL',
@@ -2243,6 +2235,13 @@ return [
         ],
 
         'targeted_companies' => [
+            // Portal oficial da VLI Logística na Gupy.
+            'vli-vagas-externas' => [
+                'name' => 'VLI Logística',
+                'url' => 'https://vli-vagas-externas.gupy.io/',
+                'technology_only' => true,
+                'enabled' => true,
+            ],
             // Portal oficial da ISA ENERGIA BRASIL na Gupy.
             'isaenergiabrasil' => [
                 'name' => 'ISA ENERGIA BRASIL',
