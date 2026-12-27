@@ -158,6 +158,15 @@ return [
                 'name' => "Brink's Brasil",
             ],
 
+            // Portal oficial de carreiras da Electrolux Group no Workday.
+            'electrolux' => [
+                'host' => 'electrolux.wd3.myworkdayjobs.com',
+                'tenant' => 'electrolux',
+                'site' => 'ElectroluxCareerSite',
+                'locale' => 'pt-BR',
+                'name' => 'Electrolux',
+            ],
+
             // Portal oficial de carreiras da Kantar Insights no Workday.
             'kantar-insights' => [
                 'host' => 'kantar.wd3.myworkdayjobs.com',
