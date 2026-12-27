@@ -19,6 +19,17 @@ class WorkdaySourceTest extends TestCase
         $this->assertSame('Insights by Kantar', $company['name']);
     }
 
+    public function test_it_registers_electrolux_on_its_official_workday_tenant(): void
+    {
+        $company = config('vacancy_sources.workday.companies.electrolux');
+
+        $this->assertSame('electrolux.wd3.myworkdayjobs.com', $company['host']);
+        $this->assertSame('electrolux', $company['tenant']);
+        $this->assertSame('ElectroluxCareerSite', $company['site']);
+        $this->assertSame('pt-BR', $company['locale']);
+        $this->assertSame('Electrolux', $company['name']);
+    }
+
     private const ENDPOINT =
         'https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/Global_Experienced_Careers/jobs';
 
