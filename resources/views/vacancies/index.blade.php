@@ -177,6 +177,18 @@
             <p>Oportunidades publicadas no mural da empresa na 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
             <a href="https://99jobs.com/kabum/jobs" target="_blank" rel="noopener noreferrer" class="button">Ver vagas no KaBuM!</a>
         </article>
+
+        <article class="vacancy-card">
+            <h3>Smart Fit</h3>
+            <p>Oportunidades publicadas no portal do Grupo Smart Fit na 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
+            <a href="https://gruposmartfit.99jobs.com/vagas/grupo/smart-fit" target="_blank" rel="noopener noreferrer" class="button">Ver vagas na Smart Fit</a>
+        </article>
+
+        <article class="vacancy-card">
+            <h3>Bio Ritmo</h3>
+            <p>Oportunidades publicadas no portal do Grupo Smart Fit na 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
+            <a href="https://gruposmartfit.99jobs.com/vagas/grupo/bioritmo" target="_blank" rel="noopener noreferrer" class="button">Ver vagas na Bio Ritmo</a>
+        </article>
     </div>
 </section>
 

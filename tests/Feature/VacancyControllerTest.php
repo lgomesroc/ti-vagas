@@ -529,6 +529,19 @@ class VacancyControllerTest extends TestCase
         $response->assertSee('Consulta manual; as vagas não são importadas automaticamente.');
     }
 
+    public function test_listing_displays_smart_fit_and_bio_ritmo_as_manual_99jobs_sources(): void
+    {
+        $response = $this->getAcceptedTerms()
+            ->get(route('vacancies.index'));
+
+        $response->assertOk();
+        $response->assertSee('Smart Fit');
+        $response->assertSee('https://gruposmartfit.99jobs.com/vagas/grupo/smart-fit');
+        $response->assertSee('Bio Ritmo');
+        $response->assertSee('https://gruposmartfit.99jobs.com/vagas/grupo/bioritmo');
+        $response->assertSee('Consulta manual; as vagas não são importadas automaticamente.');
+    }
+
     public function test_listing_displays_travelex_as_a_manual_company_source_without_automated_platform_links(): void
     {
         $response = $this->getAcceptedTerms()
