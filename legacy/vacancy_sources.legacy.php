@@ -293,6 +293,15 @@ return [
             ],
 
 
+            // Portal oficial de carreiras da Electrolux Group no Workday.
+            'electrolux' => [
+                'host' => 'electrolux.wd3.myworkdayjobs.com',
+                'tenant' => 'electrolux',
+                'site' => 'ElectroluxCareerSite',
+                'locale' => 'pt-BR',
+                'name' => 'Electrolux',
+            ],
+
         ],
     ],
 
