@@ -171,6 +171,12 @@
             <p>Oportunidades publicadas no portal de recrutamento do Grupo, vinculado à 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
             <a href="https://www.99jobs.com/grupo-travelex-confidence/jobs" target="_blank" rel="noopener noreferrer" class="button">Ver vagas no Grupo Travelex Confidence</a>
         </article>
+
+        <article class="vacancy-card">
+            <h3>KaBuM!</h3>
+            <p>Oportunidades publicadas no mural da empresa na 99jobs. Consulta manual; as vagas não são importadas automaticamente.</p>
+            <a href="https://99jobs.com/kabum/jobs" target="_blank" rel="noopener noreferrer" class="button">Ver vagas no KaBuM!</a>
+        </article>
     </div>
 </section>
 
