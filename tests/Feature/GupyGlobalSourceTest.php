@@ -1192,4 +1192,27 @@ class GupyGlobalSourceTest extends TestCase
         $this->assertSame($expected + ['enabled' => true], $legacyConfig['gupy']['targeted_companies']['cruzeiro-sul-educacional']);
     }
 
+    public function test_it_registers_vli_logistica_in_general_and_targeted_gupy_sources(): void
+    {
+        $fragment = require dirname(__DIR__, 2) . '/config/vacancy_source_fragments/gupy.php';
+        $legacyConfig = require dirname(__DIR__, 2) . '/legacy/vacancy_sources.legacy.php';
+
+        $expected = [
+            'name' => 'VLI Logística',
+            'url' => 'https://vli-vagas-externas.gupy.io/',
+            'technology_only' => true,
+        ];
+
+        $general = config('vacancy_sources.gupy.companies.vli-vagas-externas');
+        $targeted = config('vacancy_sources.gupy.targeted_companies.vli-vagas-externas');
+
+        $this->assertSame($expected, $general);
+        $this->assertSame($expected + ['enabled' => true], $targeted);
+        $this->assertSame($expected, $fragment['gupy']['companies']['vli-vagas-externas']);
+        $this->assertSame($expected + ['enabled' => true], $fragment['gupy']['targeted_companies']['vli-vagas-externas']);
+        $this->assertSame($expected, $legacyConfig['gupy']['companies']['vli-vagas-externas']);
+        $this->assertSame($expected + ['enabled' => true], $legacyConfig['gupy']['targeted_companies']['vli-vagas-externas']);
+    }
+
+
 }
